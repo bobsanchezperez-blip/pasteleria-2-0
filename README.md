@@ -31,3 +31,10 @@ El enlace público temporal requiere una acción separada y sólo funciona mient
 ## Frontera con BrainSpark
 
 Esta aplicación vive en el espacio de productos y no modifica el núcleo. Sus fichas gastronómicas no se registran como `brainspark_products.catalog.Product`, porque ese contrato representa productos comerciales vinculados a un MoldKit. Una ficha sólo podrá cruzar esa frontera mediante una decisión posterior, con evidencia de fabricación, derechos y liberación comercial.
+
+## Git
+
+- Repositorio propio en esta carpeta, rama `main` (la raíz de BrainSpark excluye `products/` en su `.gitignore`).
+- Qué entra: código, páginas, datos JSON, documentación e imágenes de fichas. Qué no entra (ver `.gitignore`): copias `_antes_de_claude_*`, `private/`, `vr/certificado/`, el enlace temporal, `tools/` y binarios pesados (STL, GLB, PDF, vídeo, zip).
+- Cada cambio: copia en `_antes_de_claude_<fecha>_<tema>/`, pruebas afectadas en verde, commit con el estilo `<Pieza>: <qué cambia>` y push. Nunca `git add -A` sin revisar antes `git status`.
+- Configuración del repositorio: `core.autocrlf=false` y `core.filemode=false`, para que Git de Windows y el de Linux vean los mismos archivos.
