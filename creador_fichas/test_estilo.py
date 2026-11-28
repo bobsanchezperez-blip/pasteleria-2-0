@@ -92,7 +92,7 @@ class HojaComun(unittest.TestCase):
 class Paginas(unittest.TestCase):
     def test_once_paginas_y_el_catalogo_usan_la_hoja_comun(self):
         con = [p.name for p in PAGINAS if re.search(r'<html lang="es" data-ui="[^"]*">', p.read_text(encoding="utf-8"))]
-        self.assertEqual(len(con), 16, con)  # + Neurogastronomía, Mise en place, Diseña tu bombón y Bombón arquitectónico
+        self.assertEqual(len(con), 18, con)  # + Neurogastronomía, Mise en place, Diseña tu bombón, Bombón arquitectónico, Disco con relieve y Análisis de moldes
         self.assertNotIn("data-ui", (ROOT / "CREADOR_FICHAS.html").read_text(encoding="utf-8")[:300])  # tema claro propio
 
     def test_cada_pagina_pide_solo_componentes_que_existen(self):

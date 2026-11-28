@@ -85,7 +85,7 @@ def can_read(path: str) -> bool:
 
 # Vista del catálogo → ruta que carga. Las que una cuenta de lectura no puede abrir se le ocultan.
 VIEW_PATHS = {"indice": "/indice", "catalogo": "/fichas", "glosario": "/glosario", "maridaje": "/maridaje", "material": "/material",
-              "obrador": "/vr", "panaderia": "/panaderia", "parametrico": "/parametrico", "macarons": "/macarons", "neuro": "/neurogastronomia", "mise": "/mise", "bombon": "/bombon", "edificio": "/edificio", "disco": "/disco", "escuela": "/escuela",
+              "obrador": "/vr", "panaderia": "/panaderia", "parametrico": "/parametrico", "macarons": "/macarons", "neuro": "/neurogastronomia", "mise": "/mise", "bombon": "/bombon", "edificio": "/edificio", "disco": "/disco", "analisis": "/analisis", "escuela": "/escuela",
               "escandallo": "/escandallo", "etiquetas": "/etiquetas", "taller": "/taller", "crear": "/CREADOR_FICHAS.html"}
 
 

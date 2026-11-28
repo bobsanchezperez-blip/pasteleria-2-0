@@ -183,9 +183,9 @@ class Portal(unittest.TestCase):
             self.assertIn(b'name="bobmoulds-token" content=""', body, path)
 
     def test_lectura_recibe_la_lista_de_vistas_que_no_puede_abrir(self):
-        self.assertEqual(portal.hidden_views(), ["bombon", "crear", "disco", "edificio", "escandallo", "mise", "neuro", "parametrico", "taller"])
+        self.assertEqual(portal.hidden_views(), ["analisis", "bombon", "crear", "disco", "edificio", "escandallo", "mise", "neuro", "parametrico", "taller"])
         body = self.get("/catalogo", self.sesion("visita"))[2]
-        self.assertIn(b'<meta name="bobmoulds-ocultar" content="bombon,crear,disco,edificio,escandallo,mise,neuro,parametrico,taller">', body)
+        self.assertIn(b'<meta name="bobmoulds-ocultar" content="analisis,bombon,crear,disco,edificio,escandallo,mise,neuro,parametrico,taller">', body)
         self.assertNotIn(b"bobmoulds-ocultar", self.get("/catalogo", self.sesion("edita"))[2])
         self.assertNotIn(b"bobmoulds-ocultar", self.get("/glosario", self.sesion("visita"))[2])
 

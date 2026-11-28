@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="es" data-ui="base controles pagina kicker titulo subtitulo lead pill card campo btn msg hint tabla vistas muted">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Análisis de moldes · Pastelería 2.0</title>
+  <style>
+    main{max-width:1320px}
+    h2{font:400 1.6rem/1.1 var(--display);margin:0 0 10px}
+    .lead{max-width:80ch}
+    .view[hidden]{display:none}
+    .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+    @media(max-width:1000px){.grid2{grid-template-columns:1fr}}
+    .stack{display:flex;flex-direction:column;gap:18px}
+    .row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+    input[type=number],input[type=text],select{background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+    input[type=number]{width:110px;text-align:right}
+    .btn.small{padding:6px 14px;font-size:.85rem}
+    .drop{display:block;border:1px dashed var(--line);border-radius:14px;padding:26px 18px;text-align:center;color:var(--muted);cursor:pointer}
+    .drop.over{border-color:var(--gold);color:var(--gold)}
+    .drop b{color:var(--text)}
+    .viewer{position:relative;background:radial-gradient(circle at 50% 35%,#2b2622,#151210);border:1px solid var(--line);border-radius:14px;height:360px;overflow:hidden;cursor:grab}
+    .viewer canvas{display:block;width:100%;height:100%}
+    .viewer .tag{position:absolute;left:12px;bottom:10px;font-size:.75rem;color:var(--muted)}
+    .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+    .kpi{background:var(--ground);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+    .kpi small{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .kpi b{display:block;font:400 1.35rem/1.2 var(--display);margin-top:4px;font-variant-numeric:tabular-nums}
+    .kpi.big b{font-size:1.8rem;color:var(--gold)}
+    .checks{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+    .checks li{border-left:3px solid var(--line);padding:5px 10px;border-radius:0 8px 8px 0;background:var(--ground);font-size:.9rem}
+    .checks li.ok{border-color:var(--ok)}.checks li.aviso{border-color:var(--warn)}.checks li.mal{border-color:var(--bad);background:#2a1a17}.checks li.info{border-color:var(--blue)}
+    .bar{height:6px;border-radius:99px;background:var(--ground);overflow:hidden;margin-top:8px}
+    .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+    .sheet{width:100%;height:auto;display:block;background:var(--ground);border:1px solid var(--line);border-radius:12px}
+    .note{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+    .uses{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    td.num{white-space:nowrap}
+  </style>
+</head>
+<body>
+<main>
+  <span class="kicker">Bobmoulds · Pastelería 2.0 · Análisis de moldes</span>
+  <h1>Analiza tu <em>molde</em> antes de fabricarlo</h1>
+  <p class="lead">Comprueba un STL antes de llevarlo a MoldBoxer, calcula la silicona de un molde y cuántas piezas caben por lámina en el termoformado con VFLEX. Todo se calcula en este navegador: el archivo no sale de tu equipo.</p>
+
+  <nav class="views" role="tablist" aria-label="Partes del análisis">
+    <button type="button" role="tab" id="t-stl" aria-selected="true" aria-controls="v-stl">1 · Modelo STL</button>
+    <button type="button" role="tab" id="t-sil" aria-selected="false" aria-controls="v-sil">2 · Molde de silicona</button>
+    <button type="button" role="tab" id="t-vac" aria-selected="false" aria-controls="v-vac">3 · Termoformado VFLEX</button>
+  </nav>
+
+  <!-- 1 · MODELO STL -->
+  <section class="view" id="v-stl" role="tabpanel" aria-labelledby="t-stl">
+    <div class="grid2">
+      <div class="stack">
+        <div class="card">
+          <h2>Sube el STL</h2>
+          <label class="drop" id="drop" for="file"><b>Arrastra aquí un STL</b> o pulsa para elegirlo<br><span class="hint">Pieza o máster, molde de silicona o caja. Binario o ASCII.</span></label>
+          <input type="file" id="file" accept=".stl" hidden>
+          <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+          <p class="msg" id="m-stl" aria-live="polite"></p>
+          <div class="row">
+            <label class="f">Qué es este STL<select id="kind">
+              <option value="pieza">Pieza o máster</option>
+              <option value="silicona">Molde de silicona (la silicona)</option>
+              <option value="caja">Caja o pieza impresa</option>
+            </select></label>
+          </div>
+        </div>
+        <div class="viewer" id="viewer"><span class="tag" id="vtag">Vista 3D · arrastra para girar, rueda para acercar</span></div>
+      </div>
+      <div class="card" id="report">
+        <h2>Resultado</h2>
+        <p class="hint">Sube un STL para ver medidas, volumen, peso de la malla y avisos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · SILICONA -->
+  <section class="view" id="v-sil" role="tabpanel" aria-labelledby="t-sil" hidden>
+    <div class="grid2">
+      <div class="card">
+        <h2>Datos del molde</h2>
+        <h3>Silicona</h3>
+        <div class="row">
+          <label class="f">Volumen de silicona (cm³)<input type="number" id="s-vol" min="0" step="0.1" value="251"></label>
+          <label class="f">Densidad (g/ml)<input type="number" id="s-dens" min="0.5" max="3" step="0.01" value="1.12"></label>
+          <label class="f">Extra por pérdidas (%)<input type="number" id="s-extra" min="0" max="50" step="1" value="10"></label>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <label class="f">Mezcla<select id="s-mode"><option value="peso">A + B en peso</option><option value="volumen">A + B en volumen</option></select></label>
+          <label class="f">Parte A<input type="number" id="s-a" min="0.01" step="0.1" value="1"></label>
+          <label class="f">Parte B<input type="number" id="s-b" min="0.01" step="0.1" value="1"></label>
+        </div>
+        <p class="note">La densidad y la proporción están en la ficha técnica de tu silicona. 1,12 g/ml es la que usa MoldBoxer por defecto; las siliconas de platino suelen estar entre 1,08 y 1,20.</p>
+        <h3>Colada (lo que se rellena)</h3>
+        <div class="row">
+          <label class="f">Volumen de una pieza (ml)<input type="number" id="c-vol" min="0" step="0.1" value="65"></label>
+          <label class="f">Cavidades<input type="number" id="c-n" min="1" max="500" step="1" value="3"></label>
+          <label class="f">Material<select id="c-mat">
+            <option value="1.00">Agua, zumo o gelatina · 1,00</option>
+            <option value="1.25" selected>Chocolate fundido · ≈1,25</option>
+            <option value="otro">Otro (escribe la densidad)</option>
+          </select></label>
+          <label class="f">Densidad (g/ml)<input type="number" id="c-dens" min="0.1" max="3" step="0.01" value="1.25"></label>
+        </div>
+        <p class="note">Las densidades de relleno son aproximadas: comprueba la tuya pesando 100 ml.</p>
+        <h3>Caja e impresora</h3>
+        <div class="row">
+          <label class="f">Silicona: largo (mm)<input type="number" id="b-l" min="0" step="0.5" value="0"></label>
+          <label class="f">Ancho (mm)<input type="number" id="b-w" min="0" step="0.5" value="0"></label>
+          <label class="f">Pared de la caja (mm)<input type="number" id="b-wall" min="0" step="0.1" value="3.5"></label>
+          <label class="f">Borde de la base (mm)<input type="number" id="b-rim" min="0" step="0.5" value="5"></label>
+          <label class="f">Cama de la impresora (mm)<input type="number" id="b-bed" min="50" step="1" value="260"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Cuánta silicona preparar</h2>
+        <div class="kpis" id="s-out"></div>
+        <h3>Desglose</h3>
+        <table><tbody id="s-table"></tbody></table>
+        <h3>Avisos</h3>
+        <ul class="checks" id="s-checks"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · TERMOFORMADO -->
+  <section class="view" id="v-vac" role="tabpanel" aria-labelledby="t-vac" hidden>
+    <div class="grid2">
+      <div class="card">
+        <h2>Pieza y máquina</h2>
+        <h3>Pieza (tal como queda en el máster)</h3>
+        <div class="row">
+          <label class="f">Largo (mm)<input type="number" id="p-l" min="1" step="0.5" value="120"></label>
+          <label class="f">Ancho (mm)<input type="number" id="p-w" min="1" step="0.5" value="23.7"></label>
+          <label class="f">Alto completo (mm)<input type="number" id="p-h" min="1" step="0.5" value="23.3"></label>
+          <label class="f">Altura que se forma (%)<input type="number" id="p-keep" min="5" max="100" step="5" value="80"></label>
+        </div>
+        <p class="note">Con «Altura que se forma» quitas la parte de abajo de la pieza: 80 % quita el 20 % inferior. VFLEX es elástico y admite que la cavidad pase un poco de la parte más ancha.</p>
+        <h3>Colocación</h3>
+        <div class="row">
+          <label class="f">Margen al borde (mm)<input type="number" id="p-margin" min="0" step="1" value="10"></label>
+          <label class="f">Separación<select id="p-gapmode"><option value="auto">Automática (= altura)</option><option value="manual">Manual</option></select></label>
+          <label class="f">Separación (mm)<input type="number" id="p-gap" min="0" step="0.5" value="18.6"></label>
+          <label class="f">Piezas que necesitas<input type="number" id="p-need" min="1" step="1" value="40"></label>
+        </div>
+        <h3>Máquina e impresora</h3>
+        <div class="row">
+          <label class="f">Máquina<select id="m-preset"><option value="dt2">Vaquform DT2 · 280 × 200</option><option value="otra">Otra</option></select></label>
+          <label class="f">Zona de formado X (mm)<input type="number" id="m-x" min="50" step="1" value="280"></label>
+          <label class="f">Y (mm)<input type="number" id="m-y" min="50" step="1" value="200"></label>
+          <label class="f">Impresora útil (mm)<input type="number" id="m-print" min="50" step="1" value="250"></label>
+        </div>
+        <p class="note">Vaquform DT2: lámina de 330 × 250 mm, zona de formado de 280 × 200 mm y hasta 200 mm de profundidad. VFLEX viene en 1,0, 1,5 y 2,0 mm y no se puede volver a aplanar: cada molde gasta una lámina. Impresora útil = cama (260) menos el borde de la base (5 + 5).</p>
+      </div>
+      <div class="card">
+        <h2>Distribución en la lámina</h2>
+        <div class="kpis" id="v-out"></div>
+        <svg class="sheet" id="v-svg" viewBox="0 0 340 260" role="img" aria-label="Distribución de piezas en la lámina"></svg>
+        <h3>Vista previa de la plancha</h3>
+        <div class="row">
+          <label class="f">Ver<select id="x-mode"><option value="molde">Plancha boca arriba, lista para rellenar</option><option value="master">Plancha sobre el máster, al sacarla de la máquina</option><option value="relleno">Plancha rellena</option></select></label>
+          <label class="f">Lámina VFLEX<select id="x-thick"><option value="1">1,0 mm</option><option value="1.5">1,5 mm</option><option value="2" selected>2,0 mm</option></select></label>
+          <label class="f">Base del máster (mm)<input type="number" id="x-base" min="0" max="10" step="0.5" value="3"></label>
+        </div>
+        <p class="hint" id="x-shape">Forma aproximada a partir de las medidas. Sube el STL de la pieza en la pestaña 1 y pulsa «Usar en el termoformado» para ver su forma real.</p>
+        <div class="viewer" id="v3d"><span class="tag" id="x-tag">Plancha de 330 × 250 mm · arrastra para girar, rueda para acercar</span></div>
+        <div class="kpis" id="x-out" style="margin-top:10px"></div>
+        <h3>Comparación de orientaciones</h3>
+        <table><thead><tr><th>Orientación</th><th class="num">Columnas × filas</th><th class="num">Piezas</th><th class="num">Ocupa (mm)</th></tr></thead><tbody id="v-table"></tbody></table>
+        <h3>Recomendaciones</h3>
+        <ul class="checks" id="v-checks"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+// >>> CALC — funciones puras (se prueban fuera del navegador con node)
+export function parseSTL(buf){
+  const u8=new Uint8Array(buf),dv=new DataView(buf);
+  if(buf.byteLength>=84){
+    const n=dv.getUint32(80,true);
+    if(84+n*50===buf.byteLength){
+      const pos=new Float32Array(n*9);
+      for(let i=0;i<n;i++){const o=84+i*50+12;for(let k=0;k<9;k++)pos[i*9+k]=dv.getFloat32(o+k*4,true)}
+      return {pos,n,binary:true};
+    }
+  }
+  const text=new TextDecoder().decode(u8),out=[],re=/vertex\s+([-+0-9.eE]+)\s+([-+0-9.eE]+)\s+([-+0-9.eE]+)/g;let m;
+  while((m=re.exec(text)))out.push(+m[1],+m[2],+m[3]);
+  if(!out.length||out.length%9)throw new Error('No parece un STL válido.');
+  return {pos:new Float32Array(out),n:out.length/9,binary:false};
+}
+
+export const TOPO_MAX=3000000;
+
+function hash3(a,b,c){return (Math.imul(a,73856093)^Math.imul(b,19349663)^Math.imul(c,83492791))>>>0}
+function pow2(x){let p=1;while(p<x)p<<=1;return p}
+
+// Une los vértices repetidos (misma posición exacta) y devuelve un índice por esquina
+export function weld(pos){
+  const bits=new Uint32Array(pos.buffer,pos.byteOffset,pos.length),nv=pos.length/3;
+  const size=pow2(Math.ceil(nv/0.6)),mask=size-1,table=new Int32Array(size).fill(-1),ids=new Int32Array(nv);
+  const firstCorner=new Int32Array(nv);let count=0;
+  for(let i=0;i<nv;i++){
+    const a=bits[i*3],b=bits[i*3+1],c=bits[i*3+2];let h=hash3(a,b,c)&mask;
+    for(;;){const t=table[h];
+      if(t<0){table[h]=count;firstCorner[count]=i;ids[i]=count++;break}
+      const j=firstCorner[t];if(bits[j*3]===a&&bits[j*3+1]===b&&bits[j*3+2]===c){ids[i]=t;break}
+      h=(h+1)&mask}
+  }
+  return {ids,count};
+}
+
+// Aristas: cuántas veces se usa cada una (2 = malla cerrada)
+export function edgeStats(ids,n){
+  const size=pow2(Math.ceil(3*n/0.6)),mask=size-1,ka=new Int32Array(size).fill(-1),kb=new Int32Array(size),cnt=new Uint8Array(size);
+  let E=0;
+  for(let f=0;f<n;f++)for(let e=0;e<3;e++){
+    let a=ids[f*3+e],b=ids[f*3+(e+1)%3];if(a===b)continue;if(a>b){const t=a;a=b;b=t}
+    let h=(Math.imul(a,2654435761)^Math.imul(b,40503))>>>0&mask;
+    for(;;){if(ka[h]<0){ka[h]=a;kb[h]=b;cnt[h]=1;E++;break}if(ka[h]===a&&kb[h]===b){if(cnt[h]<255)cnt[h]++;break}h=(h+1)&mask}
+  }
+  let open=0,over=0;for(let i=0;i<size;i++){if(ka[i]<0)continue;if(cnt[i]===1)open++;else if(cnt[i]>2)over++}
+  return {E,open,over};
+}
+
+// Cuerpos separados (unión de triángulos que comparten vértice)
+export function bodies(ids,n,nv){
+  const p=new Int32Array(nv);for(let i=0;i<nv;i++)p[i]=i;
+  const find=x=>{while(p[x]!==x){p[x]=p[p[x]];x=p[x]}return x};
+  for(let f=0;f<n;f++){const a=find(ids[f*3]),b=find(ids[f*3+1]),c=find(ids[f*3+2]);if(a!==b)p[b]=a;const r=find(a);if(r!==c)p[c]=r}
+  const sizes=new Map();for(let f=0;f<n;f++){const r=find(ids[f*3]);sizes.set(r,(sizes.get(r)||0)+1)}
+  const list=[...sizes.values()].sort((x,y)=>y-x);
+  return {count:list.length,largest:list[0]||0,slivers:list.slice(1).filter(s=>s<20).length};
+}
+
+export async function analyze(pos,n,progress=()=>{}){
+  let minx=Infinity,miny=Infinity,minz=Infinity,maxx=-Infinity,maxy=-Infinity,maxz=-Infinity;
+  for(let i=0;i<pos.length;i+=3){const x=pos[i],y=pos[i+1],z=pos[i+2];if(x<minx)minx=x;if(x>maxx)maxx=x;if(y<miny)miny=y;if(y>maxy)maxy=y;if(z<minz)minz=z;if(z>maxz)maxz=z}
+  let vol=0,area=0,down=0,base=0,degenerate=0;const step=Math.max(1,Math.floor(n/200000)),edges=[];
+  for(let f=0;f<n;f++){
+    const o=f*9,ax=pos[o],ay=pos[o+1],az=pos[o+2],bx=pos[o+3],by=pos[o+4],bz=pos[o+5],cx=pos[o+6],cy=pos[o+7],cz=pos[o+8];
+    const ux=bx-ax,uy=by-ay,uz=bz-az,vx=cx-ax,vy=cy-ay,vz=cz-az;
+    const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,len=Math.hypot(nx,ny,nz),a=len/2;
+    vol+=(ax*(by*cz-bz*cy)-ay*(bx*cz-bz*cx)+az*(bx*cy-by*cx))/6;area+=a;
+    if(len<1e-12){degenerate++;continue}
+    const zc=(az+bz+cz)/3,nzn=nz/len;
+    if(nzn<-0.95&&zc<minz+0.3)base+=a;else if(nzn<-0.2)down+=a;
+    if(f%step===0)edges.push(Math.hypot(ux,uy,uz));
+    if(f%400000===399999){progress(0.1+0.4*f/n);await new Promise(r=>setTimeout(r))}
+  }
+  edges.sort((x,y)=>x-y);
+  const res={n,size:[maxx-minx,maxy-miny,maxz-minz],min:[minx,miny,minz],volume:Math.abs(vol)/1000,inverted:vol<0,area:area/100,
+    downPct:area?100*down/area:0,basePct:(maxx-minx)*(maxy-miny)>0?Math.min(100,100*base/((maxx-minx)*(maxy-miny))):0,medianEdge:edges.length?edges[edges.length>>1]:0,degenerate,topo:null};
+  if(n<=TOPO_MAX){
+    progress(0.55);await new Promise(r=>setTimeout(r));
+    const {ids,count}=weld(pos);progress(0.7);await new Promise(r=>setTimeout(r));
+    const e=edgeStats(ids,n);progress(0.85);await new Promise(r=>setTimeout(r));
+    const b=bodies(ids,n,count);
+    res.topo={V:count,E:e.E,F:n,open:e.open,over:e.over,euler:count-e.E+n,bodies:b.count,slivers:b.slivers,largest:b.largest};
+  }
+  progress(1);return res;
+}
+
+// Revisión: lista de avisos [{nivel, texto}] según lo que es el STL
+export function checks(r,kind,o={}){
+  const bed=o.bed||260,rim=o.rim||5,useful=bed-2*rim,out=[],fmt=(x,d=1)=>x.toLocaleString('es-ES',{maximumFractionDigits:d,minimumFractionDigits:d});
+  const tri=r.n.toLocaleString('es-ES');
+  if(kind==='pieza'){
+    if(r.n>500000)out.push({nivel:'mal',texto:`${tri} triángulos: MoldBoxer puede bloquear el equipo. Diezma a unos 150.000–250.000 (modificador Decimate en Blender).`});
+    else if(r.n>250000)out.push({nivel:'aviso',texto:`${tri} triángulos: malla pesada para MoldBoxer. Conviene diezmar a unos 200.000.`});
+    else out.push({nivel:'ok',texto:`${tri} triángulos: peso de malla correcto para MoldBoxer.`});
+  }else if(r.n>2000000)out.push({nivel:'aviso',texto:`${tri} triángulos: el laminador irá lento. Para imprimir no hace falta tanto detalle.`});
+  else out.push({nivel:'ok',texto:`${tri} triángulos.`});
+  if(kind==='pieza'&&r.medianEdge&&r.medianEdge<0.1)out.push({nivel:'aviso',texto:`Arista media de ${fmt(r.medianEdge,3)} mm: más detalle del que reproduce la impresora (boquilla 0,4 mm, capas de 0,1–0,2 mm). Se puede reducir sin perder forma.`});
+  if(r.topo){
+    const t=r.topo;
+    if(t.open===0&&t.over===0)out.push({nivel:'ok',texto:'Malla cerrada: cada arista la comparten dos triángulos.'});
+    else{const partes=[];if(t.open)partes.push(`${t.open} aristas sueltas (agujeros)`);if(t.over)partes.push(`${t.over} aristas compartidas por más de dos triángulos (caras duplicadas o restos pegados)`);
+      out.push({nivel:t.open?'mal':'aviso',texto:`Malla con defectos: ${partes.join(' y ')}. Repárala antes de imprimir o de MoldBoxer (Blender: Malla › Limpiar › Unir por distancia y Rellenar agujeros).`})}
+    if(t.slivers)out.push({nivel:'aviso',texto:`${t.slivers} trozos sueltos de menos de 20 triángulos (restos sin volumen). Bórralos en Blender (L sobre el cuerpo principal › Ctrl+I › Suprimir).`});
+    const main=t.bodies-t.slivers;
+    if(main>1)out.push({nivel:'info',texto:`${main} cuerpos separados. Si es una sola pieza, únelos o revisa el modelo.`});
+    if(kind==='pieza'&&t.open===0){const g=Math.round((2-t.euler-2*t.slivers)/2);if(g>0)out.push({nivel:'info',texto:`La malla tiene ${g} asa${g>1?'s':''} o túnel${g>1?'es':''}. Puede ser un agujero pasante real (en silicona obliga a partir el molde o rellenarlo) o un defecto diminuto del modelo: revísalo en la vista 3D.`})}
+  }else out.push({nivel:'info',texto:`Con más de ${TOPO_MAX.toLocaleString('es-ES')} triángulos no se comprueba si la malla está cerrada (sería muy lento en el navegador). Diezma y vuelve a subirla.`});
+  if(r.inverted)out.push({nivel:'aviso',texto:'Normales invertidas (volumen negativo). En Blender: Malla › Normales › Recalcular hacia fuera.'});
+  if(r.degenerate)out.push({nivel:'aviso',texto:`${r.degenerate} triángulos sin superficie. Blender: Malla › Limpiar › Disolver degenerados.`});
+  if(kind==='pieza'){
+    if(r.basePct<15)out.push({nivel:'aviso',texto:`Solo el ${fmt(r.basePct)} % de la huella apoya plano abajo. Para un molde abierto conviene cortar una base plana.`});
+    if(r.downPct>12)out.push({nivel:'aviso',texto:`Retención del ${fmt(r.downPct)} %: mucha superficie mira hacia abajo. En silicona, valora «two parts» o «direct skin»; en VFLEX, corta la pieza más arriba.`});
+    else out.push({nivel:'ok',texto:`Retención del ${fmt(r.downPct)} %: desmoldeo sencillo.`});
+  }
+  const [L,W]=[Math.max(r.size[0],r.size[1]),Math.min(r.size[0],r.size[1])];
+  if(kind==='silicona'||kind==='caja'){
+    const extra=kind==='silicona'?2*(o.wall??3.5):0,bl=L+extra,bw=W+extra;
+    if(bl>useful)out.push({nivel:'mal',texto:`La caja mediría unos ${fmt(bl,0)} × ${fmt(bw,0)} mm y tu impresora admite ${useful} mm (cama de ${bed} menos ${rim} mm de borde por lado). Divide la caja o reduce el molde.`});
+    else out.push({nivel:'ok',texto:`Cabe en la impresora: unos ${fmt(bl,0)} × ${fmt(bw,0)} mm de ${useful} mm útiles.`});
+  }
+  return out;
+}
+
+export function silicone(p){
+  const net=p.vol*p.dens,total=net*(1+p.extra/100),sum=p.a+p.b;
+  const res={net,total,ml:p.vol,mlTotal:p.vol*(1+p.extra/100)};
+  if(p.mode==='peso'){res.A=total*p.a/sum;res.B=total*p.b/sum;res.unit='g'}
+  else{res.A=res.mlTotal*p.a/sum;res.B=res.mlTotal*p.b/sum;res.unit='ml'}
+  res.casting={ml:p.cvol*p.cn,g:p.cvol*p.cn*p.cdens};
+  return res;
+}
+
+// Mejor colocación en la lámina. Devuelve las dos orientaciones y la mejor.
+export function layout(p){
+  const h=p.h*p.keep/100,gap=p.gapMode==='auto'?Math.max(h,1):p.gap,X=p.X-2*p.margin,Y=p.Y-2*p.margin;
+  const fit=(a,b)=>{const nx=a<=X?Math.floor((X+gap)/(a+gap)):0,ny=b<=Y?Math.floor((Y+gap)/(b+gap)):0;
+    return {nx,ny,count:nx*ny,a,b,usedX:nx?nx*a+(nx-1)*gap:0,usedY:ny?ny*b+(ny-1)*gap:0}};
+  const A=fit(p.l,p.w),B=fit(p.w,p.l);A.name='Largo en X (lado de '+p.X+' mm)';B.name='Largo en Y (lado de '+p.Y+' mm)';
+  const best=B.count>A.count?B:A;
+  const sheets=best.count?Math.ceil(p.need/best.count):Infinity;
+  // máster: cuántas piezas impresas hacen falta (se parte por columnas o filas)
+  const pieces=best.count?Math.ceil((best.usedX+2*6)/p.print)*Math.ceil((best.usedY+2*3)/p.print):0;
+  let thick,why;
+  if(h<=8){thick='1,0–1,5 mm';why='Poca profundidad: la lámina fina copia mejor el detalle.'}
+  else if(h<=20){thick='1,5–2,0 mm';why='Profundidad media: 2,0 mm si el molde debe aguantar solo, 1,5 mm si prima el detalle.'}
+  else{thick='2,0 mm';why='Pieza profunda: la lámina adelgaza en el fondo, empieza con el grosor máximo.'}
+  const ratio=gap?h/gap:Infinity;
+  return {h,gap,A,B,best,sheets,pieces,thick,why,ratio,X,Y};
+}
+// Gira la pieza en planta para que su lado largo quede en X y la apoya en (0,0,0)
+export function alignXY(pos){
+  const nv=pos.length/3,step=Math.max(1,Math.floor(nv/200000));let mx=0,my=0,c=0;
+  for(let i=0;i<nv;i+=step){mx+=pos[i*3];my+=pos[i*3+1];c++}mx/=c;my/=c;
+  let sxx=0,syy=0,sxy=0;for(let i=0;i<nv;i+=step){const dx=pos[i*3]-mx,dy=pos[i*3+1]-my;sxx+=dx*dx;syy+=dy*dy;sxy+=dx*dy}
+  const ang=0.5*Math.atan2(2*sxy,sxx-syy),cs=Math.cos(-ang),sn=Math.sin(-ang),out=new Float32Array(pos.length);
+  let a=[Infinity,Infinity,Infinity],b=[-Infinity,-Infinity,-Infinity];
+  for(let i=0;i<nv;i++){const x=pos[i*3]-mx,y=pos[i*3+1]-my,X=x*cs-y*sn,Y=x*sn+y*cs,Z=pos[i*3+2];out[i*3]=X;out[i*3+1]=Y;out[i*3+2]=Z;
+    if(X<a[0])a[0]=X;if(Y<a[1])a[1]=Y;if(Z<a[2])a[2]=Z;if(X>b[0])b[0]=X;if(Y>b[1])b[1]=Y;if(Z>b[2])b[2]=Z}
+  for(let i=0;i<nv;i++){out[i*3]-=a[0];out[i*3+1]-=a[1];out[i*3+2]-=a[2]}
+  let L=b[0]-a[0],W=b[1]-a[1];
+  if(W>L){for(let i=0;i<nv;i++){const x=out[i*3];out[i*3]=out[i*3+1];out[i*3+1]=L-x}[L,W]=[W,L]}
+  return {pos:out,L,W,H:b[2]-a[2],angle:ang*180/Math.PI};
+}
+
+// Altura de la cara de arriba de la pieza en una rejilla (res mm), ya escalada a L × W × H y cortada al % de altura
+export function pieceFromSTL(al,L,W,H,keep,res){
+  const nx=Math.max(2,Math.ceil(L/res)+1),ny=Math.max(2,Math.ceil(W/res)+1),top=new Float32Array(nx*ny).fill(-1),p=al.pos,n=p.length/9;
+  const kx=L/al.L,ky=W/al.W,kz=H/al.H;
+  const put=(x,y,z)=>{const i=Math.round(x/res),j=Math.round(y/res);if(i>=0&&j>=0&&i<nx&&j<ny){const k=j*nx+i;if(z>top[k])top[k]=z}};
+  for(let f=0;f<n;f++){
+    const o=f*9,ax=p[o]*kx,ay=p[o+1]*ky,az=p[o+2]*kz,bx=p[o+3]*kx,by=p[o+4]*ky,bz=p[o+5]*kz,cx=p[o+6]*kx,cy=p[o+7]*ky,cz=p[o+8]*kz;
+    put(ax,ay,az);put(bx,by,bz);put(cx,cy,cz);
+    const i0=Math.ceil(Math.min(ax,bx,cx)/res),i1=Math.floor(Math.max(ax,bx,cx)/res),j0=Math.ceil(Math.min(ay,by,cy)/res),j1=Math.floor(Math.max(ay,by,cy)/res);
+    if(i1<i0||j1<j0)continue;
+    const d=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy);if(Math.abs(d)<1e-12)continue;
+    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=i*res,y=j*res,w1=((by-cy)*(x-cx)+(cx-bx)*(y-cy))/d,w2=((cy-ay)*(x-cx)+(ax-cx)*(y-cy))/d,w3=1-w1-w2;
+      if(w1>=-1e-6&&w2>=-1e-6&&w3>=-1e-6)put(x,y,w1*az+w2*bz+w3*cz)}
+  }
+  // huecos sueltos (celda vacía rodeada de pieza): media de las vecinas
+  for(let pass=0;pass<2;pass++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const k=j*nx+i;if(top[k]>=0)continue;let s=0,c=0;
+    for(const q of [k-1,k+1,k-nx,k+nx])if(top[q]>=0){s+=top[q];c++}if(c>=3)top[k]=s/c}
+  const cut=(1-keep/100)*H,h=new Float32Array(nx*ny);
+  for(let k=0;k<h.length;k++)h[k]=top[k]>cut?top[k]-cut:0;
+  return {nx,ny,res,h};
+}
+
+// Forma aproximada: pieza alargada de sección redonda (caña, lingote), cortada al % de altura
+export function pieceSynthetic(L,W,H,keep,res){
+  const nx=Math.max(2,Math.ceil(L/res)+1),ny=Math.max(2,Math.ceil(W/res)+1),h=new Float32Array(nx*ny),cut=(1-keep/100)*H;
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const u=(j*res-W/2)/(W/2),v=(i*res-L/2)/(L/2),r=1-u*u,e=1-Math.pow(Math.abs(v),8);
+    if(r<=0||e<=0)continue;const top=H/2+H/2*Math.sqrt(r)*Math.pow(e,0.25);h[j*nx+i]=top>cut?top-cut:0}
+  return {nx,ny,res,h};
+}
+
+function maxFilter(src,nx,ny,r){if(r<1)return src.slice();const a=new Float32Array(src.length),b=new Float32Array(src.length);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let m=-Infinity;for(let d=-r;d<=r;d++){const x=i+d;if(x>=0&&x<nx){const v=src[j*nx+x];if(v>m)m=v}}a[j*nx+i]=m}
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let m=-Infinity;for(let d=-r;d<=r;d++){const y=j+d;if(y>=0&&y<ny){const v=a[y*nx+i];if(v>m)m=v}}b[j*nx+i]=m}
+  return b}
+function boxBlur(src,nx,ny,r){if(r<1)return src.slice();const a=new Float32Array(src.length),b=new Float32Array(src.length);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let s=0,c=0;for(let d=-r;d<=r;d++){const x=i+d;if(x>=0&&x<nx){s+=src[j*nx+x];c++}}a[j*nx+i]=s/c}
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let s=0,c=0;for(let d=-r;d<=r;d++){const y=j+d;if(y>=0&&y<ny){s+=a[y*nx+i];c++}}b[j*nx+i]=s/c}
+  return b}
+
+// Plancha completa: máster (base + piezas) y la lámina formada encima, en una rejilla sobre toda la lámina
+export function sheetModel(lay,p,piece,o={}){
+  const res=piece.res,SX=o.sheetX||p.X+50,SY=o.sheetY||p.Y+50,nx=Math.round(SX/res)+1,ny=Math.round(SY/res)+1,M=new Float32Array(nx*ny);
+  const b=lay.best,base=o.base??3,rot=b===lay.B,gap=lay.gap;
+  const x0=SX/2-b.usedX/2,y0=SY/2-b.usedY/2,bm=5;
+  if(b.count&&base>0)for(let j=Math.max(0,Math.round((y0-bm)/res));j<=Math.min(ny-1,Math.round((y0+b.usedY+bm)/res));j++)
+    for(let i=Math.max(0,Math.round((x0-bm)/res));i<=Math.min(nx-1,Math.round((x0+b.usedX+bm)/res));i++)M[j*nx+i]=base;
+  let cav=0;for(const v of piece.h)cav+=v;cav*=res*res/1000;
+  for(let cx=0;cx<b.nx;cx++)for(let cy=0;cy<b.ny;cy++){
+    const ox=Math.round((x0+cx*(b.a+gap))/res),oy=Math.round((y0+cy*(b.b+gap))/res),pw=rot?piece.ny:piece.nx,ph=rot?piece.nx:piece.ny;
+    for(let j=0;j<ph;j++)for(let i=0;i<pw;i++){const v=rot?piece.h[i*piece.nx+(piece.nx-1-j)]:piece.h[j*piece.nx+i];if(!v)continue;
+      const X=ox+i,Y=oy+j;if(X>=0&&Y>=0&&X<nx&&Y<ny){const k=Y*nx+X;if(base+v>M[k])M[k]=base+v}}}
+  const t=o.thick||2,r=Math.max(1,Math.round(t/res));
+  const inner=boxBlur(M,nx,ny,Math.max(1,Math.round(0.6/res))),outer=boxBlur(maxFilter(M,nx,ny,r),nx,ny,r);
+  for(let k=0;k<outer.length;k++)outer[k]+=t;
+  let depth=0;for(const v of M)if(v>depth)depth=v;
+  return {nx,ny,res,SX,SY,master:M,inner,outer,depth,cavMl:cav,thick:t};
+}
+// <<< CALC
+
+import * as THREE from '/vr/three.module.js';
+const $=id=>document.getElementById(id);
+const fmt=(x,d=1)=>Number.isFinite(x)?x.toLocaleString('es-ES',{maximumFractionDigits:d,minimumFractionDigits:d}):'—';
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function kpi(box,label,value,big){const k=el('div','kpi'+(big?' big':''));k.append(el('small',null,label),el('b',null,value));box.append(k)}
+function list(box,items){box.textContent='';for(const c of items)box.append(el('li',c.nivel,c.texto))}
+function row(tb,label,value){const tr=el('tr');tr.append(el('td',null,label),el('td','num',value));tb.append(tr)}
+
+// ---------- pestañas
+const tabs=[['t-stl','v-stl'],['t-sil','v-sil'],['t-vac','v-vac']];
+function showTab(id){for(const [t,v] of tabs){$(t).setAttribute('aria-selected',String(t===id));$(v).hidden=t!==id}if(id==='t-vac')preview()}
+for(const [t] of tabs)$(t).addEventListener('click',()=>showTab(t));
+
+// ---------- 1 · STL
+let LAST=null,STL=null,PIECE=null;
+const drop=$('drop'),file=$('file');
+drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});
+drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');if(e.dataTransfer.files[0])load(e.dataTransfer.files[0])});
+drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}});drop.tabIndex=0;
+file.addEventListener('change',()=>{if(file.files[0])load(file.files[0])});
+$('kind').addEventListener('change',()=>{if(LAST)report()});
+const bar=$('bar'),prog=x=>bar.style.width=Math.round(x*100)+'%';
+
+async function load(f){
+  const msg=$('m-stl');msg.className='msg';msg.textContent='Leyendo '+f.name+'…';prog(0.02);
+  try{
+    const buf=await f.arrayBuffer();prog(0.08);
+    STL=parseSTL(buf);STL.name=f.name;STL.bytes=f.size;
+    $('kind').value=/silicon|silicona/i.test(f.name)?'silicona':/box|caja|part_|base|locker/i.test(f.name)?'caja':'pieza';
+    LAST=await analyze(STL.pos,STL.n,prog);
+    report();viewer(STL.pos,STL.n);
+    msg.className='msg ok';msg.textContent=f.name+' analizado.';
+  }catch(e){msg.className='msg err';msg.textContent=e.message||'No se pudo leer el archivo.';prog(0)}
+}
+
+function report(){
+  const r=LAST,kind=$('kind').value,box=$('report');box.textContent='';
+  box.append(el('h2',null,'Resultado'),el('p','hint',STL.name+' · '+(STL.binary?'binario':'ASCII')+' · '+fmt(STL.bytes/1048576,1)+' MB'));
+  const k=el('div','kpis');box.append(k);
+  kpi(k,'Medidas (mm)',fmt(r.size[0],1)+' × '+fmt(r.size[1],1)+' × '+fmt(r.size[2],1));
+  kpi(k,kind==='silicona'?'Volumen de silicona':'Volumen',fmt(r.volume,1)+(kind==='pieza'?' ml':' cm³'),true);
+  if(kind==='silicona')kpi(k,'Peso a 1,12 g/ml',fmt(r.volume*1.12,0)+' g',true);
+  kpi(k,'Triángulos',r.n.toLocaleString('es-ES'));
+  kpi(k,'Superficie',fmt(r.area,1)+' cm²');
+  if(r.topo)kpi(k,'Malla cerrada',r.topo.open===0&&r.topo.over===0?'Sí':'No');
+  box.append(el('h3',null,'Revisión'));const ul=el('ul','checks');box.append(ul);
+  list(ul,checks(r,kind,{bed:+$('b-bed').value||260,rim:+$('b-rim').value||5,wall:+$('b-wall').value}));
+  const uses=el('div','uses');box.append(uses);
+  if(kind==='silicona'){const b=el('button','btn small','Calcular la silicona de este molde');b.type='button';b.onclick=()=>{$('s-vol').value=r.volume.toFixed(1);$('b-l').value=Math.max(r.size[0],r.size[1]).toFixed(1);$('b-w').value=Math.min(r.size[0],r.size[1]).toFixed(1);calcSil();showTab('t-sil')};uses.append(b)}
+  if(kind==='pieza'){
+    const b1=el('button','btn small','Usar como pieza en la colada');b1.type='button';b1.onclick=()=>{$('c-vol').value=r.volume.toFixed(1);calcSil();showTab('t-sil')};
+    const b2=el('button','btn small ghost','Usar en el termoformado');b2.type='button';b2.onclick=()=>{PIECE=alignXY(STL.pos);PIECE.name=STL.name;$('p-l').value=PIECE.L.toFixed(1);$('p-w').value=PIECE.W.toFixed(1);$('p-h').value=PIECE.H.toFixed(1);showTab('t-vac');calcVac()};
+    uses.append(b1,b2);
+  }
+}
+
+// ---------- visor
+let VIEW=null;
+function viewer(pos,n){
+  const host=$('viewer');if(VIEW){VIEW.stop();VIEW=null}
+  const MAXT=2000000,stride=Math.max(1,Math.ceil(n/MAXT)),m=Math.ceil(n/stride),p=new Float32Array(m*9);
+  for(let f=0,j=0;f<n;f+=stride,j++)p.set(pos.subarray(f*9,f*9+9),j*9);
+  $('vtag').textContent=stride>1?'Vista simplificada (1 de cada '+stride+' triángulos) · arrastra para girar':'Vista 3D · arrastra para girar, rueda para acercar';
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(p,3));geo.computeVertexNormals();geo.computeBoundingBox();
+  const bb=geo.boundingBox,size=new THREE.Vector3(),center=new THREE.Vector3();bb.getSize(size);bb.getCenter(center);
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));host.prepend(renderer.domElement);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,0.1,100000);scene.add(new THREE.HemisphereLight(0xfff4e6,0x2a221b,1.4));
+  const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(1,-1.5,2);scene.add(dl);
+  const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xD9A36C,roughness:.55,metalness:.05,side:THREE.DoubleSide}));mesh.position.sub(center);
+  const pivot=new THREE.Group();pivot.add(mesh);pivot.rotation.x=-Math.PI/2.6;scene.add(pivot);
+  let dist=size.length()*1.7,rx=0,ry=0,drag=null,run=true;
+  const resize=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};resize();
+  host.onpointerdown=e=>{drag=[e.clientX,e.clientY];host.setPointerCapture(e.pointerId)};host.onpointerup=()=>drag=null;
+  host.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])*0.01;rx+=(e.clientY-drag[1])*0.01;drag=[e.clientX,e.clientY]};
+  host.onwheel=e=>{e.preventDefault();dist*=e.deltaY>0?1.1:0.9};
+  const loop=()=>{if(!run)return;resize();pivot.rotation.z=ry;cam.position.set(0,Math.sin(rx)*dist*0.3,dist);cam.lookAt(0,0,0);renderer.render(scene,cam);requestAnimationFrame(loop)};loop();
+  VIEW={stop(){run=false;geo.dispose();renderer.dispose();renderer.domElement.remove()}};
+}
+
+// ---------- 2 · silicona
+function calcSil(){
+  const mat=$('c-mat').value;if(mat!=='otro')$('c-dens').value=mat;
+  const p={vol:+$('s-vol').value||0,dens:+$('s-dens').value||1.12,extra:+$('s-extra').value||0,mode:$('s-mode').value,a:+$('s-a').value||1,b:+$('s-b').value||1,
+    cvol:+$('c-vol').value||0,cn:+$('c-n').value||1,cdens:+$('c-dens').value||1};
+  const r=silicone(p),k=$('s-out'),u=r.unit;k.textContent='';
+  kpi(k,'Parte A',fmt(r.A,0)+' '+u,true);kpi(k,'Parte B',fmt(r.B,0)+' '+u,true);kpi(k,'Total a preparar',fmt(r.total,0)+' g');kpi(k,'Silicona neta',fmt(r.net,0)+' g');
+  const tb=$('s-table');tb.textContent='';
+  row(tb,'Volumen de silicona',fmt(p.vol,1)+' cm³');row(tb,'× densidad '+fmt(p.dens,2)+' g/ml',fmt(r.net,0)+' g (lo que queda en el molde)');
+  row(tb,'+ '+fmt(p.extra,0)+' % por pérdidas en vaso y espátula',fmt(r.total,0)+' g · '+fmt(r.mlTotal,0)+' ml');
+  row(tb,'Proporción A : B ('+(p.mode==='peso'?'peso':'volumen')+')',fmt(p.a,2)+' : '+fmt(p.b,2));
+  row(tb,'Colada: '+p.cn+' × '+fmt(p.cvol,1)+' ml',fmt(r.casting.ml,0)+' ml · '+fmt(r.casting.g,0)+' g a '+fmt(p.cdens,2)+' g/ml');
+  const c=[],bed=+$('b-bed').value||260,rim=+$('b-rim').value||5,wall=+$('b-wall').value||0,L=+$('b-l').value||0,W=+$('b-w').value||0,useful=bed-2*rim;
+  if(p.mode==='volumen')c.push({nivel:'info',texto:'Mezcla en volumen: mide A y B en vasos graduados. Si tu silicona indica la proporción en peso, cambia a «A + B en peso».'});
+  if(p.dens<1.05||p.dens>1.25)c.push({nivel:'aviso',texto:'Densidad fuera de lo habitual en siliconas de platino (1,08–1,20). Revísala en la ficha técnica.'});
+  if(L&&W){const bl=L+2*wall,bw=W+2*wall;c.push(bl>useful||bw>useful?{nivel:'mal',texto:`La caja mediría unos ${fmt(bl,0)} × ${fmt(bw,0)} mm y caben ${useful} mm en tu impresora. Divide la caja en MoldBoxer (Divisiones de la caja) o reduce el molde.`}:{nivel:'ok',texto:`La caja, unos ${fmt(bl,0)} × ${fmt(bw,0)} mm, cabe en la impresora (${useful} mm útiles).`})}
+  else c.push({nivel:'info',texto:'Escribe el largo y el ancho de la silicona (o sube el STL del molde en la pestaña 1) para comprobar si la caja cabe en la impresora.'});
+  if(p.cvol&&p.vol&&p.vol/(p.cvol*p.cn)<1.5)c.push({nivel:'aviso',texto:`Hay poca silicona para lo que rellenas (${fmt(p.vol/(p.cvol*p.cn),1)} cm³ por cada ml de colada). Puede que las paredes entre cavidades sean finas: lo normal es dejar 6–10 mm.`});
+  list($('s-checks'),c);
+}
+['s-vol','s-dens','s-extra','s-mode','s-a','s-b','c-vol','c-n','c-mat','c-dens','b-l','b-w','b-wall','b-rim','b-bed'].forEach(id=>$(id).addEventListener('input',calcSil));
+$('c-dens').addEventListener('input',()=>{$('c-mat').value='otro'});
+
+// ---------- 3 · termoformado
+function calcVac(){
+  if($('m-preset').value==='dt2'){$('m-x').value=280;$('m-y').value=200}
+  const p={l:+$('p-l').value||1,w:+$('p-w').value||1,h:+$('p-h').value||1,keep:+$('p-keep').value||100,margin:+$('p-margin').value||0,gapMode:$('p-gapmode').value,gap:+$('p-gap').value||0,
+    need:+$('p-need').value||1,X:+$('m-x').value||280,Y:+$('m-y').value||200,print:+$('m-print').value||250};
+  const r=layout(p);$('p-gap').disabled=p.gapMode==='auto';if(p.gapMode==='auto')$('p-gap').value=r.gap.toFixed(1);
+  const k=$('v-out');k.textContent='';
+  kpi(k,'Piezas por lámina',String(r.best.count),true);kpi(k,'Láminas para '+p.need,Number.isFinite(r.sheets)?String(r.sheets):'—',true);
+  kpi(k,'Altura formada',fmt(r.h,1)+' mm');kpi(k,'Grosor VFLEX',r.thick);
+  const tb=$('v-table');tb.textContent='';
+  for(const o of [r.A,r.B]){const tr=el('tr');tr.append(el('td',null,o.name+(o===r.best?' ✔':'')),el('td','num',o.nx+' × '+o.ny),el('td','num',String(o.count)),el('td','num',o.count?fmt(o.usedX,0)+' × '+fmt(o.usedY,0):'no cabe'));tb.append(tr)}
+  draw(r,p);LAYOUT={r,p};preview();
+  const c=[];
+  if(!r.best.count)c.push({nivel:'mal',texto:'La pieza no cabe en la zona de formado con ese margen. Reduce el margen o la pieza.'});
+  c.push({nivel:'info',texto:'Grosor: '+r.thick+'. '+r.why});
+  if(r.ratio>1.001)c.push({nivel:'mal',texto:`Separación de ${fmt(r.gap,1)} mm para una altura de ${fmt(r.h,1)} mm: riesgo alto de pliegues entre piezas. Deja al menos tanta separación como altura.`});
+  else if(r.ratio>0.75)c.push({nivel:'ok',texto:`Separación de ${fmt(r.gap,1)} mm, igual o mayor que la altura: vacío sin pliegues en condiciones normales.`});
+  else c.push({nivel:'ok',texto:`Separación holgada (${fmt(r.gap,1)} mm). Si necesitas más piezas por lámina, puedes acercarlas hasta ${fmt(r.h,1)} mm.`});
+  if(p.keep>=100)c.push({nivel:'aviso',texto:'Altura formada al 100 %: si la pieza es redonda por abajo (una caña, una esfera), la lámina se mete por debajo y no desmolda. Baja la altura formada al 80 % o menos.'});
+  if(r.best.count&&r.pieces>1)c.push({nivel:'info',texto:`El máster ocupa ${fmt(r.best.usedX+12,0)} × ${fmt(r.best.usedY+6,0)} mm con su base y tu impresora admite ${p.print} mm: imprímelo en ${r.pieces} piezas y júntalas en la máquina.`});
+  else if(r.best.count)c.push({nivel:'ok',texto:`El máster, unos ${fmt(r.best.usedX+12,0)} × ${fmt(r.best.usedY+6,0)} mm con base, se imprime de una vez.`});
+  c.push({nivel:'info',texto:'En el máster: agujeros de 1 mm junto a la base de cada pieza para que salga el aire, e imprímelo en PETG o ASA (la lámina se forma a 105 °C).'});
+  list($('v-checks'),c);
+}
+function draw(r,p){
+  const svg=$('v-svg'),NS='http://www.w3.org/2000/svg',W=340,H=260,s=Math.min((W-20)/p.X,(H-20)/p.Y),ox=(W-p.X*s)/2,oy=(H-p.Y*s)/2;svg.textContent='';
+  const rect=(x,y,w,h,fill,stroke,dash)=>{const e=document.createElementNS(NS,'rect');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('width',w);e.setAttribute('height',h);e.setAttribute('rx',Math.min(3,w/4));e.setAttribute('fill',fill);e.setAttribute('stroke',stroke);if(dash)e.setAttribute('stroke-dasharray',dash);svg.append(e)};
+  const text=(x,y,t)=>{const e=document.createElementNS(NS,'text');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('fill','#B3A595');e.setAttribute('font-size','9');e.setAttribute('text-anchor','middle');e.textContent=t;svg.append(e)};
+  rect(ox,oy,p.X*s,p.Y*s,'#1C1916','#3A332C');
+  rect(ox+p.margin*s,oy+p.margin*s,(p.X-2*p.margin)*s,(p.Y-2*p.margin)*s,'none','#5a4632','3 3');
+  const b=r.best,x0=ox+(p.X-b.usedX)/2*s,y0=oy+(p.Y-b.usedY)/2*s;
+  for(let i=0;i<b.nx;i++)for(let j=0;j<b.ny;j++)rect(x0+i*(b.a+r.gap)*s,y0+j*(b.b+r.gap)*s,b.a*s,b.b*s,'#D9A36C','#B07A45');
+  text(W/2,H-3,p.X+' × '+p.Y+' mm · '+b.count+' piezas · separación '+fmt(r.gap,1)+' mm');
+}
+['p-l','p-w','p-h','p-keep','p-margin','p-gapmode','p-gap','p-need','m-preset','m-x','m-y','m-print'].forEach(id=>$(id).addEventListener('input',calcVac));
+['m-x','m-y'].forEach(id=>$(id).addEventListener('input',()=>{$('m-preset').value='otra'}));
+
+// ---------- vista previa 3D de la plancha
+let LAYOUT=null,V2=null,PT=0;
+function preview(){clearTimeout(PT);PT=setTimeout(build3d,200)}
+['x-mode','x-thick','x-base'].forEach(id=>$(id).addEventListener('input',preview));
+function v2(){
+  if(V2)return V2;const host=$('v3d');
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));host.prepend(renderer.domElement);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,1,20000);scene.add(new THREE.HemisphereLight(0xfff4e6,0x2a221b,1.25));
+  const dl=new THREE.DirectionalLight(0xffffff,1.7);dl.position.set(-0.6,-1,1.6);scene.add(dl);const dl2=new THREE.DirectionalLight(0xbfd8ff,0.5);dl2.position.set(1,1,0.8);scene.add(dl2);
+  const pivot=new THREE.Group();pivot.rotation.x=-Math.PI/3.2;scene.add(pivot);
+  let dist=520,rx=0.25,ry=0,drag=null;
+  const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  host.onpointerdown=e=>{drag=[e.clientX,e.clientY];host.setPointerCapture(e.pointerId)};host.onpointerup=()=>drag=null;
+  host.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])*0.01;rx=Math.max(-1.2,Math.min(1.2,rx+(e.clientY-drag[1])*0.01));drag=[e.clientX,e.clientY]};
+  host.onwheel=e=>{e.preventDefault();dist=Math.max(80,Math.min(2000,dist*(e.deltaY>0?1.1:0.9)))};
+  const loop=()=>{if(!$('v-vac').hidden){resize();pivot.rotation.z=ry;cam.position.set(0,Math.sin(rx)*dist*0.5,dist);cam.lookAt(0,0,0);renderer.render(scene,cam)}requestAnimationFrame(loop)};loop();
+  V2={pivot,setDist(d){dist=d},clear(){for(const c of [...pivot.children]){pivot.remove(c);c.geometry&&c.geometry.dispose();c.material&&c.material.dispose()}}};
+  return V2;
+}
+function surface(m,field,offset,sign){
+  const g=new THREE.PlaneGeometry(m.SX,m.SY,m.nx-1,m.ny-1),a=g.attributes.position.array;
+  for(let iy=0;iy<m.ny;iy++)for(let ix=0;ix<m.nx;ix++){const v=iy*m.nx+ix,k=(m.ny-1-iy)*m.nx+ix;a[v*3+2]=sign*(field[k]+offset)}
+  g.computeVertexNormals();return g;
+}
+function build3d(){
+  if(!LAYOUT||$('v-vac').hidden)return;
+  const {r,p}=LAYOUT,view=v2();view.clear();const out=$('x-out');out.textContent='';
+  if(!r.best.count){$('x-tag').textContent='La pieza no cabe en la lámina.';return}
+  const res=Math.max(0.5,Math.round(Math.max(p.X+50,p.Y+50)/600*2)/2),thick=+$('x-thick').value,base=+$('x-base').value||0,mode=$('x-mode').value;
+  const real=PIECE&&Math.abs(PIECE.L/PIECE.W-p.l/p.w)/(p.l/p.w)<0.25;
+  const piece=real?pieceFromSTL(PIECE,p.l,p.w,p.h,p.keep,res):pieceSynthetic(p.l,p.w,p.h,p.keep,res);
+  $('x-shape').textContent=real?'Forma real de '+PIECE.name+', escalada a '+fmt(p.l,1)+' × '+fmt(p.w,1)+' × '+fmt(p.h,1)+' mm y cortada al '+p.keep+' % de altura.':'Forma aproximada a partir de las medidas. Sube el STL de la pieza en la pestaña 1 y pulsa «Usar en el termoformado» para ver su forma real.';
+  const sx=p.X===280&&p.Y===200?330:p.X+50,sy=p.X===280&&p.Y===200?250:p.Y+50;
+  const m=sheetModel(r,p,piece,{base,thick,sheetX:sx,sheetY:sy});
+  const clear=new THREE.MeshPhysicalMaterial({color:0xdcecf2,roughness:0.18,metalness:0,transparent:true,opacity:mode==='master'?0.55:0.92,side:THREE.DoubleSide,clearcoat:1,clearcoatRoughness:0.15});
+  if(mode==='master'){
+    view.pivot.add(new THREE.Mesh(surface(m,m.master,0,1),new THREE.MeshStandardMaterial({color:0xD9A36C,roughness:.6,metalness:.05})));
+    view.pivot.add(new THREE.Mesh(surface(m,m.outer,0,1),clear));
+  }else{
+    view.pivot.add(new THREE.Mesh(surface(m,m.inner,0,-1),clear));
+    if(mode==='relleno'){
+      // relleno enrasado con el borde de la cavidad: solo los triángulos que caen dentro de una cavidad
+      const g=surface(m,m.inner,0,-1),pos=g.attributes.position.array,idx=g.index.array,keep=[],lim=base+0.3;
+      const inCav=v=>-pos[v*3+2]>lim;
+      for(let i=0;i<idx.length;i+=3)if(inCav(idx[i])||inCav(idx[i+1])||inCav(idx[i+2]))keep.push(idx[i],idx[i+1],idx[i+2]);
+      for(let i=2;i<pos.length;i+=3)pos[i]=-base+0.05;
+      g.setIndex(keep);g.computeVertexNormals();
+      view.pivot.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x5a3220,roughness:.3,metalness:.05})));
+    }
+  }
+  view.setDist(Math.max(m.SX,m.SY)*1.25);
+  $('x-tag').textContent='Plancha de '+m.SX+' × '+m.SY+' mm · '+(mode==='master'?'sobre el máster':mode==='relleno'?'rellena':'boca arriba')+' · arrastra para girar, rueda para acercar';
+  kpi(out,'Profundidad de la cavidad',fmt(m.depth,1)+' mm');kpi(out,'Cavidad por pieza','≈ '+fmt(m.cavMl,1)+' ml');kpi(out,'Relleno por plancha','≈ '+fmt(m.cavMl*r.best.count,0)+' ml');kpi(out,'Lámina',fmt(thick,1)+' mm');
+}
+
+calcSil();calcVac();
+</script>
+</body>
+</html>

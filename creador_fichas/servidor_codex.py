@@ -39,6 +39,7 @@ BOMBON_JS = ROOT / "BOMBON_RELIEVE.js"
 EDIFICIO_HTML = ROOT / "BOMBON_EDIFICIO_LOCAL.html"
 EDIFICIO_DIR = ROOT / "bombon_edificio"
 DISCO_HTML = ROOT / "DISCO_RELIEVE_LOCAL.html"
+ANALISIS_HTML = ROOT / "ANALISIS_MOLDES_LOCAL.html"  # Moldes · análisis de STL, silicona y termoformado
 DISCO_DIR = ROOT / "disco_relieve"
 # El bombón arquitectónico pide desde el navegador el contorno (API de OpenStreetMap) y las fotos libres (Wikimedia):
 # el navegador conecta bien con ellos aunque el Python del servidor no reconozca su certificado.
@@ -1004,7 +1005,7 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
-        if path in ("/catalogo", "/fichas", "/indice", "/glosario", "/maridaje", "/material", "/escandallo", "/escuela", "/etiquetas", "/taller", "/panaderia", "/macarons", "/parametrico", "/neurogastronomia", "/mise", "/bombon", "/edificio", "/disco"):
+        if path in ("/catalogo", "/fichas", "/indice", "/glosario", "/maridaje", "/material", "/escandallo", "/escuela", "/etiquetas", "/taller", "/panaderia", "/macarons", "/parametrico", "/neurogastronomia", "/mise", "/bombon", "/edificio", "/disco", "/analisis"):
             if path == "/catalogo":
                 catalog = json.loads((CATALOG_ROOT / "recetas.json").read_text(encoding="utf-8"))["recetas"]
                 latest = catalog[-1]
@@ -1025,8 +1026,8 @@ class Handler(BaseHTTPRequestHandler):
             elif path == "/escuela":
                 payload = SCHOOL_HTML.read_bytes().replace(
                     b"</head>", b'<meta name="bobmoulds-token" content="' + html.escape(self.token, quote=True).encode("ascii") + b'"></head>', 1)
-            elif path in ("/escandallo", "/etiquetas", "/taller", "/panaderia", "/macarons", "/parametrico", "/neurogastronomia", "/mise", "/bombon", "/edificio", "/disco"):
-                payload = {"/escandallo": COSTS_HTML, "/etiquetas": LABELS_HTML, "/taller": WORKSHOP_HTML, "/panaderia": BREAD_HTML, "/macarons": MACARONS_HTML, "/parametrico": PARAMETRIC_HTML, "/neurogastronomia": NEURO_HTML, "/mise": MISE_HTML, "/bombon": BOMBON_HTML, "/edificio": EDIFICIO_HTML, "/disco": DISCO_HTML}[path].read_bytes().replace(
+            elif path in ("/escandallo", "/etiquetas", "/taller", "/panaderia", "/macarons", "/parametrico", "/neurogastronomia", "/mise", "/bombon", "/edificio", "/disco", "/analisis"):
+                payload = {"/escandallo": COSTS_HTML, "/etiquetas": LABELS_HTML, "/taller": WORKSHOP_HTML, "/panaderia": BREAD_HTML, "/macarons": MACARONS_HTML, "/parametrico": PARAMETRIC_HTML, "/neurogastronomia": NEURO_HTML, "/mise": MISE_HTML, "/bombon": BOMBON_HTML, "/edificio": EDIFICIO_HTML, "/disco": DISCO_HTML, "/analisis": ANALISIS_HTML}[path].read_bytes().replace(
                     b"</head>", b'<meta name="bobmoulds-token" content="' + html.escape(self.token, quote=True).encode("ascii") + b'"></head>', 1)
             else:
                 payload = CATALOG_HTML.read_bytes().replace(
@@ -1040,7 +1041,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Content-Security-Policy", "default-src 'none'; frame-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src "
                              + ("'self' 'unsafe-inline' 'wasm-unsafe-eval'" if path == "/edificio"  # el motor 3D del bombón arquitectónico es WebAssembly
-                                else "'self' 'unsafe-inline'" if path in ("/taller", "/parametrico", "/neurogastronomia", "/bombon", "/catalogo", "/disco") else "'unsafe-inline'")
+                                else "'self' 'unsafe-inline'" if path in ("/taller", "/parametrico", "/neurogastronomia", "/bombon", "/catalogo", "/disco", "/analisis") else "'unsafe-inline'")
                              + (EDIFICIO_RED if path == "/edificio" else "; connect-src 'self'; media-src 'self' data: blob:"))
             self.end_headers()
             for offset in range(0, len(payload), 65_536):

@@ -137,6 +137,7 @@
       <button role="tab" id="tab-bombon" data-area="moldes" type="button" aria-controls="view-bombon" aria-selected="false">Diseña tu bombón</button>
       <button role="tab" id="tab-edificio" data-area="moldes" type="button" aria-controls="view-edificio" aria-selected="false">Bombón arquitectónico</button>
       <button role="tab" id="tab-disco" data-area="moldes" type="button" aria-controls="view-disco" aria-selected="false">Disco con relieve</button>
+      <button role="tab" id="tab-analisis" data-area="moldes" type="button" aria-controls="view-analisis" aria-selected="false">Análisis de moldes</button>
       <button role="tab" id="tab-macarons" data-area="conocimiento" type="button" aria-controls="view-macarons" aria-selected="false">Macarons</button>
       <button role="tab" id="tab-neuro" data-area="conocimiento" type="button" aria-controls="view-neuro" aria-selected="false">Neurogastronomía</button>
       <button role="tab" id="tab-mise" data-area="formacion" type="button" aria-controls="view-mise" aria-selected="false">Mise en place</button>
@@ -197,8 +198,8 @@
         <p>Escandallo y precios de venta, lotes de validación, etiquetas con alérgenos e información nutricional.</p>
         <div class="tools"><button type="button" data-go="escandallo">Escandallo y lotes</button><button type="button" data-go="etiquetas">Etiquetas</button></div></article>
       <article class="area" style="--c:#b49ad1"><h2><span aria-hidden="true">🧩</span>Moldes</h2>
-        <p>Taller técnico de moldes de silicona: modelos de Tripo, revisión de la pieza y apertura en MoldBoxer, generador de tartas paramétricas, diseñador de bombones y turrones desde una imagen y bombones arquitectónicos a partir de fotos de un edificio y discos de piedra con relieve desde una foto, con STL.</p>
-        <div class="tools"><button type="button" data-go="taller">Taller de moldes</button><button type="button" data-go="parametrico">Tarta paramétrica</button><button type="button" data-go="bombon">Diseña tu bombón</button><button type="button" data-go="edificio">Bombón arquitectónico</button><button type="button" data-go="disco">Disco con relieve</button></div></article>
+        <p>Taller técnico de moldes de silicona: modelos de Tripo, revisión de la pieza y apertura en MoldBoxer, generador de tartas paramétricas, diseñador de bombones y turrones desde una imagen y bombones arquitectónicos a partir de fotos de un edificio y discos de piedra con relieve desde una foto, con STL. Análisis de moldes: revisión del STL, silicona necesaria y piezas por lámina en termoformado.</p>
+        <div class="tools"><button type="button" data-go="taller">Taller de moldes</button><button type="button" data-go="parametrico">Tarta paramétrica</button><button type="button" data-go="bombon">Diseña tu bombón</button><button type="button" data-go="edificio">Bombón arquitectónico</button><button type="button" data-go="disco">Disco con relieve</button><button type="button" data-go="analisis">Análisis de moldes</button></div></article>
     </div>
   </section>
   <iframe class="view" id="view-indice" title="Índice visual de elaboraciones" hidden></iframe>
@@ -210,6 +211,7 @@
   <iframe class="view" id="view-bombon" title="Diseña tu bombón: relieve de una imagen, molde y STL" hidden></iframe>
   <iframe class="view" id="view-edificio" title="Bombón arquitectónico: de las fotos de un edificio a un STL paramétrico" hidden></iframe>
   <iframe class="view" id="view-disco" title="Disco de piedra con relieve: de una foto a un STL paramétrico" hidden></iframe>
+  <iframe class="view" id="view-analisis" title="Análisis de moldes: revisión del STL, silicona y termoformado VFLEX" hidden></iframe>
   <iframe class="view" id="view-macarons" title="Macarons: catálogo con fuentes profesionales" hidden></iframe>
   <iframe class="view" id="view-neuro" title="Neurogastronomía: receta a la inversa" hidden></iframe>
   <iframe class="view" id="view-mise" title="Mise en place: cocina virtual por puestos" allow="xr-spatial-tracking; fullscreen" hidden></iframe>
@@ -235,6 +237,7 @@
       var bombonV=document.getElementById('view-bombon'),bombonTab=document.getElementById('tab-bombon');
       var edificioV=document.getElementById('view-edificio'),edificioTab=document.getElementById('tab-edificio');
       var discoV=document.getElementById('view-disco'),discoTab=document.getElementById('tab-disco');
+      var analisisV=document.getElementById('view-analisis'),analisisTab=document.getElementById('tab-analisis');
       var macs=document.getElementById('view-macarons'),macsTab=document.getElementById('tab-macarons');
       var neuroV=document.getElementById('view-neuro'),neuroTab=document.getElementById('tab-neuro');
       var miseV=document.getElementById('view-mise'),miseTab=document.getElementById('tab-mise');
@@ -274,6 +277,7 @@
         bombonV.hidden=which!=='bombon';bombonTab.setAttribute('aria-selected',String(which==='bombon'));
         edificioV.hidden=which!=='edificio';edificioTab.setAttribute('aria-selected',String(which==='edificio'));
         discoV.hidden=which!=='disco';discoTab.setAttribute('aria-selected',String(which==='disco'));
+        analisisV.hidden=which!=='analisis';analisisTab.setAttribute('aria-selected',String(which==='analisis'));
         macs.hidden=which!=='macarons';macsTab.setAttribute('aria-selected',String(which==='macarons'));
         neuroV.hidden=which!=='neuro';neuroTab.setAttribute('aria-selected',String(which==='neuro'));
         miseV.hidden=which!=='mise';miseTab.setAttribute('aria-selected',String(which==='mise'));
@@ -356,6 +360,7 @@
       bombonTab.addEventListener('click',function(){if(!bombonV.getAttribute('src'))load(bombonV,'/bombon');show('bombon');});
       edificioTab.addEventListener('click',function(){if(!edificioV.getAttribute('src'))load(edificioV,'/edificio');show('edificio');});
       discoTab.addEventListener('click',function(){if(!discoV.getAttribute('src'))load(discoV,'/disco');show('disco');});
+      analisisTab.addEventListener('click',function(){if(!analisisV.getAttribute('src'))load(analisisV,'/analisis');show('analisis');});
       macsTab.addEventListener('click',function(){if(!macs.getAttribute('src'))load(macs,'/macarons');show('macarons');});
       neuroTab.addEventListener('click',function(){if(!neuroV.getAttribute('src'))load(neuroV,'/neurogastronomia');show('neuro');});
       miseTab.addEventListener('click',function(){if(!miseV.getAttribute('src'))load(miseV,'/mise');show('mise');});
