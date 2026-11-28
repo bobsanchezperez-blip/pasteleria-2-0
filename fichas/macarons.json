@@ -1,0 +1,417 @@
+{
+ "actualizado": "2026-11-08",
+ "aviso": "Formulaciones propias de ensayo, no liberadas, para formación interna. Validar en obrador (peso, textura, caducidad y alérgenos) antes de ofrecerlas a clientes.",
+ "referencias": [
+  "Técnica de macaronnage francesa y tiempos de horno de referencia: Le Cordon Bleu.",
+  "Relación azúcar/agua y temperatura de jarabe del merengue italiano: receta técnica de Callebaut.",
+  "Bibliografía general: Suas, Advanced Bread and Pastry (2008); Gisslen, Professional Baking (7.ª ed., 2017)."
+ ],
+ "recetas": [
+  {
+   "id": "MAC-01",
+   "nombre": "Macaron de vainilla",
+   "subtitulo": "Concha francesa con ganache de chocolate blanco y vainilla",
+   "perfil": "Perfil propuesto: macaron clásico, dulce y limpio, con vainilla como único protagonista. Formulación propia de ensayo para formación.",
+   "metodo": "Francesa",
+   "piezas": 20,
+   "alergenos": "Contiene: frutos de cáscara (almendra), huevo y leche. Puede contener trazas de soja y otros frutos de cáscara. Puede variar con la marca del chocolate.",
+   "componentes": [
+    {
+     "nombre": "Coque francesa",
+     "ingredientes": [
+      [
+       "Harina de almendra",
+       125
+      ],
+      [
+       "Azúcar glas",
+       125
+      ],
+      [
+       "Claras envejecidas (12–24 h, a temperatura ambiente)",
+       100
+      ],
+      [
+       "Azúcar",
+       50
+      ]
+     ],
+     "proceso": "Tamizar juntos la harina de almendra y el azúcar glas. Montar las claras; cuando estén espumosas añadir el azúcar y seguir hasta picos firmes y brillantes (añadir ahora el colorante en polvo o en gel, si lo hay). Incorporar la mezcla seca en dos veces con espátula y macaronar: aplastar la masa contra el bol y recogerla hasta que quede brillante, lisa y caiga en cinta continua que se funde en unos 15–20 s. Si queda seca o apagada, añadir una gota de clara. Dosificar discos regulares de 4 cm con boquilla de 8 mm sobre lámina de silicona, golpear la placa para alisar y dejar encostrar 15–30 min hasta que no se peguen al tacto. Hornear a 140 °C unos 12 min, hasta que las conchas se despeguen de la lámina. Enfriar por completo antes de despegar."
+    },
+    {
+     "nombre": "Ganache de chocolate blanco y vainilla",
+     "ingredientes": [
+      [
+       "Chocolate blanco 30 % cacao",
+       130
+      ],
+      [
+       "Nata 35 % MG",
+       60
+      ],
+      [
+       "Mantequilla",
+       15
+      ],
+      [
+       "Vaina de vainilla (semillas)",
+       2
+      ]
+     ],
+     "proceso": "Hervir la nata con las semillas y la vaina; reposar 10 min tapada, retirar la vaina y recalentar. Verter sobre el chocolate blanco picado y emulsionar; incorporar la mantequilla a 35–40 °C. Cubrir con film al contacto y cristalizar 4 h en frío hasta textura de manga."
+    }
+   ],
+   "montaje": "Emparejar conchas del mismo tamaño. Dosificar el relleno con manga en el centro de media concha, cerrar con la otra y presionar suavemente hasta que el relleno llegue al borde. Reposar 24 h en frío cubiertos para que la concha se hidrate y el relleno asiente; atemperar 30 min antes de servir.",
+   "control": "Conchas lisas, con «pie» regular y sin grietas ni huecos grandes; ganache firme, sin separarse; vainilla perceptible sin enmascarar la almendra.",
+   "conservacion": "Refrigerado 2–5 °C en recipiente cerrado. Fecha de caducidad no asignada: validar en obrador antes de ofrecer a clientes.",
+   "estado": "ENSAYO_NO_LIBERADO",
+   "color_concha": "#F0DDB5",
+   "color_relleno": "#FFF6DD"
+  },
+  {
+   "id": "MAC-02",
+   "nombre": "Macaron de chocolate",
+   "subtitulo": "Concha italiana de cacao con ganache de chocolate negro",
+   "perfil": "Perfil propuesto: concha de cacao con ganache intensa; el merengue italiano da una concha más estable. Formulación propia de ensayo para formación.",
+   "metodo": "Italiana",
+   "piezas": 20,
+   "alergenos": "Contiene: frutos de cáscara (almendra), huevo y leche. Puede contener trazas de soja y otros frutos de cáscara.",
+   "componentes": [
+    {
+     "nombre": "Coque italiana de cacao",
+     "ingredientes": [
+      [
+       "Harina de almendra",
+       113
+      ],
+      [
+       "Cacao en polvo sin azúcar",
+       12
+      ],
+      [
+       "Azúcar glas",
+       125
+      ],
+      [
+       "Claras (para la pasta)",
+       48
+      ],
+      [
+       "Azúcar (para el jarabe)",
+       125
+      ],
+      [
+       "Agua",
+       28
+      ],
+      [
+       "Claras (para el merengue)",
+       48
+      ]
+     ],
+     "proceso": "Tamizar la harina de almendra, el cacao y el azúcar glas; mezclar con las claras de la pasta hasta obtener una pasta espesa y homogénea. Cocer el azúcar con el agua a 123 °C mientras se montan las claras del merengue a punto blando; verter el jarabe en hilo sobre las claras con la batidora en marcha y seguir hasta que el merengue esté firme, brillante y tibio (unos 40–45 °C). Incorporar el merengue a la pasta en dos veces y macaronar hasta cinta lisa y brillante que se funde en 15–20 s. Dosificar discos de 4 cm con boquilla de 8 mm sobre lámina de silicona, alisar golpeando la placa y dejar encostrar 15–30 min. Hornear a 150 °C unos 12 min. Enfriar por completo antes de despegar."
+    },
+    {
+     "nombre": "Ganache de chocolate negro",
+     "ingredientes": [
+      [
+       "Chocolate negro 65 %",
+       110
+      ],
+      [
+       "Nata 35 % MG",
+       100
+      ],
+      [
+       "Mantequilla",
+       15
+      ],
+      [
+       "Azúcar invertido",
+       20
+      ]
+     ],
+     "proceso": "Calentar la nata con el azúcar invertido a 80 °C; verter sobre el chocolate picado y emulsionar. Añadir la mantequilla a 35–40 °C y mezclar sin incorporar aire. Cubrir con film al contacto y dejar cristalizar 4–6 h a 18–20 °C o en frío."
+    }
+   ],
+   "montaje": "Emparejar conchas del mismo tamaño. Dosificar el relleno con manga en el centro de media concha, cerrar con la otra y presionar suavemente hasta que el relleno llegue al borde. Reposar 24 h en frío cubiertos para que la concha se hidrate y el relleno asiente; atemperar 30 min antes de servir.",
+   "control": "Concha brillante con pie definido; ganache lisa y brillante, sin cortar; equilibrio entre amargor del cacao y dulzor de la concha.",
+   "conservacion": "Refrigerado 2–5 °C en recipiente cerrado. Fecha de caducidad no asignada: validar en obrador antes de ofrecer a clientes.",
+   "estado": "ENSAYO_NO_LIBERADO",
+   "color_concha": "#5A3524",
+   "color_relleno": "#2E1A12"
+  },
+  {
+   "id": "MAC-03",
+   "nombre": "Macaron de frambuesa",
+   "subtitulo": "Concha francesa con confit de frambuesa",
+   "perfil": "Perfil propuesto: acidez franca de frambuesa que contrasta con la dulzura de la concha. Formulación propia de ensayo para formación.",
+   "metodo": "Francesa",
+   "piezas": 20,
+   "alergenos": "Contiene: frutos de cáscara (almendra), huevo y leche. Puede contener trazas de soja y otros frutos de cáscara.",
+   "componentes": [
+    {
+     "nombre": "Coque francesa",
+     "ingredientes": [
+      [
+       "Harina de almendra",
+       125
+      ],
+      [
+       "Azúcar glas",
+       125
+      ],
+      [
+       "Claras envejecidas (12–24 h, a temperatura ambiente)",
+       100
+      ],
+      [
+       "Azúcar",
+       50
+      ]
+     ],
+     "proceso": "Tamizar juntos la harina de almendra y el azúcar glas. Montar las claras; cuando estén espumosas añadir el azúcar y seguir hasta picos firmes y brillantes (añadir ahora el colorante en polvo o en gel, si lo hay). Incorporar la mezcla seca en dos veces con espátula y macaronar: aplastar la masa contra el bol y recogerla hasta que quede brillante, lisa y caiga en cinta continua que se funde en unos 15–20 s. Si queda seca o apagada, añadir una gota de clara. Dosificar discos regulares de 4 cm con boquilla de 8 mm sobre lámina de silicona, golpear la placa para alisar y dejar encostrar 15–30 min hasta que no se peguen al tacto. Hornear a 140 °C unos 12 min, hasta que las conchas se despeguen de la lámina. Enfriar por completo antes de despegar."
+    },
+    {
+     "nombre": "Confit de frambuesa",
+     "ingredientes": [
+      [
+       "Puré de frambuesa",
+       150
+      ],
+      [
+       "Azúcar",
+       30
+      ],
+      [
+       "Azúcar para mezclar con la pectina",
+       10
+      ],
+      [
+       "Pectina NH",
+       2
+      ],
+      [
+       "Zumo de limón",
+       5
+      ]
+     ],
+     "proceso": "Calentar el puré con los 30 g de azúcar a 40 °C; añadir la pectina mezclada con los 10 g de azúcar en lluvia y hervir 1 min sin dejar de remover. Añadir el zumo de limón, verter en bandeja y enfriar con film al contacto. Batir hasta textura lisa antes de rellenar. Para contener el relleno, dosificar un anillo de ganache o crema en el borde de la concha."
+    }
+   ],
+   "montaje": "Emparejar conchas del mismo tamaño. Dosificar el relleno con manga en el centro de media concha, cerrar con la otra y presionar suavemente hasta que el relleno llegue al borde. Reposar 24 h en frío cubiertos para que la concha se hidrate y el relleno asiente; atemperar 30 min antes de servir.",
+   "control": "Confit untuoso que no se corre; acidez equilibrada; concha sin humedecerse en exceso tras la maduración (si se reblandece, reducir el tiempo de maduración).",
+   "conservacion": "Refrigerado 2–5 °C. Relleno de fruta: consumir antes que los de ganache; validar la caducidad en obrador.",
+   "estado": "ENSAYO_NO_LIBERADO",
+   "color_concha": "#D8556E",
+   "color_relleno": "#B3213F"
+  },
+  {
+   "id": "MAC-04",
+   "nombre": "Macaron de pistacho",
+   "subtitulo": "Concha italiana con ganache de chocolate blanco y pasta de pistacho",
+   "perfil": "Perfil propuesto: pistacho tostado y graso, con la dulzura del chocolate blanco como soporte. Formulación propia de ensayo para formación.",
+   "metodo": "Italiana",
+   "piezas": 20,
+   "alergenos": "Contiene: frutos de cáscara (almendra y pistacho), huevo y leche. Puede contener trazas de soja y otros frutos de cáscara.",
+   "componentes": [
+    {
+     "nombre": "Coque italiana",
+     "ingredientes": [
+      [
+       "Harina de almendra",
+       125
+      ],
+      [
+       "Azúcar glas",
+       125
+      ],
+      [
+       "Claras (para la pasta)",
+       48
+      ],
+      [
+       "Azúcar (para el jarabe)",
+       125
+      ],
+      [
+       "Agua",
+       28
+      ],
+      [
+       "Claras (para el merengue)",
+       48
+      ]
+     ],
+     "proceso": "Tamizar la harina de almendra y el azúcar glas; mezclar con las claras de la pasta hasta obtener una pasta espesa y homogénea. Cocer el azúcar con el agua a 123 °C mientras se montan las claras del merengue a punto blando; verter el jarabe en hilo sobre las claras con la batidora en marcha y seguir hasta que el merengue esté firme, brillante y tibio (unos 40–45 °C). Incorporar el merengue a la pasta en dos veces y macaronar hasta cinta lisa y brillante que se funde en 15–20 s. Dosificar discos de 4 cm con boquilla de 8 mm sobre lámina de silicona, alisar golpeando la placa y dejar encostrar 15–30 min. Hornear a 150 °C unos 12 min. Enfriar por completo antes de despegar."
+    },
+    {
+     "nombre": "Ganache de pistacho",
+     "ingredientes": [
+      [
+       "Chocolate blanco 30 % cacao",
+       110
+      ],
+      [
+       "Nata 35 % MG",
+       55
+      ],
+      [
+       "Pasta de pistacho 100 %",
+       55
+      ],
+      [
+       "Mantequilla",
+       10
+      ]
+     ],
+     "proceso": "Calentar la nata a 80 °C y verter sobre el chocolate blanco picado; emulsionar. Añadir la pasta de pistacho y la mantequilla a 35–40 °C y homogeneizar. Cubrir con film al contacto y cristalizar 4 h en frío."
+    }
+   ],
+   "montaje": "Emparejar conchas del mismo tamaño. Dosificar el relleno con manga en el centro de media concha, cerrar con la otra y presionar suavemente hasta que el relleno llegue al borde. Reposar 24 h en frío cubiertos para que la concha se hidrate y el relleno asiente; atemperar 30 min antes de servir.",
+   "control": "Ganache de textura de manga, sin exudar aceite; sabor a pistacho nítido; concha verde uniforme si se usa colorante.",
+   "conservacion": "Refrigerado 2–5 °C en recipiente cerrado. Fecha de caducidad no asignada: validar en obrador antes de ofrecer a clientes.",
+   "estado": "ENSAYO_NO_LIBERADO",
+   "color_concha": "#9DBE72",
+   "color_relleno": "#E4EBC2"
+  },
+  {
+   "id": "MAC-05",
+   "nombre": "Macaron de limón",
+   "subtitulo": "Concha francesa con crema de limón",
+   "perfil": "Perfil propuesto: crema de limón intensa y ácida que corta la dulzura de la concha. Formulación propia de ensayo para formación.",
+   "metodo": "Francesa",
+   "piezas": 20,
+   "alergenos": "Contiene: frutos de cáscara (almendra), huevo y leche. Puede contener trazas de soja y otros frutos de cáscara.",
+   "componentes": [
+    {
+     "nombre": "Coque francesa",
+     "ingredientes": [
+      [
+       "Harina de almendra",
+       125
+      ],
+      [
+       "Azúcar glas",
+       125
+      ],
+      [
+       "Claras envejecidas (12–24 h, a temperatura ambiente)",
+       100
+      ],
+      [
+       "Azúcar",
+       50
+      ]
+     ],
+     "proceso": "Tamizar juntos la harina de almendra y el azúcar glas. Montar las claras; cuando estén espumosas añadir el azúcar y seguir hasta picos firmes y brillantes (añadir ahora el colorante en polvo o en gel, si lo hay). Incorporar la mezcla seca en dos veces con espátula y macaronar: aplastar la masa contra el bol y recogerla hasta que quede brillante, lisa y caiga en cinta continua que se funde en unos 15–20 s. Si queda seca o apagada, añadir una gota de clara. Dosificar discos regulares de 4 cm con boquilla de 8 mm sobre lámina de silicona, golpear la placa para alisar y dejar encostrar 15–30 min hasta que no se peguen al tacto. Hornear a 140 °C unos 12 min, hasta que las conchas se despeguen de la lámina. Enfriar por completo antes de despegar."
+    },
+    {
+     "nombre": "Crema de limón",
+     "ingredientes": [
+      [
+       "Zumo de limón",
+       70
+      ],
+      [
+       "Ralladura de limón",
+       3
+      ],
+      [
+       "Azúcar",
+       70
+      ],
+      [
+       "Huevos",
+       90
+      ],
+      [
+       "Mantequilla",
+       70
+      ]
+     ],
+     "proceso": "Cocer a fuego suave zumo, ralladura, azúcar y huevos removiendo sin parar hasta 82–84 °C. Colar, dejar bajar a 40 °C y emulsionar con la mantequilla con túrmix. Cubrir con film al contacto y enfriar 6 h en frío hasta textura de manga."
+    }
+   ],
+   "montaje": "Emparejar conchas del mismo tamaño. Dosificar el relleno con manga en el centro de media concha, cerrar con la otra y presionar suavemente hasta que el relleno llegue al borde. Reposar 24 h en frío cubiertos para que la concha se hidrate y el relleno asiente; atemperar 30 min antes de servir.",
+   "control": "Crema sin grumos ni sabor a huevo, con acidez marcada; si queda muy blanda, ampliar el tiempo de frío o dosificar un anillo de ganache en el borde.",
+   "conservacion": "Refrigerado 2–5 °C. Crema de huevo: máxima precaución de cadena de frío; validar la caducidad en obrador.",
+   "estado": "ENSAYO_NO_LIBERADO",
+   "color_concha": "#F2D74A",
+   "color_relleno": "#F7E680"
+  },
+  {
+   "id": "MAC-06",
+   "nombre": "Macaron de caramelo salado",
+   "subtitulo": "Concha italiana con caramelo de mantequilla salado",
+   "perfil": "Perfil propuesto: caramelo tostado con punto de sal que contrasta con la concha. Formulación propia de ensayo para formación.",
+   "metodo": "Italiana",
+   "piezas": 20,
+   "alergenos": "Contiene: frutos de cáscara (almendra), huevo y leche. Puede contener trazas de soja y otros frutos de cáscara.",
+   "componentes": [
+    {
+     "nombre": "Coque italiana",
+     "ingredientes": [
+      [
+       "Harina de almendra",
+       125
+      ],
+      [
+       "Azúcar glas",
+       125
+      ],
+      [
+       "Claras (para la pasta)",
+       48
+      ],
+      [
+       "Azúcar (para el jarabe)",
+       125
+      ],
+      [
+       "Agua",
+       28
+      ],
+      [
+       "Claras (para el merengue)",
+       48
+      ]
+     ],
+     "proceso": "Tamizar la harina de almendra y el azúcar glas; mezclar con las claras de la pasta hasta obtener una pasta espesa y homogénea. Cocer el azúcar con el agua a 123 °C mientras se montan las claras del merengue a punto blando; verter el jarabe en hilo sobre las claras con la batidora en marcha y seguir hasta que el merengue esté firme, brillante y tibio (unos 40–45 °C). Incorporar el merengue a la pasta en dos veces y macaronar hasta cinta lisa y brillante que se funde en 15–20 s. Dosificar discos de 4 cm con boquilla de 8 mm sobre lámina de silicona, alisar golpeando la placa y dejar encostrar 15–30 min. Hornear a 150 °C unos 12 min. Enfriar por completo antes de despegar."
+    },
+    {
+     "nombre": "Caramelo salado",
+     "ingredientes": [
+      [
+       "Azúcar",
+       90
+      ],
+      [
+       "Glucosa",
+       15
+      ],
+      [
+       "Nata 35 % MG",
+       90
+      ],
+      [
+       "Mantequilla",
+       45
+      ],
+      [
+       "Sal",
+       1.5
+      ]
+     ],
+     "proceso": "Calentar la nata. Hacer un caramelo en seco con el azúcar y la glucosa hasta color ámbar. Desglasar con la nata caliente (con cuidado, salpica), cocer hasta 108 °C y retirar. Añadir la sal y la mantequilla fría en cubos, emulsionar y enfriar con film al contacto hasta textura de manga."
+    }
+   ],
+   "montaje": "Emparejar conchas del mismo tamaño. Dosificar el relleno con manga en el centro de media concha, cerrar con la otra y presionar suavemente hasta que el relleno llegue al borde. Reposar 24 h en frío cubiertos para que la concha se hidrate y el relleno asiente; atemperar 30 min antes de servir.",
+   "control": "Caramelo untuoso y brillante, sin cristalizar; sal perceptible solo al final; color ámbar, sin notas amargas por exceso de cocción.",
+   "conservacion": "Refrigerado 2–5 °C en recipiente cerrado. Fecha de caducidad no asignada: validar en obrador antes de ofrecer a clientes.",
+   "estado": "ENSAYO_NO_LIBERADO",
+   "color_concha": "#D9A066",
+   "color_relleno": "#A8672A"
+  }
+ ]
+}

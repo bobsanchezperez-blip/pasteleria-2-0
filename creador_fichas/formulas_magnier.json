@@ -1,0 +1,3411 @@
+{
+  "version": 1,
+  "estado": "FORMULAS_DEL_LIBRO_PENDIENTES_DE_VALIDACION_EN_OBRADOR",
+  "politica": "Cantidades transcritas de la fuente aportada por el usuario. No sustituyen el ensayo, el control de alérgenos ni la validación de vida útil.",
+  "fuente_pdf_sha256": "FE1AC99AC8A8F2C5B7B96F2379AE141280378276B57F6D298FFB6DFC32A651B9",
+  "formulas": {
+    "Masa de hojaldre": {
+      "titulo": "Masa de hojaldre",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 8,
+      "rendimiento": "3BOLASDE220GPREPARACION:20MINREPOSO:1H",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "290g de harina",
+          "confianza": 0.9243
+        },
+        {
+          "texto": "280gde mantequillafriacortadaen dados",
+          "confianza": 0.9872
+        },
+        {
+          "texto": "6gde sal(1cucharadita colmada)",
+          "confianza": 0.9519
+        },
+        {
+          "texto": "90ml de aguafria",
+          "confianza": 0.9402
+        }
+      ]
+    },
+    "Masa quebrada": {
+      "titulo": "Masa quebrada",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 9,
+      "rendimiento": "400 g",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "[Masa quebrada] 200 g de harina de repostería + 10 g para la encimera",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Masa quebrada] 100 g de mantequilla",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Masa quebrada] 20 ml de agua",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Masa quebrada] 20 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Masa quebrada] 2 g de sal",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Masa quebrada] 1 huevo",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Variante dulce] 250 g de harina",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Variante dulce] 160 g de mantequilla cortada en dados",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Variante dulce] 60 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Variante dulce] 1 pizca de sal",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Variante dulce] 1/2 huevo",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Variante dulce] 1 yema de huevo",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Variante dulce] 1/2 cucharadita de extracto de vainilla",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Crema inglesa": {
+      "titulo": "Crema inglesa",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 10,
+      "rendimiento": "400G*PREPARACION:15MINCOCCION:15MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "300mlde leche",
+          "confianza": 0.9679
+        },
+        {
+          "texto": "1vaina de vainilla",
+          "confianza": 0.9465
+        },
+        {
+          "texto": "3yemas de huevo",
+          "confianza": 0.9568
+        },
+        {
+          "texto": "60gde azucar",
+          "confianza": 0.9519
+        }
+      ]
+    },
+    "Crema pastelera": {
+      "titulo": "Crema pastelera",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 11,
+      "rendimiento": "700 g",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "500 ml de leche",
+          "confianza": 1.0
+        },
+        {
+          "texto": "6 yemas de huevo",
+          "confianza": 1.0
+        },
+        {
+          "texto": "100 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "50 g de harina",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Aromatización opcional] 35 g de praliné o 3 cucharaditas de extracto de café (6 g)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Aromatización opcional] 120 g de chocolate fundido",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Crema de mantequilla": {
+      "titulo": "Crema de mantequilla",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 12,
+      "rendimiento": "300G*PREPARACION:2OMIN*COCCION:5MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "125g de mantequillareblandecida",
+          "confianza": 0.9626
+        },
+        {
+          "texto": "100gde azucar",
+          "confianza": 0.9803
+        },
+        {
+          "texto": "1huevo entero",
+          "confianza": 0.9612
+        },
+        {
+          "texto": "1yema de huevo",
+          "confianza": 0.944
+        },
+        {
+          "texto": "20ml de agua",
+          "confianza": 0.9273
+        },
+        {
+          "texto": "4g de extracto de vainilla o2g de extractodevainilla+3g deextracto decafe",
+          "confianza": 0.8894
+        }
+      ]
+    },
+    "Crema de almendras": {
+      "titulo": "Crema de almendras",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 13,
+      "rendimiento": "300G*PREPARACION:15MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "85gdealmendrasmolidas",
+          "confianza": 0.9833
+        },
+        {
+          "texto": "8gde maicena",
+          "confianza": 0.955
+        },
+        {
+          "texto": "85gde mantequillareblandecida",
+          "confianza": 0.9898
+        },
+        {
+          "texto": "8mlderon",
+          "confianza": 0.9779
+        },
+        {
+          "texto": "85g de azucar glas",
+          "confianza": 0.9304
+        }
+      ]
+    },
+    "Crema de limón": {
+      "titulo": "Crema de limón",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 14,
+      "rendimiento": "300 g",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "80 ml de zumo de limón (1 o 2 limones)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "Ralladura de 1/2 limón",
+          "confianza": 1.0
+        },
+        {
+          "texto": "125 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "4 yemas de huevo sin clara",
+          "confianza": 1.0
+        },
+        {
+          "texto": "60 g de mantequilla",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Ganache de chocolate": {
+      "titulo": "Ganache de chocolate",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 15,
+      "rendimiento": "100G*PREPARACION:5MIN*COCCION:1OMIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "50gde chocolateconun52%",
+          "confianza": 0.9909
+        },
+        {
+          "texto": "15mldenataliquida",
+          "confianza": 0.9752
+        },
+        {
+          "texto": "50mlde leche",
+          "confianza": 0.9768
+        }
+      ]
+    },
+    "Caramelo": {
+      "titulo": "Caramelo",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 16,
+      "rendimiento": "100 g",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "100 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "30 ml de agua",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Caramelo salado": {
+      "titulo": "Caramelo salado",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 17,
+      "rendimiento": "200 g",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "100 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "30 ml de agua",
+          "confianza": 1.0
+        },
+        {
+          "texto": "100 ml de nata líquida",
+          "confianza": 1.0
+        },
+        {
+          "texto": "15 g de mantequilla con sal",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Salsa de chocolate": {
+      "titulo": "Salsa de chocolate",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 18,
+      "rendimiento": "300GPREPARACION5MIN*COCCION:5MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "110gde chocolate",
+          "confianza": 0.9591
+        },
+        {
+          "texto": "90mlde leche",
+          "confianza": 0.9444
+        },
+        {
+          "texto": "100ml denataliquida",
+          "confianza": 0.9513
+        }
+      ]
+    },
+    "Nata chantillí": {
+      "titulo": "Nata chantillí",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 19,
+      "rendimiento": "550 g",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "500 ml de nata líquida fría con 30 % de materia grasa",
+          "confianza": 1.0
+        },
+        {
+          "texto": "50 g de azúcar glas",
+          "confianza": 1.0
+        },
+        {
+          "texto": "1 vaina de vainilla",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Coulis de frutos rojos": {
+      "titulo": "Coulis de frutos rojos",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 20,
+      "rendimiento": "No identificado",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "200gdefrutosrojoscongelados",
+          "confianza": 0.991
+        },
+        {
+          "texto": "50gde azucar",
+          "confianza": 0.9606
+        },
+        {
+          "texto": "1gdesal",
+          "confianza": 0.9834
+        },
+        {
+          "texto": "6ml dezumo delimon",
+          "confianza": 0.9353
+        }
+      ]
+    },
+    "Compota de frutos rojos": {
+      "titulo": "Compota de frutos rojos",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 21,
+      "rendimiento": "No identificado",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "230gde frutosrojos congelados",
+          "confianza": 0.9657
+        },
+        {
+          "texto": "20g de azucar",
+          "confianza": 0.9088
+        },
+        {
+          "texto": "6gdemiel (1 cucharada pequena)",
+          "confianza": 0.9296
+        },
+        {
+          "texto": "8g de vinagre balsamico(1 cucharada)",
+          "confianza": 0.9232
+        }
+      ]
+    },
+    "Glaseado": {
+      "titulo": "Glaseado",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 22,
+      "rendimiento": "100 g",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "1/2 clara de huevo",
+          "confianza": 1.0
+        },
+        {
+          "texto": "100 g de azúcar glas",
+          "confianza": 1.0
+        },
+        {
+          "texto": "1 cucharadita de zumo de limón",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Opcional, glaseado más espeso] hasta 25 g adicionales de azúcar glas",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Glaseado de chocolate": {
+      "titulo": "Glaseado de chocolate",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 23,
+      "rendimiento": "200GDEGLASEADOPREPARACION:5MIN*COCCION:10MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "100g de chocolate",
+          "confianza": 0.946
+        },
+        {
+          "texto": "40g de mantequilla",
+          "confianza": 0.935
+        },
+        {
+          "texto": "3cucharadas de agua",
+          "confianza": 0.9603
+        },
+        {
+          "texto": "80g de azucar glas",
+          "confianza": 0.9184
+        }
+      ]
+    },
+    "Flan": {
+      "titulo": "Flan",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 26,
+      "rendimiento": "6PERSONASPREPARACION:20MINCOCCION:5OMIN*REPOSO:1H",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "500mlde leche",
+          "confianza": 0.9699
+        },
+        {
+          "texto": "2cucharadas de azucar",
+          "confianza": 0.9624
+        },
+        {
+          "texto": "2huevos enteros",
+          "confianza": 0.9581
+        },
+        {
+          "texto": "2yemas dehuevo",
+          "confianza": 0.9614
+        },
+        {
+          "texto": "1vainadevainilla",
+          "confianza": 0.9862
+        },
+        {
+          "texto": "100g de azúcar",
+          "confianza": 0.953
+        }
+      ]
+    },
+    "Panna cotta": {
+      "titulo": "Panna cotta",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 28,
+      "rendimiento": "No identificado",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "400midenataliquida",
+          "confianza": 0.9543
+        },
+        {
+          "texto": "60g de azucar",
+          "confianza": 0.9223
+        },
+        {
+          "texto": "1vaina de vainilla",
+          "confianza": 0.9272
+        },
+        {
+          "texto": "2hojasdegelatina(4g)",
+          "confianza": 0.9732
+        }
+      ]
+    },
+    "Crema quemada": {
+      "titulo": "Crema quemada",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 30,
+      "rendimiento": "6PERSONASPREPARACION:2OMIN米COCCION:1H*REPOSO:2H",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "650ml denata liquida",
+          "confianza": 0.9316
+        },
+        {
+          "texto": "1vaina devainilla",
+          "confianza": 0.9651
+        },
+        {
+          "texto": "8yemas dehuevo",
+          "confianza": 0.9523
+        },
+        {
+          "texto": "140gde azúcar",
+          "confianza": 0.992
+        },
+        {
+          "texto": "60g de azucar mascabado",
+          "confianza": 0.9467
+        }
+      ]
+    },
+    "Arroz con leche": {
+      "titulo": "Arroz con leche",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 31,
+      "rendimiento": "6PERSONASPREPARACION:15MIN米COCCION:35MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "200g de arroz de grano redondo,",
+          "confianza": 0.9111
+        },
+        {
+          "texto": "200mlde lecheodenataliquida preferentementedelavariedad arborio",
+          "confianza": 0.9629
+        },
+        {
+          "texto": "750mlde leche",
+          "confianza": 0.9861
+        },
+        {
+          "texto": "1vaina de vainilla",
+          "confianza": 0.9173
+        },
+        {
+          "texto": "Una pizca de sal",
+          "confianza": 0.9383
+        },
+        {
+          "texto": "130gde azúcar",
+          "confianza": 0.9896
+        },
+        {
+          "texto": "20g de mantequilla",
+          "confianza": 0.9615
+        }
+      ]
+    },
+    "Isla flotante": {
+      "titulo": "Isla flotante",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 32,
+      "rendimiento": "4PERSONAS*PREPARACION:40MIN*COCCION:25MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "1dosisde crema inglesa(pagina10) hecha con 600ml de leche,2vainas devainilla,6yemas dehuevoy",
+          "confianza": 0.9162
+        },
+        {
+          "texto": "120g de azucar",
+          "confianza": 0.9374
+        },
+        {
+          "texto": "3claras de huevo",
+          "confianza": 0.9428
+        },
+        {
+          "texto": "90gde azucar",
+          "confianza": 0.9548
+        },
+        {
+          "texto": "Una pizca de sal",
+          "confianza": 0.9412
+        },
+        {
+          "texto": "100g de azúcar",
+          "confianza": 0.9592
+        },
+        {
+          "texto": "30mlde agua",
+          "confianza": 0.9886
+        }
+      ]
+    },
+    "Mousse de chocolate": {
+      "titulo": "Mousse de chocolate",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 34,
+      "rendimiento": "300 g",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "125 g de chocolate con un mínimo de 52 % de cacao",
+          "confianza": 1.0
+        },
+        {
+          "texto": "50 g de mantequilla semisalada",
+          "confianza": 1.0
+        },
+        {
+          "texto": "2 yemas de huevo",
+          "confianza": 1.0
+        },
+        {
+          "texto": "20 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "3 claras de huevo",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Torrijas": {
+      "titulo": "Torrijas",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 35,
+      "rendimiento": "6PERSONAS米PREPARACION:15MIN*COCCION:5MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "500gdepandemolde entero",
+          "confianza": 0.9711
+        },
+        {
+          "texto": "45gde mantequilla",
+          "confianza": 0.9524
+        },
+        {
+          "texto": "2platanos",
+          "confianza": 0.9857
+        },
+        {
+          "texto": "2huevos",
+          "confianza": 0.9871
+        },
+        {
+          "texto": "1cestitapequena defresas",
+          "confianza": 0.9768
+        },
+        {
+          "texto": "350mlde leche Sirope de arce",
+          "confianza": 0.9551
+        },
+        {
+          "texto": "40g de azúcar",
+          "confianza": 0.9609
+        }
+      ]
+    },
+    "Crepes": {
+      "titulo": "Crepes",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 36,
+      "rendimiento": "10CREPES米PREPARACION:15MINCOCCION:15MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "finooblanco,yunpoco maspara",
+          "confianza": 0.9263
+        },
+        {
+          "texto": "3huevos",
+          "confianza": 0.9854
+        },
+        {
+          "texto": "120gde harina elrelleno",
+          "confianza": 0.9811
+        },
+        {
+          "texto": "Una pizca de sal",
+          "confianza": 0.9576
+        },
+        {
+          "texto": "250mlde leche",
+          "confianza": 0.9832
+        },
+        {
+          "texto": "35g de mantequilla semisaladayun poco maspara elrelleno",
+          "confianza": 0.954
+        }
+      ]
+    },
+    "Tortitas con arándanos": {
+      "titulo": "Tortitas con arándanos",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 37,
+      "rendimiento": "16PIEZAS*PREPARACION:15MIN*COCCION:5MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "10mldezumodelimon",
+          "confianza": 0.9771
+        },
+        {
+          "texto": "450ml de leche a temperatura ambiente",
+          "confianza": 0.93
+        },
+        {
+          "texto": "60g de mantequilla",
+          "confianza": 0.943
+        },
+        {
+          "texto": "1huevo a temperatura ambiente",
+          "confianza": 0.9492
+        },
+        {
+          "texto": "280g de harina de fuerza",
+          "confianza": 0.9253
+        },
+        {
+          "texto": "25g de azucar",
+          "confianza": 0.8814
+        },
+        {
+          "texto": "12gdelevadura enpolvo",
+          "confianza": 0.9555
+        },
+        {
+          "texto": "4gde bicarbonato",
+          "confianza": 0.9589
+        },
+        {
+          "texto": "4gde sal (pesarlosy guardarlos enel congelador)o frescos Sirope de arce",
+          "confianza": 0.9187
+        }
+      ]
+    },
+    "Pastel de yogur": {
+      "titulo": "Pastel de yogur",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 40,
+      "rendimiento": "8 personas",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "3 huevos",
+          "confianza": 1.0
+        },
+        {
+          "texto": "1 yogur natural",
+          "confianza": 1.0
+        },
+        {
+          "texto": "120 ml de aceite de girasol y un poco más para el molde",
+          "confianza": 1.0
+        },
+        {
+          "texto": "240 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "240 g de harina de fuerza",
+          "confianza": 1.0
+        },
+        {
+          "texto": "1/2 sobre de levadura en polvo",
+          "confianza": 1.0
+        },
+        {
+          "texto": "4 g de sal",
+          "confianza": 1.0
+        },
+        {
+          "texto": "1/2 limón",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Como un cuatro cuartos": {
+      "titulo": "Como un cuatro cuartos",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 41,
+      "rendimiento": "8 a 10 personas",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "225 g de mantequilla en pomada + 10 g para el molde",
+          "confianza": 1.0
+        },
+        {
+          "texto": "265 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "3 huevos y 3 yemas",
+          "confianza": 1.0
+        },
+        {
+          "texto": "10 g de extracto de vainilla",
+          "confianza": 1.0
+        },
+        {
+          "texto": "8 ml de agua",
+          "confianza": 1.0
+        },
+        {
+          "texto": "4 g de sal",
+          "confianza": 1.0
+        },
+        {
+          "texto": "180 g de harina",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Pan de maíz": {
+      "titulo": "Pan de maíz",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 42,
+      "rendimiento": "8 personas",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "30 g de mantequilla fundida y un poco más para el molde",
+          "confianza": 1.0
+        },
+        {
+          "texto": "150 g de sémola de maíz (polenta) sin precocer",
+          "confianza": 1.0
+        },
+        {
+          "texto": "150 g de harina",
+          "confianza": 1.0
+        },
+        {
+          "texto": "8 g de levadura",
+          "confianza": 1.0
+        },
+        {
+          "texto": "4 g de bicarbonato",
+          "confianza": 1.0
+        },
+        {
+          "texto": "20 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "4 g de sal",
+          "confianza": 1.0
+        },
+        {
+          "texto": "2 huevos",
+          "confianza": 1.0
+        },
+        {
+          "texto": "150 ml de leche",
+          "confianza": 1.0
+        },
+        {
+          "texto": "150 ml de leche agria",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Pastel marmolado": {
+      "titulo": "Pastel marmolado",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 44,
+      "rendimiento": "8PERSONAS*PREPARACION:3OMIN*COCCION:1H05",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "200gde mantequilla",
+          "confianza": 0.9798
+        },
+        {
+          "texto": "4huevos",
+          "confianza": 0.9839
+        },
+        {
+          "texto": "200gde azúcar",
+          "confianza": 0.9943
+        },
+        {
+          "texto": "4gde sal",
+          "confianza": 0.9146
+        },
+        {
+          "texto": "2bolsitas de azucar a la vainilla",
+          "confianza": 0.9201
+        },
+        {
+          "texto": "30gde cacaoenpolvo",
+          "confianza": 0.9507
+        }
+      ]
+    },
+    "Coulants de chocolate": {
+      "titulo": "Coulants de chocolate",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 46,
+      "rendimiento": "5PERSONAS米PREPARACION:15MIN*COCCION:15A18MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "115gde mantequilla",
+          "confianza": 0.9562
+        },
+        {
+          "texto": "115gde chocolate",
+          "confianza": 0.991
+        },
+        {
+          "texto": "115gde azúcar",
+          "confianza": 0.9886
+        },
+        {
+          "texto": "4huevos",
+          "confianza": 0.9819
+        },
+        {
+          "texto": "50g de harina dereposteria",
+          "confianza": 0.9543
+        }
+      ]
+    },
+    "Pastel de chocolate": {
+      "titulo": "Pastel de chocolate",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 47,
+      "rendimiento": "BPERSONASPREPARACION:2OMIN*COCCION:3OMIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "5huevos",
+          "confianza": 0.9552
+        },
+        {
+          "texto": "220g de mantequillamas10gpara elmolde",
+          "confianza": 0.9023
+        },
+        {
+          "texto": "200g de chocolateconun 60%de cacao",
+          "confianza": 0.9508
+        },
+        {
+          "texto": "80gde almendra molida tamizada",
+          "confianza": 0.9564
+        }
+      ]
+    },
+    "Brownie": {
+      "titulo": "Brownie",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 48,
+      "rendimiento": "8A10PERSONAS米PREPARACION:20MIN*COCCION:30MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "120g denueces",
+          "confianza": 0.9322
+        },
+        {
+          "texto": "200gde mantequilla",
+          "confianza": 0.9511
+        },
+        {
+          "texto": "115gde chocolatecon un70%de cacao",
+          "confianza": 0.9426
+        },
+        {
+          "texto": "200g de azúcar",
+          "confianza": 0.9582
+        },
+        {
+          "texto": "4huevos",
+          "confianza": 0.9265
+        },
+        {
+          "texto": "3g de extracto devainilla",
+          "confianza": 0.8979
+        },
+        {
+          "texto": "140gde harina",
+          "confianza": 0.9343
+        },
+        {
+          "texto": "1gde sal",
+          "confianza": 0.9012
+        }
+      ]
+    },
+    "Pastel de chocolate trufado": {
+      "titulo": "Pastel de chocolate trufado",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 50,
+      "rendimiento": "TRUFADO · 6PERSONAS米PREPARACION:15MIN米COCCION:35MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "3huevos",
+          "confianza": 0.987
+        },
+        {
+          "texto": "150g de azúcar",
+          "confianza": 0.9658
+        },
+        {
+          "texto": "140gde agua",
+          "confianza": 0.9857
+        },
+        {
+          "texto": "200gde chocolate conun52% de cacao",
+          "confianza": 0.9464
+        },
+        {
+          "texto": "135gde mantequilla",
+          "confianza": 0.9578
+        },
+        {
+          "texto": "20gde harina cacao enpolvo",
+          "confianza": 0.9481
+        }
+      ]
+    },
+    "Crumble de manzanas": {
+      "titulo": "Crumble de manzanas",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 52,
+      "rendimiento": "6 personas",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "4 manzanas Golden (800 g)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "120 g de azúcar mascabado + 1 cucharada",
+          "confianza": 1.0
+        },
+        {
+          "texto": "150 g de mantequilla en pomada",
+          "confianza": 1.0
+        },
+        {
+          "texto": "120 g de copos de avena",
+          "confianza": 1.0
+        },
+        {
+          "texto": "120 g de harina",
+          "confianza": 1.0
+        },
+        {
+          "texto": "1 pizca de canela",
+          "confianza": 1.0
+        },
+        {
+          "texto": "1 pizca de sal",
+          "confianza": 1.0
+        },
+        {
+          "texto": "Ralladura de 1 limón ecológico",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Clafoutis": {
+      "titulo": "Clafoutis",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 53,
+      "rendimiento": "4A6PERSONAS*PREPARACION:2OMIN米COCCION:3OMIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "500 g decerezas frescas",
+          "confianza": 0.9389
+        },
+        {
+          "texto": "2huevos",
+          "confianza": 0.9813
+        },
+        {
+          "texto": "65g de azucar,mas 1cucharada",
+          "confianza": 0.9193
+        },
+        {
+          "texto": "70g de harina",
+          "confianza": 0.9176
+        },
+        {
+          "texto": "100ml denata liquida",
+          "confianza": 0.9475
+        },
+        {
+          "texto": "140ml de leche",
+          "confianza": 0.9376
+        },
+        {
+          "texto": "1cucharaditadevainillaliquida",
+          "confianza": 0.9815
+        },
+        {
+          "texto": "Una buena pizca de sal",
+          "confianza": 0.9388
+        },
+        {
+          "texto": "1sobre de azucarvainillado",
+          "confianza": 0.9686
+        },
+        {
+          "texto": "10g de mantequillapara elmolde",
+          "confianza": 0.9333
+        }
+      ]
+    },
+    "Pastel de zanahoria": {
+      "titulo": "Pastel de zanahoria",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 54,
+      "rendimiento": "8PERSONAS*PREPARACION:2OMINCOCCION:55MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "4gdelevadura",
+          "confianza": 0.987
+        },
+        {
+          "texto": "4gdebicarbonato",
+          "confianza": 0.9911
+        },
+        {
+          "texto": "4g de canela en polvo",
+          "confianza": 0.9144
+        },
+        {
+          "texto": "4g demezcla de cuatroespecias",
+          "confianza": 0.9533
+        },
+        {
+          "texto": "4gde sal",
+          "confianza": 0.9205
+        },
+        {
+          "texto": "3huevos y 210gde azúcar",
+          "confianza": 0.9871
+        },
+        {
+          "texto": "140gdeaceite degirasol",
+          "confianza": 0.9614
+        },
+        {
+          "texto": "60g de compota demanzana",
+          "confianza": 0.952
+        },
+        {
+          "texto": "50gdenuecespicadas",
+          "confianza": 0.9866
+        },
+        {
+          "texto": "45g depasas",
+          "confianza": 0.9519
+        }
+      ]
+    },
+    "Glaseado de queso crema": {
+      "titulo": "Glaseado de queso crema",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 55,
+      "rendimiento": "PREPARACION:10MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "75gde quesocremoso(queso",
+          "confianza": 0.9721
+        },
+        {
+          "texto": "50gde azucarglastamizado fresco tipo Philadelphia@)",
+          "confianza": 0.9494
+        },
+        {
+          "texto": "25g de mantequillareblandecida",
+          "confianza": 0.9662
+        },
+        {
+          "texto": "1cucharadita dezumodelimon",
+          "confianza": 0.9771
+        }
+      ]
+    },
+    "Pan de plátano": {
+      "titulo": "Pan de plátano",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 56,
+      "rendimiento": "T114",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "150gde mantequillareblandecida",
+          "confianza": 0.9845
+        },
+        {
+          "texto": "150g de azucar",
+          "confianza": 0.9171
+        },
+        {
+          "texto": "3huevos a temperatura ambiente",
+          "confianza": 0.9718
+        },
+        {
+          "texto": "4platanos",
+          "confianza": 0.9212
+        },
+        {
+          "texto": "9gde extracto de vainilla",
+          "confianza": 0.933
+        },
+        {
+          "texto": "330g de harina",
+          "confianza": 0.9006
+        },
+        {
+          "texto": "9gde levadura",
+          "confianza": 0.9483
+        },
+        {
+          "texto": "75gdenueces",
+          "confianza": 0.9872
+        }
+      ]
+    },
+    "Pan de jengibre": {
+      "titulo": "Pan de jengibre",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 57,
+      "rendimiento": "8A1OPERSONASPREPARACION:15MNCOCCION:1H",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "100g de mantequilla,mas 10g para",
+          "confianza": 0.915
+        },
+        {
+          "texto": "315gde harina",
+          "confianza": 0.9483
+        },
+        {
+          "texto": "3gde sal",
+          "confianza": 0.9437
+        },
+        {
+          "texto": "4g de bicarbonato",
+          "confianza": 0.9421
+        },
+        {
+          "texto": "5g de jengihre en polvo",
+          "confianza": 0.8891
+        },
+        {
+          "texto": "3gde cacaoenpolvo",
+          "confianza": 0.9395
+        },
+        {
+          "texto": "2.gde canela enpolvo",
+          "confianza": 0.9264
+        },
+        {
+          "texto": "2g denuez moscada en polvo",
+          "confianza": 0.9232
+        },
+        {
+          "texto": "150g de azucar",
+          "confianza": 0.9354
+        },
+        {
+          "texto": "110mi de leche agria",
+          "confianza": 0.9466
+        },
+        {
+          "texto": "110mlde leche",
+          "confianza": 0.9711
+        },
+        {
+          "texto": "1huevo",
+          "confianza": 0.9596
+        }
+      ]
+    },
+    "Masa bomba": {
+      "titulo": "Masa bomba",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 60,
+      "rendimiento": "No identificado",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "2huevos",
+          "confianza": 0.9865
+        },
+        {
+          "texto": "120mide agua",
+          "confianza": 0.9197
+        },
+        {
+          "texto": "50gde mantequilla cortada en dados",
+          "confianza": 0.958
+        },
+        {
+          "texto": "2gde sal",
+          "confianza": 0.9433
+        },
+        {
+          "texto": "75gde harina",
+          "confianza": 0.9413
+        }
+      ]
+    },
+    "Lionesas": {
+      "titulo": "Lionesas",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 61,
+      "rendimiento": "PARA25LIONESAS*PREPARACION:2OMIN*COCCION:15MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "1dosisdemasabomba(pagina 60)",
+          "confianza": 0.952
+        },
+        {
+          "texto": "10gde azúcargranulado",
+          "confianza": 0.9893
+        }
+      ]
+    },
+    "Lionesas de chantillí": {
+      "titulo": "Lionesas de chantillí",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 63,
+      "rendimiento": "10LONESAS*PREPARACION:40MIN*COCCION:1H",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "10lionesas preparadas con150 gde masa bomba (pagina 60) cubiertascon aimendras laminadas dosis de nata chantili (receta pagina 19)",
+          "confianza": 0.8881
+        },
+        {
+          "texto": "Azucar glas",
+          "confianza": 0.8709
+        }
+      ]
+    },
+    "Profiteroles": {
+      "titulo": "Profiteroles",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 64,
+      "rendimiento": "No identificado",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "1de helado devainilla",
+          "confianza": 0.9143
+        },
+        {
+          "texto": "20 petisus preparados con300 g de masa bomba（pagina 60) SALSA DECHOCOLATE",
+          "confianza": 0.9121
+        },
+        {
+          "texto": "110g de chocolate",
+          "confianza": 0.9308
+        },
+        {
+          "texto": "90mlde leche",
+          "confianza": 0.9874
+        },
+        {
+          "texto": "100ml denata liquida",
+          "confianza": 0.9411
+        }
+      ]
+    },
+    "Lionesas cubiertas de chocolate": {
+      "titulo": "Lionesas cubiertas de chocolate",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 65,
+      "rendimiento": "CHOCOLATE · 10LIONESASPREPARACION:45MIN*COCCION:4OMIN*REPOSO:15MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "10lionesaspreparadascon150 neutro(cacahuete,semillas g de masa bomba(pagina 60） de uva,girasol,etc.)",
+          "confianza": 0.9062
+        },
+        {
+          "texto": "120g de chocolateconleche",
+          "confianza": 0.9626
+        }
+      ]
+    },
+    "Petisús de chocolate": {
+      "titulo": "Petisús de chocolate",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 66,
+      "rendimiento": "No identificado",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "6petisus de10cm de largo preparados conmasa bomba (p.60)",
+          "confianza": 0.9255
+        },
+        {
+          "texto": "700gde crema pastelera aromatizada con chocolate (p.11) GLASEADODECHOCOLATE",
+          "confianza": 0.9551
+        },
+        {
+          "texto": "100gde chocolate",
+          "confianza": 0.9659
+        },
+        {
+          "texto": "80g de azucar glas",
+          "confianza": 0.9187
+        },
+        {
+          "texto": "3cucharadas de agua",
+          "confianza": 0.971
+        }
+      ]
+    },
+    "Petisús de caramelo": {
+      "titulo": "Petisús de caramelo",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 67,
+      "rendimiento": "6PETISUS*PREPARACION:1H15MINCOCCION:55MINUTOS",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "6petisus de12cmrellenos con unaboquilla de20cm de diametro(pagina 60) CREMAPASTELERA DECARAMELO dosis de crema pastelera (pagina 11)",
+          "confianza": 0.9236
+        },
+        {
+          "texto": "1dosis de salsa de caramelo con",
+          "confianza": 0.9225
+        },
+        {
+          "texto": "mantequilla salada (pagina 17) GLASEADODECARAMELO",
+          "confianza": 0.9569
+        },
+        {
+          "texto": "90gde azúcar+30mlde agua +45mldenata liquida+15g de mantequilla con sal",
+          "confianza": 0.9367
+        }
+      ]
+    },
+    "Saint-Honoré rosa": {
+      "titulo": "Saint-Honoré rosa",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 68,
+      "rendimiento": "4PIEZAS*PREPARACION:2OMIN*COCCION:15A2OMIN · 1114",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "300g de masa bomba (p.60)",
+          "confianza": 0.9213
+        },
+        {
+          "texto": "350g de crema pastelera（p.11) ycucharaditade aguaderosas",
+          "confianza": 0.9342
+        },
+        {
+          "texto": "225ml denata montada (p.19) y2gotasdecolorante",
+          "confianza": 0.9221
+        },
+        {
+          "texto": "100g de glaseado natural (p.22) y2gotas decolorante",
+          "confianza": 0.9336
+        }
+      ]
+    },
+    "Paris-Brest": {
+      "titulo": "Paris-Brest",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 70,
+      "rendimiento": "8PERSONAS*PREPARACION:1H3OMIN*COCCION:1H4OMIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "2veceslacantidad demasa bomba (pagina 60)",
+          "confianza": 0.9234
+        },
+        {
+          "texto": "80gde almendras fileteadas",
+          "confianza": 0.9381
+        },
+        {
+          "texto": "Azucar glas",
+          "confianza": 0.9481
+        },
+        {
+          "texto": "1huevoparadorar CREMA MUSELINA DEAVELLANA dosis decrema pastelera (pagina11)",
+          "confianza": 0.9515
+        },
+        {
+          "texto": "120gde mantequillareblandecida",
+          "confianza": 0.9882
+        },
+        {
+          "texto": "60gdeavellanas enteras conpiel",
+          "confianza": 0.9201
+        }
+      ]
+    },
+    "Milhojas": {
+      "titulo": "Milhojas",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 72,
+      "rendimiento": "4PERSONAS*PREPARACION:25MIN*COCCION:15MIN · 111114",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "350gde crema pastelera (p.11)",
+          "confianza": 0.9498
+        },
+        {
+          "texto": "55g de nata chantili(p.19)",
+          "confianza": 0.9237
+        },
+        {
+          "texto": "450g de masa de hojaldre (p.8)",
+          "confianza": 0.9191
+        },
+        {
+          "texto": "10g de azuicar glas",
+          "confianza": 0.8963
+        }
+      ]
+    },
+    "Tarta de Reyes": {
+      "titulo": "Tarta de Reyes",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 74,
+      "rendimiento": "8PERSONAS米PREPARACION:3OMIN米COCCION:35MIN*REPOSO:3OMIN · 1114",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "450g de masa de hojaldre（p.8)",
+          "confianza": 0.9305
+        },
+        {
+          "texto": "1huevo (para dorar la masa) CREMAALMENDRADA",
+          "confianza": 0.9237
+        },
+        {
+          "texto": "300g de crema de almendras (p.13)",
+          "confianza": 0.936
+        },
+        {
+          "texto": "350gde crema pastelera (p.11)",
+          "confianza": 0.9396
+        }
+      ]
+    },
+    "Tarta de queso clásica": {
+      "titulo": "Tarta de queso clásica",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 78,
+      "rendimiento": "No identificado",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "1fondo de tarta de galletas (pagina 76)",
+          "confianza": 0.935
+        },
+        {
+          "texto": "900g de queso para untar(queso fresco tipo Philadelphia@)",
+          "confianza": 0.9413
+        },
+        {
+          "texto": "200gde azúcar",
+          "confianza": 0.9879
+        },
+        {
+          "texto": "4huevos",
+          "confianza": 0.9848
+        },
+        {
+          "texto": "1cucharaditadevainillaliquida",
+          "confianza": 0.9842
+        },
+        {
+          "texto": "1cucharaditadezumo de limon Ralladura delimonecologico Utilizarunmolde desmontable oun aropuesto sobre una placa,de22 cm de diametro.",
+          "confianza": 0.9225
+        }
+      ]
+    },
+    "Fiadone": {
+      "titulo": "Fiadone",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 79,
+      "rendimiento": "8PERSONASPREPARACION:2OMIN*COCCION:45MIN*REPOSO:1H",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "500g de quesofresco tipo ricotta(orequeson)",
+          "confianza": 0.9403
+        },
+        {
+          "texto": "La ralladura de 1 limon ecologico",
+          "confianza": 0.9373
+        },
+        {
+          "texto": "5huevos",
+          "confianza": 0.9824
+        },
+        {
+          "texto": "140gde azucar",
+          "confianza": 0.9698
+        },
+        {
+          "texto": "Una pizca de sal",
+          "confianza": 0.9328
+        },
+        {
+          "texto": "6mlde aguardiente(1cucharadita)",
+          "confianza": 0.9715
+        },
+        {
+          "texto": "Aceite de oliva para el molde",
+          "confianza": 0.9507
+        }
+      ]
+    },
+    "Mont-Blanc": {
+      "titulo": "Mont-Blanc",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 80,
+      "rendimiento": "10PIEZASPREPARACION:5OMINCOCCION:45A50MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "Vdosisdenata chantili (pagina 19) Unas gotas de ron MERENGUEFRANCES",
+          "confianza": 0.9294
+        },
+        {
+          "texto": "2claras de huevo Elmismo peso de azucar (unos70g) Elmismo peso de azucar glas(unos70g)",
+          "confianza": 0.9162
+        },
+        {
+          "texto": "300g de crema de castanas a temperatura ambiente",
+          "confianza": 0.9494
+        },
+        {
+          "texto": "100gde mantequilla enpomada",
+          "confianza": 0.9685
+        },
+        {
+          "texto": "1cucharadita deron",
+          "confianza": 0.9529
+        }
+      ]
+    },
+    "Tiramisú": {
+      "titulo": "Tiramisú",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 82,
+      "rendimiento": "8PERSONAS*PREPARACION:25MIN*REPOSO:6H",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "400mldecafefuerte（preparadocon",
+          "confianza": 0.9434
+        },
+        {
+          "texto": "10gde cafe liofilizado,porejemplo)",
+          "confianza": 0.9111
+        },
+        {
+          "texto": "5huevos",
+          "confianza": 0.9865
+        },
+        {
+          "texto": "60g de azucar",
+          "confianza": 0.9267
+        },
+        {
+          "texto": "500g de mascarpone",
+          "confianza": 0.9597
+        },
+        {
+          "texto": "300gdehizcochosde soletilla (unos35bizcochos)",
+          "confianza": 0.9266
+        },
+        {
+          "texto": "2cucharadas de cacao",
+          "confianza": 0.9574
+        }
+      ]
+    },
+    "Tronco de café": {
+      "titulo": "Tronco de café",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 83,
+      "rendimiento": "10PERSONAS*PREPARACION:2OMIN*COCCION:5MIN*REPOSO:1H",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "1bizcochogenovesayacocido",
+          "confianza": 0.9913
+        },
+        {
+          "texto": "50gde azucar deunos 20 cm (pagina 84)",
+          "confianza": 0.9003
+        },
+        {
+          "texto": "70mlde agua",
+          "confianza": 0.9469
+        },
+        {
+          "texto": "1dosisdecrema de mantequilla",
+          "confianza": 0.9768
+        },
+        {
+          "texto": "1g de extracto de cafe aromatizadaconcafe(pagina 12)",
+          "confianza": 0.9156
+        }
+      ]
+    },
+    "Brazo de gitano": {
+      "titulo": "Brazo de gitano",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 84,
+      "rendimiento": "8PERSONAS*PREPARACION:40MIN*COCCION:1OMIN · Y.",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "35gde mantequilla",
+          "confianza": 0.9771
+        },
+        {
+          "texto": "75gde azúcar,mas1cucharadita para las claras a punto denieve",
+          "confianza": 0.9451
+        },
+        {
+          "texto": "75g de harina dereposteria",
+          "confianza": 0.9559
+        },
+        {
+          "texto": "3claras de huevo",
+          "confianza": 0.9867
+        },
+        {
+          "texto": "4yemas de huevo",
+          "confianza": 0.9919
+        },
+        {
+          "texto": "50gde azucar",
+          "confianza": 0.958
+        },
+        {
+          "texto": "70mlde agua",
+          "confianza": 0.9826
+        },
+        {
+          "texto": "1cucharadita deextractodevainilla",
+          "confianza": 0.9837
+        },
+        {
+          "texto": "250g de mermelada de fresas",
+          "confianza": 0.9458
+        }
+      ]
+    },
+    "Pastel de semillas de amapola": {
+      "titulo": "Pastel de semillas de amapola",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 88,
+      "rendimiento": "DEAMAPOLA · 12PERSONAS*PREPARACION:35MINUTOS*COCCION:35MINUTOS",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "400gdemasaquebrada(pagina9)",
+          "confianza": 0.9514
+        },
+        {
+          "texto": "400g de semillas de amapola",
+          "confianza": 0.9146
+        },
+        {
+          "texto": "200gde azucar",
+          "confianza": 0.9684
+        },
+        {
+          "texto": "50gde mantequilla",
+          "confianza": 0.9672
+        },
+        {
+          "texto": "50gdemiel",
+          "confianza": 0.989
+        },
+        {
+          "texto": "20gde almendras molidas",
+          "confianza": 0.9578
+        },
+        {
+          "texto": "1sobre de azúcarvainillado",
+          "confianza": 0.9654
+        },
+        {
+          "texto": "30g depasas Ron",
+          "confianza": 0.9486
+        },
+        {
+          "texto": "2claras de huevo",
+          "confianza": 0.9457
+        },
+        {
+          "texto": "1 huevo entero para dorar",
+          "confianza": 0.9392
+        }
+      ]
+    },
+    "Pastel de galletas": {
+      "titulo": "Pastel de galletas",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 90,
+      "rendimiento": "6A8PERSONAS*PREPARACION:50MIN*REPOSO:12H",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "1 caja de galletasmaria cuadradas(48galletas,335g)",
+          "confianza": 0.9244
+        },
+        {
+          "texto": "120gde mantequillareblandecida",
+          "confianza": 0.9884
+        },
+        {
+          "texto": "70g de azucar,mas una cucharadita colmada",
+          "confianza": 0.9135
+        },
+        {
+          "texto": "2huevos",
+          "confianza": 0.9868
+        },
+        {
+          "texto": "4gdecafe soluble(2cucharaditas colmadas).mas unos5g para el montaje del pastel",
+          "confianza": 0.9272
+        },
+        {
+          "texto": "1cucharadita devainilla liquida",
+          "confianza": 0.9522
+        },
+        {
+          "texto": "Una pizca de sal",
+          "confianza": 0.9483
+        }
+      ]
+    },
+    "Vacherin": {
+      "titulo": "Vacherin",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 92,
+      "rendimiento": "6PERSONAS*PREPARACION:55MIN*COCCION:1H3OMIN*REPOSO:2H",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "litrodehelado devainilla Vlitro deheladode fresa",
+          "confianza": 0.9298
+        },
+        {
+          "texto": "250gde compota de frutos del bosque(p.21)paraacompanar Unosfrutosfrescosparadecorar MERENGUEFRANCES",
+          "confianza": 0.9193
+        },
+        {
+          "texto": "3claras de huevo Elmismo peso de azucar（100g) Elmismopesode azucarglas(100g)",
+          "confianza": 0.9054
+        },
+        {
+          "texto": "225mldenata montada (p.19)",
+          "confianza": 0.9455
+        },
+        {
+          "texto": "250ml denata liquida fria con30%deMG",
+          "confianza": 0.9477
+        },
+        {
+          "texto": "25g de azucar glas",
+          "confianza": 0.9031
+        },
+        {
+          "texto": "1vaina de vainilla",
+          "confianza": 0.9548
+        }
+      ]
+    },
+    "Macarons de vainilla": {
+      "titulo": "Macarons de vainilla",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 100,
+      "rendimiento": "30 macarons",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "[Macarons] 150 g de almendras molidas",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Macarons] 150 g de azúcar glas (máximo 3 % de fécula)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Macarons] 55 g de claras de huevo (2 claras)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Macarons] 55 g de claras clarificadas (2 claras separadas de las yemas y a temperatura ambiente 2 horas antes)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Macarons] 1/4 cucharadita de vainilla en polvo",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Macarons] 150 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Macarons] 37 ml de agua",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Ganache de vainilla] 200 ml de nata líquida (50 ml + 150 ml muy fría)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Ganache de vainilla] 100 g de chocolate blanco",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Ganache de vainilla] 6 g de miel de acacia",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Ganache de vainilla] 1 buena pizca de vainilla en polvo",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Ganache de vainilla] 3 cucharaditas de vainilla líquida",
+          "confianza": 1.0
+        },
+        {
+          "texto": "Polvo brillante para decorar",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Macarons de chocolate": {
+      "titulo": "Macarons de chocolate",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 102,
+      "rendimiento": "No identificado",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "100g de ganache de chocolate(pagina 15) MACARONS",
+          "confianza": 0.9296
+        },
+        {
+          "texto": "45gdealmendrasmolidas",
+          "confianza": 0.9879
+        },
+        {
+          "texto": "80g de azucar glas",
+          "confianza": 0.9044
+        },
+        {
+          "texto": "10gde cacao",
+          "confianza": 0.9488
+        },
+        {
+          "texto": "1clara dehuevo",
+          "confianza": 0.9665
+        },
+        {
+          "texto": "10gde azucar",
+          "confianza": 0.9558
+        },
+        {
+          "texto": "2gotas decolorante rojo",
+          "confianza": 0.9639
+        }
+      ]
+    },
+    "Merengue francés": {
+      "titulo": "Merengue francés",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 106,
+      "rendimiento": "250 g",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "3 claras de huevo",
+          "confianza": 1.0
+        },
+        {
+          "texto": "El mismo peso de azúcar (unos 100 g)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "El mismo peso de azúcar glas (unos 100 g)",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Pavlova": {
+      "titulo": "Pavlova",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 107,
+      "rendimiento": "8PERSONASPREPARACION:25MIN米COCCION:5OMIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "1dosisdenata chantilli (pagina19)",
+          "confianza": 0.9592
+        },
+        {
+          "texto": "125gdeframbuesas",
+          "confianza": 0.992
+        },
+        {
+          "texto": "125g degrosellas MERENGUE",
+          "confianza": 0.9677
+        },
+        {
+          "texto": "5claras de huevo",
+          "confianza": 0.9373
+        },
+        {
+          "texto": "280g de azucar",
+          "confianza": 0.9267
+        },
+        {
+          "texto": "15gdemaicena Colorante azulyrojo",
+          "confianza": 0.9809
+        }
+      ]
+    },
+    "Mini merengues de colores": {
+      "titulo": "Mini merengues de colores",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 108,
+      "rendimiento": "20.25MINIMERENGUES*PREPARACION:3OMIN*COCCION:45A50MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "%de dosis demerengue frances（pagina 106)",
+          "confianza": 0.9356
+        },
+        {
+          "texto": "3tonosde colorante alimentario liquido",
+          "confianza": 0.969
+        }
+      ]
+    },
+    "Torre de merengues": {
+      "titulo": "Torre de merengues",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 109,
+      "rendimiento": "1TORRE*PREPARACION:4OMIN米COCCION:45A5OMIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "20-25pequenosmerengues nubes,azucar de colores, de colores（pagina 108) perlitas de azucar,etc.)",
+          "confianza": 0.9197
+        },
+        {
+          "texto": "1/5parte de nata chantilli (pagina",
+          "confianza": 0.9282
+        },
+        {
+          "texto": "19),coloreaday aromatizada al gusto [agua derosas,agua de azahar,et.)",
+          "confianza": 0.8398
+        }
+      ]
+    },
+    "Magdalenas": {
+      "titulo": "Magdalenas",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 110,
+      "rendimiento": "18MADALENAS*PREPARACION:20MIN*COCCION:1OMIN*REPOSO:2H",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "75gde mantequilla",
+          "confianza": 0.9217
+        },
+        {
+          "texto": "2huevosenteros,mas1yema",
+          "confianza": 0.9738
+        },
+        {
+          "texto": "70gde azúcar vaina de vainilla",
+          "confianza": 0.9304
+        },
+        {
+          "texto": "60gde harina",
+          "confianza": 0.9617
+        },
+        {
+          "texto": "2gdelevadura",
+          "confianza": 0.9879
+        },
+        {
+          "texto": "2gde sal",
+          "confianza": 0.9351
+        }
+      ]
+    },
+    "Muffins con arándanos": {
+      "titulo": "Muffins con arándanos",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 112,
+      "rendimiento": "6 piezas",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "30 g de mantequilla",
+          "confianza": 1.0
+        },
+        {
+          "texto": "1 huevo",
+          "confianza": 1.0
+        },
+        {
+          "texto": "80 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "150 g de crème fraîche",
+          "confianza": 1.0
+        },
+        {
+          "texto": "120 g de harina de fuerza",
+          "confianza": 1.0
+        },
+        {
+          "texto": "2 g de sal",
+          "confianza": 1.0
+        },
+        {
+          "texto": "6 g de levadura",
+          "confianza": 1.0
+        },
+        {
+          "texto": "70 g de arándanos congelados",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Muffins de plátano": {
+      "titulo": "Muffins de plátano",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 113,
+      "rendimiento": "10MUFFINSPREPARACION:15MINCOCCION:2OMIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "135gde harina",
+          "confianza": 0.9637
+        },
+        {
+          "texto": "155gde azucar",
+          "confianza": 0.9775
+        },
+        {
+          "texto": "2platanos",
+          "confianza": 0.9901
+        },
+        {
+          "texto": "40g de mantequilla",
+          "confianza": 0.9576
+        },
+        {
+          "texto": "1huevo",
+          "confianza": 0.9678
+        },
+        {
+          "texto": "30mlde leche",
+          "confianza": 0.9304
+        },
+        {
+          "texto": "2gdebicarbonato",
+          "confianza": 0.9903
+        },
+        {
+          "texto": "2gde canela",
+          "confianza": 0.9613
+        },
+        {
+          "texto": "Una pizca de sal",
+          "confianza": 0.9237
+        }
+      ]
+    },
+    "Cupcakes rosa": {
+      "titulo": "Cupcakes rosa",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 118,
+      "rendimiento": "12 cupcakes",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "12 cupcakes (p. 116)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "120 g de mantequilla reblandecida",
+          "confianza": 1.0
+        },
+        {
+          "texto": "230 g de azúcar glas",
+          "confianza": 1.0
+        },
+        {
+          "texto": "230 g de queso crema sacado de la nevera 30 minutos antes",
+          "confianza": 1.0
+        },
+        {
+          "texto": "2 cucharaditas de vainilla líquida",
+          "confianza": 1.0
+        },
+        {
+          "texto": "Colorante rojo o rosa",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Decoración] 100 g de fondant blanco",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Decoración] colorante rojo o rosa líquido o en gel",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Decoración] azúcar glas",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Bollos ingleses": {
+      "titulo": "Bollos ingleses",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 119,
+      "rendimiento": "10PIEZAS*PREPARACION:2OMIN*COCCION:14MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "280g de harina de fuerza",
+          "confianza": 0.9294
+        },
+        {
+          "texto": "60gde mantequilla fria",
+          "confianza": 0.9382
+        },
+        {
+          "texto": "40g de azucar",
+          "confianza": 0.9221
+        },
+        {
+          "texto": "50gdepasas",
+          "confianza": 0.9923
+        },
+        {
+          "texto": "1huevo",
+          "confianza": 0.9382
+        },
+        {
+          "texto": "160g denata liquida,mas unpocoparapintar",
+          "confianza": 0.9043
+        },
+        {
+          "texto": "12gdelevadura enpolvo",
+          "confianza": 0.9612
+        },
+        {
+          "texto": "Una pizca grande de sal",
+          "confianza": 0.9299
+        }
+      ]
+    },
+    "Financiers de té matcha": {
+      "titulo": "Financiers de té matcha",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 120,
+      "rendimiento": "7 financiers",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "75 g de mantequilla",
+          "confianza": 1.0
+        },
+        {
+          "texto": "50 g de almendras molidas",
+          "confianza": 1.0
+        },
+        {
+          "texto": "25 g de harina",
+          "confianza": 1.0
+        },
+        {
+          "texto": "85 g de azúcar glas",
+          "confianza": 1.0
+        },
+        {
+          "texto": "1 pizca de vainilla en polvo o las semillas de 1 vaina de vainilla",
+          "confianza": 1.0
+        },
+        {
+          "texto": "1 pizca de sal",
+          "confianza": 1.0
+        },
+        {
+          "texto": "2 claras de huevo (70 g)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "2 cucharaditas rasas de té matcha (6 g)",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Cannelés": {
+      "titulo": "Cannelés",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 122,
+      "rendimiento": "8CANNELES米PREPARACION:2OMIN*COCCION:1H15MINREPOSO:12H",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "250ml de leche entera Sonpreferibles losmoldes",
+          "confianza": 0.9363
+        },
+        {
+          "texto": "1vaina de vainilla de siliconaque facilitanel",
+          "confianza": 0.9051
+        },
+        {
+          "texto": "125g de azucarrubio desmoldado.Siseutilizan moldesde cobre ode aluminio,",
+          "confianza": 0.9361
+        },
+        {
+          "texto": "50gde harina de fuerza",
+          "confianza": 0.9617
+        },
+        {
+          "texto": "1huevo+1yema recubrirlosconcera deabeja.",
+          "confianza": 0.9651
+        },
+        {
+          "texto": "25gde mantequilla",
+          "confianza": 0.9467
+        },
+        {
+          "texto": "10mlderon",
+          "confianza": 0.9777
+        }
+      ]
+    },
+    "Donuts": {
+      "titulo": "Donuts",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 124,
+      "rendimiento": "12 donuts",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "50 g de mantequilla",
+          "confianza": 1.0
+        },
+        {
+          "texto": "490 g + 60 g de harina de fuerza",
+          "confianza": 1.0
+        },
+        {
+          "texto": "200 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "170 g de leche fermentada",
+          "confianza": 1.0
+        },
+        {
+          "texto": "2 huevos + 1 yema",
+          "confianza": 1.0
+        },
+        {
+          "texto": "4 g de bicarbonato + 8 g de levadura",
+          "confianza": 1.0
+        },
+        {
+          "texto": "8 g de sal",
+          "confianza": 1.0
+        },
+        {
+          "texto": "4 g de nuez moscada rallada",
+          "confianza": 1.0
+        },
+        {
+          "texto": "1 l de aceite de cacahuete",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Azúcar de canela] 150 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Azúcar de canela] 4 g de canela",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Glaseado de sirope de arce": {
+      "titulo": "Glaseado de sirope de arce",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 125,
+      "rendimiento": "12 piezas",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "50 g de azúcar glas",
+          "confianza": 1.0
+        },
+        {
+          "texto": "40 g de sirope de arce",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Cookies de chocolate": {
+      "titulo": "Cookies de chocolate",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 126,
+      "rendimiento": "12 galletas",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "85 g de mantequilla",
+          "confianza": 1.0
+        },
+        {
+          "texto": "90 g de chocolate con 52 % de cacao",
+          "confianza": 1.0
+        },
+        {
+          "texto": "100 g de azúcar rubio",
+          "confianza": 1.0
+        },
+        {
+          "texto": "50 g de azúcar en polvo",
+          "confianza": 1.0
+        },
+        {
+          "texto": "130 g de harina T45",
+          "confianza": 1.0
+        },
+        {
+          "texto": "2 g de bicarbonato",
+          "confianza": 1.0
+        },
+        {
+          "texto": "2 g de sal",
+          "confianza": 1.0
+        },
+        {
+          "texto": "1 yema de huevo a temperatura ambiente",
+          "confianza": 1.0
+        },
+        {
+          "texto": "6 g de extracto de vainilla",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Cookies blandos": {
+      "titulo": "Cookies blandos",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 128,
+      "rendimiento": "22COOKIES*PREPARACION:15MINCOCCION:10A12MIN · !!",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "175gde azucarmoreno de cana",
+          "confianza": 0.9607
+        },
+        {
+          "texto": "125g de mantequilla reblandecida Vhuevo",
+          "confianza": 0.9264
+        },
+        {
+          "texto": "190gde harina Unapizca devainilla enpolvo",
+          "confianza": 0.9571
+        },
+        {
+          "texto": "Una pizca de sal",
+          "confianza": 0.9615
+        },
+        {
+          "texto": "150gde chocolateconleche",
+          "confianza": 0.9906
+        }
+      ]
+    },
+    "Casi unas Oreo": {
+      "titulo": "Casi unas Oreo",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 130,
+      "rendimiento": "20 galletas",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "140 g de harina",
+          "confianza": 1.0
+        },
+        {
+          "texto": "2 g de sal",
+          "confianza": 1.0
+        },
+        {
+          "texto": "110 g de mantequilla reblandecida",
+          "confianza": 1.0
+        },
+        {
+          "texto": "75 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "30 g de azúcar glas",
+          "confianza": 1.0
+        },
+        {
+          "texto": "1 yema de huevo a temperatura ambiente",
+          "confianza": 1.0
+        },
+        {
+          "texto": "6 g de vainilla líquida",
+          "confianza": 1.0
+        },
+        {
+          "texto": "15 g de cacao en polvo",
+          "confianza": 1.0
+        },
+        {
+          "texto": "30 g de chocolate negro",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Ganache] 35 g de crème fraîche espesa",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Ganache] 115 g de chocolate blanco",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Galletas especiadas": {
+      "titulo": "Galletas especiadas",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 132,
+      "rendimiento": "10GALLETAS*PREPARACION:25MIN米COCCION:16A18MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "140g de mantequillareblandecida",
+          "confianza": 0.961
+        },
+        {
+          "texto": "225g de azucarmoreno de cana mascabado %de cucharadita de especias para speculoosenpolvo(canela deCeilanyclavode especia) %decucharadita decanelaenpolvo huevo",
+          "confianza": 0.9451
+        },
+        {
+          "texto": "50mlde agua",
+          "confianza": 0.9398
+        },
+        {
+          "texto": "5gdelevadura quimica",
+          "confianza": 0.9635
+        },
+        {
+          "texto": "25gde almendraslaminadas",
+          "confianza": 0.9723
+        },
+        {
+          "texto": "Una pizca de sal (1 g)",
+          "confianza": 0.8937
+        }
+      ]
+    },
+    "Sablés de nueces": {
+      "titulo": "Sablés de nueces",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 133,
+      "rendimiento": "PARA10SABLES*PREPARACION:2OMIN*COCCION:2OMIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "100g de mantequillareblandecida",
+          "confianza": 0.9712
+        },
+        {
+          "texto": "120g de harina dereposteria",
+          "confianza": 0.9416
+        },
+        {
+          "texto": "50gdenuecespecanas (opcionalmente caramelizadas)",
+          "confianza": 0.9719
+        },
+        {
+          "texto": "20gde azucar",
+          "confianza": 0.9551
+        },
+        {
+          "texto": "2gde extracto de vainilla",
+          "confianza": 0.918
+        },
+        {
+          "texto": "2gdesal",
+          "confianza": 0.9815
+        },
+        {
+          "texto": "Azucarglas",
+          "confianza": 0.987
+        }
+      ]
+    },
+    "Galletas bretonas": {
+      "titulo": "Galletas bretonas",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 134,
+      "rendimiento": "20PIEZAS*PREPARACION:30MIN米COCCION:14MINREPOSO:3OMIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "90gde mantequilla salada",
+          "confianza": 0.9493
+        },
+        {
+          "texto": "90g de azucarrubio",
+          "confianza": 0.9424
+        },
+        {
+          "texto": "1yema de huevoa temperatura ambiente",
+          "confianza": 0.9382
+        },
+        {
+          "texto": "125gde harinadereposteria",
+          "confianza": 0.9884
+        },
+        {
+          "texto": "Una buena pizca de sal (2g)",
+          "confianza": 0.8959
+        }
+      ]
+    },
+    "Tarta Tatin": {
+      "titulo": "Tarta Tatin",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 138,
+      "rendimiento": "6A8PERSONAS米PREPARACION:25MIN*COCCION:1H20",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "200g de masa quebrada（p.9)",
+          "confianza": 0.9268
+        },
+        {
+          "texto": "200gde azucar",
+          "confianza": 0.9604
+        },
+        {
+          "texto": "65mlde agua",
+          "confianza": 0.9801
+        },
+        {
+          "texto": "60g de mantequilla salada,troceada",
+          "confianza": 0.9338
+        },
+        {
+          "texto": "1kg demanzanasverdesacidas",
+          "confianza": 0.9728
+        }
+      ]
+    },
+    "Tarta fina de manzanas": {
+      "titulo": "Tarta fina de manzanas",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 140,
+      "rendimiento": "No identificado",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "225g demasa de hojaldre (pagina8)",
+          "confianza": 0.9316
+        },
+        {
+          "texto": "2o3manzanas que no sean acidas（unos400g)",
+          "confianza": 0.932
+        },
+        {
+          "texto": "45gde azúcarrubio",
+          "confianza": 0.99
+        },
+        {
+          "texto": "45gde mantequillaconsal",
+          "confianza": 0.9677
+        }
+      ]
+    },
+    "Tarta de ruibarbo": {
+      "titulo": "Tarta de ruibarbo",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 141,
+      "rendimiento": "10PERSONAS*PREPARACION:35MIN*COCCION:1H15",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "1 masa quebrada(pagina 9)",
+          "confianza": 0.9251
+        },
+        {
+          "texto": "5huevos",
+          "confianza": 0.9852
+        },
+        {
+          "texto": "200gde azucar",
+          "confianza": 0.9663
+        },
+        {
+          "texto": "1sobre de azucarvainillado",
+          "confianza": 0.9397
+        },
+        {
+          "texto": "115mlde leche",
+          "confianza": 0.9779
+        },
+        {
+          "texto": "500g deruibarho congelado",
+          "confianza": 0.922
+        },
+        {
+          "texto": "0650gderuibarbofresco",
+          "confianza": 0.9549
+        }
+      ]
+    },
+    "Tarta de limón merengada": {
+      "titulo": "Tarta de limón merengada",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 142,
+      "rendimiento": "8PERSONAS米PREPARACION:3OMIN*COCCION:25MIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "400g demasa quebrada (p.9)",
+          "confianza": 0.9427
+        },
+        {
+          "texto": "2claras de huevo",
+          "confianza": 0.9858
+        },
+        {
+          "texto": "125g de azucary10g de azucar glas",
+          "confianza": 0.9326
+        },
+        {
+          "texto": "24ml de agua (3 cucharadas)",
+          "confianza": 0.9182
+        },
+        {
+          "texto": "350 g de crema pastelera (p.11)",
+          "confianza": 0.9059
+        },
+        {
+          "texto": "El zumoy la ralladura de limonecologico Vvaina devainilla abierta a lo largo",
+          "confianza": 0.8964
+        }
+      ]
+    },
+    "Tartaletas de fresa": {
+      "titulo": "Tartaletas de fresa",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 145,
+      "rendimiento": "6 tartaletas",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "200 g de masa quebrada (p. 9)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "150 g de crema de almendras (p. 13)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "600 g de fresas pequeñas",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Tarta de vainilla": {
+      "titulo": "Tarta de vainilla",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 146,
+      "rendimiento": "8PERSONAS米PREPARACION:35MIN米COCCION:25MIN*REPOSO:4OMIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "1 masa quebrada cocida (pagina 9) Ponerla masa en un molde de tarta,",
+          "confianza": 0.9328
+        },
+        {
+          "texto": "250gde chocolateblanco cubrirla con papel dehomoycon",
+          "confianza": 0.9507
+        },
+        {
+          "texto": "125g de nata liquida pesos deceramica o legumbres",
+          "confianza": 0.9187
+        },
+        {
+          "texto": "1 vaina de vainilla secas.Homear15minutos a",
+          "confianza": 0.9468
+        },
+        {
+          "texto": "4cucharaditasdevainillaliquida",
+          "confianza": 0.9715
+        },
+        {
+          "texto": "180ºC,retirar los pesosyel papel",
+          "confianza": 0.8981
+        },
+        {
+          "texto": "30gde mantequilla reblandecida y cocer otros 10 minutosmas.",
+          "confianza": 0.9348
+        }
+      ]
+    },
+    "Tarta de chocolate": {
+      "titulo": "Tarta de chocolate",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 147,
+      "rendimiento": "8PERSONAS*PREPARACION:35MIN*COCCION:25MIN*REPOSO:1H",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "1 masa sablee (pagina 9)",
+          "confianza": 0.9184
+        },
+        {
+          "texto": "200g de chocolatecon un",
+          "confianza": 0.9382
+        },
+        {
+          "texto": "50%de cacaominimo",
+          "confianza": 0.9793
+        },
+        {
+          "texto": "200g de nata liquida",
+          "confianza": 0.9442
+        },
+        {
+          "texto": "30gde mantequillareblandecida",
+          "confianza": 0.9844
+        }
+      ]
+    },
+    "Tarta de flan": {
+      "titulo": "Tarta de flan",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 148,
+      "rendimiento": "8PERSONAS*PREPARACION:25MIN米COCCION:5OMIN",
+      "estado": "TRANSCRIPCION_OCR_PENDIENTE_DE_VERIFICACION_VISUAL",
+      "ingredientes": [
+        {
+          "texto": "300g de masa quebrada（p.9)",
+          "confianza": 0.9314
+        },
+        {
+          "texto": "1huevo (para pintarlamasa) FLAN",
+          "confianza": 0.9456
+        },
+        {
+          "texto": "1litrode leche",
+          "confianza": 0.937
+        },
+        {
+          "texto": "220gde azúcar",
+          "confianza": 0.9923
+        },
+        {
+          "texto": "120g de maicena",
+          "confianza": 0.9361
+        },
+        {
+          "texto": "2huevos+1yema",
+          "confianza": 0.9897
+        },
+        {
+          "texto": "2gde sal",
+          "confianza": 0.9312
+        }
+      ]
+    },
+    "Tarta de pecanas": {
+      "titulo": "Tarta de pecanas",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 150,
+      "rendimiento": "8 personas",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "1 masa quebrada (p. 9)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "60 g de mantequilla",
+          "confianza": 1.0
+        },
+        {
+          "texto": "100 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "3 g de sal",
+          "confianza": 1.0
+        },
+        {
+          "texto": "3 huevos",
+          "confianza": 1.0
+        },
+        {
+          "texto": "300 g de sirope de arce",
+          "confianza": 1.0
+        },
+        {
+          "texto": "200 g de nueces pecanas",
+          "confianza": 1.0
+        },
+        {
+          "texto": "1 cucharada de vainilla líquida (12 g)",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Lionesas de praliné": {
+      "titulo": "Lionesas de praliné",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 62,
+      "rendimiento": "10 lionesas",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "10 lionesas preparadas con 150 g de masa bomba (p. 60)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "100 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "1/3 de la cantidad de crema pastelera (p. 11)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "20 g de praliné",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Tarta de mascarpone": {
+      "titulo": "Tarta de mascarpone",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 76,
+      "rendimiento": "10 personas",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "[Fondo] 75 g de mantequilla",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Fondo] 40 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Fondo] 125 g de galletas tipo María cuadradas",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Relleno] 390 g de queso para untar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Relleno] 220 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Relleno] 195 g de mascarpone",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Relleno] 3 huevos",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Relleno] 10 g de extracto de vainilla",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Charlotte de chocolate": {
+      "titulo": "Charlotte de chocolate",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 86,
+      "rendimiento": "6 a 8 personas",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "25 bizcochos de soletilla",
+          "confianza": 1.0
+        },
+        {
+          "texto": "50 ml de agua",
+          "confianza": 1.0
+        },
+        {
+          "texto": "50 ml de sirope de azúcar de caña",
+          "confianza": 1.0
+        },
+        {
+          "texto": "600 g de mousse de chocolate (p. 34)",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Selva negra": {
+      "titulo": "Selva negra",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 94,
+      "rendimiento": "6 personas",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "[Bizcocho genovés] 1 dosis de bizcocho (p. 84)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Bizcocho genovés] 25 g de mantequilla",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Bizcocho genovés] 55 g de azúcar + 1 cucharadita",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Bizcocho genovés] 40 g de harina",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Bizcocho genovés] 15 g de cacao",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Bizcocho genovés] 2 claras de huevo",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Bizcocho genovés] 3 yemas de huevo",
+          "confianza": 1.0
+        },
+        {
+          "texto": "Mantequilla para el molde",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Relleno] 1 bote de cerezas deshuesadas escurridas (unos 300 g)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Relleno] 100 g de chocolate: 50 g para el almíbar y 50 g para las virutas",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Relleno] 250 ml de crème fraîche o nata espesa bien fría",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Relleno] 1 sobre de azúcar vainillado",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Relleno] ron opcional",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Tarta Ópera casera": {
+      "titulo": "Tarta Ópera casera",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 96,
+      "rendimiento": "8 personas",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "200 g de bizcochos de soletilla (16 a 20 unidades)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Crema de mantequilla con café] 80 g de mantequilla reblandecida",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Crema de mantequilla con café] 65 g de azúcar glas",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Crema de mantequilla con café] 3 cucharadas de nata líquida",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Crema de mantequilla con café] 1 pizca de sal",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Crema de mantequilla con café] 1 cucharadita de aromatizante de café (6 g)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Glaseado de café] 150 ml de agua",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Glaseado de café] 3 g de café soluble (2 cucharaditas)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Ganache] 75 g de chocolate negro",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Ganache] 75 g de nata líquida",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Ganache] 20 g de mantequilla reblandecida",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Macarons de fresa": {
+      "titulo": "Macarons de fresa",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 104,
+      "rendimiento": "10 macarons",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "100 g de mermelada de fresas",
+          "confianza": 1.0
+        },
+        {
+          "texto": "1 dosis de masa de macarons de chocolate sin cacao (p. 102)",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Macarons de caramelo": {
+      "titulo": "Macarons de caramelo",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 105,
+      "rendimiento": "30 macarons",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "1 dosis de masa de macarons de vainilla (p. 100)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "Colorante marrón en polvo",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Ganache de caramelo montada] 1 dosis de salsa de caramelo con mantequilla salada: 90 g de azúcar, 50 g de nata y 15 g de mantequilla con sal (p. 17)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Ganache] 50 g de chocolate con leche",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Ganache] 100 ml de nata líquida (25 ml + 75 ml muy fría)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Ganache] 3 g de miel de acacia",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Cupcakes de chocolate": {
+      "titulo": "Cupcakes de chocolate",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 114,
+      "rendimiento": "12 cupcakes",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "[Cupcakes] 115 g de mantequilla",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 55 g de chocolate",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 40 g de cacao amargo en polvo",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 105 g de harina",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 1/2 cucharadita de bicarbonato sódico (2 g)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 3/4 cucharadita de levadura (2,5 g)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 2 huevos",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 150 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 1 cucharadita de vainilla líquida",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 115 g de crème fraîche espesa",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 1/2 cucharadita de sal (3 g)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Glaseado] 230 g de mantequilla reblandecida",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Glaseado] 240 g de crema de cacahuetes",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Glaseado] 150 g de azúcar glas",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Glaseado] 1 buena pizca de sal",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Glaseado] 1 cucharadita de vainilla líquida",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Glaseado] 2 cucharadas de nata líquida",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Cupcakes black & white": {
+      "titulo": "Cupcakes black & white",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 116,
+      "rendimiento": "12 cupcakes",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "[Cupcakes] 215 g de harina",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 200 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 6 g de levadura",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 3 g de sal",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 115 g de mantequilla reblandecida",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 120 g de crème fraîche espesa",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 1 huevo a temperatura ambiente",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 1 yema de huevo a temperatura ambiente",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 12 g de vainilla líquida",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Cupcakes] 180 g de crema de chocolate para untar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Glaseado de vainilla] 170 g de mantequilla reblandecida",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Glaseado de vainilla] 150 g de azúcar glas",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Glaseado de vainilla] 2 cucharadas de nata líquida",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Glaseado de vainilla] 2 cucharaditas de vainilla líquida",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Glaseado de vainilla] 1 pizca de sal",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Glaseado de chocolate] 150 g de chocolate",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Glaseado de chocolate] 1 cucharada de aceite neutro",
+          "confianza": 1.0
+        }
+      ]
+    },
+    "Tartaletas de kiwi y mascarpone": {
+      "titulo": "Tartaletas de kiwi y mascarpone",
+      "fuente": "Marianne Magnier — Pastelería: 100 recetas ilustradas paso a paso",
+      "pagina_impresa": 144,
+      "rendimiento": "6 tartaletas",
+      "estado": "TRANSCRIPCION_REVISADA_VISUALMENTE",
+      "ingredientes": [
+        {
+          "texto": "[Fondo] 60 g de mantequilla",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Fondo] 30 g de azúcar",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Fondo] 100 g de galletas tipo María",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Crema] 170 g de mascarpone",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Crema] 35 g de azúcar glas",
+          "confianza": 1.0
+        },
+        {
+          "texto": "[Crema] 1/2 sobre de azúcar vainillado (4 g)",
+          "confianza": 1.0
+        },
+        {
+          "texto": "4 kiwis",
+          "confianza": 1.0
+        }
+      ]
+    }
+  }
+}

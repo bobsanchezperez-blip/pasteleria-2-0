@@ -1,0 +1,17 @@
+{
+ "modelos": [
+  {
+   "nombre": "Pieza cupula 35 mm",
+   "carpeta": "pieza_cupula_35_mm",
+   "creado": "2026-11-08 21:45",
+   "tipo": "bandeja",
+   "medidas_mm": [
+    153.65,
+    114.24,
+    21.98
+   ],
+   "volumen_ml": 162.91,
+   "cavidades": 12
+  }
+ ]
+}

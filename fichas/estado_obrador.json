@@ -1,0 +1,19 @@
+{
+  "fichas": {
+    "P20-01": {
+      "notas": [
+        {
+          "fecha": "2026-10-04 19:41",
+          "texto": "Obrador virtual · Dacquoise de almendra: 88/100 (0 pasos a repasar).",
+          "estado": "ensayo"
+        },
+        {
+          "fecha": "2026-10-04 20:35",
+          "texto": "Obrador virtual · Dacquoise de almendra: 87/100 (1 pasos a repasar).",
+          "estado": "ensayo"
+        }
+      ],
+      "molde": "octo_choco"
+    }
+  }
+}

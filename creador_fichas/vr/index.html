@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="bobmoulds-token" content="__OBRADOR_TOKEN__">
+<title>Pastelería 2.0 · VR</title>
+<style>
+  :root{--ground:#12100E;--surface:#1C1916;--line:#3A332C;--text:#F3ECE4;--muted:#B3A595;--gold:#D9A36C;color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--ground);color:var(--text);font:16px/1.5 "Segoe UI","Helvetica Neue",Arial,sans-serif;overflow:hidden}
+  canvas{display:block}
+  #lobby{position:fixed;inset:0;overflow:auto;background:radial-gradient(ellipse at 70% 0%,#2a2018 0,#12100E 60%);padding:clamp(20px,5vw,64px) clamp(16px,5vw,64px);display:flex;flex-direction:column;gap:28px;z-index:2}
+  #lobby[hidden]{display:none}
+  .kicker{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  h1{font:400 clamp(2.4rem,6vw,4.6rem)/.98 "Iowan Old Style","Palatino Linotype",Georgia,serif;margin:12px 0 0;max-width:16ch;text-wrap:balance}
+  h1 em{color:var(--gold)}
+  .lead{color:var(--muted);max-width:60ch;margin:14px 0 0}
+  .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:1100px}
+  .mode{display:flex;flex-direction:column;gap:10px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;color:inherit;font:inherit;cursor:pointer;min-height:190px}
+  .mode:hover,.mode:focus-visible{border-color:var(--gold);outline:none}
+  .mode b{font:400 1.7rem/1.1 "Iowan Old Style",Georgia,serif}
+  .mode span{color:var(--muted);font-size:.92rem}
+  .mode .go{margin-top:auto;color:var(--gold);font-weight:600;font-size:.9rem}
+  .status{font-size:.88rem;color:var(--muted);max-width:70ch}
+  .status b{color:var(--text)}
+  .help{max-width:1100px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.88rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .help h2{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+  .help p{margin:0}
+  #back{position:fixed;left:16px;top:16px;z-index:3;border:1px solid var(--line);background:#1C1916e6;color:var(--text);border-radius:999px;min-height:44px;padding:0 18px;font:600 .9rem "Segoe UI",Arial,sans-serif;cursor:pointer}
+  #back[hidden]{display:none}
+  .prefs{display:flex;gap:8px;margin-bottom:18px}.prefs select{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:inherit;font-size:.9rem}
+  .sala{max-width:1100px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:14px}
+  .sala h2{font:400 1.7rem/1.1 "Iowan Old Style",Georgia,serif;margin:0}
+  .sala p{margin:0;color:var(--muted);font-size:.92rem;max-width:70ch}
+  .sala .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .sala input{background:#26211D;color:var(--text);border:1px solid var(--line);border-radius:999px;min-height:46px;padding:0 18px;font:inherit;font-size:1rem;min-width:0}
+  .sala input:focus-visible,.sala button:focus-visible,.sala summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .sala #sala-codigo{width:9.5ch;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+  .sala #sala-enlace{flex:1 1 280px}
+  .sala button{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:var(--ground);font:600 .95rem "Segoe UI",Arial,sans-serif;cursor:pointer}
+  .sala button.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+  .sala button:disabled{opacity:.5;cursor:default}
+  .sala details{border-top:1px solid var(--line);padding-top:12px}
+  .sala summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:32px}
+  .sala [hidden]{display:none}
+  #sala-estado{color:var(--text)}
+  #sala-gente{color:var(--text);font-size:.95rem}
+  #loading{position:fixed;right:16px;bottom:16px;z-index:3;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<section id="lobby">
+  <div>
+    <div class="prefs" data-i18n-skip>
+      <select id="pref-lang" aria-label="Idioma · Language · 语言 · Langue · 언어 · 言語"><option value="es">ES · Español</option><option value="en">EN · English</option><option value="zh">中文</option><option value="fr">FR · Français</option><option value="ko">KO · 한국어</option><option value="ja">JA · 日本語</option></select>
+      <select id="pref-units" aria-label="Unidades · Units"><option value="metric">g · °C</option><option value="imperial">oz · °F</option></select>
+      <select id="pref-voz" aria-label="Profesor por voz"><option value="on">🔊 Profesor por voz</option><option value="off">🔇 Profesor en silencio</option></select>
+      <select id="pref-avatar" aria-label="Profesor visible en el obrador"><option value="on">👤 Profesor visible</option><option value="off">🚫 Profesor oculto</option></select>
+    </div>
+    <span class="kicker">Bobmoulds · Pastelería 2.0 · Oculus Quest</span>
+    <h1>Entra en la <em>pastelería</em></h1>
+    <p class="lead">Recorre la colección como en una vitrina, cocina con las fichas flotando sobre tu encimera real o aprende a montar cada entremet capa a capa.</p>
+  </div>
+  <div class="modes">
+    <button class="mode" type="button" data-mode="vitrina"><b>Vitrina</b><span>Las creaciones en pedestales a tu alrededor. Señala una para ver su ficha, su molde y verla a tamaño real.</span><span class="go">Entrar en VR →</span></button>
+    <button class="mode" type="button" data-mode="moldes"><b>Moldes</b><span>Todas las piezas de tu carpeta de MoldBoxer en 3D, con volumen y silicona.</span><span class="go">Entrar en VR →</span></button>
+    <button class="mode" type="button" data-mode="cocina"><b>Cocina</b><span>Con passthrough: ves tu cocina y la ficha flota delante. Pesos, pasos y temporizadores con vibración.</span><span class="go">Entrar con passthrough →</span></button>
+    <button class="mode" type="button" data-mode="obrador"><b>Obrador</b><span>Practica cada elaboración de la ficha: pesar, calentar, montar, dosificar y glasear, con puntuación y explicación de cada error.</span><span class="go">Entrar en VR →</span></button>
+    <button class="mode" type="button" data-mode="neuro"><b>Neurogastronomía</b><span>La enciclopedia de sabores en tus manos: coge ingredientes, suéltalos en el cuenco y mira cómo se relacionan sus moléculas de aroma.</span><span class="go">Entrar en VR →</span></button>
+    <button class="mode" type="button" data-mode="biblioteca"><b>Biblioteca</b><span>Glosario de oficio y cursos de la Escuela para consultar con las gafas puestas. En el Obrador también practicas panes y macarons.</span><span class="go">Entrar en VR →</span></button>
+    <button class="mode" type="button" data-mode="taller"><b>Taller</b><span>Monta la sección de un entremet en el molde, en el orden correcto. Ideal para alumnos.</span><span class="go">Entrar en VR →</span></button>
+  </div>
+  <section class="sala" id="sala">
+    <div><span class="kicker">Reunión</span><h2>Sala compartida</h2></div>
+    <p>Varias personas, cada una desde su sitio y con sus gafas, en el ordenador o en el móvil, dentro de la misma pastelería. El organizador dirige lo que se ve (vitrina, fichas, moldes, cocina…) y todos hablan entre sí.</p>
+    <div id="sala-form" style="display:grid;gap:14px">
+      <div class="row">
+        <input id="sala-nombre" type="text" maxlength="24" autocomplete="nickname" placeholder="Tu nombre" aria-label="Tu nombre">
+        <input id="sala-codigo" type="text" maxlength="6" inputmode="text" autocapitalize="characters" autocomplete="off" placeholder="CÓDIGO" aria-label="Código de la sala">
+        <button id="sala-entrar" type="button">Entrar en la sala</button>
+        <button id="sala-reanudar" type="button" class="ghost" hidden>Volver a mi sala</button>
+      </div>
+      <details>
+        <summary>Soy el organizador</summary>
+        <div class="row" style="margin-top:10px">
+          <input id="sala-clave" type="password" autocomplete="off" placeholder="Clave del organizador" aria-label="Clave del organizador" style="flex:1 1 240px">
+          <button id="sala-crear" type="button" class="ghost">Crear sala</button>
+        </div>
+        <p style="margin-top:8px">La clave aparece en la ventana del servidor VR (VR_WIFI.cmd o VR_SALA.cmd) y solo existe en tu PC.</p>
+      </details>
+    </div>
+    <p id="sala-estado" role="status"></p>
+    <div id="sala-invitar" hidden>
+      <p><span>Código de la sala:</span> <b id="sala-codigo-visible" style="letter-spacing:.18em;color:var(--gold)"></b> <span>· Envía este enlace a tus invitados:</span></p>
+      <div class="row" style="margin-top:8px"><input id="sala-enlace" type="text" readonly aria-label="Enlace para invitados"><button id="sala-copiar" type="button" class="ghost">Copiar enlace</button></div>
+    </div>
+    <p id="sala-gente"></p>
+    <div class="row"><button id="sala-salir" type="button" class="ghost" hidden>Salir de la sala</button></div>
+  </section>
+  <p class="status" id="status">Comprobando si este navegador admite realidad virtual…</p>
+  <div class="help">
+    <div><h2>Mandos</h2><p>Gatillo: elegir. Botón lateral (agarre): mover paneles y piezas. Joystick: girar la vitrina. A o X: poner el contenido delante de ti.</p></div>
+    <div><h2>Manos</h2><p>Funciona sin mandos: deja los mandos y las gafas detectan tus manos. Pellizca índice y pulgar para pulsar un botón o coger un ingrediente. Para mover una ventana, pellizca en una zona sin botones, muévela y abre los dedos para soltarla.</p></div>
+    <div><h2>Neurogastronomía</h2><p>Coge un ingrediente con el gatillo o pellizcando, llévalo al cuenco y suéltalo. Con el ratón, arrástralo.</p></div>
+    <div><h2>En el ordenador</h2><p>Sin gafas puedes previsualizar: arrastra para mirar y haz clic para elegir.</p></div>
+  </div>
+</section>
+<button id="back" type="button" hidden>← Menú</button>
+<div id="loading" role="status"></div>
+<script src="/vr/i18n.js"></script>
+<script type="module" src="/vr/app.js"></script>
+</body>
+</html>

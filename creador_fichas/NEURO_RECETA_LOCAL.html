@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="es" data-ui="base kicker card muted controles">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neurogastronomía · Pastelería 2.0</title>
+  <style>
+    main{max-width:1320px;margin:0 auto;padding:clamp(16px,3vw,32px) clamp(16px,3.5vw,44px) 64px}
+    h1{font:400 clamp(2rem,4.4vw,3.3rem)/1.02 var(--display);margin:12px 0 0}h1 em{color:var(--gold)}
+    .lead{max-width:78ch;margin:10px 0 20px;color:var(--muted)}
+    h2{font:400 1.45rem/1.15 var(--display);margin:0 0 6px}
+    h3{font:600 .72rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:22px 0 10px}
+    .card{margin:0 0 18px}
+    .modes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+    .modes button,.btn{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:8px 15px;cursor:pointer}
+    .modes button[aria-pressed="true"],.btn.primary{background:var(--gold);border-color:var(--gold);color:#1A140F;font-weight:700}
+    .btn:hover{border-color:var(--gold)}.btn:disabled{opacity:.5;cursor:wait}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    input[type=text],input[type=url],input[type=search],select,textarea{background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--text);min-width:0}
+    .grow{flex:1 1 320px}
+    textarea{width:100%;min-height:150px;resize:vertical}
+    .drop{border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted);cursor:pointer}
+    .drop.over{border-color:var(--gold);color:var(--text)}
+    .msg{min-height:1.4em;margin:10px 0 0;color:var(--muted)}.msg.bad{color:var(--warn)}.msg.ok{color:var(--ok)}
+    .results{display:grid;gap:8px;margin-top:12px}
+    .res{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+    .res b{display:block}.res small{color:var(--muted)}
+    .two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+    @media(max-width:980px){.two{grid-template-columns:1fr}}
+    table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}
+    th{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+    td{padding:6px 8px;border-bottom:1px solid #2a2520;vertical-align:top}td.num{text-align:right}
+    tr.sec td{color:var(--gold);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding-top:14px}
+    .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:.78rem;color:var(--muted);margin:2px 4px 2px 0}
+    .tag.ok{color:var(--ok);border-color:#3b5a45}.tag.neu{color:var(--muted)}.tag.no{color:var(--warn);border-color:#5a3a2a}
+    .fix{width:100%;margin-top:4px;font-size:.85rem;padding:5px 8px}
+    .fixbtn{border:0;background:none;color:var(--muted);cursor:pointer;font-size:.78rem;text-decoration:underline;padding:0 0 0 4px}
+    .web{font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.35}.web a{color:var(--gold)}
+    .tag.web-ok{color:var(--blue);border-color:#3b4f5c}
+    #graph{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 45%,#221d19,#14110f);border-radius:14px;border:1px solid var(--line)}
+    .verdict{font:400 1.9rem/1.1 var(--display);margin:4px 0 8px}
+    .v-si{color:var(--ok)}.v-probable{color:#C9D38A}.v-posible{color:var(--gold)}.v-arriesgado{color:var(--warn)}
+    .bars div{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;margin:4px 0;font-size:.9rem}
+    .bar{height:10px;border-radius:6px;background:#2a2520;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+    .mol{border-bottom:1px solid #2a2520;padding:7px 0}.mol b{font-weight:600}.mol small{color:var(--muted)}
+    .vr{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+    .vr label{border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:.9rem}
+    .vr input{margin-right:6px;accent-color:var(--gold)}
+    .note{font-size:.84rem;color:var(--muted);margin-top:10px}
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Pastelería 2.0 · Neurogastronomía</div>
+  <h1>Receta a la <em>inversa</em></h1>
+  <p class="lead">Trae una receta —búscala, pega su enlace, sube una foto o un documento, o elige una de tus fichas— y descubre qué la sostiene: qué moléculas de aroma comparten sus ingredientes, qué parejas están más unidas y cuál es el eslabón débil. Después puedes llevar sus ingredientes al cuenco de la sala VR.</p>
+
+  <section class="card" aria-label="Importar receta">
+    <div class="modes" id="modes" role="group" aria-label="Origen de la receta">
+      <button type="button" data-m="buscar" aria-pressed="true">Buscar en internet</button>
+      <button type="button" data-m="url" aria-pressed="false">Pegar enlace</button>
+      <button type="button" data-m="archivo" aria-pressed="false">Subir foto o documento</button>
+      <button type="button" data-m="ficha" aria-pressed="false">Mis fichas</button>
+      <button type="button" data-m="texto" aria-pressed="false">Pegar texto</button>
+    </div>
+    <div data-p="buscar">
+      <form class="row" id="f-buscar"><input type="search" class="grow" id="q" maxlength="120" placeholder="Ej.: tarta sacher, financier de avellana, panna cotta…" aria-label="Receta que buscas"><button class="btn primary" type="submit">Buscar</button></form>
+      <div class="results" id="results"></div>
+    </div>
+    <div data-p="url" hidden>
+      <form class="row" id="f-url"><input type="url" class="grow" id="url" placeholder="https://… enlace de la receta" aria-label="Enlace de la receta"><button class="btn primary" type="submit">Analizar</button></form>
+      <p class="note">Se lee sólo la lista de ingredientes que la página publica en el formato estándar de recetas (schema.org). No se guarda el texto de la receta.</p>
+    </div>
+    <div data-p="archivo" hidden>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Elegir archivo de receta">Arrastra aquí una foto (JPG, PNG, WebP) o un documento (PDF, Word, ODT, TXT, HTML)<br><small>o pulsa para elegirlo del ordenador · máximo 12 MB</small></div>
+      <input type="file" id="file" hidden accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp,.pdf,.docx,.odt,.txt,.md,.csv,.html,.htm">
+      <p class="note">Las fotos las lee Codex en este equipo (como en «Crear ficha») y devuelve sólo la lista de ingredientes. Los documentos con texto se leen directamente.</p>
+    </div>
+    <div data-p="ficha" hidden>
+      <div class="row"><select id="ficha" class="grow" aria-label="Ficha"></select><button class="btn primary" type="button" id="b-ficha">Analizar</button></div>
+    </div>
+    <div data-p="texto" hidden>
+      <input type="text" id="t-titulo" maxlength="120" placeholder="Título (opcional)" style="width:100%;margin:0 0 8px" aria-label="Título">
+      <textarea id="texto" maxlength="20000" placeholder="Pega aquí la lista de ingredientes, uno por línea. Ej.:&#10;200 g de chocolate negro&#10;150 g de mantequilla&#10;100 g de frambuesas"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn primary" type="button" id="b-texto">Analizar</button></div>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+  </section>
+
+  <div id="out" hidden>
+    <section class="card">
+      <div class="row" style="justify-content:space-between">
+        <div><div class="kicker" id="o-origen"></div><h2 id="o-titulo"></h2><p class="muted" id="o-fuente" style="margin:0"></p></div>
+        <div style="text-align:right"><div class="verdict" id="o-verdict"></div><span class="muted" id="o-verdict-t"></span>
+          <div style="margin-top:10px"><button class="btn primary" type="button" id="b-pdf">Descargar PDF del análisis</button></div><span class="msg" id="pdf-msg" role="status" style="margin:4px 0 0;display:block"></span></div>
+      </div>
+      <p class="msg" id="o-aviso"></p>
+    </section>
+    <div class="two">
+      <section class="card">
+        <h3 style="margin-top:0">Ingredientes reconocidos</h3>
+        <p class="muted" style="margin:0 0 8px">Desmarca los que no quieras analizar. Si alguno está mal asociado, corrígelo escribiendo otro ingrediente.</p>
+        <table><thead><tr><th></th><th>En la receta</th><th>Ingrediente de la base</th><th class="num">Moléculas</th></tr></thead><tbody id="lineas"></tbody></table>
+        <datalist id="nombres"></datalist>
+        <div class="row" style="margin-top:12px"><button class="btn" type="button" id="b-web">Volver a buscar los que faltan</button><span class="msg" id="web-msg" role="status" style="margin:0"></span></div>
+        <p class="note">Al subir una receta, los ingredientes que la base no conoce se buscan solos en PubChem (Biblioteca Nacional de Medicina de EE. UU.). Se muestra si es un compuesto (aditivos, ácidos, gelificantes…), su olor y sabor publicados y si es una de las moléculas de aroma de la base.</p>
+      </section>
+      <section class="card">
+        <h3 style="margin-top:0">Mapa de conexiones</h3>
+        <svg id="graph" viewBox="0 0 640 520" role="img" aria-label="Red de ingredientes unidos por moléculas de aroma compartidas"></svg>
+        <p class="note">Cada línea une dos ingredientes que comparten moléculas de aroma: más gruesa = más moléculas. Toca un ingrediente para resaltar sus uniones.</p>
+        <h3>El centro y el eslabón débil</h3>
+        <div id="hub"></div>
+      </section>
+    </div>
+    <div class="two">
+      <section class="card">
+        <h3 style="margin-top:0">Parejas más unidas</h3>
+        <table><thead><tr><th>Pareja</th><th class="num">Comparten</th><th>Lectura</th></tr></thead><tbody id="parejas"></tbody></table>
+      </section>
+      <section class="card">
+        <h3 style="margin-top:0">Moléculas puente</h3>
+        <p class="muted" style="margin:0 0 6px">Las moléculas de aroma que aparecen en más ingredientes de la receta: son el hilo común.</p>
+        <div id="puentes"></div>
+        <h3>Mapa de gustos</h3>
+        <div class="bars" id="gustos"></div>
+        <div id="avisos" class="note"></div>
+      </section>
+    </div>
+    <section class="card">
+      <h3 style="margin-top:0">Llevar a la sala VR</h3>
+      <p class="muted" style="margin:0">El cuenco de la sala admite 6 ingredientes. Se proponen los más conectados; cambia la selección si quieres.</p>
+      <div class="vr" id="vr"></div>
+      <div class="row"><button class="btn primary" type="button" id="b-vr">Enviar al cuenco de la sala VR</button><span class="msg" id="vr-msg" role="status" style="margin:0"></span></div>
+    </section>
+    <p class="note">Datos: FlavorDB2 y FooDB (moléculas de aroma) y la base propia de maridaje (gustos y combinaciones clásicas). Hipótesis del food pairing (Ahn y otros, 2011): compartir moléculas ayuda a encontrar parejas, no garantiza que gusten. Cata siempre en pequeño. Los ingredientes de base (azúcar, harina, huevo, sal…) apenas tienen datos de aroma y no entran en el análisis.</p>
+  </div>
+</main>
+<script type="module">
+import { prepare, pairOf, profile, aromaNotes, TASTES } from '/vr/neuro_core.js';
+const $ = (id) => document.getElementById(id);
+const token = (document.querySelector('meta[name="bobmoulds-token"]') || {}).content || '';
+const SCORE = { si: 3, probable: 2, posible: 1, arriesgado: 0 };
+const VNAME = { si: 'Sí, combinan', probable: 'Muy probable', posible: 'Posible', arriesgado: 'Arriesgado' };
+const GROUP_COLOR = { pasteleria: '#D9A36C', fruta: '#E06B7A', hierbas: '#7FB77E', especias: '#C9773C', frutos_secos: '#C8A477', lacteos: '#E9DCC6', cereal: '#D6B97C', verdura: '#8FBF6A', bebidas: '#93B9D0', pescado_carne: '#C98C8C', otros: '#A49A90' };
+let P = null, current = null, chosen = [], vrSel = [], lastPairs = [], lastDeg = new Map();
+const dataReady = fetch('/api/vr/neuro').then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((d) => { P = prepare(d); fillNames(); return P; });
+
+function msg(t, kind) { const m = $('msg'); m.textContent = t || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); }
+async function api(body) {
+  const r = await fetch('/api/neuro/receta', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Bobmoulds-Token': token }, body: JSON.stringify(body) });
+  let j = {}; try { j = await r.json(); } catch (e) { /* respuesta vacía */ }
+  if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+  return j;
+}
+async function run(body, label) {
+  msg(label || 'Leyendo la receta…'); [].forEach.call(document.querySelectorAll('.btn.primary'), (b) => { b.disabled = true; });
+  try { await dataReady; const j = await api(body); msg(''); show(j); }
+  catch (e) { msg('No se pudo: ' + e.message, 'bad'); }
+  finally { [].forEach.call(document.querySelectorAll('.btn.primary'), (b) => { b.disabled = false; }); }
+}
+
+// ---- modos
+[].forEach.call($('modes').children, (b) => b.addEventListener('click', () => {
+  [].forEach.call($('modes').children, (x) => x.setAttribute('aria-pressed', String(x === b)));
+  [].forEach.call(document.querySelectorAll('[data-p]'), (p) => { p.hidden = p.dataset.p !== b.dataset.m; });
+  msg(''); if (b.dataset.m === 'ficha' && !$('ficha').options.length) loadSheets();
+}));
+$('f-buscar').addEventListener('submit', async (e) => {
+  e.preventDefault(); const q = $('q').value.trim(); if (!q) return; const box = $('results'); box.textContent = ''; msg('Buscando…');
+  try {
+    const j = await api({ accion: 'buscar', q }); msg(j.aviso || '', j.sin_clave ? '' : null);
+    if (j.sin_clave || !(j.resultados || []).length) {
+      const d = document.createElement('div'); d.className = 'res';
+      const t = document.createElement('div'); const b = document.createElement('b'); b.textContent = j.sin_clave ? 'Buscar «' + q + '» en el navegador' : 'Sin resultados aquí'; t.appendChild(b);
+      const s = document.createElement('small'); s.textContent = 'Abre la búsqueda, entra en la receta que te guste, copia su enlace y pégalo en «Pegar enlace».'; t.appendChild(s); d.appendChild(t);
+      const a = document.createElement('a'); a.className = 'btn'; a.href = j.abrir; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Abrir búsqueda'; d.appendChild(a); box.appendChild(d);
+      return;
+    }
+    j.resultados.forEach((r) => {
+      const d = document.createElement('div'); d.className = 'res';
+      const t = document.createElement('div'); const b = document.createElement('b'); b.textContent = r.titulo; const s = document.createElement('small'); s.textContent = r.sitio + ' · ' + r.descripcion; t.appendChild(b); t.appendChild(s);
+      const go = document.createElement('button'); go.type = 'button'; go.className = 'btn'; go.textContent = 'Analizar'; go.addEventListener('click', () => run({ accion: 'url', url: r.url }, 'Leyendo ' + r.sitio + '…'));
+      d.appendChild(t); d.appendChild(go); box.appendChild(d);
+    });
+  } catch (err) { msg('No se pudo buscar: ' + err.message, 'bad'); }
+});
+$('f-url').addEventListener('submit', (e) => { e.preventDefault(); const u = $('url').value.trim(); if (u) run({ accion: 'url', url: u }); });
+$('b-texto').addEventListener('click', () => { if ($('texto').value.trim()) run({ accion: 'texto', texto: $('texto').value, titulo: $('t-titulo').value }); });
+$('b-ficha').addEventListener('click', () => { if ($('ficha').value) run({ accion: 'ficha', id: $('ficha').value }); });
+async function loadSheets() { try { const j = await api({ accion: 'fichas' }); j.fichas.forEach((f) => { const o = document.createElement('option'); o.value = f.id; o.textContent = f.id + ' · ' + f.nombre; $('ficha').appendChild(o); }); } catch (e) { msg('No se pudieron leer las fichas: ' + e.message, 'bad'); } }
+function sendFile(file) {
+  if (!file) return; if (file.size > 12 * 1024 * 1024) { msg('El archivo pesa más de 12 MB.', 'bad'); return; }
+  const rd = new FileReader(); rd.onload = () => run({ accion: 'archivo', nombre: file.name, datos: String(rd.result) }, /^image\//.test(file.type) ? 'Codex está leyendo la foto… (puede tardar un minuto)' : 'Leyendo el documento…'); rd.readAsDataURL(file);
+}
+$('drop').addEventListener('click', () => $('file').click());
+$('drop').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
+$('file').addEventListener('change', () => { sendFile($('file').files[0]); $('file').value = ''; });
+['dragenter', 'dragover'].forEach((ev) => $('drop').addEventListener(ev, (e) => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave', 'drop'].forEach((ev) => $('drop').addEventListener(ev, (e) => { e.preventDefault(); $('drop').classList.remove('over'); }));
+$('drop').addEventListener('drop', (e) => sendFile(e.dataTransfer.files[0]));
+
+// ---- resultado
+function fillNames() { const dl = $('nombres'); P.items.forEach((it) => { if (it.m.length) { const o = document.createElement('option'); o.value = it.n; dl.appendChild(o); } }); }
+function show(j) {
+  current = j; $('out').hidden = false;
+  $('o-origen').textContent = { enlace: 'Desde un enlace', imagen: 'Desde una foto', documento: 'Desde un documento', ficha: 'Desde una ficha propia', texto: 'Texto pegado' }[j.origen] || '';
+  $('o-titulo').textContent = j.titulo; const f = $('o-fuente'); f.textContent = '';
+  if (j.fuente) { f.append('Fuente: '); const a = document.createElement('a'); a.href = j.fuente; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = new URL(j.fuente).hostname; a.style.color = 'var(--gold)'; f.appendChild(a); f.append(' · sólo se ha usado su lista de ingredientes'); }
+  $('o-aviso').textContent = j.aviso || '';
+  // en «sepia o calamar» se analiza la primera opción; la otra queda lista para cambiarla con un clic
+  j.lineas.forEach((l) => { l.usar = !l.alternativa && l.idx !== null && l.idx !== undefined && P.items[l.idx].m.length > 0; });
+  $('web-msg').textContent = ''; renderLines(); analyse(true); lookupMissing(true);
+  $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function renderLines() {
+  const tb = $('lineas'); tb.textContent = '';
+  current.lineas.forEach((l) => {
+    const tr = document.createElement('tr');
+    if (l.seccion) { tr.className = 'sec'; const td = document.createElement('td'); td.colSpan = 4; td.textContent = l.texto.replace(/:$/, ''); tr.appendChild(td); tb.appendChild(tr); return; }
+    const c0 = document.createElement('td'), cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!l.usar; cb.disabled = l.idx == null; cb.setAttribute('aria-label', 'Analizar ' + l.texto);
+    cb.addEventListener('change', () => {
+      l.usar = cb.checked;
+      if (cb.checked && l.grupo != null) current.lineas.forEach((o) => { if (o !== l && o.grupo === l.grupo) o.usar = false; });   // una opción por grupo
+      if (l.grupo != null) renderLines(); analyse(true);
+    }); c0.appendChild(cb);
+    const c1 = document.createElement('td'); c1.textContent = l.texto;
+    if (l.alternativa) { c1.style.paddingLeft = '22px'; c1.textContent = '↳ ' + l.texto; const sm = document.createElement('small'); sm.className = 'muted'; sm.textContent = ' alternativa: márcala para analizarla en lugar de la otra'; sm.style.display = 'block'; c1.appendChild(sm); }
+    const c2 = document.createElement('td'), tag = document.createElement('span');
+    if (l.idx != null) { tag.className = 'tag ok'; tag.textContent = P.items[l.idx].n; }
+    else if (l.metodo === 'neutro') { tag.className = 'tag neu'; tag.textContent = 'base sin datos de aroma'; }
+    else if (l.web && l.web.encontrado) { tag.className = 'tag web-ok'; tag.textContent = l.web.en_base ? 'molécula de aroma de la base' : l.web.aroma === 'sin olor' ? 'compuesto sin olor' : l.web.aroma === 'con olor' ? 'compuesto con olor' : 'compuesto (sin datos de olor)'; }
+    else { tag.className = 'tag no'; tag.textContent = 'no encontrado'; }
+    c2.appendChild(tag);
+    if (l.web) c2.appendChild(webInfo(l.web));
+    const fb = document.createElement('button'); fb.type = 'button'; fb.className = 'fixbtn'; fb.textContent = 'corregir'; c2.appendChild(fb);
+    const fix = document.createElement('input'); fix.hidden = true; fb.addEventListener('click', () => { fix.hidden = !fix.hidden; if (!fix.hidden) fix.focus(); }); fix.type = 'text'; fix.className = 'fix'; fix.setAttribute('list', 'nombres'); fix.placeholder = 'Corregir…'; fix.setAttribute('aria-label', 'Corregir ingrediente de ' + l.texto);
+    fix.addEventListener('change', () => { const k = P.items.findIndex((it) => it.n.toLowerCase() === fix.value.trim().toLowerCase()); if (k >= 0) { l.idx = k; l.usar = true; l.metodo = 'manual'; renderLines(); analyse(true); } });
+    c2.appendChild(fix);
+    const c3 = document.createElement('td'); c3.className = 'num'; c3.textContent = l.idx != null ? P.items[l.idx].m.length : '–';
+    [c0, c1, c2, c3].forEach((c) => tr.appendChild(c)); tb.appendChild(tr);
+  });
+}
+function webInfo(w) {
+  const d = document.createElement('div'); d.className = 'web';
+  if (!w.encontrado) { d.textContent = w.motivo || 'Sin resultados en PubChem.'; return d; }
+  const a = document.createElement('a'); a.href = w.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = w.titulo + (w.formula ? ' (' + w.formula + ')' : ''); d.appendChild(a);
+  if (w.en_base) d.append(' · en la base como «' + w.en_base.molecula + '»: ' + w.en_base.notas.join(', ') + ' · presente en ' + w.en_base.ingredientes + ' ingredientes.');
+  if (w.olor.length) d.append(' · Olor: ' + w.olor.join(' / '));
+  if (w.sabor.length) d.append(' · Sabor: ' + w.sabor.join(' / '));
+  if (!w.olor.length && !w.sabor.length && !w.en_base) d.append(' · PubChem no publica olor ni sabor.');
+  return d;
+}
+// Al subir una receta, los ingredientes que faltan se buscan solos en PubChem; el botón sirve para repetir la búsqueda.
+async function lookupMissing(auto) {
+  const doc = current, miss = doc.lineas.filter((l) => !l.seccion && l.idx == null && l.metodo !== 'neutro' && l.nombre && !(auto && l.web));
+  if (!miss.length) { $('web-msg').className = 'msg'; $('web-msg').textContent = auto ? '' : 'No falta ningún ingrediente por buscar.'; return; }
+  $('b-web').disabled = true; $('web-msg').className = 'msg'; $('web-msg').textContent = 'Buscando ' + miss.length + ' en PubChem…';
+  try {
+    const j = await api({ accion: 'internet', nombres: miss.map((l) => l.nombre) });
+    if (current !== doc) return;   // mientras tanto se ha cargado otra receta
+    j.resultados.forEach((r, k) => { if (miss[k]) miss[k].web = r; });
+    const n = j.resultados.filter((r) => r.encontrado).length, fallos = j.resultados.filter((r) => /^No se pudo consultar/.test(r.motivo || '')).length;
+    if (fallos === j.resultados.length) { $('web-msg').className = 'msg bad'; $('web-msg').textContent = 'No se pudo conectar con PubChem (¿hay conexión a internet?). Pulsa «Volver a buscar» cuando la tengas.'; renderLines(); return; }
+    $('web-msg').className = 'msg ok'; $('web-msg').textContent = (auto ? 'Búsqueda automática: ' : '') + n + ' de ' + miss.length + ' ingredientes que faltaban encontrados en PubChem.'; renderLines();
+  } catch (e) { if (current === doc) { $('web-msg').className = 'msg bad'; $('web-msg').textContent = 'No se pudo buscar en internet: ' + e.message; } }
+  finally { $('b-web').disabled = false; }
+}
+$('b-web').addEventListener('click', () => lookupMissing(false));
+function analyse(resetVr) {
+  chosen = [...new Set(current.lineas.filter((l) => l.usar && l.idx != null).map((l) => l.idx))];
+  const pairs = []; for (let a = 0; a < chosen.length; a++) for (let b = a + 1; b < chosen.length; b++) pairs.push(pairOf(P, chosen[a], chosen[b]));
+  // veredicto del conjunto (la misma escala que el cuenco de la sala)
+  const known = pairs.filter((p) => p.veredicto in SCORE), v = $('o-verdict');
+  if (chosen.length < 2) { v.textContent = 'Faltan ingredientes'; v.className = 'verdict'; $('o-verdict-t').textContent = 'Se necesitan al menos dos con datos de aroma.'; }
+  else if (known.length) { const avg = known.reduce((s, p) => s + SCORE[p.veredicto], 0) / known.length, c = avg >= 2.3 ? 'si' : avg >= 1.5 ? 'probable' : avg >= 0.8 ? 'posible' : 'arriesgado';
+    v.textContent = VNAME[c]; v.className = 'verdict v-' + c; $('o-verdict-t').textContent = chosen.length + ' ingredientes · ' + pairs.length + ' parejas analizadas'; }
+  // grado de cada ingrediente: suma de moléculas compartidas con el resto
+  const deg = new Map(chosen.map((i) => [i, 0]));
+  pairs.forEach((p) => { deg.set(p.ia, deg.get(p.ia) + (p.compartidas || 0)); deg.set(p.ib, deg.get(p.ib) + (p.compartidas || 0)); });
+  lastPairs = pairs; lastDeg = deg;
+  drawGraph(pairs, deg); drawPairs(pairs); drawHub(pairs, deg); drawBridges(); drawTastes();
+  if (resetVr) { vrSel = [...chosen].sort((a, b) => deg.get(b) - deg.get(a)).slice(0, 6); }
+  drawVr();
+}
+function svg(tag, attrs, parent) { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+let focusIdx = null;
+function drawGraph(pairs, deg) {
+  const g = $('graph'); g.textContent = ''; const n = chosen.length; if (!n) return;
+  const W = 640, H = 520, cx = W / 2, cy = H / 2 + 6, R = n <= 2 ? 120 : Math.min(205, 120 + n * 7);
+  const maxDeg = Math.max(1, ...deg.values()), maxShared = Math.max(1, ...pairs.map((p) => p.compartidas || 0));
+  const pos = new Map(chosen.map((idx, k) => { const a = -Math.PI / 2 + k * 2 * Math.PI / n; return [idx, [cx + R * Math.cos(a), cy + R * Math.sin(a), a]]; }));
+  const edges = svg('g', {}, g), nodes = svg('g', {}, g);
+  pairs.filter((p) => (p.compartidas || 0) > 0).sort((a, b) => a.compartidas - b.compartidas).forEach((p) => {
+    const [x1, y1] = pos.get(p.ia), [x2, y2] = pos.get(p.ib), t = p.compartidas / maxShared;
+    const on = focusIdx === null || focusIdx === p.ia || focusIdx === p.ib;
+    const col = p.nivel === 'alta' ? '#8FD0A2' : p.nivel === 'media' ? '#D9A36C' : '#6d6157';
+    const path = svg('path', { d: `M${x1},${y1} Q${cx + (x1 + x2 - 2 * cx) * 0.18},${cy + (y1 + y2 - 2 * cy) * 0.18} ${x2},${y2}`, fill: 'none', stroke: col, 'stroke-width': (0.8 + 7 * t).toFixed(2), 'stroke-opacity': on ? (0.25 + 0.6 * t).toFixed(2) : 0.06, 'stroke-linecap': 'round' }, edges);
+    svg('title', {}, path).textContent = p.a + ' + ' + p.b + ': ' + p.compartidas + ' moléculas';
+  });
+  chosen.forEach((idx) => {
+    const it = P.items[idx], [x, y, a] = pos.get(idx), r = 9 + 15 * (deg.get(idx) / maxDeg), on = focusIdx === null || focusIdx === idx || pairs.some((p) => (p.ia === idx && p.ib === focusIdx) || (p.ib === idx && p.ia === focusIdx));
+    const grp = svg('g', { style: 'cursor:pointer', opacity: on ? 1 : 0.3, tabindex: 0, role: 'button', 'aria-label': it.n }, nodes);
+    const fam = it.f && it.f[0] && P.families.get(it.f[0]), col = fam ? fam.color : (GROUP_COLOR[it.c] || '#D9A36C');
+    svg('circle', { cx: x, cy: y, r: r + 6, fill: col, opacity: 0.18 }, grp); svg('circle', { cx: x, cy: y, r, fill: col, stroke: '#14110f', 'stroke-width': 2 }, grp);
+    const lx = x + Math.cos(a) * (r + 12), ly = y + Math.sin(a) * (r + 12) + 4, anchor = Math.abs(Math.cos(a)) < 0.3 ? 'middle' : Math.cos(a) > 0 ? 'start' : 'end';
+    const t = svg('text', { x: lx, y: ly + (Math.abs(Math.cos(a)) < 0.3 ? Math.sign(Math.sin(a)) * 8 : 0), fill: '#F3ECE4', 'font-size': 14, 'text-anchor': anchor, 'font-family': 'Segoe UI,Arial,sans-serif' }, grp); t.textContent = it.n;
+    const toggle = () => { focusIdx = focusIdx === idx ? null : idx; drawGraph(pairs, deg); };
+    grp.addEventListener('click', toggle); grp.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+}
+function drawPairs(pairs) {
+  const tb = $('parejas'); tb.textContent = '';
+  const top = pairs.slice().sort((a, b) => (b.compartidas || 0) - (a.compartidas || 0)).slice(0, 10);
+  if (!top.length) { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 3; td.textContent = 'Elige al menos dos ingredientes reconocidos.'; tr.appendChild(td); tb.appendChild(tr); return; }
+  top.forEach((p) => {
+    const tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td'), c = document.createElement('td');
+    a.textContent = p.a + ' + ' + p.b; b.className = 'num'; b.textContent = p.compartidas == null ? '–' : p.compartidas;
+    const s = document.createElement('span'); s.className = 'v-' + p.veredicto; s.textContent = (VNAME[p.veredicto] || p.veredicto) + '. '; c.appendChild(s);
+    c.append((p.veredicto_texto || '').replace(/^(Sí|Muy probable|Posible|Arriesgado|Probable)[^:]*:\s*/, ''));
+    [a, b, c].forEach((x) => tr.appendChild(x)); tb.appendChild(tr);
+  });
+}
+function drawHub(pairs, deg) {
+  const box = $('hub'); box.textContent = ''; if (chosen.length < 2) return;
+  const sorted = [...chosen].sort((a, b) => deg.get(b) - deg.get(a)), hub = sorted[0], weak = sorted[sorted.length - 1];
+  const avg = (i) => Math.round(deg.get(i) / Math.max(1, chosen.length - 1));
+  const p1 = document.createElement('p'); p1.innerHTML = '<b></b>'; p1.firstChild.textContent = P.items[hub].n; p1.append(' es el centro aromático: comparte de media ' + avg(hub) + ' moléculas con cada uno de los demás (huella: ' + aromaNotes(P, hub, 4).join(', ') + ').');
+  const p2 = document.createElement('p'); p2.innerHTML = '<b></b>'; p2.firstChild.textContent = P.items[weak].n;
+  p2.append(avg(weak) < 8 ? ' es el eslabón débil: sólo comparte de media ' + avg(weak) + ' moléculas. Si funciona en la receta será por gusto, textura o contraste, no por aroma compartido.' : ' es el menos conectado, pero aun así comparte de media ' + avg(weak) + ' moléculas: la receta está muy cohesionada.');
+  box.appendChild(p1); box.appendChild(p2);
+}
+function drawBridges() {
+  const box = $('puentes'); box.textContent = ''; if (chosen.length < 2) return;
+  const count = new Map();
+  chosen.forEach((i) => P.items[i].m.forEach((k) => count.set(k, (count.get(k) || 0) + 1)));
+  const named = (k) => !/^CID\s/i.test(P.mols[k].n) && P.mols[k].w.some((w) => w && !/^(neutro|odorless|inodoro)$/i.test(w));
+  const top = [...count.entries()].filter(([k, c]) => c >= 2 && named(k)).sort((a, b) => (b[1] - a[1]) || (P.mols[b[0]].p - P.mols[a[0]].p)).slice(0, 10);
+  if (!top.length) { box.textContent = 'Los ingredientes no comparten moléculas de aroma.'; return; }
+  top.forEach(([k, c]) => {
+    const d = document.createElement('div'), b = document.createElement('b'); d.className = 'mol'; b.textContent = P.mols[k].n; d.appendChild(b);
+    d.append(' · ' + (P.mols[k].w.filter((w) => w).slice(0, 3).join(', ') || 'sin descriptor') + ' ');
+    const s = document.createElement('small'); s.textContent = '— en ' + c + ' de ' + chosen.length + ': ' + chosen.filter((i) => P.items[i].m.includes(k)).map((i) => P.items[i].n).join(', '); d.appendChild(s); box.appendChild(d);
+  });
+}
+function drawTastes() {
+  const box = $('gustos'), avisos = $('avisos'); box.textContent = ''; avisos.textContent = '';
+  const pr = profile(P, chosen);
+  if (!pr.conocidos) { box.textContent = 'La base propia no tiene gustos para estos ingredientes.'; return; }
+  TASTES.forEach(([k, name]) => { const v = pr.tastes[k] / Math.max(1, pr.conocidos); const d = document.createElement('div'); const a = document.createElement('span'); a.textContent = name; const bar = document.createElement('span'); bar.className = 'bar'; const i = document.createElement('i'); i.style.width = Math.round(v * 100) + '%'; bar.appendChild(i); const c = document.createElement('span'); c.textContent = Math.round(v * 100) + '%'; d.appendChild(a); d.appendChild(bar); d.appendChild(c); box.appendChild(d); });
+  avisos.textContent = pr.conocidos + ' de ' + pr.total + ' ingredientes con gustos en la base propia. ' + pr.avisos.join(' ');
+}
+// ---- informe en PDF: página clara para imprimir con todo el análisis; el servidor la convierte en PDF con Chrome/Edge
+const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function reportHtml() {
+  const fecha = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+  const rows = current.lineas.map((l) => {
+    if (l.seccion) return `<tr class="sec"><td colspan="3">${esc(l.texto.replace(/:$/, ''))}</td></tr>`;
+    let est;
+    if (l.idx != null) est = `<b>${esc(P.items[l.idx].n)}</b>${l.usar ? '' : ' <i>(no analizado)</i>'}`;
+    else if (l.metodo === 'neutro') est = 'Base sin datos de aroma';
+    else if (l.web && l.web.encontrado) est = `PubChem: <b>${esc(l.web.titulo)}</b>${l.web.formula ? ' (' + esc(l.web.formula) + ')' : ''}${l.web.olor.length ? ' · Olor: ' + esc(l.web.olor.join(' / ')) : ''}${l.web.sabor.length ? ' · Sabor: ' + esc(l.web.sabor.join(' / ')) : ''}${l.web.en_base ? ' · molécula de aroma de la base (' + esc(l.web.en_base.notas.join(', ')) + ')' : ''}`;
+    else est = 'No encontrado' + (l.web && l.web.motivo ? ' · ' + esc(l.web.motivo) : '');
+    return `<tr><td>${l.alternativa ? '↳ ' : ''}${esc(l.texto)}${l.grupo != null ? ' <small>(' + (l.usar ? 'opción analizada' : 'alternativa') + ')</small>' : ''}</td><td>${est}</td><td class="n">${l.idx != null ? P.items[l.idx].m.length : '–'}</td></tr>`;
+  }).join('');
+  const pares = lastPairs.slice().sort((a, b) => (b.compartidas || 0) - (a.compartidas || 0)).map((p) =>
+    `<tr><td><b>${esc(p.a)}</b> + <b>${esc(p.b)}</b></td><td class="n">${p.compartidas == null ? '–' : p.compartidas}</td><td><span class="v v-${esc(p.veredicto)}">${esc(VNAME[p.veredicto] || p.veredicto)}</span> ${esc((p.veredicto_texto || '').replace(/^(Sí|Muy probable|Posible|Arriesgado|Probable)[^:]*:\s*/, ''))}${(p.ejemplos || []).length ? '<br><small>Moléculas: ' + esc(p.ejemplos.slice(0, 4).map((m) => m.nombre).join(', ')) + '</small>' : ''}</td></tr>`).join('');
+  const fuente = current.fuente ? `<p class="meta">Fuente: ${esc(current.fuente)} · de la receta original sólo se ha usado su lista de ingredientes.</p>` : '';
+  const graph = $('graph').outerHTML.replace(/ (tabindex|role)="[^"]*"/g, '');
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${esc(current.titulo)} · Análisis de neurogastronomía</title><style>
+@page{size:A4;margin:15mm 15mm 16mm}*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:10pt/1.45 "Segoe UI",Arial,sans-serif;color:#2a1d15}
+h1{font:400 24pt/1.1 Georgia,"Palatino Linotype",serif;margin:2mm 0 1mm}h2{font:600 8pt/1 "Segoe UI",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a0723a;margin:7mm 0 2.5mm;border-bottom:1px solid #e6dccf;padding-bottom:1.5mm}
+.k{font:700 7.5pt Arial;letter-spacing:.22em;text-transform:uppercase;color:#a0723a}.meta{color:#6f5f52;font-size:8.6pt;margin:1mm 0}
+.ver{display:flex;gap:6mm;align-items:baseline;background:#fbf3e6;border-left:3px solid #b8893a;padding:3mm 4mm;margin:4mm 0;border-radius:0 2mm 2mm 0}.ver b{font:400 17pt Georgia,serif}
+table{width:100%;border-collapse:collapse;font-size:8.8pt}th{text-align:left;font:600 6.8pt Arial;letter-spacing:.1em;text-transform:uppercase;color:#6f5f52;border-bottom:1.2px solid #2a1d15;padding:1.2mm 2mm}
+td{padding:1.3mm 2mm;border-bottom:1px solid #eee4d6;vertical-align:top}td.n{text-align:right;white-space:nowrap}tr.sec td{color:#a0723a;font-weight:700;font-size:7.4pt;letter-spacing:.12em;text-transform:uppercase;padding-top:3mm}
+tr{break-inside:avoid}small{color:#6f5f52}.v{font-weight:700}.v-si{color:#2e7d4f}.v-probable{color:#6b7d1f}.v-posible{color:#a0723a}.v-arriesgado{color:#b4553d}
+.g{break-inside:avoid;text-align:center}.g h2{text-align:left}.g svg{width:150mm;height:auto;border-radius:3mm;background:radial-gradient(circle at 50% 45%,#2a241f,#14110f)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}.box p{margin:0 0 2mm}.mol{border-bottom:1px solid #eee4d6;padding:1.2mm 0}
+.bars div{display:grid;grid-template-columns:28mm 1fr 12mm;gap:3mm;align-items:center;margin:1.2mm 0}.bar{height:3mm;background:#efe6da;border-radius:2mm;overflow:hidden;display:block}.bar i{display:block;height:100%;background:#d9a36c}
+.nota{margin-top:8mm;font-size:8pt;color:#6f5f52;border-top:1px solid #e6dccf;padding-top:3mm}
+</style></head><body>
+<p class="k">Pastelería 2.0 · Neurogastronomía · Receta a la inversa</p><h1>${esc(current.titulo)}</h1>
+<p class="meta">Análisis del ${esc(fecha)} · ${chosen.length} ingredientes con datos de aroma · ${lastPairs.length} parejas</p>${fuente}
+<div class="ver"><b class="v-${esc(($('o-verdict').className.match(/v-(\w+)/) || [])[1] || '')}">${esc($('o-verdict').textContent)}</b><span>${esc($('o-verdict-t').textContent)}</span></div>
+<h2>Ingredientes de la receta</h2><table><thead><tr><th>En la receta</th><th>Ingrediente de la base / búsqueda</th><th class="n">Moléculas</th></tr></thead><tbody>${rows}</tbody></table>
+<div class="g"><h2>Mapa de conexiones</h2>${graph}<p class="meta">Cada línea une dos ingredientes que comparten moléculas de aroma; más gruesa = más moléculas. Verde: afinidad alta · dorado: media.</p></div>
+<h2>El centro y el eslabón débil</h2><div class="box">${$('hub').innerHTML}</div>
+<h2>Todas las parejas</h2><table><thead><tr><th>Pareja</th><th class="n">Comparten</th><th>Lectura</th></tr></thead><tbody>${pares}</tbody></table>
+<div class="two"><div><h2>Moléculas puente</h2>${$('puentes').innerHTML}</div><div><h2>Mapa de gustos</h2><div class="bars">${$('gustos').innerHTML}</div><p class="meta">${esc($('avisos').textContent)}</p></div></div>
+<p class="nota">Datos: FlavorDB2 y FooDB (moléculas de aroma), base propia de maridaje (gustos y combinaciones clásicas) y PubChem (NIH) para los ingredientes que faltaban. Hipótesis del food pairing (Ahn y otros, 2011): compartir moléculas ayuda a encontrar parejas, no garantiza que gusten. Análisis orientativo para ensayo: cata siempre en pequeño.</p>
+</body></html>`;
+}
+function fileName() { return 'Analisis_' + (current.titulo || 'receta').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 60) + '.pdf'; }
+function printFallback(html) {   // sin Chrome/Edge en el PC: el diálogo de impresión permite «Guardar como PDF»
+  const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.appendChild(f);
+  f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+  setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 60000); }, 400);
+}
+$('b-pdf').addEventListener('click', async () => {
+  if (!current) return; const btn = $('b-pdf'), m = $('pdf-msg'); btn.disabled = true; m.className = 'msg'; m.textContent = 'Preparando el PDF…';
+  const html = reportHtml();
+  try {
+    const r = await fetch('/api/neuro/receta', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Bobmoulds-Token': token }, body: JSON.stringify({ accion: 'pdf', html, nombre: fileName() }) });
+    if (r.ok && (r.headers.get('Content-Type') || '').startsWith('application/pdf')) {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = fileName(); document.body.appendChild(a); a.click(); a.remove();
+      m.className = 'msg ok'; m.textContent = 'PDF descargado: ' + fileName();
+    } else {
+      let j = {}; try { j = await r.json(); } catch (e) { /* vacío */ }
+      m.className = 'msg'; m.textContent = (j.error ? j.error + ' ' : '') + 'Se abre la impresión: elige «Guardar como PDF».'; printFallback(html);
+    }
+  } catch (e) { m.className = 'msg'; m.textContent = 'Se abre la impresión: elige «Guardar como PDF».'; printFallback(html); }
+  finally { btn.disabled = false; }
+});
+function drawVr() {
+  const box = $('vr'); box.textContent = '';
+  chosen.forEach((i) => { const l = document.createElement('label'), cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = vrSel.includes(i);
+    cb.addEventListener('change', () => { if (cb.checked) { if (vrSel.length >= 6) { cb.checked = false; $('vr-msg').textContent = 'Máximo 6 en el cuenco.'; return; } vrSel.push(i); } else vrSel = vrSel.filter((x) => x !== i); $('vr-msg').textContent = ''; });
+    l.appendChild(cb); l.append(P.items[i].n); box.appendChild(l); });
+}
+$('b-vr').addEventListener('click', async () => {
+  if (!vrSel.length) { $('vr-msg').textContent = 'Elige al menos un ingrediente.'; return; }
+  try { await api({ accion: 'vr', titulo: current.titulo, indices: vrSel }); $('vr-msg').className = 'msg ok'; $('vr-msg').textContent = 'Enviado. En las gafas, abre la sala de neurogastronomía y pulsa «Receta importada».'; }
+  catch (e) { $('vr-msg').className = 'msg bad'; $('vr-msg').textContent = 'No se pudo enviar: ' + e.message; }
+});
+dataReady.catch((e) => msg('No se pudo cargar la enciclopedia de sabores: ' + e.message, 'bad'));
+</script>
+</body>
+</html>

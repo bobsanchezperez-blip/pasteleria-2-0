@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es" data-ui="base pagina kicker titulo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glosario técnico · Pastelería 2.0</title>
+  <style>
+    /* Mismo aspecto que Colección, Maridaje, Material, Escandallo y Escuela */
+    button,input{font:inherit;color:inherit}
+    .intro{color:var(--muted);max-width:72ch;margin:14px 0 0}
+    .tools{position:sticky;top:0;z-index:5;margin:26px calc(-1 * clamp(16px,3.5vw,44px)) 18px;padding:12px clamp(16px,3.5vw,44px);background:color-mix(in srgb,var(--ground) 90%,transparent);backdrop-filter:blur(12px);border-block:1px solid var(--line)}
+    input{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:11px 18px;outline:0}
+    input:focus{border-color:var(--gold)}
+    .filters{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}
+    .filter{white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);padding:0 12px;min-height:34px;font-size:.82rem;cursor:pointer}
+    .filter.active{background:var(--gold);border-color:var(--gold);color:#1A140F;font-weight:700}
+    .summary{color:var(--muted);font-size:.85rem;margin:6px 0 18px;font-variant-numeric:tabular-nums}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+    .term{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;min-width:0}
+    .term[hidden]{display:none}.term{content-visibility:auto;contain-intrinsic-size:auto 420px}
+    .related-fold>summary{cursor:pointer;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:6px 0}.related-fold .related{margin-top:6px}
+    @media(pointer:coarse){.sheet-link,.filter{min-height:44px}}
+    @media(max-width:600px){.filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.filter{flex:none}}
+    .term-head{border-bottom:1px solid var(--line);padding-bottom:10px}
+    .category{font-size:.7rem;text-transform:uppercase;letter-spacing:.16em;color:var(--gold);font-weight:600}
+    h2{font:400 1.55rem/1.15 var(--display);margin:6px 0 0}
+    .alias,.source{font-size:.8rem;color:var(--muted)}
+    .source{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+    dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 12px;margin:12px 0;font-size:.92rem}
+    dt{font-weight:600;color:var(--gold);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}dd{margin:0}
+    .related{display:flex;flex-wrap:wrap;gap:6px}.related strong{width:100%;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+    .sheet-link{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);padding:5px 12px;font-size:.82rem;text-align:left;cursor:pointer}
+    .sheet-link:hover{border-color:var(--gold);color:var(--gold)}
+    .method{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--ground)}
+    .method summary{cursor:pointer;padding:10px 14px;color:var(--gold);font-weight:600}
+    .method[open] summary{border-bottom:1px solid var(--line)}
+    .method ol{padding:0 22px 0 34px}.method li{margin:8px 0}.method p{padding:0 14px}.method-lead{margin-top:12px;color:var(--muted)}
+    .formulas{margin:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+    .formulas summary{color:var(--gold);background:transparent}
+    .web-formula{border-color:#5a4632}.web-formula summary{background:transparent;color:#E3B65E}
+    .formula-warning,.formula-empty{font-size:.84rem;color:var(--muted)}
+    .formula-empty{margin:12px 14px;padding:10px 12px;background:var(--raised);border-radius:10px}
+    .formula{padding:8px 14px 14px;border-top:1px solid var(--line)}
+    .formula h4{margin:10px 0 3px;font:400 1.1rem var(--display)}
+    .formula-meta{font-size:.8rem;color:var(--muted);padding:0!important}.formula-meta a{color:var(--gold)}
+    .formula table{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums}
+    .formula th{color:var(--muted);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+    .formula th,.formula td{border-bottom:1px solid #2a2520;padding:6px;text-align:left}
+    .formula th:last-child,.formula td:last-child{text-align:right;white-space:nowrap}
+    .note{margin-top:28px;padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;background:var(--surface);color:var(--muted)}
+    .note strong{color:var(--text)}
+    @media(max-width:600px){.grid{grid-template-columns:1fr}dl{grid-template-columns:1fr}.tools{position:static}}
+  </style>
+</head>
+<body>
+  <main>
+    <span class="kicker">Bobmoulds · Pastelería 2.0 · Glosario</span>
+    <h1>Glosario de elaboraciones</h1>
+    <p class="intro">__COUNT__ técnicas y componentes para diseñar, producir y revisar entremets. Las definiciones son síntesis originales: orientan el trabajo, pero no sustituyen la formulación, el ensayo ni los controles de seguridad alimentaria.</p>
+    <div class="tools"><input id="search" type="search" placeholder="Buscar mousse, glaseado, crujiente, merengue…" aria-label="Buscar en el glosario"><div class="filters">__FILTERS__</div></div>
+    <p class="summary" id="summary"></p>
+    <section class="grid">__CARDS__</section>
+    <aside class="note"><strong>Fuentes de estudio.</strong> Las cantidades del catálogo son las fórmulas propias registradas. Cuando faltan, se muestra una referencia pública atribuida y enlazada, pendiente de ensayo y validación. Las definiciones también se apoyan en Cheryl Wakerhauser, <em>Modern French Pastry</em>; Oriol Balaguer, <em>La cocina de los postres</em>; y Paco Torreblanca, volumen 2. No se reproducen textos extensos.</aside>
+  </main>
+  <script>
+    (function(){
+      var query=document.getElementById('search'), cards=[].slice.call(document.querySelectorAll('.term'));
+      var active='', summary=document.getElementById('summary');
+      function normalize(value){return value.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+      function apply(){var needle=normalize(query.value.trim()), visible=0;cards.forEach(function(card){var show=(!active||card.dataset.category===active)&&(!needle||normalize(card.dataset.search).indexOf(needle)>=0);card.hidden=!show;if(show)visible++});summary.textContent=visible+' términos visibles';}
+      try{var q0=new URLSearchParams(location.search).get('q');if(q0)query.value=q0.slice(0,80)}catch(e){}
+      query.addEventListener('input',apply);document.querySelectorAll('.filter').forEach(function(button){button.addEventListener('click',function(){active=button.dataset.filter;document.querySelectorAll('.filter').forEach(function(item){item.classList.toggle('active',item===button)});apply()})});
+      document.querySelectorAll('.sheet-link').forEach(function(button){button.addEventListener('click',function(){if(window.parent===window){location.href='/fichas#'+encodeURIComponent(button.dataset.id);return}window.parent.postMessage({type:'bobmoulds-open-sheet',id:button.dataset.id},location.origin)})});apply();
+    })();
+  </script>
+</body>
+</html>

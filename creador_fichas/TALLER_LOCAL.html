@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es" data-ui="base controles pagina kicker titulo subtitulo lead pill card campo btn msg hint">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taller de moldes · Pastelería 2.0</title>
+  <style>
+    main{max-width:1320px}
+    h2{font:400 1.7rem/1.1 var(--display);margin:0 0 10px}
+    .lead{max-width:76ch;margin:12px 0 22px}
+    .layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}}
+    .list{display:flex;flex-direction:column;gap:6px;max-height:78vh;overflow:auto}
+    .list button{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:8px 10px;cursor:pointer}
+    .list button[aria-current="true"]{background:var(--raised);border-color:var(--line)}
+    .list small{color:var(--muted);font-size:.75rem}
+    .pill{color:var(--muted)}
+    .pill.on{color:var(--gold);border-color:#5a4632}.pill.ok{color:var(--ok);border-color:#2f5240}
+    .steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+    .steps button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:.85rem}
+    .steps button.done{border-color:#2f5240;color:var(--ok)}
+    .steps button[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#1A140F;font-weight:700}
+    .step[hidden]{display:none}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+    label.grow{flex:1 1 240px}
+    input[type=number],input[type=text],select,textarea{background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+    input[type=number]{width:110px;text-align:right}
+    textarea{width:100%;min-height:80px;resize:vertical}
+    .btn.small{padding:6px 12px;font-size:.85rem}
+    .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+    @media(max-width:1100px){.grid2{grid-template-columns:1fr}}
+    table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+    td{padding:6px 8px;border-bottom:1px solid #2a2520}td.num{text-align:right}
+    .checks{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+    .checks li{border-left:3px solid var(--line);padding:4px 10px;border-radius:0 8px 8px 0;background:var(--ground);font-size:.9rem}
+    .checks li.ok{border-color:var(--ok)}.checks li.aviso{border-color:var(--warn)}.checks li.mal{border-color:var(--bad);background:#2a1a17}.checks li.info{border-color:var(--blue)}
+    .viewer{position:relative;background:radial-gradient(circle at 50% 35%,#2b2622,#151210);border:1px solid var(--line);border-radius:14px;height:380px;overflow:hidden;cursor:grab}
+    .viewer canvas{display:block;width:100%;height:100%}
+    .viewer .tag{position:absolute;left:12px;bottom:10px;font-size:.75rem;color:var(--muted)}
+    ol.howto{padding-left:20px;margin:6px 0}ol.howto li{margin:5px 0}
+    code{background:var(--ground);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.85em;word-break:break-all}
+    .drop{border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted)}
+    .drop.over{border-color:var(--gold);color:var(--gold)}
+  </style>
+</head>
+<body>
+<main>
+  <span class="kicker">Bobmoulds · Pastelería 2.0 · Taller de moldes</span>
+  <h1>Del boceto al <em>molde</em></h1>
+  <p class="lead">Parte técnica de creación: idea → modelo 3D en Tripo → revisión técnica (medidas, volumen, estanqueidad, base y retención) → MoldBoxer → impresión y coste → silicona y validación. Cada molde tiene su expediente.</p>
+  <div class="layout">
+    <aside class="card">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px">
+        <b>Moldes</b><button class="btn small" type="button" id="new">+ Nuevo molde</button>
+      </div>
+      <input type="text" id="search" placeholder="Buscar molde…" aria-label="Buscar molde" style="width:100%;margin-bottom:8px">
+      <div class="list" id="list"></div>
+    </aside>
+    <section class="card" id="detail">
+      <p class="hint">Elige un molde o crea uno nuevo.</p>
+    </section>
+  </div>
+</main>
+<template id="tpl">
+  <div class="row" style="justify-content:space-between;align-items:center">
+    <h2 id="d-title"></h2><span class="pill on" id="d-state"></span>
+  </div>
+  <p class="hint" id="d-folder"></p>
+  <nav class="steps" id="d-steps" aria-label="Etapas"></nav>
+
+  <div class="step" data-step="idea">
+    <div class="row">
+      <label class="f grow">Nombre del molde<input type="text" id="f-name" maxlength="80"></label>
+      <label class="f">Ficha<select id="f-ficha"><option value="">Sin ficha</option></select></label>
+      <label class="f">Cavidades<input type="number" id="f-cav" min="1" max="200" step="1"></label>
+    </div>
+    <h3>Tamaño objetivo de la pieza (rellena uno)</h3>
+    <div class="row">
+      <label class="f">Alto (mm)<input type="number" id="f-alto" min="1" step="0.5"></label>
+      <label class="f">Lado mayor (mm)<input type="number" id="f-lado" min="1" step="0.5"></label>
+      <label class="f">Volumen (ml)<input type="number" id="f-vol" min="1" step="1"></label>
+      <span class="hint" id="f-vol-hint"></span>
+    </div>
+    <label class="f" style="margin-top:12px">Idea y referencias<textarea id="f-idea" maxlength="2000" placeholder="Qué forma, para qué elaboración, inspiración…"></textarea></label>
+    <h3>Generar el 3D en Tripo</h3>
+    <label class="f">Texto para Tripo (cópialo en la web)<textarea id="f-prompt" maxlength="1000"></textarea></label>
+    <div class="row" style="margin-top:8px">
+      <button class="btn ghost small" type="button" id="b-prompt">Proponer texto</button>
+      <button class="btn ghost small" type="button" id="b-copy">Copiar</button>
+      <a class="btn small" id="b-tripo" target="_blank" rel="noopener noreferrer">Abrir Tripo ↗</a>
+    </div>
+    <p class="hint">Consejos para un buen máster: un solo objeto sólido, sin piezas sueltas ni partes muy finas (menos de 2 mm), con la cara de apoyo plana y sin texturas. Descarga en <b>STL</b> (u OBJ/GLB) y súbelo en la etapa 2.</p>
+    <p class="row" style="margin-top:12px"><button class="btn" type="button" id="b-save">Guardar</button><button class="btn ghost small" type="button" id="b-del">Borrar expediente</button></p>
+    <p class="msg" id="m-idea"></p>
+  </div>
+
+  <div class="step" data-step="modelo" hidden>
+    <div class="drop" id="drop">Arrastra aquí el archivo de Tripo (STL, OBJ o GLB, máx. 80 MB) o
+      <label class="btn ghost small" style="margin-left:6px">elige archivo<input type="file" id="file" accept=".stl,.obj,.glb" hidden></label></div>
+    <p class="hint" id="m-src"></p>
+    <p class="msg" id="m-up"></p>
+  </div>
+
+  <div class="step" data-step="revisado" hidden>
+    <div class="grid2">
+      <div>
+        <div class="viewer" id="viewer"><span class="tag">Arrastra para girar · rueda para acercar</span></div>
+        <div class="row" style="margin-top:10px">
+          <label class="f">Escala ×<input type="number" id="r-scale" min="0.0001" step="0.01"></label>
+          <label class="f">Eje vertical del archivo<select id="r-axis"><option value="z">Z (STL de impresión)</option><option value="y">Y (GLB / glTF de Tripo)</option></select></label>
+          <button class="btn ghost small" type="button" id="b-review">Recalcular</button>
+        </div>
+        <p class="hint">Vacía la escala para usar el tamaño objetivo de la etapa 1. El máster se centra y se apoya en Z = 0.</p>
+      </div>
+      <div>
+        <table id="r-table"></table>
+        <h3>Comprobaciones</h3>
+        <ul class="checks" id="r-checks"></ul>
+      </div>
+    </div>
+    <p class="msg" id="m-rev"></p>
+  </div>
+
+  <div class="step" data-step="moldboxer" hidden>
+    <p>MoldBoxer es un complemento de Blender (de MOLDBOXER, S.L.). El taller no lo modifica: abre tu Blender de MoldBoxer con el máster ya importado en milímetros.</p>
+    <p class="row"><button class="btn" type="button" id="b-mbx">Abrir en MoldBoxer</button><span class="hint" id="m-blender"></span></p>
+    <ol class="howto">
+      <li>En el panel de MoldBoxer, elige el tipo de molde. <span id="mbx-tip"></span></li>
+      <li>Ajusta grosor de pared, canales y clips; genera el molde.</li>
+      <li>Exporta las piezas (caja, base, clips y <i>original_master</i>) en: <code id="mbx-out"></code></li>
+      <li>Vuelve aquí y pulsa «Comprobar»: el taller detecta las piezas y el escandallo calcula filamento, horas y coste.</li>
+    </ol>
+    <p class="row"><button class="btn ghost small" type="button" id="b-check">Comprobar piezas</button></p>
+    <ul class="checks" id="mbx-parts"></ul>
+    <p class="msg" id="m-mbx"></p>
+  </div>
+
+  <div class="step" data-step="impreso" hidden>
+    <div id="cost"></div>
+    <label class="f" style="margin-top:12px">Notas de impresión (impresora, filamento, perfil, incidencias)<textarea id="f-print" maxlength="2000"></textarea></label>
+    <p class="row" style="margin-top:10px"><button class="btn" type="button" id="b-printed">Guardar y marcar como impreso</button><button class="btn ghost small" type="button" id="b-costs">Ver en Escandallo → Moldes</button></p>
+    <p class="msg" id="m-print"></p>
+  </div>
+
+  <div class="step" data-step="silicona" hidden>
+    <p class="hint">Silicona alimentaria certificada. Anota la proporción, el tiempo de curado, la temperatura del taller y cómo salió el desmoldeo.</p>
+    <label class="f">Colada de silicona<textarea id="f-sil" maxlength="2000"></textarea></label>
+    <label class="f" style="margin-top:10px">Validación con la elaboración (prueba real, desmoldeo, detalle)<textarea id="f-val" maxlength="2000"></textarea></label>
+    <p class="row" style="margin-top:10px"><button class="btn ghost" type="button" id="b-cast">Guardar · silicona colada</button><button class="btn" type="button" id="b-valid">Guardar · molde validado</button></p>
+    <p class="msg" id="m-sil"></p>
+  </div>
+</template>
+<script type="module">
+import * as THREE from '/vr/three.module.js';
+const token=(document.querySelector('meta[name="bobmoulds-token"]')||{}).content||'';
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+function say(id,t,k){const m=$(id);if(!m)return;m.textContent=t||'';m.className='msg'+(k?' '+k:'')}
+async function post(body){const r=await fetch('/api/taller',{method:'POST',headers:{'Content-Type':'application/json','X-Bobmoulds-Token':token},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error||'Error');return j}
+const STEPS=[['idea','1 · Idea'],['modelo','2 · Modelo 3D'],['revisado','3 · Revisión técnica'],['moldboxer','4 · MoldBoxer'],['impreso','5 · Impresión y coste'],['silicona','6 · Silicona y validación']];
+const ORDER=['idea','modelo','revisado','moldboxer','impreso','silicona','validado'];
+let DATA=null,CUR=null,STEP='idea',FICHAS=[],COSTS=null;
+const fmt=(v,d=1)=>Number(v).toLocaleString('es-ES',{maximumFractionDigits:d});
+
+async function load(){
+  DATA=await (await fetch('/api/taller')).json();
+  if(!FICHAS.length){try{const v=await (await fetch('/api/vr/datos')).json();FICHAS=(v.fichas||[]).map(f=>({id:f.id,nombre:f.nombre,g:f.gramos_por_unidad||f.gramos}))}catch(e){}}
+  paintList();
+}
+function paintList(){
+  const q=($('search').value||'').toLowerCase(),list=$('list');list.textContent='';
+  const items=Object.values(DATA.expedientes).sort((a,b)=>(a.importado?1:0)-(b.importado?1:0)||String(a.nombre).localeCompare(b.nombre));
+  items.forEach(x=>{if(q&&String(x.nombre).toLowerCase().indexOf(q)<0)return;
+    const b=el('button');b.type='button';b.setAttribute('aria-current',String(CUR&&CUR.id===x.id));
+    const t=el('span',null,x.nombre);t.setAttribute('data-i18n-skip','');b.appendChild(t);
+    const s=el('small');s.appendChild(el('span','pill '+(x.estado==='validado'?'ok':'on'),DATA.estados[x.estado]||x.estado));if(x.importado)s.appendChild(document.createTextNode(' · de MoldBoxer'));if(x.ficha)s.appendChild(document.createTextNode(' · '+x.ficha));
+    b.appendChild(s);b.addEventListener('click',()=>open(x.id));list.appendChild(b)});
+}
+$('search').addEventListener('input',paintList);
+$('new').addEventListener('click',()=>{CUR={id:'',nombre:'',estado:'idea',objetivo:{}};STEP='idea';paintDetail()});
+
+function open(id,step){CUR=DATA.expedientes[id];STEP=step||(CUR.importado?'impreso':({idea:'idea',modelo:'revisado',revisado:'moldboxer',moldboxer:'impreso',impreso:'silicona',silicona:'silicona',validado:'silicona'})[CUR.estado]||'idea');paintList();paintDetail()}
+
+function paintDetail(){
+  const box=$('detail');box.textContent='';box.appendChild($('tpl').content.cloneNode(true));
+  $('d-title').textContent=CUR.nombre||'Nuevo molde';$('d-title').setAttribute('data-i18n-skip','');
+  $('d-state').textContent=DATA.estados[CUR.estado]||'Idea';
+  $('d-folder').textContent=CUR.carpeta?'Carpeta de MoldBoxer: '+DATA.carpeta_moldboxer+'\\'+CUR.carpeta:'';
+  const nav=$('d-steps');STEPS.forEach(([k,label])=>{const b=el('button',ORDER.indexOf(CUR.estado)>=ORDER.indexOf(k)?'done':'',label);b.type='button';b.setAttribute('aria-selected',String(k===STEP));
+    b.disabled=!CUR.id&&k!=='idea';b.addEventListener('click',()=>{STEP=k;paintDetail()});nav.appendChild(b)});
+  document.querySelectorAll('.step').forEach(s=>s.hidden=s.dataset.step!==STEP);
+  ({idea:stepIdea,modelo:stepModel,revisado:stepReview,moldboxer:stepMbx,impreso:stepPrint,silicona:stepSil})[STEP]();
+}
+
+function stepIdea(){
+  $('f-name').value=CUR.nombre||'';const o=CUR.objetivo||{};$('f-alto').value=o.alto_mm||'';$('f-lado').value=o.lado_mm||'';$('f-vol').value=o.volumen_ml||'';$('f-cav').value=o.cavidades||'';
+  const sel=$('f-ficha');FICHAS.forEach(f=>{const op=el('option',null,f.id+' · '+f.nombre);op.value=f.id;sel.appendChild(op)});sel.value=CUR.ficha||'';
+  const hint=()=>{const f=FICHAS.find(x=>x.id===sel.value);$('f-vol-hint').textContent=f&&f.g?'La ficha pide '+f.g+' g por pieza (≈ '+f.g+' ml de mousse)':''};sel.addEventListener('change',hint);hint();
+  $('f-idea').value=CUR.idea||'';$('f-prompt').value=CUR.prompt_tripo||'';$('b-tripo').href=DATA.tripo;$('b-del').hidden=!CUR.id||CUR.importado;
+  $('b-prompt').addEventListener('click',()=>{const idea=$('f-idea').value.trim()||$('f-name').value.trim();
+    $('f-prompt').value=(idea?idea+'. ':'')+'Single solid object for a food-grade silicone pastry mould, flat bottom face, smooth closed surface, no floating parts, no thin protrusions, no text, no base plate, centered.'});
+  $('b-copy').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('f-prompt').value);say('m-idea','Texto copiado. Pégalo en Tripo (Text to 3D o Image to 3D).','ok')});
+  $('b-save').addEventListener('click',async()=>{if(!token){say('m-idea','Abre el taller desde el catálogo local para guardar.','err');return}
+    try{const r=await post({accion:'guardar',id:CUR.id||'',nombre:$('f-name').value,ficha:sel.value,idea:$('f-idea').value,prompt_tripo:$('f-prompt').value,
+      ...(CUR.importado?{carpeta:CUR.carpeta}:{}),objetivo:{alto_mm:$('f-alto').value,lado_mm:$('f-lado').value,volumen_ml:$('f-vol').value,cavidades:$('f-cav').value}});
+      await load();open(r.id,'idea');say('m-idea','Guardado.','ok')}catch(e){say('m-idea',e.message,'err')}});
+  $('b-del').addEventListener('click',async()=>{if(!confirm('¿Borrar este expediente? Los archivos de MoldBoxer no se tocan.'))return;await post({accion:'borrar',id:CUR.id});CUR=null;await load();$('detail').textContent='';})
+}
+
+function stepModel(){
+  const f=CUR.fuente;$('m-src').textContent=f?'Modelo actual: '+f.archivo+' ('+fmt(f.bytes/1048576)+' MB, '+f.fecha+'). Subir otro lo sustituye.':(CUR.importado?'Este molde viene de MoldBoxer: no hace falta subir modelo.':'Aún no hay modelo.');
+  const send=async file=>{if(!file)return;if(file.size>80e6){say('m-up','Más de 80 MB: diezma el modelo en Blender o pide a Tripo menos polígonos.','err');return}
+    say('m-up','Subiendo y analizando '+file.name+'…');const data=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(file)});
+    try{await post({accion:'subir',id:CUR.id,nombre_archivo:file.name,datos:data});await load();open(CUR.id,'revisado')}catch(e){say('m-up',e.message,'err')}};
+  $('file').addEventListener('change',e=>send(e.target.files[0]));
+  const d=$('drop');d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('over')});d.addEventListener('dragleave',()=>d.classList.remove('over'));
+  d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over');send(e.dataTransfer.files[0])});
+}
+
+function stepReview(){
+  const r=CUR.revision;viewer($('viewer'),'/taller/vista/'+encodeURIComponent(CUR.id)+'.stl?t='+Date.now());
+  if(!r){$('r-table').innerHTML='';$('r-checks').appendChild(el('li','info',CUR.importado?'Molde importado de MoldBoxer: medidas en Escandallo → Moldes.':'Sube primero el modelo (etapa 2).'));}
+  else{$('r-scale').value=r.escala;$('r-axis').value=r.z_arriba||'z';
+    const rows=[['Medidas (X × Y × Z)',r.caja.map(v=>fmt(v)).join(' × ')+' mm'],['Volumen de la pieza',fmt(r.volumen_ml)+' ml'],['Superficie',fmt(r.area/100)+' cm²'],
+      ['Triángulos',fmt(r.triangulos,0)],['Estanca (cerrada)',r.cerrada?'Sí':'No'],['Base plana',fmt(r.base_pct)+' % de la huella'],['Retención al desmoldar',fmt(r.retencion_pct)+' % de la superficie'],
+      ['Escala aplicada','×'+fmt(r.escala,4)]];
+    const t=$('r-table');t.textContent='';rows.forEach(([k,v])=>{const tr=el('tr');tr.appendChild(el('td',null,k));tr.appendChild(el('td','num',v));t.appendChild(tr)});
+    const c=$('r-checks');c.textContent='';(r.avisos||[]).forEach(a=>c.appendChild(el('li',a.nivel,a.texto)));}
+  $('b-review').addEventListener('click',async()=>{try{say('m-rev','Recalculando…');await post({accion:'revisar',id:CUR.id,escala:$('r-scale').value?Number($('r-scale').value):null,z_arriba:$('r-axis').value});await load();open(CUR.id,'revisado');}catch(e){say('m-rev',e.message,'err')}});
+}
+
+function stepMbx(){
+  $('mbx-out').textContent=DATA.carpeta_moldboxer+'\\'+(CUR.carpeta||CUR.id);
+  const r=CUR.revision;$('mbx-tip').textContent=r?(r.retencion_pct>12?'Con '+fmt(r.retencion_pct)+' % de retención, prueba «two parts» o «direct skin».':'Con retención baja vale un molde de una pieza (adapted box / casting box).'):'';
+  $('m-blender').textContent=DATA.blender.disponible?'Blender de MoldBoxer: '+DATA.blender.ruta:'No encuentro Blender de MoldBoxer en '+DATA.blender.ruta+' (o no es Windows).';
+  $('b-mbx').disabled=!DATA.blender.disponible||CUR.importado;
+  $('b-mbx').addEventListener('click',async()=>{try{const o=await post({accion:'moldboxer',id:CUR.id});say('m-mbx','Abriendo Blender con '+o.master.split(/[\\/]/).pop()+'. Exporta las piezas en '+o.exportar_en+'.','ok')}catch(e){say('m-mbx',e.message,'err')}});
+  const parts=()=>{const ul=$('mbx-parts');ul.textContent='';const p=CUR.piezas_moldboxer||[];if(!p.length)ul.appendChild(el('li','aviso','Todavía no hay piezas exportadas en la carpeta.'));p.forEach(n=>ul.appendChild(el('li','ok',n)))};parts();
+  $('b-check').addEventListener('click',async()=>{await load();CUR=DATA.expedientes[CUR.id];parts();$('d-state').textContent=DATA.estados[CUR.estado];say('m-mbx',CUR.moldboxer_listo?'Piezas detectadas: el molde está generado.':'Aún no veo la caja del molde en la carpeta.',CUR.moldboxer_listo?'ok':'err')});
+}
+
+async function stepPrint(){
+  $('f-print').value=CUR.impresion||'';
+  const box=$('cost');box.textContent='Calculando coste…';
+  try{COSTS=COSTS||await (await fetch('/api/escandallo')).json();const m=COSTS.moldes&&COSTS.moldes.moldes&&COSTS.moldes.moldes[CUR.carpeta||CUR.id];box.textContent='';
+    if(!m){box.appendChild(el('p','hint','El coste aparece cuando MoldBoxer haya exportado las piezas en la carpeta del molde.'));}
+    else{const t=el('table');[['Piezas impresas',(m.piezas||[]).length],['Filamento',fmt(m.gramos||0,0)+' g'],['Horas de impresión',fmt(m.horas||0)],['Silicona',m.silicona_g?fmt(m.silicona_g,0)+' g':'—'],
+      ['Coste por molde',m.coste_molde!=null?Number(m.coste_molde).toLocaleString('es-ES',{style:'currency',currency:'EUR'}):'—'],['PVP sugerido',m.pvp!=null?Number(m.pvp).toLocaleString('es-ES',{style:'currency',currency:'EUR'}):'—']]
+      .forEach(([k,v])=>{const tr=el('tr');tr.appendChild(el('td',null,k));tr.appendChild(el('td','num',String(v)));t.appendChild(tr)});box.appendChild(t)}}catch(e){box.textContent='No se pudo leer el escandallo.'}
+  $('b-costs').addEventListener('click',()=>{if(window.parent!==window)window.parent.postMessage({type:'bobmoulds-open-tab',tab:'escandallo'},location.origin);else location.href='/escandallo'});
+  $('b-printed').addEventListener('click',()=>saveState('impreso',{impresion:$('f-print').value},'m-print'));
+}
+function stepSil(){
+  $('f-sil').value=CUR.silicona||'';$('f-val').value=CUR.validacion||'';
+  $('b-cast').addEventListener('click',()=>saveState('silicona',{silicona:$('f-sil').value,validacion:$('f-val').value},'m-sil'));
+  $('b-valid').addEventListener('click',()=>saveState('validado',{silicona:$('f-sil').value,validacion:$('f-val').value},'m-sil'));
+}
+async function saveState(state,extra,msg){if(!token){say(msg,'Abre el taller desde el catálogo local para guardar.','err');return}
+  try{const r=await post({accion:'guardar',id:CUR.id,nombre:CUR.nombre,estado:state,...(CUR.importado?{carpeta:CUR.carpeta}:{}),...extra});await load();open(r.id,STEP);say(msg,'Guardado.','ok')}catch(e){say(msg,e.message,'err')}}
+
+// ---------- visor 3D (three.js del obrador VR)
+let VIEW=null;
+function parseSTL(buf){const dv=new DataView(buf),n=dv.getUint32(80,true),pos=new Float32Array(n*9);for(let i=0;i<n;i++){const o=84+i*50+12;for(let k=0;k<9;k++)pos[i*9+k]=dv.getFloat32(o+k*4,true)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.computeVertexNormals();return g}
+async function viewer(host,url){
+  if(VIEW){VIEW.stop();VIEW=null}
+  const r=await fetch(url);if(!r.ok){host.appendChild(el('p','hint','Sin vista previa todavía.'));return}
+  const geo=parseSTL(await r.arrayBuffer());geo.computeBoundingBox();const bb=geo.boundingBox,size=new THREE.Vector3();bb.getSize(size);const center=new THREE.Vector3();bb.getCenter(center);
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));host.prepend(renderer.domElement);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,0.1,100000);scene.add(new THREE.HemisphereLight(0xfff4e6,0x2a221b,1.4));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(1,-1.5,2);scene.add(dl);
+  const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xD9A36C,roughness:.55,metalness:.05}));mesh.position.sub(center);const pivot=new THREE.Group();pivot.add(mesh);pivot.rotation.x=-Math.PI/2.6;scene.add(pivot);
+  const grid=new THREE.GridHelper(Math.max(size.x,size.y)*2,20,0x5a4632,0x3a332c);grid.position.y=-size.z/2;scene.add(grid);
+  let dist=size.length()*1.7,rx=0,ry=0,drag=null,run=true;
+  const resize=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};resize();
+  host.onpointerdown=e=>{drag=[e.clientX,e.clientY];host.setPointerCapture(e.pointerId)};host.onpointerup=()=>drag=null;
+  host.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])*0.01;rx+=(e.clientY-drag[1])*0.01;drag=[e.clientX,e.clientY]};
+  host.onwheel=e=>{e.preventDefault();dist*=e.deltaY>0?1.1:0.9};
+  const loop=()=>{if(!run)return;resize();pivot.rotation.z=ry;cam.position.set(0,Math.sin(rx)*dist*0.3,dist);cam.lookAt(0,0,0);renderer.render(scene,cam);requestAnimationFrame(loop)};loop();
+  VIEW={stop(){run=false;renderer.dispose();renderer.domElement.remove()}};
+}
+
+load().then(()=>{const id=new URLSearchParams(location.search).get('id');if(id&&DATA.expedientes[id])open(id)}).catch(()=>{$('detail').textContent='No se pudo cargar el taller. ¿Está en marcha el servidor local?'});
+</script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator-token" content="__GENERATOR_TOKEN__">
+  <title>Bobmoulds · Creador de fichas técnicas</title>
+  <style>
+    :root{--ink:#282522;--muted:#6b625b;--paper:#fffefa;--cream:#f5f0e9;--line:#e3d8cc;--accent:#b5724c}
+    *{box-sizing:border-box}body{margin:0;background:#eae4dc;color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}
+    header{background:#272523;color:#fff;padding:24px clamp(18px,4vw,60px)}
+    header .brand{font-size:.75rem;letter-spacing:.22em;color:#e6ae81;text-transform:uppercase}
+    header .brand-home{display:inline-block;color:inherit;text-decoration:none;border-radius:5px;padding:4px 6px;margin:-4px -6px}
+    header .brand-home:hover,header .brand-home:focus-visible{background:#ffffff14;outline:2px solid #e6ae81;outline-offset:2px;color:#ffd0aa}
+    header h1{font-weight:400;font-size:clamp(1.7rem,3vw,2.8rem);margin:4px 0}
+    header p{color:#ddd3cb;max-width:850px;margin:0}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.actions button,.button{border:1px solid #d0ad91;background:#f6e1cb;color:#2a221c;border-radius:7px;padding:10px 13px;font-weight:650}
+    .actions .secondary{background:transparent;color:#f6e1cb}
+    main{display:grid;grid-template-columns:minmax(330px,580px) minmax(340px,1fr);gap:20px;padding:20px clamp(15px,3vw,46px);align-items:start}
+    .panel,.preview-wrap{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 5px 20px #2a1b110d}
+    .panel{margin-bottom:16px}.panel h2{font-weight:550;font-size:1.2rem;margin:0 0 12px}.panel p.help{color:var(--muted);font-size:.85rem;margin:0 0 12px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}.field.wide{grid-column:1/-1}
+    label{font-size:.82rem;font-weight:650}input,textarea,select{width:100%;border:1px solid #bcb0a5;border-radius:6px;background:white;color:var(--ink);padding:9px}
+    textarea{min-height:85px;resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid #d89d75;outline-offset:1px}
+    .upload{border:2px dashed #bfaa99;border-radius:10px;padding:18px;background:#faf6f0;text-align:center}.upload input{max-width:100%}
+    .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.photo-card{border:1px solid var(--line);border-radius:7px;overflow:hidden;background:white}.photo-card img{width:100%;height:140px;object-fit:contain;background:#252321}.photo-card .pad{padding:8px}.photo-card button,.small-button{border:1px solid #c8b9ab;background:#fff;border-radius:5px;padding:6px 9px}.photo-card small{display:block;color:var(--muted)}
+    .component{border:1px solid var(--line);border-radius:9px;padding:13px;margin:12px 0;background:#fcfaf7}.component-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.component-head h3{font-size:1rem;margin:0}.ingredient-row{display:grid;grid-template-columns:1fr 100px auto;gap:6px;align-items:center;margin:6px 0}.ingredient-row button{padding:8px}.totals{font-size:.82rem;background:#f2e9df;padding:7px;border-radius:5px;margin-top:7px}
+    .scale-panel{grid-column:1/-1;border:1px solid #c99b79;border-radius:8px;background:#fff8ef;padding:13px}.scale-panel h3{margin:0 0 5px;font-size:1rem;color:#754125}.scale-panel p{margin:5px 0;color:var(--muted);font-size:.83rem}.scale-status{font-weight:700;color:#754125!important}
+    .preview-wrap{position:sticky;top:15px;max-height:calc(100vh - 30px);overflow:auto}.preview-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.preview-head h2{margin:0}.badge{font-size:.7rem;padding:5px 8px;background:#f1e1ca;border-radius:99px;color:#633917;font-weight:700}.warnings{margin:12px 0;padding:11px;background:#fff5db;border-left:4px solid #d6a13b;font-size:.84rem}
+    .production-sheet{background:white;padding:5px}.production-sheet h1{font-weight:500;font-size:2rem;margin:7px 0}.production-sheet h2{font-size:1rem;color:#8d5135;border-bottom:1px solid var(--line);margin:18px 0 7px}.production-sheet p{margin:6px 0}.production-sheet .sub{color:var(--muted)}.production-sheet .meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem}.production-sheet .images{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}.production-sheet figure{margin:0}.production-sheet figure img{width:100%;height:190px;object-fit:contain;background:#292626}.production-sheet figcaption{font-size:.72rem;color:var(--muted)}.production-sheet .layer{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;background:var(--layer);border-bottom:1px solid #ffffff88}.production-sheet table{border-collapse:collapse;width:100%;font-size:.82rem}.production-sheet td,.production-sheet th{padding:5px;border-bottom:1px solid #e4ddd5;text-align:left}.production-sheet td:last-child,.production-sheet th:last-child{text-align:right}.production-sheet .component-sheet{break-inside:avoid;margin-bottom:16px}
+    .foot{color:var(--muted);font-size:.78rem}.hidden{display:none!important}
+    @media(max-width:920px){main{grid-template-columns:1fr}.preview-wrap{position:static;max-height:none}}
+    .pairing-check{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}.pairing-check .verdict{font-weight:700;margin:10px 0 6px}.pairing-check ul{margin:0;padding-left:18px;font-size:.88rem}.pairing-check li{margin-bottom:6px}.pairing-check .tag{display:inline-block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-radius:999px;padding:1px 8px;margin-right:6px;background:var(--cream);border:1px solid var(--line)}.pairing-check .note{font-size:.78rem;color:var(--muted)}
+    .brain-ask textarea{width:100%;min-height:64px;margin:8px 0;font:inherit;font-size:.9rem;border:1px solid var(--line);border-radius:8px;padding:8px}.brain-ask .answer{white-space:pre-wrap;font-size:.9rem;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px}
+    @media(max-width:540px){.form-grid,.gallery{grid-template-columns:1fr}.ingredient-row{grid-template-columns:1fr 75px auto}.panel,.preview-wrap{padding:14px}.production-sheet .images{grid-template-columns:1fr}}
+    @media print{header,.editor-column,.preview-head,.warnings{display:none!important}body,main{background:white;margin:0;padding:0;display:block}.preview-wrap{border:0;box-shadow:none;max-height:none;padding:0}.production-sheet{padding:0}@page{size:A4;margin:13mm}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand"><a class="brand-home" href="/catalogo" target="_top" title="Volver a la página principal del catálogo">Bobmoulds / BrainSpark · herramienta local</a></div>
+  <h1 id="editor-title">Creador de fichas técnicas</h1>
+  <p>Sube una foto y pulsa «Generar ficha». Puedes sugerir sabores o dejar que Codex proponga una combinación. El resultado es un borrador editable para ensayo.</p>
+  <div class="actions">
+    <button id="generate-sheet">Generar ficha con Codex</button>
+    <button id="download-sheet">Descargar ficha HTML</button>
+    <button id="download-brief" class="secondary">Descargar encargo para Codex</button>
+    <button id="save-draft" class="secondary">Guardar borrador</button>
+    <button id="add-to-catalog" class="secondary">Añadir al catálogo</button>
+    <a class="button" href="/catalogo" target="_blank" rel="noopener">Ver catálogo</a>
+    <button id="load-draft-button" class="secondary">Abrir borrador</button>
+    <button id="print-sheet" class="secondary">Imprimir ficha</button>
+  </div>
+  <input id="load-draft" type="file" accept=".json,application/json" class="hidden">
+</header>
+<main>
+  <div class="editor-column">
+    <section class="panel">
+      <h2>1 · Foto y sabor opcional</h2>
+      <p class="help">La generación automática funciona al abrir esta herramienta desde el servidor local de BrainSpark. Codex recibirá la primera foto al pulsar el botón; no se enviará nada antes.</p>
+      <div class="form-grid">
+        <div class="field"><label for="product-name">Nombre</label><input id="product-name" data-field="name" placeholder="Ej. Cacao y avellana"></div>
+        <div class="field"><label for="product-id">Código</label><input id="product-id" data-field="id" placeholder="Ej. BM-020"></div>
+        <div class="field"><label for="units">Unidades por lote</label><input id="units" data-field="units" type="number" min="1" step="1" value="8"></div>
+        <div class="field"><label for="mold">Molde / capacidad</label><input id="mold" data-field="mold" placeholder="Ej. 8 cavidades, 125 ml"></div>
+        <div class="field"><label for="volume">Volumen medido por unidad (ml)</label><input id="volume" data-field="volume" type="number" min="0" step="0.01" placeholder="Ej. 125"></div>
+        <div class="field"><label for="target-weight">Peso objetivo por unidad (g)</label><input id="target-weight" type="number" min="0.01" step="0.01" placeholder="Se calcula con las capas"></div>
+        <div class="field wide"><label for="flavor">Sabor deseado (opcional)</label><textarea id="flavor" data-field="flavor" placeholder="Ej. lima y pistacho. En blanco: Codex propone sabores a partir del diseño."></textarea></div>
+        <div class="scale-panel"><h3>Reescalado automático</h3><p>Cambiar las unidades ajusta todos los ingredientes del lote. Cambiar el peso objetivo ajusta capas e ingredientes. El primer volumen establece la referencia; los cambios posteriores de volumen reescalan toda la receta.</p><p class="scale-status" id="scale-status">Sin cambios de escala.</p></div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>2 · Imágenes</h2>
+      <p class="help">Hasta seis JPEG, PNG o WebP, 6 MB cada una y 24 MB en total. La primera foto se usa para generar la propuesta. Podrás modificar después sabor, capas y cantidades. Evita fotos con datos personales.</p>
+      <div class="upload"><label for="images">Añadir imágenes</label><input id="images" type="file" accept="image/jpeg,image/png,image/webp" multiple></div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+    <section class="panel">
+      <h2>3 · Capas y fórmulas</h2>
+      <p class="help">Ordena de exterior/superficie hacia la base. Indica gramos por pieza y los ingredientes en gramos del lote completo. La imagen no permite deducir cantidades: si falta una fórmula quedará marcada como pendiente.</p>
+      <div id="component-editors"></div>
+      <button class="button" id="add-component">+ Añadir capa / componente</button>
+      <div class="pairing-check"><button class="button" type="button" id="check-pairing">¿Combinan los sabores? (FlavorDB2)</button><div id="pairing-result" aria-live="polite"></div></div>
+      <div class="pairing-check brain-ask"><label for="brain-question"><b>Pregunta a BrainSpark</b> sobre este borrador</label><textarea id="brain-question" maxlength="1200" placeholder="Ej. ¿Qué inserto ácido equilibraría esta mousse? ¿Falta algún paso en el proceso?"></textarea><button class="button" type="button" id="ask-brain">Preguntar a BrainSpark</button><div id="brain-answer" aria-live="polite"></div></div>
+    </section>
+    <section class="panel">
+      <h2>4 · Producción y controles</h2>
+      <div class="field"><label for="assembly">Secuencia de elaboración y montaje</label><textarea id="assembly" data-field="assembly" placeholder="Temperaturas, tiempos, orden de inserción, congelación, desmoldeo, acabado..."></textarea></div>
+      <div class="field"><label for="finish">Acabado y presentación</label><textarea id="finish" data-field="finish" placeholder="Glaseado, pulverizado, decoración y temperatura de aplicación..."></textarea></div>
+      <div class="field"><label for="checks">Puntos de control y criterio de aceptación</label><textarea id="checks" data-field="checks" placeholder="Peso real, corte, textura, estabilidad, desmoldeo, trazabilidad..."></textarea></div>
+      <div class="field"><label for="allergens">Alérgenos previstos</label><input id="allergens" data-field="allergens" placeholder="Ej. leche, huevo, frutos de cáscara"></div>
+      <div class="field"><label for="storage">Conservación / vida útil validada</label><input id="storage" data-field="storage" placeholder="Dejar pendiente si no hay validación"></div>
+      <div class="field"><label for="notes">Dudas para desarrollar con Codex</label><textarea id="notes" data-field="notes" placeholder="Ej. proponer un inserto ácido y calcular una fórmula de ensayo; no inferir ingredientes de la foto"></textarea></div>
+    </section>
+  </div>
+  <aside class="preview-wrap">
+    <div class="preview-head"><h2>Vista de ficha</h2><span class="badge" id="status">BORRADOR</span></div>
+    <div class="warnings hidden" id="generation-message" role="status" aria-live="polite"></div>
+    <div class="warnings" id="warnings"></div>
+    <div id="sheet-preview"></div>
+  </aside>
+</main>
+<script>
+(function(){
+  "use strict";
+  var schema = "bobmoulds-ficha-v1";
+  var editingId = new URLSearchParams(location.search).get("edit") || "";
+  var state = {schema:schema,id:"",name:"",units:8,mold:"",volume:0,flavor:"",finish:"",assembly:"",checks:"",allergens:"",storage:"",notes:"",images:[],components:[]};
+  var $ = function(id){return document.getElementById(id);};
+  function esc(v){return String(v == null ? "" : v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function n(v){var x=Number(v);return Number.isFinite(x) && x>=0 ? x : 0;}
+  function grams(v){return new Intl.NumberFormat("es-ES",{maximumFractionDigits:2}).format(n(v))+" g";}
+  function color(v){return /^#[0-9a-fA-F]{6}$/.test(String(v)) ? v : "#ead8c5";}
+  function safeImage(v){return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v) && v.length<9000000;}
+  function slug(){return (state.id || state.name || "nueva-elaboracion").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-|-$/g,"").slice(0,55) || "nueva-elaboracion";}
+  function sumIngredients(c){return (c.ingredients || []).reduce(function(s,i){return s+n(i.g);},0);}
+  function totalPerUnit(){return state.components.reduce(function(s,c){return s+n(c.g);},0);}
+  function rounded(v){return Math.round(n(v)*100)/100;}
+  function scaleIngredients(factor){state.components.forEach(function(c){c.ingredients.forEach(function(ing){ing.g=rounded(n(ing.g)*factor);});});}
+  function scaleRecipe(factor){state.components.forEach(function(c){c.g=rounded(n(c.g)*factor);});scaleIngredients(factor);}
+  function scaleNotice(message){$("scale-status").textContent=message;}
+  function issues(){
+    var out=[];
+    if(!state.name.trim())out.push("Falta el nombre de la elaboración.");
+    if(!state.images.length)out.push("Falta al menos una imagen.");
+    if(!Number.isInteger(Number(state.units)) || Number(state.units)<1)out.push("El número de unidades debe ser un entero positivo.");
+    if(!state.components.length)out.push("Faltan capas y fórmulas.");
+    state.components.forEach(function(c,i){
+      var label=c.name.trim() || "Capa "+(i+1);
+      if(!c.name.trim())out.push(label+": falta nombre.");
+      if(n(c.g)<=0)out.push(label+": falta peso por unidad.");
+      if(!c.ingredients.length || c.ingredients.some(function(x){return !x.name.trim() || n(x.g)<=0;}))out.push(label+": completar ingredientes y gramos del lote.");
+      if(sumIngredients(c)<n(c.g)*Number(state.units))out.push(label+": la fórmula en gramos no cubre la dosificación del lote.");
+      if(!c.process.trim())out.push(label+": falta proceso.");
+    });
+    if(!state.assembly.trim())out.push("Falta la secuencia de montaje.");
+    if(!state.allergens.trim())out.push("Falta verificar alérgenos.");
+    return out;
+  }
+  function renderEditors(){
+    $("component-editors").innerHTML=state.components.map(function(c,i){
+      var inputs=(c.ingredients || []).map(function(ing,j){return '<div class="ingredient-row"><input aria-label="Ingrediente" data-c="'+i+'" data-ing="'+j+'" data-key="name" value="'+esc(ing.name)+'" placeholder="Ingrediente"><input aria-label="Gramos de ingrediente" type="number" min="0" step="0.01" data-c="'+i+'" data-ing="'+j+'" data-key="g" value="'+esc(ing.g)+'"><button type="button" data-action="remove-ingredient" data-c="'+i+'" data-ing="'+j+'" title="Quitar ingrediente">×</button></div>';}).join("");
+      return '<div class="component"><div class="component-head"><h3>Capa '+(i+1)+'</h3><button type="button" class="small-button" data-action="remove-component" data-c="'+i+'">Eliminar</button></div><div class="form-grid"><div class="field"><label>Nombre de componente</label><input data-c="'+i+'" data-key="name" value="'+esc(c.name)+'" placeholder="Ej. mousse de vainilla"></div><div class="field"><label>g por unidad</label><input type="number" min="0" step="0.01" data-c="'+i+'" data-key="g" value="'+esc(c.g)+'"></div><div class="field"><label>Sabor / textura</label><input data-c="'+i+'" data-key="flavor" value="'+esc(c.flavor)+'" placeholder="Ácido, cremoso..."></div><div class="field"><label>Color del corte</label><input type="color" data-c="'+i+'" data-key="color" value="'+color(c.color)+'"></div></div><label>Ingredientes para el lote completo</label>'+inputs+'<button type="button" class="small-button" data-action="add-ingredient" data-c="'+i+'">+ Ingrediente</button><div class="totals" id="total-'+i+'"></div><div class="field"><label>Proceso del componente</label><textarea data-c="'+i+'" data-key="process" placeholder="Método, temperatura, tiempo y punto de control">'+esc(c.process)+'</textarea></div></div>';
+    }).join("");
+    renderTotals();
+  }
+  function renderTotals(){
+    state.components.forEach(function(c,i){var el=$("total-"+i);if(el)el.textContent="Fórmula: "+grams(sumIngredients(c))+" · objetivo del lote: "+grams(n(c.g)*Number(state.units))+" · margen teórico: "+grams(Math.max(0,sumIngredients(c)-n(c.g)*Number(state.units)));});
+  }
+  function renderGallery(){
+    $("gallery").innerHTML=state.images.map(function(im,i){return '<div class="photo-card"><img alt="Imagen '+(i+1)+'" src="'+im.data+'"><div class="pad"><small>'+esc(im.name)+'</small><input aria-label="Descripción de imagen" data-image="'+i+'" data-image-key="caption" value="'+esc(im.caption)+'" placeholder="Qué muestra"><select aria-label="Tipo de imagen" data-image="'+i+'" data-image-key="kind"><option value="referencia"'+(im.kind==="referencia"?" selected":"")+'>Referencia visual</option><option value="real"'+(im.kind==="real"?" selected":"")+'>Foto real del lote</option></select><button type="button" data-action="remove-image" data-image="'+i+'">Quitar</button></div></div>';}).join("");
+  }
+  function sheetBody(){
+    var pics=state.images.map(function(im,i){return '<figure><img src="'+im.data+'" alt="Imagen '+(i+1)+'"><figcaption>'+esc(im.kind==="real"?"Foto declarada del lote":"Referencia visual")+" · "+esc(im.caption || im.name)+'</figcaption></figure>';}).join("");
+    var layers=state.components.map(function(c){return '<div class="layer" style="--layer:'+color(c.color)+'"><span>'+esc(c.name || "Capa pendiente")+' · '+esc(c.flavor)+'</span><b>'+grams(c.g)+'/ud</b></div>';}).join("");
+    var recipes=state.components.map(function(c){
+      var rows=(c.ingredients || []).map(function(ing){return '<tr><td>'+esc(ing.name || "Pendiente")+'</td><td>'+grams(ing.g)+'</td></tr>';}).join("");
+      return '<section class="component-sheet"><h2>'+esc(c.name || "Componente pendiente")+'</h2><p class="sub">Aplicación: '+grams(c.g)+'/ud · '+grams(n(c.g)*Number(state.units))+'/lote · fórmula teórica: '+grams(sumIngredients(c))+'</p><table><thead><tr><th>Ingrediente</th><th>Peso para lote</th></tr></thead><tbody>'+rows+'</tbody></table><p><b>Proceso:</b> '+esc(c.process || "Pendiente de definir")+'</p></section>';
+    }).join("");
+    return '<article class="production-sheet"><div class="foot">BOBMOULDS · FICHA DE PRODUCCIÓN · ENSAYO / NO LIBERADA PARA VENTA</div><h1>'+esc(state.name || "Nueva elaboración")+'</h1><div class="meta"><span>Código: '+esc(state.id || "Pendiente")+'</span><span>Unidades: '+esc(state.units)+'</span><span>Peso aplicado: '+grams(totalPerUnit())+'/ud</span>'+(n(state.volume)>0?'<span>Volumen: '+esc(rounded(state.volume))+' ml/ud</span>':'')+'<span>Molde: '+esc(state.mold || "Por medir")+'</span></div><p>'+esc(state.flavor || "Perfil de sabor pendiente")+'</p><div class="images">'+pics+'</div><h2>Sección: exterior a base</h2>'+layers+'<h2>Fórmulas en gramos</h2>'+recipes+'<h2>Montaje</h2><p>'+esc(state.assembly || "Pendiente de definir")+'</p><h2>Acabado</h2><p>'+esc(state.finish || "Pendiente de definir")+'</p><h2>Control de calidad</h2><p>'+esc(state.checks || "Pendiente de definir")+'</p><p><b>Alérgenos previstos:</b> '+esc(state.allergens || "Pendientes de verificar")+'</p><p><b>Conservación / vida útil:</b> '+esc(state.storage || "Pendiente de validación")+'</p><p class="foot">La imagen por sí sola no acredita ingredientes, pesos, inocuidad ni vida útil. Registrar lotes y validar en obrador antes de comercializar.</p></article>';
+  }
+  function renderPreview(){
+    var problems=issues();
+    $("status").textContent=problems.length?"BORRADOR":"COMPLETA PARA ENSAYO";
+    $("warnings").innerHTML=problems.length?"<b>Pendientes ("+problems.length+"):</b><ul>"+problems.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul>":"<b>Datos completos para un primer ensayo.</b> Sigue pendiente la validación real de molde, alérgenos, rendimiento y vida útil.";
+    $("sheet-preview").innerHTML=sheetBody();
+    if(document.activeElement!==$("target-weight"))$("target-weight").value=rounded(totalPerUnit()) || "";
+    renderTotals();
+  }
+  function generationMessage(message, failed){
+    var box=$("generation-message");
+    box.classList.remove("hidden");
+    box.style.background=failed?"#ffe9e4":"#eaf4e7";
+    box.style.borderLeftColor=failed?"#c75b42":"#6c9b5a";
+    box.textContent=message;
+  }
+  function applyProposal(p){
+    if(!p || !Array.isArray(p.components) || !p.components.length || p.components.length>12)throw Error("Codex no devolvió capas válidas.");
+    var proposed=p.components.map(function(c){
+      if(!c.name || !Array.isArray(c.ingredients) || !c.ingredients.length || !c.process)throw Error("Codex devolvió una fórmula incompleta.");
+      return {name:String(c.name).slice(0,150),g:n(c.g_per_unit),flavor:String(c.flavor || c.texture || "").slice(0,250),color:color(c.color),process:String(c.process).slice(0,5000),ingredients:c.ingredients.slice(0,40).map(function(x){return {name:String(x.name || "").slice(0,150),g:n(x.g)};})};
+    });
+    if(proposed.some(function(c){return c.g<=0 || c.ingredients.some(function(x){return !x.name || x.g<=0;});}))throw Error("Codex devolvió pesos no válidos.");
+    state.components=proposed;
+    if(!state.name.trim())state.name=String(p.name || "Elaboración propuesta").slice(0,150);
+    if(!state.flavor.trim())state.flavor=String(p.flavor_profile || "").slice(0,5000);
+    state.assembly=String(p.assembly || "").slice(0,5000);
+    state.checks=String(p.controls || "").slice(0,5000);
+    state.allergens=String(p.allergens || "").slice(0,5000);
+    state.notes=[state.notes,Array.isArray(p.uncertainties)?p.uncertainties.join("\n"):""].filter(Boolean).join("\n").slice(0,5000);
+    state.storage="";
+    document.querySelectorAll("[data-field]").forEach(function(input){input.value=state[input.dataset.field];});
+    renderEditors();renderPreview();
+  }
+  $("generate-sheet").addEventListener("click",async function(){
+    if(!state.images.length){generationMessage("Primero añade una foto.",true);return;}
+    if(location.protocol==="file:"){
+      generationMessage("Para generar automáticamente, inicia el servidor local con INICIAR_CREADOR.ps1 y abre la dirección que muestra. El HTML descargado funciona para editar y compartir, pero no puede llamar por sí solo a Codex.",true);
+      return;
+    }
+    var token=document.querySelector('meta[name="generator-token"]').content;
+    if(!token || token===("__GENERATOR_"+"TOKEN__")){generationMessage("El servidor local no entregó un token válido.",true);return;}
+    if(state.components.length && !window.confirm("Se sustituirán las capas actuales por una nueva propuesta. ¿Continuar?"))return;
+    var button=$("generate-sheet"),controller=new AbortController(),timer=setTimeout(function(){controller.abort();},210000);
+    button.disabled=true;button.textContent="Codex está generando…";generationMessage("Analizando la primera foto y preparando una propuesta de ensayo. No cierres la página.",false);
+    try{
+      var response=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json","X-Bobmoulds-Token":token},body:JSON.stringify({image:state.images[0].data,name:state.name,flavor:state.flavor,units:state.units,mold:state.mold}),signal:controller.signal});
+      var result=await response.json();
+      if(!response.ok)throw Error(result.error || "No se pudo generar la ficha.");
+      applyProposal(result.proposal);
+      generationMessage("Propuesta creada. Revisa sabores, pesos, alérgenos y proceso; sigue siendo un ensayo, no una receta validada para venta.",false);
+    }catch(err){generationMessage("Generación detenida: "+err.message,true);}
+    finally{clearTimeout(timer);button.disabled=false;button.textContent="Generar ficha con Codex";}
+  });
+  function download(name,content,type){var blob=new Blob([content],{type:type});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},60000);}
+  function exportSheet(){
+    var css=document.querySelector("style").textContent;
+    var body=sheetBody();
+    return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(state.name || "Ficha técnica")+'</title><style>'+css+'</style></head><body style="background:white"><main style="display:block;max-width:900px;margin:auto"><div class="preview-wrap" style="position:static;max-height:none;overflow:visible">'+body+'</div></main></body></html>';
+  }
+  function restore(raw){
+    if(!raw || raw.schema!==schema || !Array.isArray(raw.images) || !Array.isArray(raw.components) || raw.images.length>6 || raw.components.length>30)throw Error("Formato de borrador incompatible.");
+    var images=raw.images.map(function(im){if(!safeImage(im.data))throw Error("Imagen no válida en el borrador.");return {name:String(im.name || "").slice(0,120),data:im.data,caption:String(im.caption || "").slice(0,250),kind:im.kind==="real"?"real":"referencia"};});
+    var components=raw.components.map(function(c){return {name:String(c.name || "").slice(0,150),g:n(c.g),flavor:String(c.flavor || "").slice(0,250),color:color(c.color),process:String(c.process || "").slice(0,5000),ingredients:(Array.isArray(c.ingredients)?c.ingredients:[]).slice(0,60).map(function(x){return {name:String(x.name || "").slice(0,150),g:n(x.g)};})};});
+    ["id","name","mold","flavor","finish","assembly","checks","allergens","storage","notes"].forEach(function(k){state[k]=String(raw[k] || "").slice(0,5000);});
+    state.units=Number.isInteger(Number(raw.units)) && Number(raw.units)>0 && Number(raw.units)<100000 ? Number(raw.units):8;
+    state.volume=n(raw.volume);
+    state.images=images;state.components=components;
+    document.querySelectorAll("[data-field]").forEach(function(input){input.value=state[input.dataset.field];});
+    renderGallery();renderEditors();renderPreview();
+  }
+  document.querySelectorAll("[data-field]").forEach(function(input){if(input.dataset.field==="units"||input.dataset.field==="volume")return;input.addEventListener("input",function(){state[input.dataset.field]=input.value;renderPreview();});});
+  $("units").addEventListener("change",function(){var before=Number(state.units),after=Number(this.value);if(!Number.isInteger(after)||after<1){this.value=before;return}if(before>0&&after!==before){scaleIngredients(after/before);state.units=after;scaleNotice("Lote reescalado de "+before+" a "+after+" unidades. Ingredientes ajustados automáticamente.");renderEditors();renderPreview();}else state.units=after;});
+  $("target-weight").addEventListener("change",function(){var before=totalPerUnit(),after=n(this.value);if(before<=0||after<=0){this.value=rounded(before)||"";return}if(Math.abs(after-before)>0.001){scaleRecipe(after/before);scaleNotice("Peso por unidad reescalado de "+grams(before)+" a "+grams(after)+". Capas e ingredientes ajustados.");renderEditors();renderPreview();}});
+  $("volume").addEventListener("change",function(){var before=n(state.volume),after=n(this.value);if(after<=0){state.volume=0;this.value="";renderPreview();return}if(before>0&&Math.abs(after-before)>0.001){scaleRecipe(after/before);scaleNotice("Volumen reescalado de "+before+" a "+after+" ml por unidad. Capas e ingredientes ajustados proporcionalmente.");}else if(before===0){scaleNotice("Volumen de referencia establecido en "+after+" ml por unidad. La próxima modificación reescalará la receta.");}state.volume=after;renderEditors();renderPreview();});
+  $("component-editors").addEventListener("input",function(ev){var el=ev.target;if(el.dataset.c===undefined || !el.dataset.key)return;var c=state.components[Number(el.dataset.c)];if(el.dataset.ing!==undefined){var ing=c.ingredients[Number(el.dataset.ing)];ing[el.dataset.key]=el.dataset.key==="g"?n(el.value):el.value;}else{c[el.dataset.key]=el.dataset.key==="g"?n(el.value):el.value;}renderPreview();});
+  $("component-editors").addEventListener("click",function(ev){var el=ev.target;var action=el.dataset.action;if(!action)return;var i=Number(el.dataset.c);if(action==="add-ingredient")state.components[i].ingredients.push({name:"",g:0});if(action==="remove-ingredient")state.components[i].ingredients.splice(Number(el.dataset.ing),1);if(action==="remove-component")state.components.splice(i,1);renderEditors();renderPreview();});
+  $("check-pairing").addEventListener("click",function(){
+    var out=$("pairing-result"),names=[];
+    String(state.flavor||"").split(/[,;]|\by\b/).forEach(function(x){if(x.trim())names.push(x.trim());});
+    state.components.forEach(function(c){if(c.name)names.push(c.name);(c.ingredients||[]).forEach(function(i){if(i.name)names.push(i.name);});});
+    if(!names.length){out.innerHTML='<p class="note">Escribe el sabor deseado o los ingredientes de las capas.</p>';return;}
+    out.innerHTML='<p class="note">Comprobando…</p>';
+    var words={si:"Sí",probable:"Probable",posible:"Posible",arriesgado:"Arriesgado",desconocido:"Sin datos"};
+    fetch("/api/maridaje/combinar?auto=1&"+names.slice(0,60).map(function(n){return "i="+encodeURIComponent(n);}).join("&")).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"Error");return j;});}).then(function(r){
+      var html='<p class="verdict">'+esc(words[r.conjunto]||"Sin datos")+': '+esc(r.ingredientes.map(function(i){return i.escrito;}).join(", "))+'</p><ul>';
+      r.parejas.forEach(function(p){html+='<li><span class="tag">'+esc(words[p.veredicto]||p.veredicto)+'</span><b>'+esc(p.a)+' + '+esc(p.b)+':</b> '+esc(p.veredicto_texto)+'</li>';});
+      html+='</ul><p class="note">'+(r.copia?'Datos de FlavorDB2 (IIIT Delhi) y base propia de maridaje.':'Sin copia de FlavorDB2: responde la base propia. Descárgala desde la pestaña Maridaje.')+' La cata decide.</p>';
+      out.innerHTML=html;
+    }).catch(function(e){out.innerHTML='<p class="note">'+esc(e.message.indexOf("dos ingredientes")>=0?"Hacen falta al menos dos sabores reconocibles (fruta, chocolate, frutos secos…).":"No se pudo comprobar: "+e.message)+'</p>';});
+  });
+  $("ask-brain").addEventListener("click",function(){
+    var q=$("brain-question").value.trim(),out=$("brain-answer"),btn=this,token=document.querySelector('meta[name="generator-token"]').content;
+    if(!q){out.innerHTML='<p class="note">Escribe primero tu pregunta.</p>';return;}
+    var ctx=["Borrador de ficha: "+(state.name||"sin nombre")+(state.flavor?" · sabor: "+state.flavor:"")+" · "+state.units+" unidades"];
+    state.components.forEach(function(c){ctx.push("- "+(c.name||"capa")+" ("+n(c.g)+" g/ud): "+(c.ingredients||[]).filter(function(i){return i.name;}).map(function(i){return i.name+" "+n(i.g)+" g";}).join(", ")+(c.process?" · proceso: "+String(c.process).slice(0,160):""));});
+    btn.disabled=true;btn.textContent="BrainSpark está pensando…";out.innerHTML="";
+    fetch("/api/cerebro/preguntar",{method:"POST",headers:{"Content-Type":"application/json","X-Bobmoulds-Token":token},body:JSON.stringify({pregunta:q,contexto:ctx.join("\n").slice(0,1500),idioma:window.bobI18n?window.bobI18n.lang:"es"})})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"Error");return j;});})
+      .then(function(j){out.innerHTML='<div class="answer">'+esc(j.respuesta)+'</div>';})
+      .catch(function(e){out.innerHTML='<p class="note">'+esc(e.message)+'</p>';})
+      .then(function(){btn.disabled=false;btn.textContent="Preguntar a BrainSpark";});
+  });
+  $("add-component").addEventListener("click",function(){if(state.components.length>=30){alert("Máximo 30 capas.");return;}state.components.push({name:"",g:0,flavor:"",color:"#e8d1ba",process:"",ingredients:[{name:"",g:0}]});renderEditors();renderPreview();});
+  $("gallery").addEventListener("input",function(ev){var el=ev.target;if(el.dataset.image===undefined || !el.dataset.imageKey)return;state.images[Number(el.dataset.image)][el.dataset.imageKey]=el.value;renderPreview();});
+  $("gallery").addEventListener("change",function(ev){var el=ev.target;if(el.dataset.image===undefined || !el.dataset.imageKey)return;state.images[Number(el.dataset.image)][el.dataset.imageKey]=el.value;renderPreview();});
+  $("gallery").addEventListener("click",function(ev){if(ev.target.dataset.action!=="remove-image")return;state.images.splice(Number(ev.target.dataset.image),1);renderGallery();renderPreview();});
+  $("images").addEventListener("change",async function(ev){
+    var files=Array.from(ev.target.files || []);var total=state.images.reduce(function(s,im){return s+Math.floor(im.data.length*0.75);},0);
+    for(var k=0;k<files.length;k++){
+      var file=files[k];
+      if(state.images.length>=6){alert("Máximo seis imágenes.");break;}
+      if(!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size>6000000 || total+file.size>24000000){alert("Imagen rechazada: tipo o tamaño fuera del límite: "+file.name);continue;}
+      var data=await new Promise(function(resolve,reject){var reader=new FileReader();reader.onload=function(){resolve(reader.result);};reader.onerror=reject;reader.readAsDataURL(file);});
+      if(!safeImage(data)){alert("Imagen no válida: "+file.name);continue;}
+      state.images.push({name:file.name.slice(0,120),data:data,caption:"",kind:"referencia"});total+=file.size;
+    }
+    ev.target.value="";renderGallery();renderPreview();
+  });
+  $("download-brief").addEventListener("click",function(){download("encargo-"+slug()+".json",JSON.stringify({schema:schema,purpose:"Desarrollar o revisar ficha técnica con Codex; no inferir gramajes sólo de imágenes",created_at:new Date().toISOString(),data:state},null,2),"application/json;charset=utf-8");});
+  $("save-draft").addEventListener("click",function(){download("borrador-"+slug()+".json",JSON.stringify(state,null,2),"application/json;charset=utf-8");});
+  $("add-to-catalog").addEventListener("click",async function(){
+    if(location.protocol==="file:"){generationMessage("Abre el creador desde el catálogo local o el portal protegido para guardar cambios.",true);return;}
+    var problems=issues();
+    if(problems.length){generationMessage("Completa la ficha antes de añadirla: "+problems.join(" "),true);return;}
+    if(!window.confirm(editingId?"Guardar los cambios en "+editingId+"? La ficha seguirá como ENSAYO NO LIBERADO.":"Añadir esta ficha como ENSAYO NO LIBERADO al catálogo existente? No se publicará para venta."))return;
+    var token=document.querySelector('meta[name="generator-token"]').content;
+    if(!token || token===("__GENERATOR_"+"TOKEN__")){generationMessage("Recarga el creador desde el servidor local.",true);return;}
+    var button=$("add-to-catalog");button.disabled=true;button.textContent=editingId?"Guardando…":"Añadiendo…";
+    try{
+      var response=await fetch(editingId?"/api/catalog/update":"/api/catalog/add",{method:"POST",headers:{"Content-Type":"application/json","X-Bobmoulds-Token":token},body:JSON.stringify(state)});
+      var result=await response.json();
+      if(!response.ok)throw Error(result.error || "No se pudo guardar la ficha.");
+      state.id=result.id;$("product-id").value=result.id;renderPreview();
+      generationMessage(result.updated?"Cambios guardados en "+result.id+". La ficha sigue siendo un ensayo no liberado.":result.added?"Ficha "+result.id+" añadida al catálogo como ensayo. Abre «Ver catálogo» para revisarla.":"Esta misma ficha ya estaba en el catálogo ("+result.id+").",false);
+      if(window.parent!==window)window.parent.postMessage({type:"bobmoulds-catalog-added",id:result.id},location.origin);
+    }catch(error){generationMessage("Catálogo: "+error.message,true);}
+    finally{button.disabled=false;button.textContent=editingId?"Guardar cambios":"Añadir al catálogo";}
+  });
+  $("download-sheet").addEventListener("click",function(){download("ficha-"+slug()+".html",exportSheet(),"text/html;charset=utf-8");});
+  $("print-sheet").addEventListener("click",function(){window.print();});
+  $("load-draft-button").addEventListener("click",function(){$("load-draft").click();});
+  $("load-draft").addEventListener("change",async function(ev){var file=ev.target.files && ev.target.files[0];if(!file)return;if(file.size>35000000){alert("Borrador demasiado grande.");return;}try{var raw=JSON.parse(await file.text());restore(raw.data && raw.data.schema===schema?raw.data:raw);}catch(err){alert("No se pudo abrir el borrador: "+err.message);}ev.target.value="";});
+  async function loadForEditing(){
+    if(!editingId)return;
+    if(!/^[A-Za-z0-9][A-Za-z0-9_-]{1,39}$/.test(editingId)){generationMessage("Código de edición no válido.",true);return;}
+    var token=document.querySelector('meta[name="generator-token"]').content;
+    try{
+      var response=await fetch("/api/catalog/item?id="+encodeURIComponent(editingId),{headers:{"X-Bobmoulds-Token":token}});
+      var result=await response.json();
+      if(!response.ok)throw Error(result.error || "No se pudo cargar la ficha.");
+      restore(result.item);editingId=result.item.id;
+      $("product-id").readOnly=true;$("add-to-catalog").textContent="Guardar cambios";
+      $("editor-title").textContent="Editar ficha "+editingId;
+      generationMessage("Ficha cargada desde el catálogo. Guarda los cambios para actualizar la misma ficha.",false);
+    }catch(error){generationMessage("Edición: "+error.message,true);}
+  }
+  renderEditors();renderGallery();renderPreview();loadForEditing();
+  window.BobmouldsFichaLogic={issues:issues,totalPerUnit:totalPerUnit,sumIngredients:sumIngredients,applyProposal:applyProposal};
+})();
+</script>
+</body>
+</html>

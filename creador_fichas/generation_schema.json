@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "name": {"type": "string"},
+    "flavor_profile": {"type": "string"},
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "flavor": {"type": "string"},
+          "texture": {"type": "string"},
+          "color": {"type": "string"},
+          "g_per_unit": {"type": "number"},
+          "ingredients": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {"type": "string"},
+                "g": {"type": "number"}
+              },
+              "required": ["name", "g"],
+              "additionalProperties": false
+            }
+          },
+          "process": {"type": "string"}
+        },
+        "required": ["name", "flavor", "texture", "color", "g_per_unit", "ingredients", "process"],
+        "additionalProperties": false
+      }
+    },
+    "assembly": {"type": "string"},
+    "controls": {"type": "string"},
+    "allergens": {"type": "string"},
+    "uncertainties": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["name", "flavor_profile", "components", "assembly", "controls", "allergens", "uncertainties"],
+  "additionalProperties": false
+}

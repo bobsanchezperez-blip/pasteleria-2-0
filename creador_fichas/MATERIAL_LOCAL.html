@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es" data-ui="base pagina kicker titulo lead">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Material · Pastelería 2.0</title>
+  <style>
+    /* Glosario de material: buscador y filtros arriba, fichas de cada herramienta por categoría, comparativa de kits de escuela */
+    button,input{font:inherit;color:inherit}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:22px;max-width:760px}
+    .stat{background:var(--surface);padding:12px 16px}
+    .stat b{display:block;font:400 1.9rem/1 var(--display);font-variant-numeric:tabular-nums}
+    .stat span{font-size:.78rem;color:var(--muted)}
+    .stat.mine b{color:var(--ok)}
+    .tools{position:sticky;top:0;z-index:5;margin:28px calc(-1 * clamp(16px,3.5vw,44px)) 18px;padding:12px clamp(16px,3.5vw,44px);background:color-mix(in srgb,var(--ground) 90%,transparent);backdrop-filter:blur(12px);border-block:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+    .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px}
+    .search label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+    .search input{flex:1;min-width:0;border:0;background:transparent;outline:0;padding:10px 0}
+    .chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:0 12px;min-height:36px;font-size:.82rem;cursor:pointer}
+    .chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1A140F}
+    .label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:2px}
+    .counter{margin-left:auto;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+    section.cat{margin-top:30px}
+    section.cat[hidden]{display:none}
+    section.cat h2{font:400 1.8rem/1.1 var(--display);margin:0 0 12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+    .item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+    .item[hidden]{display:none}
+    .item.have{border-color:#3E5A45}
+    .item-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+    .item h3{margin:0;font:400 1.3rem/1.15 var(--display);text-wrap:balance}
+    .level{flex:none;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 9px;background:var(--raised);color:var(--muted)}
+    .level.imprescindible{background:#3D2B1A;color:#F6C08A}
+    .level.profesional{background:#22303A;color:#A9CBE0}
+    .level.especializado{background:#33233A;color:#D8B3E6}
+    .item p{margin:0;font-size:.88rem;color:var(--muted)}
+    .item p b{color:var(--text);font-weight:600}
+    .quote{font-style:italic;color:#E6D3BE!important}
+    .sources,.sheets{display:flex;flex-wrap:wrap;gap:5px}
+    .sources a,.sources span{font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--gold);text-decoration:none}
+    .sources span{color:var(--muted)}
+    .sheets button{font-size:.72rem;border:1px solid var(--gold-deep);background:transparent;color:var(--gold);border-radius:999px;padding:2px 9px;cursor:pointer;min-height:28px}
+    .have-toggle{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px;font-size:.84rem;cursor:pointer;min-height:36px}
+    .have-toggle input{width:20px;height:20px;accent-color:var(--ok)}
+    @media(pointer:coarse){.sheets button{min-height:40px;padding:6px 12px}.sources a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px}.have-toggle{min-height:44px}.chip{min-height:44px}.have-toggle input{width:24px;height:24px}}
+    .kits{margin-top:44px}
+    .kits h2{font:400 1.8rem/1.1 var(--display);margin:0 0 6px}
+    .kits p{color:var(--muted);margin:0 0 14px;max-width:70ch}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+    table{border-collapse:collapse;width:100%;min-width:620px;font-size:.88rem}
+    th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+    th{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--surface)}
+    td.mark{text-align:center;color:var(--ok);font-weight:700}
+    tr:last-child td{border-bottom:0}
+    footer{margin-top:40px;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:16px}
+    footer a{color:var(--gold)}
+    footer ul{margin:6px 0 0;padding-left:18px}
+    @media(max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.counter{display:none}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="kicker">Bobmoulds · Pastelería 2.0 · Material</span>
+    <h1>Glosario de <em>material</em></h1>
+    <p class="lead">Lo que piden las escuelas de pastelería en sus kits de alumno, lo que recomiendan pasteleros profesionales y lo que necesitan las técnicas de tus fichas. Marca lo que ya tienes para ver qué te falta.</p>
+    <div class="stats">
+      <div class="stat"><b id="s-total">0</b><span>Elementos</span></div>
+      <div class="stat"><b id="s-imp">0</b><span>Imprescindibles</span></div>
+      <div class="stat mine"><b id="s-have">0</b><span>Ya en tu obrador</span></div>
+      <div class="stat"><b id="s-miss">0</b><span>Imprescindibles que faltan</span></div>
+    </div>
+  </header>
+  <div class="tools">
+    <div class="row">
+      <div class="search"><label for="q">Buscar</label><input id="q" type="search" placeholder="Termómetro, aro, glaseado, chocolate…" autocomplete="off"></div>
+      <span class="counter" id="counter"></span>
+    </div>
+    <div class="row" id="levels"><span class="label">Nivel</span></div>
+    <div class="row" id="cats"><span class="label">Categoría</span></div>
+  </div>
+  <div id="list"></div>
+  <section class="kits" aria-labelledby="kits-title">
+    <h2 id="kits-title">Qué incluyen los kits de escuela</h2>
+    <p>Comparativa de los kits de alumno publicados por tres escuelas. Coinciden en lo básico: báscula o termómetro, rasquetas, espátulas, boquillas y cuchillos.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table id="kits"></table></div>
+  </section>
+  <footer id="sources"></footer>
+</main>
+<script type="application/json" id="material-data">__DATA__</script>
+<script>
+(function(){
+  'use strict';
+  var D=JSON.parse(document.getElementById('material-data').textContent);
+  var have={};try{have=JSON.parse(localStorage.getItem('bobmoulds-material')||'{}')}catch(e){}
+  function save(){try{localStorage.setItem('bobmoulds-material',JSON.stringify(have))}catch(e){}}
+  function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+  function norm(v){return String(v).toLocaleLowerCase('es').normalize('NFD').replace(/[̀-ͯ]/g,'')}
+  function openSheet(id){if(window.parent!==window){window.parent.postMessage({type:'bobmoulds-open-sheet',id:id},location.origin);return}location.href='/fichas#'+encodeURIComponent(id)}
+  var filt={level:'',cat:'',q:'',missing:false},cards=[];
+  var list=document.getElementById('list');
+  D.categorias.forEach(function(c){
+    var items=D.material.filter(function(m){return m.categoria===c.id});if(!items.length)return;
+    var sec=el('section','cat');sec.dataset.cat=c.id;sec.appendChild(el('h2',null,c.nombre));var grid=el('div','grid');
+    items.forEach(function(m){
+      var card=el('article','item');card.dataset.level=m.nivel;card.dataset.cat=m.categoria;card.dataset.id=m.id;
+      var head=el('div','item-head');head.appendChild(el('h3',null,m.nombre));head.appendChild(el('span','level '+m.nivel,D.niveles[m.nivel]));card.appendChild(head);
+      card.appendChild(el('p',null,m.descripcion));
+      var u=el('p');u.appendChild(el('b',null,'Para qué: '));u.appendChild(document.createTextNode(m.uso));card.appendChild(u);
+      var b=el('p');b.appendChild(el('b',null,'Al comprar: '));b.appendChild(document.createTextNode(m.comprar));card.appendChild(b);
+      if(m.cita)card.appendChild(el('p','quote',m.cita));
+      var src=el('div','sources');m.fuentes.forEach(function(k){var f=D.fuentes[k];var a;if(f.url){a=el('a',null,f.nombre);a.href=f.url;a.target='_blank';a.rel='noopener noreferrer';a.title=f.titulo}else{a=el('span',null,f.nombre);a.title=f.titulo}src.appendChild(a)});card.appendChild(src);
+      if(m.fichas&&m.fichas.length){var sh=el('div','sheets');m.fichas.slice(0,8).forEach(function(id){var x=el('button',null,id);x.type='button';x.title='Abrir la ficha '+id;x.addEventListener('click',function(){openSheet(id)});sh.appendChild(x)});if(m.fichas.length>8)sh.appendChild(el('span','level','+'+(m.fichas.length-8)));card.appendChild(sh)}
+      var lab=el('label','have-toggle'),cb=el('input');cb.type='checkbox';cb.checked=!!have[m.id];
+      cb.addEventListener('change',function(){if(cb.checked)have[m.id]=1;else delete have[m.id];save();card.classList.toggle('have',cb.checked);stats();apply()});
+      card.classList.toggle('have',!!have[m.id]);lab.appendChild(cb);lab.appendChild(document.createTextNode('Lo tengo en el obrador'));card.appendChild(lab);
+      card._text=norm([m.nombre,m.descripcion,m.uso,m.comprar].join(' '));
+      grid.appendChild(card);cards.push(card);
+    });
+    sec.appendChild(grid);list.appendChild(sec);
+  });
+  function chipRow(box,values,key){values.forEach(function(v){var b=el('button','chip',v[1]);b.type='button';b.setAttribute('aria-pressed',String(v[0]===filt[key]));
+    b.addEventListener('click',function(){filt[key]=v[0];[].forEach.call(box.querySelectorAll('.chip'),function(c){c.setAttribute('aria-pressed',String(c===b))});apply()});box.appendChild(b)})}
+  chipRow(document.getElementById('levels'),[['','Todos']].concat(Object.keys(D.niveles).map(function(k){return [k,D.niveles[k]]})),'level');
+  var lv=document.getElementById('levels'),miss=el('button','chip','Solo lo que me falta');miss.type='button';miss.setAttribute('aria-pressed','false');
+  miss.addEventListener('click',function(){filt.missing=!filt.missing;miss.setAttribute('aria-pressed',String(filt.missing));apply()});lv.appendChild(miss);
+  chipRow(document.getElementById('cats'),[['','Todas']].concat(D.categorias.map(function(c){return [c.id,c.nombre]})),'cat');
+  document.getElementById('q').addEventListener('input',function(){filt.q=norm(this.value.trim());apply()});
+  function apply(){var n=0;cards.forEach(function(c){var show=(!filt.level||c.dataset.level===filt.level)&&(!filt.cat||c.dataset.cat===filt.cat)&&(!filt.q||c._text.indexOf(filt.q)>=0)&&(!filt.missing||!have[c.dataset.id]);c.hidden=!show;if(show)n++});
+    [].forEach.call(list.querySelectorAll('section.cat'),function(s){s.hidden=!s.querySelector('.item:not([hidden])')});document.getElementById('counter').textContent=n+' elementos'}
+  function stats(){var imp=D.material.filter(function(m){return m.nivel==='imprescindible'});document.getElementById('s-total').textContent=D.material.length;document.getElementById('s-imp').textContent=imp.length;
+    document.getElementById('s-have').textContent=D.material.filter(function(m){return have[m.id]}).length;document.getElementById('s-miss').textContent=imp.filter(function(m){return !have[m.id]}).length}
+  stats();apply();
+  // Kits de escuela
+  var kits=['lcb','cia','escoffier'],t=document.getElementById('kits'),thead=el('thead'),tr=el('tr');tr.appendChild(el('th',null,'Material'));
+  kits.forEach(function(k){tr.appendChild(el('th',null,D.fuentes[k].nombre))});thead.appendChild(tr);t.appendChild(thead);var tb=el('tbody');
+  D.material.filter(function(m){return kits.some(function(k){return m.fuentes.indexOf(k)>=0})}).sort(function(a,b){return kits.filter(function(k){return b.fuentes.indexOf(k)>=0}).length-kits.filter(function(k){return a.fuentes.indexOf(k)>=0}).length})
+    .forEach(function(m){var r=el('tr');r.appendChild(el('td',null,m.nombre));kits.forEach(function(k){var td=el('td','mark',m.fuentes.indexOf(k)>=0?'✓':'');if(!td.textContent)td.setAttribute('aria-label','no incluido');r.appendChild(td)});tb.appendChild(r)});t.appendChild(tb);
+  var foot=document.getElementById('sources');foot.appendChild(el('p',null,'Fuentes consultadas. «Práctica de obrador» marca el material que exigen las técnicas de tus fichas aunque no aparezca en esos kits; «Proceso Bobmoulds», el de fabricar moldes propios.'));var ul=el('ul');
+  Object.keys(D.fuentes).forEach(function(k){var f=D.fuentes[k];if(!f.url)return;var li=el('li'),a=el('a',null,f.nombre+' · '+f.titulo);a.href=f.url;a.target='_blank';a.rel='noopener noreferrer';li.appendChild(a);ul.appendChild(li)});foot.appendChild(ul);
+})();
+</script>
+</body>
+</html>

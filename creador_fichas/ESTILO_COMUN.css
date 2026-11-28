@@ -1,0 +1,105 @@
+/* Pastelería 2.0 · estilo común.
+   El servidor inserta esta hoja delante del <style> de cada página que declara data-ui en <html>.
+   · Las variables (:root) valen para todas esas páginas.
+   · Cada componente sólo se aplica si la página lo nombra: <html data-ui="base titulos card btn">.
+     Así una página puede usar .card o .btn con otro significado sin que esto le afecte.
+   · :where() no suma especificidad: cualquier regla de la página gana a la común.
+   No definas en una página una variable o un componente que ya esté aquí (lo vigila test_estilo.py). */
+
+:root{
+  --ground:#12100E;
+  --surface:#1C1916;
+  --raised:#26211D;
+  --line:#3A332C;
+  --text:#F3ECE4;
+  --muted:#B3A595;
+  --gold:#D9A36C;
+  --ok:#8FD0A2;
+  --warn:#F0A07A;
+  --blue:#93B9D0;
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Segoe UI","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+  --gold-deep:#B07A45;
+  --ensayo:#E3B65E;
+  --probada:#93B9D0;
+  --liberada:#8FD0A2;
+  --bad:#E57B6F
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Base · data-ui~="base" */
+:where([data-ui~="base"]) *{box-sizing:border-box}
+:where([data-ui~="base"]) body{margin:0;background:var(--ground);color:var(--text);font:15px/1.5 var(--sans)}
+:where([data-ui~="base"]) :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Controles de formulario heredan la letra · data-ui~="controles" */
+:where([data-ui~="controles"]) button,:where([data-ui~="controles"]) input,:where([data-ui~="controles"]) select,:where([data-ui~="controles"]) textarea{font:inherit;color:inherit}
+
+/* Antetítulo · data-ui~="kicker" */
+:where([data-ui~="kicker"]) .kicker{font:600 .72rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+
+/* Título de página · data-ui~="titulo" */
+:where([data-ui~="titulo"]) h1{font:400 clamp(2.2rem,5vw,4rem)/1 var(--display);margin:14px 0 0;text-wrap:balance}
+:where([data-ui~="titulo"]) h1 em{color:var(--gold)}
+
+/* Subtítulo de sección · data-ui~="subtitulo" */
+:where([data-ui~="subtitulo"]) h3{font:600 .75rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+
+/* Entradilla · data-ui~="lead" */
+:where([data-ui~="lead"]) .lead{color:var(--muted);max-width:72ch;margin:12px 0 0}
+
+/* Ancho de página · data-ui~="pagina" */
+:where([data-ui~="pagina"]) main{max-width:1280px;margin:0 auto;padding-inline:clamp(16px,3.5vw,44px);padding-block:clamp(18px,3vw,36px) 64px}
+
+/* Tarjeta · data-ui~="card" */
+:where([data-ui~="card"]) .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-width:0}
+
+/* Botones · data-ui~="btn" */
+:where([data-ui~="btn"]) .btn{border:0;border-radius:999px;background:var(--gold);color:#1A140F;font-weight:700;padding:10px 20px;cursor:pointer;text-decoration:none;display:inline-block}
+:where([data-ui~="btn"]) .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:600}
+:where([data-ui~="btn"]) .btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* Campos de formulario · data-ui~="campo" */
+:where([data-ui~="campo"]) label.f{display:flex;flex-direction:column;gap:4px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+:where([data-ui~="campo"]) label.f input,:where([data-ui~="campo"]) label.f select,:where([data-ui~="campo"]) label.f textarea{font-size:.95rem;letter-spacing:normal;text-transform:none;color:var(--text);font-weight:400}
+
+/* Mensajes · data-ui~="msg" */
+:where([data-ui~="msg"]) .msg{font-size:.88rem;color:var(--muted);min-height:1.4em}
+:where([data-ui~="msg"]) .msg.ok{color:var(--ok)}
+:where([data-ui~="msg"]) .msg.err{color:var(--warn)}
+
+/* Tablas · data-ui~="tabla" */
+:where([data-ui~="tabla"]) table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+:where([data-ui~="tabla"]) th{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+:where([data-ui~="tabla"]) td{padding:8px 10px;border-bottom:1px solid #2a2520;vertical-align:middle}
+:where([data-ui~="tabla"]) td.num,:where([data-ui~="tabla"]) th.num{text-align:right}
+:where([data-ui~="tabla"]) tr.pick{cursor:pointer}
+:where([data-ui~="tabla"]) tr.pick:hover td{background:#1f1b18}
+:where([data-ui~="tabla"]) tr.pick.on td{background:#2a221b}
+:where([data-ui~="tabla"]) .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+
+/* Pestañas internas · data-ui~="vistas" */
+:where([data-ui~="vistas"]) .views{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;gap:8px;margin:24px calc(-1 * clamp(16px,3.5vw,44px)) 22px;padding:12px clamp(16px,3.5vw,44px);background:color-mix(in srgb,var(--ground) 92%,transparent);backdrop-filter:blur(10px);border-block:1px solid var(--line)}
+:where([data-ui~="vistas"]) .views button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 16px;cursor:pointer}
+:where([data-ui~="vistas"]) .views button[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#1A140F;font-weight:700}
+
+/* Texto atenuado · data-ui~="muted" */
+:where([data-ui~="muted"]) .muted{color:var(--muted);font-size:.85rem}
+
+/* Ayuda bajo un campo · data-ui~="hint" */
+:where([data-ui~="hint"]) .hint{font-size:.78rem;color:var(--muted)}
+
+/* Etiqueta de estado · data-ui~="pill" */
+:where([data-ui~="pill"]) .pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.72rem;font-weight:700;border:1px solid var(--line)}
+
+/* Estados de una ficha · data-ui~="estado" · ensayo → probada → liberada */
+:where([data-ui~="estado"]) .pill.ensayo{color:var(--ensayo);border-color:#5a4a2a}
+:where([data-ui~="estado"]) .pill.probada{color:var(--probada);border-color:#33485a}
+:where([data-ui~="estado"]) .pill.liberada{color:var(--liberada);border-color:#2f5240}
+
+/* Pantallas táctiles: todo lo que se pulsa mide al menos 44 px de alto (no afecta al ratón). */
+@media(pointer:coarse){
+  :where([data-ui]) button,:where([data-ui]) select,:where([data-ui]) summary,:where([data-ui]) [role="tab"],:where([data-ui]) a.btn{min-height:44px}
+  :where([data-ui]) input:not([type="checkbox"],[type="radio"],[type="range"],[type="color"],[type="file"]),:where([data-ui]) textarea{min-height:44px}
+}

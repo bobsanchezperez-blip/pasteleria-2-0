@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es" data-ui="base kicker titulo lead btn controles muted">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disco de piedra con relieve · Pastelería 2.0</title>
+  <style>
+.be-app {
+  --be-fondo: var(--ground); --be-tarjeta: var(--surface); --be-tinta: var(--text); --be-suave: var(--muted);
+  --be-borde: var(--line); --be-acento: var(--gold); --be-acento-2: #F08A5D; --be-ok: var(--ok); --be-radio: 12px;
+}
+.be-app * { box-sizing: border-box; }
+.be-app { min-height: 100vh; display: flex; flex-direction: column; }
+.be-cabecera { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; padding: 1rem clamp(12px,3vw,32px); border-bottom: 1px solid var(--be-borde); }
+.be-cabecera h1 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); margin-top: 8px; }
+.be-cabecera .lead { font-size: .92rem; margin-top: 8px; max-width: 70ch; }
+.be-acciones { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.be-cuerpo { flex: 1; display: grid; grid-template-columns: minmax(340px, 440px) 1fr; min-height: 0; }
+.be-panel { border-right: 1px solid var(--be-borde); overflow-y: auto; max-height: calc(100vh - 150px); padding: .4rem 1rem 2rem; }
+.be-panel h2 { font-size: 1.05rem; margin: 1rem 0 .4rem; }
+.be-ayuda { color: var(--be-suave); font-size: .84rem; line-height: 1.45; margin: .3rem 0 .6rem; }
+.be-app .btn { padding: 7px 14px; font-size: .86rem; }
+.be-app button:not(.btn) { font-size: .86rem; border-radius: 8px; padding: .4rem .75rem; cursor: pointer; border: 1px solid var(--be-borde); background: var(--raised); color: var(--text); }
+.be-app button:disabled { opacity: .5; cursor: default; }
+.be-app input:not([type=range]):not([type=checkbox]):not([type=file]), .be-app select { font-size: .88rem; padding: .35rem .45rem; border: 1px solid var(--be-borde); border-radius: 8px; background: var(--ground); color: var(--text); max-width: 100%; }
+.be-app input[type=range] { accent-color: var(--gold); width: 100%; }
+.be-soltar { border: 2px dashed var(--be-borde); border-radius: var(--be-radio); padding: 1rem; display: flex; flex-direction: column; gap: .5rem; align-items: center; justify-content: center; color: var(--be-suave); font-size: .9rem; text-align: center; cursor: pointer; }
+.be-soltar.sobre { border-color: var(--be-acento); background: var(--raised); }
+.dr-previas { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .6rem; }
+.dr-previas figure { margin: 0; background: #0e0c0a; border: 1px solid var(--be-borde); border-radius: 8px; overflow: hidden; }
+.dr-previas canvas { width: 100%; display: block; aspect-ratio: 4/3; object-fit: contain; }
+.dr-previas figcaption { font-size: .72rem; color: var(--be-suave); padding: .2rem .4rem; }
+.dr-param { display: grid; grid-template-columns: 1fr auto; gap: .1rem .6rem; align-items: center; margin: .45rem 0; font-size: .84rem; }
+.dr-param output { font-variant-numeric: tabular-nums; color: var(--be-acento); font-weight: 600; min-width: 4.5em; text-align: right; }
+.dr-param input[type=range] { grid-column: 1 / -1; }
+.dr-param small { grid-column: 1 / -1; color: var(--be-suave); font-size: .72rem; }
+.dr-fila { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin: .5rem 0; font-size: .85rem; }
+.dr-fila label { display: flex; gap: .35rem; align-items: center; }
+.be-visor { position: relative; min-height: 420px; background: radial-gradient(circle at 50% 35%, #2a241f, #0e0c0a); }
+#vista3d { position: absolute; inset: 0; }
+#vista3d canvas { width: 100%; height: 100%; display: block; }
+.be-vistas { position: absolute; top: .8rem; right: .8rem; display: flex; gap: .3rem; }
+.be-app .be-vistas button { background: rgba(28,25,22,.85); }
+.be-resumen { position: absolute; left: .8rem; bottom: .8rem; background: rgba(28,25,22,.9); border: 1px solid var(--be-borde); border-radius: var(--be-radio); padding: .6rem .8rem; font-size: .85rem; display: flex; flex-direction: column; gap: .15rem; max-width: calc(100% - 1.6rem); color: #EDE3D6; }
+.be-resumen .be-ok { color: var(--be-ok); }
+.be-resumen .be-aviso { color: #F6C3A6; }
+.dr-vacio { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #9c8f80; font-size: .95rem; pointer-events: none; text-align: center; padding: 2rem; }
+.be-app [hidden] { display: none !important; }
+.dr-seg { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0; }
+.dr-seg label { border: 1px solid var(--be-borde); background: var(--raised); border-radius: 999px; padding: .3rem .7rem; font-size: .82rem; cursor: pointer; }
+.dr-seg label:has(input:checked) { background: var(--be-acento); color: #1A140F; border-color: var(--be-acento); font-weight: 700; }
+.dr-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.dr-msg { font-size: .84rem; min-height: 1.2em; }
+.dr-msg.err { color: #F2A7A7; } .dr-msg.ok { color: var(--be-ok); }
+@media (max-width: 860px) { .be-cuerpo { grid-template-columns: 1fr; } .be-panel { max-height: none; border-right: 0; } .be-visor { min-height: 55vh; order: -1; } }
+  </style>
+  <script type="importmap">
+  { "imports": {
+      "three": "/vr/three.module.js",
+      "three/addons/OrbitControls.js": "/edificio/OrbitControls.js"
+  } }
+  </script>
+</head>
+<body>
+<div class="be-app">
+  <header class="be-cabecera">
+    <div>
+      <p class="kicker">Moldes · Bombón en disco de piedra</p>
+      <h1 class="titulo">Disco de piedra con relieve</h1>
+      <p class="lead muted">Sube una foto: el motivo se recorta solo, se convierte en relieve y se coloca sobre un disco de roca volcánica, como el jameíto o la sabina de El Hierro. Todo es paramétrico y el STL sale listo para el taller de moldes.</p>
+    </div>
+    <div class="be-acciones">
+      <button class="btn" type="button" id="bStl" disabled>Descargar STL</button>
+    </div>
+  </header>
+  <div class="be-cuerpo">
+    <aside class="be-panel">
+      <h2>1 · Foto</h2>
+      <label class="be-soltar" id="soltar" tabindex="0">
+        <span>Arrastra aquí la foto o pulsa para elegirla</span>
+        <small>Mejor con el motivo centrado sobre un fondo liso. JPG, PNG o WebP.</small>
+        <input type="file" id="archivo" accept="image/*" hidden>
+      </label>
+      <div class="dr-previas">
+        <figure><canvas id="cFoto" width="320" height="240"></canvas><figcaption>Foto y recorte</figcaption></figure>
+        <figure><canvas id="cRelieve" width="320" height="240"></canvas><figcaption>Mapa de relieve (claro = alto)</figcaption></figure>
+      </div>
+
+      <h2>2 · Recorte del motivo</h2>
+      <div class="dr-seg" role="radiogroup" aria-label="Recorte">
+        <label><input type="radio" name="modo" value="auto" checked> Separar del fondo</label>
+        <label><input type="radio" name="modo" value="sin"> Sin recorte (foto entera)</label>
+        <label><input type="radio" name="modo" value="completa"> Viñeta ovalada</label>
+      </div>
+      <div class="dr-param" data-si-modo="auto"><label for="pUmbral">Sensibilidad del recorte</label><output id="oUmbral"></output>
+        <input type="range" id="pUmbral" min="0" max="1" step="0.02" value="0.3"><small>Sube si entra fondo en el motivo; baja si se come partes del motivo.</small></div>
+      <div class="dr-param" data-si-modo="auto"><label for="pLimpieza">Limpieza del contorno</label><output id="oLimpieza"></output>
+        <input type="range" id="pLimpieza" min="0" max="6" step="0.5" value="2"></div>
+
+      <h2>3 · Forma del bombón</h2>
+      <div class="dr-seg" role="radiogroup" aria-label="Forma">
+        <label><input type="radio" name="forma" value="disco" checked> Disco ovalado</label>
+        <label><input type="radio" name="forma" value="foto"> Contorno de la foto</label>
+        <label><input type="radio" name="forma" value="silueta"> Silueta del motivo</label>
+      </div>
+      <p class="be-ayuda" id="ayudaForma"></p>
+      <div class="dr-param"><label for="pDiametro" id="lDiametro">Diámetro</label><output id="oDiametro"></output>
+        <input type="range" id="pDiametro" min="20" max="90" step="1" value="48"></div>
+      <div class="dr-param" data-si-forma="disco"><label for="pOvalo">Óvalo (alto / ancho)</label><output id="oOvalo"></output>
+        <input type="range" id="pOvalo" min="0.6" max="1" step="0.01" value="0.96"><small>1 = círculo perfecto.</small></div>
+      <div class="dr-param" data-si-forma="foto"><label for="pEsquina">Redondeo de las esquinas</label><output id="oEsquina"></output>
+        <input type="range" id="pEsquina" min="0" max="12" step="0.5" value="2"></div>
+      <div class="dr-param" data-si-forma="silueta"><label for="pMargen">Margen alrededor del motivo</label><output id="oMargen"></output>
+        <input type="range" id="pMargen" min="0.5" max="6" step="0.25" value="1.5"><small>Pestaña de piedra que rodea la silueta.</small></div>
+      <div class="dr-param"><label for="pBase">Altura de la base</label><output id="oBase"></output>
+        <input type="range" id="pBase" min="2" max="15" step="0.5" value="5"></div>
+      <div class="dr-param"><label for="pTextura">Textura de piedra</label><output id="oTextura"></output>
+        <input type="range" id="pTextura" min="0" max="2" step="0.05" value="1"><small>0 = disco liso; 1 = roca como el jameíto.</small></div>
+      <div class="dr-param"><label for="pCanto">Redondeo del canto</label><output id="oCanto"></output>
+        <input type="range" id="pCanto" min="0" max="2" step="0.1" value="0.8"></div>
+
+      <h2>4 · Relieve</h2>
+      <div class="dr-param"><label for="pRelieve">Altura del relieve</label><output id="oRelieve"></output>
+        <input type="range" id="pRelieve" min="0.3" max="10" step="0.1" value="3"></div>
+      <div class="dr-param" data-no-forma="silueta"><label for="pProporcion">Proporción del relieve</label><output id="oProporcion"></output>
+        <input type="range" id="pProporcion" min="0.2" max="1" step="0.01" value="0.8"><small id="ayudaProp">Qué parte del diámetro ocupa el motivo.</small></div>
+      <div class="dr-param"><label for="pDy">Desplazamiento vertical</label><output id="oDy"></output>
+        <input type="range" id="pDy" min="-15" max="15" step="0.5" value="0"></div>
+      <div class="dr-param"><label for="pVolumen">Volumen de la silueta</label><output id="oVolumen"></output>
+        <input type="range" id="pVolumen" min="0" max="1" step="0.05" value="0.7"><small>Abomba el motivo desde su contorno.</small></div>
+      <div class="dr-param"><label for="pDetalle">Detalle de la foto</label><output id="oDetalle"></output>
+        <input type="range" id="pDetalle" min="0" max="1" step="0.05" value="0.35"><small>Usa las luces y sombras de la foto como relieve.</small></div>
+      <div class="dr-param"><label for="pFinura">Finura del detalle</label><output id="oFinura"></output>
+        <input type="range" id="pFinura" min="0" max="1" step="0.05" value="0.5"></div>
+      <div class="dr-param"><label for="pSuave">Suavizado del relieve</label><output id="oSuave"></output>
+        <input type="range" id="pSuave" min="0" max="4" step="0.1" value="1"></div>
+      <div class="dr-fila"><label><input type="checkbox" id="pInvertir"> Invertir (lo oscuro sube)</label></div>
+
+      <h2>5 · Salida</h2>
+      <div class="dr-fila"><label for="pPaso">Resolución</label>
+        <select id="pPaso"><option value="0.18">Fina (0,18 mm)</option><option value="0.25" selected>Normal (0,25 mm)</option><option value="0.4">Rápida (0,4 mm)</option></select></div>
+      <div class="dr-fila"><label for="pNombre">Nombre</label><input id="pNombre" value="Disco con relieve" maxlength="80"></div>
+      <div class="dr-fila"><button type="button" id="bStl2" disabled>Descargar STL</button><button type="button" id="bTaller" disabled>Enviar al taller de moldes</button></div>
+      <p class="dr-msg" id="msg" role="status"></p>
+      <p class="be-ayuda">El relieve muere a cero en el contorno del motivo y no invade el canto: sin contrasalidas, apto para un molde de una pieza.</p>
+    </aside>
+    <main class="be-visor">
+      <div id="vista3d"></div>
+      <div class="dr-vacio" id="vacio">Sube una foto para generar el disco</div>
+      <div class="be-vistas"><button type="button" data-vista="persp">3D</button><button type="button" data-vista="planta">Planta</button><button type="button" data-vista="lado">Perfil</button></div>
+      <div class="be-resumen" id="resumen" hidden></div>
+    </main>
+  </div>
+</div>
+<script type="module" src="/disco/app.js"></script>
+</body>
+</html>

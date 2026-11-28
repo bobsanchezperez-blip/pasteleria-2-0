@@ -1,0 +1,420 @@
+{
+  "P20_07": {
+    "archivo": "p20_07.stl",
+    "volumen_ml": 40.0,
+    "triangulos": 25103,
+    "medidas_mm": [
+      48.8,
+      59.6,
+      39.5
+    ],
+    "origen": "82153584-1790072984"
+  },
+  "2medios_corazon_marula": {
+    "archivo": "2medios_corazon_marula.stl",
+    "volumen_ml": 91.0,
+    "triangulos": 23505,
+    "medidas_mm": [
+      70.5,
+      139.6,
+      20.7
+    ],
+    "origen": "99258384-1789332727"
+  },
+  "3 lingotes_marula": {
+    "archivo": "3_lingotes_marula.stl",
+    "volumen_ml": 453.0,
+    "triangulos": 16848,
+    "medidas_mm": [
+      203.0,
+      95.0,
+      28.0
+    ],
+    "origen": "842484-1788463671"
+  },
+  "3_lingotes_marula_15_largo": {
+    "archivo": "3_lingotes_marula_15_largo.stl",
+    "volumen_ml": 488.0,
+    "triangulos": 14473,
+    "medidas_mm": [
+      158.0,
+      150.0,
+      25.0
+    ],
+    "origen": "1214484-1788510488"
+  },
+  "3_medias_piñas": {
+    "archivo": "3_medias_pinas.stl",
+    "volumen_ml": 72.0,
+    "triangulos": 25387,
+    "medidas_mm": [
+      111.3,
+      99.1,
+      14.8
+    ],
+    "origen": "126594684-1788422714"
+  },
+  "P20_08": {
+    "archivo": "p20_08.stl",
+    "volumen_ml": 151.0,
+    "triangulos": 22801,
+    "medidas_mm": [
+      89.8,
+      89.7,
+      34.9
+    ],
+    "origen": "94632784-1790073413"
+  },
+  "P20_09": {
+    "archivo": "p20_09.stl",
+    "volumen_ml": 212.0,
+    "triangulos": 24168,
+    "medidas_mm": [
+      76.0,
+      89.9,
+      94.8
+    ],
+    "origen": "98211984-1790073844"
+  },
+  "P20_10": {
+    "archivo": "p20_10.stl",
+    "volumen_ml": 107.0,
+    "triangulos": 27521,
+    "medidas_mm": [
+      68.6,
+      70.0,
+      32.2
+    ],
+    "origen": "70368484-1790075924"
+  },
+  "P20_11": {
+    "archivo": "p20_11.stl",
+    "volumen_ml": 153.0,
+    "triangulos": 23990,
+    "medidas_mm": [
+      89.6,
+      89.8,
+      42.3
+    ],
+    "origen": "95128134-1790074320"
+  },
+  "alitas_ok": {
+    "archivo": "alitas_ok.stl",
+    "volumen_ml": 216.0,
+    "triangulos": 23375,
+    "medidas_mm": [
+      125.9,
+      143.6,
+      26.9
+    ],
+    "origen": "224020284-1784549675"
+  },
+  "brócoli": {
+    "archivo": "brocoli.stl",
+    "volumen_ml": 134.0,
+    "triangulos": 29138,
+    "medidas_mm": [
+      138.8,
+      133.2,
+      25.7
+    ],
+    "origen": "143908884-1783940543"
+  },
+  "caracola_la_corona_125": {
+    "archivo": "caracola_la_corona_125.stl",
+    "volumen_ml": 360.0,
+    "triangulos": 21577,
+    "medidas_mm": [
+      97.1,
+      124.8,
+      69.4
+    ],
+    "origen": "34993634-1789219224"
+  },
+  "chuletilla": {
+    "archivo": "chuletilla.stl",
+    "volumen_ml": 148.0,
+    "triangulos": 23242,
+    "medidas_mm": [
+      102.5,
+      161.1,
+      22.9
+    ],
+    "origen": "71397084-1784801142"
+  },
+  "cueb_spiral_cake": {
+    "archivo": "cueb_spiral_cake.stl",
+    "volumen_ml": 102.0,
+    "triangulos": 27703,
+    "medidas_mm": [
+      61.4,
+      60.0,
+      36.7
+    ],
+    "origen": "97274834-1789653396"
+  },
+  "hogaza_pan": {
+    "archivo": "hogaza_pan.stl",
+    "volumen_ml": 161.0,
+    "triangulos": 26126,
+    "medidas_mm": [
+      109.6,
+      119.1,
+      17.7
+    ],
+    "origen": "116234084-1784629134"
+  },
+  "jamoncito": {
+    "archivo": "jamoncito.stl",
+    "volumen_ml": 82.0,
+    "triangulos": 22732,
+    "medidas_mm": [
+      136.0,
+      79.7,
+      23.4
+    ],
+    "origen": "88113684-1784794653"
+  },
+  "lingote arroz": {
+    "archivo": "lingote_arroz.stl",
+    "volumen_ml": 193.0,
+    "triangulos": 25714,
+    "medidas_mm": [
+      89.9,
+      91.2,
+      28.3
+    ],
+    "origen": "96709284-1783942248"
+  },
+  "lomo pescado": {
+    "archivo": "lomo_pescado.stl",
+    "volumen_ml": 127.0,
+    "triangulos": 29002,
+    "medidas_mm": [
+      84.7,
+      90.4,
+      23.3
+    ],
+    "origen": "48640584-1783943042"
+  },
+  "media_piña_muxgo": {
+    "archivo": "media_pina_muxgo.stl",
+    "volumen_ml": 24.0,
+    "triangulos": 21680,
+    "medidas_mm": [
+      34.3,
+      98.8,
+      14.8
+    ],
+    "origen": "42198284-1788378667"
+  },
+  "nublo_rana": {
+    "archivo": "nublo_rana.stl",
+    "volumen_ml": 724.0,
+    "triangulos": 21814,
+    "medidas_mm": [
+      186.2,
+      189.8,
+      131.1
+    ],
+    "origen": "8494984-1789768228"
+  },
+  "nublo_rana_4": {
+    "archivo": "nublo_rana_4.stl",
+    "volumen_ml": 724.0,
+    "triangulos": 21814,
+    "medidas_mm": [
+      186.2,
+      189.8,
+      131.1
+    ],
+    "origen": "8494984-1789772792"
+  },
+  "octo_choco": {
+    "archivo": "octo_choco.stl",
+    "volumen_ml": 129.0,
+    "triangulos": 21873,
+    "medidas_mm": [
+      77.5,
+      49.5,
+      67.6
+    ],
+    "origen": "95343434-1789681264"
+  },
+  "pan_corregido": {
+    "archivo": "pan_corregido.stl",
+    "volumen_ml": 161.0,
+    "triangulos": 26126,
+    "medidas_mm": [
+      109.6,
+      119.1,
+      17.7
+    ],
+    "origen": "116234084-1784706481"
+  },
+  "papas deluxe": {
+    "archivo": "papas_deluxe.stl",
+    "volumen_ml": 72.0,
+    "triangulos": 22662,
+    "medidas_mm": [
+      75.9,
+      157.3,
+      16.8
+    ],
+    "origen": "157687084-1784191979"
+  },
+  "papas_gajo_planas": {
+    "archivo": "papas_gajo_planas.stl",
+    "volumen_ml": 41.0,
+    "triangulos": 27928,
+    "medidas_mm": [
+      116.6,
+      49.8,
+      13.9
+    ],
+    "origen": "136346484-1784881247"
+  },
+  "pastillas_6_marula": {
+    "archivo": "pastillas_6_marula.stl",
+    "volumen_ml": 108.0,
+    "triangulos": 64093,
+    "medidas_mm": [
+      103.9,
+      158.0,
+      10.0
+    ],
+    "origen": "594582084-1789131796"
+  },
+  "queso_majorero": {
+    "archivo": "queso_majorero.stl",
+    "volumen_ml": 106.0,
+    "triangulos": 26809,
+    "medidas_mm": [
+      64.2,
+      64.0,
+      34.0
+    ],
+    "origen": "77735584-1789390558"
+  },
+  "raices": {
+    "archivo": "raices.stl",
+    "volumen_ml": 7.0,
+    "triangulos": 20624,
+    "medidas_mm": [
+      129.8,
+      139.7,
+      2.5
+    ],
+    "origen": "19438084-1784720325"
+  },
+  "rosco_cristales_triangulares": {
+    "archivo": "rosco_cristales_triangulares.stl",
+    "volumen_ml": 143.0,
+    "triangulos": 24802,
+    "medidas_mm": [
+      97.6,
+      97.8,
+      30.1
+    ],
+    "origen": "95186384-1789388880"
+  },
+  "salmón": {
+    "archivo": "salmon.stl",
+    "volumen_ml": 172.0,
+    "triangulos": 9126,
+    "medidas_mm": [
+      141.9,
+      43.9,
+      42.3
+    ],
+    "origen": "456384-1784180816"
+  },
+  "sea urchin": {
+    "archivo": "sea_urchin.stl",
+    "volumen_ml": 128.0,
+    "triangulos": 26843,
+    "medidas_mm": [
+      69.3,
+      68.9,
+      54.3
+    ],
+    "origen": "94835584-1790065515"
+  },
+  "tacos_de_cane": {
+    "archivo": "tacos_de_cane.stl",
+    "volumen_ml": 86.0,
+    "triangulos": 27110,
+    "medidas_mm": [
+      126.5,
+      183.3,
+      20.2
+    ],
+    "origen": "62036484-1784636925"
+  },
+  "tarta_estanque": {
+    "archivo": "tarta_estanque.stl",
+    "volumen_ml": 57.0,
+    "triangulos": 26318,
+    "medidas_mm": [
+      59.9,
+      60.1,
+      24.6
+    ],
+    "origen": "97138384-1789650934"
+  },
+  "terrina_estofado": {
+    "archivo": "terrina_estofado.stl",
+    "volumen_ml": 147.0,
+    "triangulos": 24772,
+    "medidas_mm": [
+      75.8,
+      89.8,
+      32.8
+    ],
+    "origen": "49000584-1784630977"
+  },
+  "toroide_rejas_cortado": {
+    "archivo": "toroide_rejas_cortado.stl",
+    "volumen_ml": 88.0,
+    "triangulos": 27329,
+    "medidas_mm": [
+      89.6,
+      88.4,
+      24.9
+    ],
+    "origen": "55220184-1789667499"
+  },
+  "tronco_volcánico": {
+    "archivo": "tronco_volcanico.stl",
+    "volumen_ml": 92.0,
+    "triangulos": 24481,
+    "medidas_mm": [
+      58.6,
+      59.8,
+      49.0
+    ],
+    "origen": "85816084-1789561918"
+  },
+  "twister_cake": {
+    "archivo": "twister_cake.stl",
+    "volumen_ml": 206.0,
+    "triangulos": 27691,
+    "medidas_mm": [
+      97.6,
+      96.7,
+      47.0
+    ],
+    "origen": "98023784-1789387597"
+  },
+  "volcanic_prisma": {
+    "archivo": "volcanic_prisma.stl",
+    "volumen_ml": 124.0,
+    "triangulos": 23407,
+    "medidas_mm": [
+      59.7,
+      63.5,
+      64.9
+    ],
+    "origen": "99626384-1789596265"
+  }
+}

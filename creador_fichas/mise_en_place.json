@@ -1,0 +1,491 @@
+{
+ "version": 1,
+ "zonas": {
+  "camara": "Cámara frigorífica",
+  "economato": "Economato (secos)",
+  "estante": "Estantería de material",
+  "fria": "Mesa de la partida fría",
+  "refri_fria": "Bajo-mostrador refrigerado · fría",
+  "fogones": "Fogones y plancha",
+  "horno": "Horno",
+  "refri_caliente": "Bajo-mostrador refrigerado · caliente",
+  "postres": "Banco de postres",
+  "abatidor": "Abatidor y congelador",
+  "pase": "Pase"
+ },
+ "puestos": {
+  "fria": {
+   "nombre": "Partida fría",
+   "material": [
+    {
+     "nombre": "Tabla de corte (código de color de la partida)",
+     "zona": "fria",
+     "cantidad": "",
+     "id": "fm0"
+    },
+    {
+     "nombre": "Cuchillo cebollero",
+     "zona": "fria",
+     "cantidad": "",
+     "id": "fm1"
+    },
+    {
+     "nombre": "Puntilla",
+     "zona": "fria",
+     "cantidad": "",
+     "id": "fm2"
+    },
+    {
+     "nombre": "Mandolina",
+     "zona": "fria",
+     "cantidad": "",
+     "id": "fm3"
+    },
+    {
+     "nombre": "Boles de acero",
+     "zona": "fria",
+     "cantidad": "4",
+     "id": "fm4"
+    },
+    {
+     "nombre": "Gastronormes GN 1/6 con tapa",
+     "zona": "refri_fria",
+     "cantidad": "6",
+     "id": "fm5"
+    },
+    {
+     "nombre": "Pinzas y cucharas de emplatar",
+     "zona": "fria",
+     "cantidad": "",
+     "id": "fm6"
+    },
+    {
+     "nombre": "Biberones para salsas y aceites",
+     "zona": "fria",
+     "cantidad": "4",
+     "id": "fm7"
+    },
+    {
+     "nombre": "Film transparente y papel absorbente",
+     "zona": "fria",
+     "cantidad": "",
+     "id": "fm8"
+    },
+    {
+     "nombre": "Termómetro de sonda",
+     "zona": "fria",
+     "cantidad": "",
+     "id": "fm9"
+    },
+    {
+     "nombre": "Etiquetas y rotulador para fechar",
+     "zona": "fria",
+     "cantidad": "",
+     "id": "fm10"
+    },
+    {
+     "nombre": "Paños limpios",
+     "zona": "fria",
+     "cantidad": "3",
+     "id": "fm11"
+    }
+   ],
+   "productos": [
+    {
+     "nombre": "Aceite de oliva virgen extra",
+     "zona": "fria",
+     "cantidad": "1 biberón",
+     "id": "fp0"
+    },
+    {
+     "nombre": "Sal en escamas",
+     "zona": "fria",
+     "cantidad": "",
+     "id": "fp1"
+    },
+    {
+     "nombre": "Pimienta negra en molinillo",
+     "zona": "fria",
+     "cantidad": "",
+     "id": "fp2"
+    },
+    {
+     "nombre": "Vinagres",
+     "zona": "fria",
+     "cantidad": "",
+     "id": "fp3"
+    },
+    {
+     "nombre": "Hierbas frescas y brotes",
+     "zona": "refri_fria",
+     "cantidad": "",
+     "id": "fp4"
+    },
+    {
+     "nombre": "Hojas verdes lavadas y escurridas",
+     "zona": "refri_fria",
+     "cantidad": "",
+     "id": "fp5"
+    },
+    {
+     "nombre": "Vinagretas y emulsiones del servicio",
+     "zona": "refri_fria",
+     "cantidad": "",
+     "id": "fp6"
+    },
+    {
+     "nombre": "Limones",
+     "zona": "fria",
+     "cantidad": "",
+     "id": "fp7"
+    }
+   ],
+   "tareas": [
+    {
+     "texto": "Lavado de manos, uniforme completo y pelo recogido",
+     "tipo": "higiene",
+     "id": "ft0"
+    },
+    {
+     "texto": "Limpiar y desinfectar la superficie de trabajo",
+     "tipo": "higiene",
+     "id": "ft1"
+    },
+    {
+     "texto": "Revisar fechas y etiquetas de todo lo que hay en el puesto; retirar lo caducado",
+     "tipo": "control",
+     "id": "ft2"
+    },
+    {
+     "texto": "Comprobar y anotar la temperatura de la cámara y del frío del puesto según el plan APPCC",
+     "tipo": "control",
+     "id": "ft3"
+    },
+    {
+     "texto": "Lavar, secar y guardar las hojas verdes",
+     "tipo": "preelaboracion",
+     "id": "ft4"
+    },
+    {
+     "texto": "Picar las hierbas del servicio",
+     "tipo": "picar",
+     "id": "ft5"
+    },
+    {
+     "texto": "Preparar las vinagretas y llenar los biberones",
+     "tipo": "preelaboracion",
+     "id": "ft6"
+    },
+    {
+     "texto": "Porcionar y etiquetar los fríos del servicio",
+     "tipo": "preelaboracion",
+     "id": "ft7"
+    }
+   ]
+  },
+  "caliente": {
+   "nombre": "Partida caliente",
+   "material": [
+    {
+     "nombre": "Sartenes",
+     "zona": "fogones",
+     "cantidad": "4",
+     "id": "cm0"
+    },
+    {
+     "nombre": "Cazos y ollas",
+     "zona": "fogones",
+     "cantidad": "4",
+     "id": "cm1"
+    },
+    {
+     "nombre": "Rondón",
+     "zona": "fogones",
+     "cantidad": "",
+     "id": "cm2"
+    },
+    {
+     "nombre": "Espátulas y pinzas",
+     "zona": "fogones",
+     "cantidad": "",
+     "id": "cm3"
+    },
+    {
+     "nombre": "Cucharones y espumadera",
+     "zona": "fogones",
+     "cantidad": "",
+     "id": "cm4"
+    },
+    {
+     "nombre": "Chino y colador",
+     "zona": "fogones",
+     "cantidad": "",
+     "id": "cm5"
+    },
+    {
+     "nombre": "Bandejas de horno y papel sulfurizado",
+     "zona": "horno",
+     "cantidad": "",
+     "id": "cm6"
+    },
+    {
+     "nombre": "Termómetro de sonda",
+     "zona": "fogones",
+     "cantidad": "",
+     "id": "cm7"
+    },
+    {
+     "nombre": "Baño maría para salsas",
+     "zona": "fogones",
+     "cantidad": "",
+     "id": "cm8"
+    },
+    {
+     "nombre": "Paños y agarradores",
+     "zona": "fogones",
+     "cantidad": "3",
+     "id": "cm9"
+    },
+    {
+     "nombre": "Gastronormes GN 1/3 con tapa",
+     "zona": "refri_caliente",
+     "cantidad": "4",
+     "id": "cm10"
+    }
+   ],
+   "productos": [
+    {
+     "nombre": "Aceite de oliva",
+     "zona": "fogones",
+     "cantidad": "1 aceitera",
+     "id": "cp0"
+    },
+    {
+     "nombre": "Mantequilla",
+     "zona": "refri_caliente",
+     "cantidad": "",
+     "id": "cp1"
+    },
+    {
+     "nombre": "Sal y pimienta",
+     "zona": "fogones",
+     "cantidad": "",
+     "id": "cp2"
+    },
+    {
+     "nombre": "Fondos y caldos del día",
+     "zona": "refri_caliente",
+     "cantidad": "",
+     "id": "cp3"
+    },
+    {
+     "nombre": "Salsas base",
+     "zona": "refri_caliente",
+     "cantidad": "",
+     "id": "cp4"
+    },
+    {
+     "nombre": "Guarniciones preelaboradas",
+     "zona": "refri_caliente",
+     "cantidad": "",
+     "id": "cp5"
+    },
+    {
+     "nombre": "Proteínas porcionadas",
+     "zona": "refri_caliente",
+     "cantidad": "",
+     "id": "cp6"
+    }
+   ],
+   "tareas": [
+    {
+     "texto": "Lavado de manos, uniforme completo y pelo recogido",
+     "tipo": "higiene",
+     "id": "ct0"
+    },
+    {
+     "texto": "Limpiar y desinfectar la superficie de trabajo",
+     "tipo": "higiene",
+     "id": "ct1"
+    },
+    {
+     "texto": "Revisar fechas y etiquetas de todo lo que hay en el puesto; retirar lo caducado",
+     "tipo": "control",
+     "id": "ct2"
+    },
+    {
+     "texto": "Comprobar y anotar la temperatura de la cámara y del frío del puesto según el plan APPCC",
+     "tipo": "control",
+     "id": "ct3"
+    },
+    {
+     "texto": "Encender y comprobar fogones, plancha y horno",
+     "tipo": "control",
+     "id": "ct4"
+    },
+    {
+     "texto": "Calentar los fondos y montar el baño maría de salsas",
+     "tipo": "preelaboracion",
+     "id": "ct5"
+    },
+    {
+     "texto": "Porcionar las proteínas del servicio",
+     "tipo": "preelaboracion",
+     "id": "ct6"
+    },
+    {
+     "texto": "Picar la cebolla, el ajo y las hierbas de la partida",
+     "tipo": "picar",
+     "id": "ct7"
+    }
+   ]
+  },
+  "postres": {
+   "nombre": "Partida de postres",
+   "material": [
+    {
+     "nombre": "Mangas pasteleras y boquillas",
+     "zona": "postres",
+     "cantidad": "",
+     "id": "pm0"
+    },
+    {
+     "nombre": "Espátula acodada",
+     "zona": "postres",
+     "cantidad": "",
+     "id": "pm1"
+    },
+    {
+     "nombre": "Rasqueta",
+     "zona": "postres",
+     "cantidad": "",
+     "id": "pm2"
+    },
+    {
+     "nombre": "Varillas y boles",
+     "zona": "postres",
+     "cantidad": "",
+     "id": "pm3"
+    },
+    {
+     "nombre": "Soplete",
+     "zona": "postres",
+     "cantidad": "",
+     "id": "pm4"
+    },
+    {
+     "nombre": "Sifón",
+     "zona": "postres",
+     "cantidad": "",
+     "id": "pm5"
+    },
+    {
+     "nombre": "Tamiz",
+     "zona": "postres",
+     "cantidad": "",
+     "id": "pm6"
+    },
+    {
+     "nombre": "Termómetro de sonda",
+     "zona": "postres",
+     "cantidad": "",
+     "id": "pm7"
+    },
+    {
+     "nombre": "Pinzas y cucharas de emplatar",
+     "zona": "postres",
+     "cantidad": "",
+     "id": "pm8"
+    },
+    {
+     "nombre": "Platos de postre",
+     "zona": "pase",
+     "cantidad": "pila",
+     "id": "pm9"
+    }
+   ],
+   "productos": [
+    {
+     "nombre": "Helados y sorbetes del servicio",
+     "zona": "abatidor",
+     "cantidad": "",
+     "id": "pp0"
+    },
+    {
+     "nombre": "Cremas y mousses",
+     "zona": "abatidor",
+     "cantidad": "",
+     "id": "pp1"
+    },
+    {
+     "nombre": "Coulis y salsas",
+     "zona": "abatidor",
+     "cantidad": "",
+     "id": "pp2"
+    },
+    {
+     "nombre": "Crujientes y tejas",
+     "zona": "postres",
+     "cantidad": "en caja hermética",
+     "id": "pp3"
+    },
+    {
+     "nombre": "Fruta cortada",
+     "zona": "abatidor",
+     "cantidad": "",
+     "id": "pp4"
+    },
+    {
+     "nombre": "Azúcar glas y cacao en polvo",
+     "zona": "postres",
+     "cantidad": "",
+     "id": "pp5"
+    }
+   ],
+   "tareas": [
+    {
+     "texto": "Lavado de manos, uniforme completo y pelo recogido",
+     "tipo": "higiene",
+     "id": "pt0"
+    },
+    {
+     "texto": "Limpiar y desinfectar la superficie de trabajo",
+     "tipo": "higiene",
+     "id": "pt1"
+    },
+    {
+     "texto": "Revisar fechas y etiquetas de todo lo que hay en el puesto; retirar lo caducado",
+     "tipo": "control",
+     "id": "pt2"
+    },
+    {
+     "texto": "Comprobar y anotar la temperatura de la cámara y del frío del puesto según el plan APPCC",
+     "tipo": "control",
+     "id": "pt3"
+    },
+    {
+     "texto": "Rellenar las mangas de cremas y mousses",
+     "tipo": "preelaboracion",
+     "id": "pt4"
+    },
+    {
+     "texto": "Porcionar los postres del servicio",
+     "tipo": "preelaboracion",
+     "id": "pt5"
+    },
+    {
+     "texto": "Montar la nata o la chantilly",
+     "tipo": "preelaboracion",
+     "id": "pt6"
+    },
+    {
+     "texto": "Comprobar la temperatura del abatidor y del congelador",
+     "tipo": "control",
+     "id": "pt7"
+    }
+   ]
+  }
+ },
+ "recetas": [],
+ "registro": []
+}

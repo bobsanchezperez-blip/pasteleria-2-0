@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es" data-ui="base pagina kicker">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="bobmoulds-token" content="__OBRADOR_TOKEN__">
+  <title>Colección · Pastelería 2.0</title>
+  <style>
+    /* Vitrina de noche: fondo oscuro, piezas iluminadas; el modo obrador convierte cada pieza en una fila de trabajo */
+    html{scroll-behavior:smooth}
+    a{color:inherit}
+    button,select,input,textarea{font:inherit;color:inherit}
+    main{max-width:1320px}
+    /* Cabecera con la última creación */
+    .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:stretch}
+    .hero-copy{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding-block:8px}
+    .hero h1{font:400 clamp(2.6rem,6vw,5.2rem)/.95 var(--display);margin:16px 0 0;letter-spacing:-.015em;text-wrap:balance}
+    .hero h1 em{font-style:italic;color:var(--gold)}
+    .hero .lead{max-width:52ch;color:var(--muted);font-size:1.05rem;margin:18px 0 0}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .stat{background:var(--surface);padding:14px 16px}
+    .stat b{display:block;font:400 2rem/1 var(--display);font-variant-numeric:tabular-nums}
+    .stat span{font-size:.78rem;color:var(--muted)}
+    .stat.ensayo b{color:var(--ensayo)}.stat.probada b{color:var(--probada)}.stat.liberada b{color:var(--liberada)}
+    .feature{position:relative;display:grid;grid-template-rows:minmax(260px,1fr) auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-height:420px}
+    .feature-image{margin:0;position:relative;overflow:hidden;background:#000}
+    .feature-image img,.feature-image svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .feature-text{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,var(--surface),var(--raised))}
+    .feature-text h2{margin:0;font:400 1.9rem/1.1 var(--display);text-wrap:balance}
+    .feature-text p{margin:0;color:var(--muted);max-width:60ch}
+    .feature-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:.9rem;text-decoration:none;cursor:pointer;border:1px solid var(--gold)}
+    .btn.primary{background:var(--gold);color:#1A140F}
+    .btn.ghost{background:transparent;color:var(--gold)}
+    /* Barra de herramientas */
+    .tools{position:sticky;top:0;z-index:5;margin:36px calc(-1 * clamp(16px,3.5vw,44px)) 22px;padding:12px clamp(16px,3.5vw,44px);background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:blur(12px);border-block:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+    .tools-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px}
+    .search label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+    .search input{flex:1;min-width:0;border:0;background:transparent;outline:0;padding:10px 0}
+    .seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+    .seg button{border:0;background:transparent;border-radius:999px;padding:0 14px;min-height:38px;color:var(--muted);cursor:pointer;font-weight:600;font-size:.85rem;white-space:nowrap}
+    .seg button[aria-pressed="true"]{background:var(--text);color:var(--ground)}
+    .counter{margin-left:auto;color:var(--muted);font-size:.85rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    .filters>span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:4px}
+    .filters button{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:0 12px;min-height:34px;font-size:.82rem;cursor:pointer}
+    .filters button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1A140F}
+    .filters .sep{width:1px;height:22px;background:var(--line);margin:0 6px}
+    /* Escaparate */
+    .collection{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+    .card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s ease,border-color .2s ease}
+    .card[hidden]{display:none}
+    .card:hover,.card:focus-within{transform:translateY(-3px);border-color:var(--gold-deep)}
+    .card-open{display:flex;flex-direction:column;text-decoration:none;color:inherit;flex:1}
+    .picture{position:relative;aspect-ratio:4/5;background:#000;overflow:hidden;max-width:100%}
+    .picture img,.picture svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+    .card:hover .picture img,.card:hover .picture svg{transform:scale(1.04)}
+    .no-image{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.85rem}
+    .status{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#12100Ed9;font-size:.74rem;font-weight:600;letter-spacing:.02em}
+    .status:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ensayo)}
+    .status[data-estado="probada"]:before{background:var(--probada)}
+    .status[data-estado="liberada"]:before{background:var(--liberada)}
+    .detail{padding:16px 18px 6px;display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+    .meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .code{font-size:.72rem;letter-spacing:.16em;color:var(--gold);font-weight:600}
+    .swatches{display:flex;gap:3px}.swatches i{width:14px;height:14px;border-radius:50%;border:1px solid #ffffff26}
+    .detail h2{margin:2px 0 0;font:400 1.45rem/1.12 var(--display);text-wrap:balance}
+    .profile{margin:0;color:var(--muted);font-size:.88rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .facts{display:block;font-size:.78rem;color:var(--text);opacity:.85;font-variant-numeric:tabular-nums}
+    .aroma{display:block;font-size:.78rem;color:var(--gold)}
+    .chips{display:flex;flex-wrap:wrap;gap:4px}
+    .chip{border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:1px 8px;font-size:.7rem}
+    .kind{font-size:.7rem;color:var(--muted)}
+    .open{display:none}
+    .actions{display:flex;gap:8px;padding:10px 18px 16px}
+    .actions button{flex:1;min-height:40px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600;font-size:.82rem}
+    .actions .cook{border-color:var(--gold-deep);color:var(--gold)}
+    .actions button:hover{background:var(--raised)}
+    .bench{display:none}
+    /* Obrador: cada pieza es una fila de trabajo */
+    body.obrador .collection{grid-template-columns:1fr;gap:12px}
+    body.obrador .card{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.35fr) auto;align-items:stretch}
+    body.obrador .card:hover{transform:none}
+    body.obrador .card-open{flex-direction:row}
+    body.obrador .picture{aspect-ratio:auto;width:120px;flex:none;min-height:140px}
+    body.obrador .profile{-webkit-line-clamp:2}
+    body.obrador .bench{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-left:1px solid var(--line);min-width:0}
+    body.obrador .actions{flex-direction:column;justify-content:center;padding:14px 16px;border-left:1px solid var(--line)}
+    body.obrador .actions button{flex:none;padding:0 16px}
+    .bench-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .field{display:flex;flex-direction:column;gap:4px;min-width:0}
+    .field label{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+    .field select,.note-form input{min-height:40px;background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:0 10px;min-width:0;width:100%}
+    .mold-line{font-size:.85rem;font-variant-numeric:tabular-nums}
+    .mold-line b{color:var(--gold);font-weight:600}
+    .fit{font-size:.8rem;padding:6px 10px;border-radius:8px;background:#F0A07A1f;color:var(--warn)}
+    .fit.ok{background:#8FD0A21a;color:var(--liberada)}
+    .notes{margin:0;padding:0;list-style:none;font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+    .notes time{color:var(--text);opacity:.7;margin-right:6px;font-variant-numeric:tabular-nums}
+    .note-form{display:flex;gap:6px}
+    .note-form button{min-height:40px;border-radius:8px;border:1px solid var(--gold-deep);background:transparent;color:var(--gold);padding:0 12px;cursor:pointer;font-weight:600;white-space:nowrap}
+    .saved{font-size:.75rem;color:var(--liberada);min-height:1em}
+    .saved.error{color:var(--warn)}
+    .empty{display:none;margin:30px 0;padding:34px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+    .empty.visible{display:block}
+    footer{margin-top:40px;color:var(--muted);font-size:.8rem;max-width:80ch}
+    @media(max-width:980px){.hero{grid-template-columns:1fr}.feature{min-height:0;grid-template-rows:300px auto}
+      body.obrador .card{grid-template-columns:1fr}body.obrador .bench,body.obrador .actions{border-left:0;border-top:1px solid var(--line)}body.obrador .actions{flex-direction:row}body.obrador .actions button{flex:1}}
+    @media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.counter{display:none}body.obrador .picture{width:96px}.bench-row{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+    @media(pointer:coarse){.filters button,.seg button{min-height:44px}}
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="hero-copy">
+        <div>
+          <span class="kicker">Bobmoulds · Pastelería 2.0</span>
+          <h1>Colección de <em>formas</em> y sabores</h1>
+          <p class="lead">__COUNT__ creaciones moldeadas, cada una con su molde, su fórmula escalable y su registro de ensayo. Ábrelas como escaparate o trabaja con ellas en modo obrador.</p>
+        </div>
+        <div class="stats" aria-label="Estado de la colección">
+          <div class="stat ensayo"><b id="stat-ensayo">__ENSAYO__</b><span>En ensayo</span></div>
+          <div class="stat probada"><b id="stat-probada">__PROBADAS__</b><span>Probadas</span></div>
+          <div class="stat liberada"><b id="stat-liberada">__LIBERADAS__</b><span>Liberadas</span></div>
+          <div class="stat"><b id="stat-moldes">__MOLDES__</b><span>Con molde · de __MOLDES_TOTAL__</span></div>
+        </div>
+      </div>
+      <article class="feature">__FEATURE__</article>
+    </header>
+
+    <div class="tools">
+      <div class="tools-row">
+        <div class="search"><label for="search">Buscar</label><input id="search" type="search" placeholder="Nombre, código, sabor o técnica…" autocomplete="off"></div>
+        <div class="seg" role="group" aria-label="Vista"><button type="button" id="view-escaparate" aria-pressed="true">Escaparate</button><button type="button" id="view-obrador" aria-pressed="false">Obrador</button></div>
+        <span class="counter" id="counter">__COUNT__ elaboraciones</span>
+      </div>
+      <div class="filters" role="group" aria-label="Filtros">
+        <span>Estado</span><button type="button" data-estado-filter="" aria-pressed="true">Todas</button><button type="button" data-estado-filter="ensayo" aria-pressed="false">En ensayo</button><button type="button" data-estado-filter="probada" aria-pressed="false">Probadas</button><button type="button" data-estado-filter="liberada" aria-pressed="false">Liberadas</button><button type="button" id="with-mold" aria-pressed="false">Con molde</button>
+        <i class="sep" aria-hidden="true"></i>
+        <span>Sin</span><button type="button" data-without="gluten" aria-pressed="false">Gluten</button><button type="button" data-without="huevo" aria-pressed="false">Huevo</button><button type="button" data-without="leche" aria-pressed="false">Leche</button><button type="button" data-without="cascara" aria-pressed="false">Frutos de cáscara</button><button type="button" data-without="soja" aria-pressed="false">Soja</button>
+      </div>
+    </div>
+
+    <section class="collection" id="collection" aria-label="Sumario ilustrado">__CARDS__</section>
+    <p class="empty" id="empty">No hay elaboraciones que coincidan con la búsqueda.</p>
+    <footer>Los alérgenos son previstos e incluyen trazas posibles. La comparación entre ficha y molde supone una densidad cercana a 1 g/ml: es una alerta para revisar, no una medida. Los datos de molde se leen de los nombres de archivo de tu carpeta de MoldBoxer.</footer>
+  </main>
+  <script type="application/json" id="obrador-data">__OBRADOR_DATA__</script>
+  <script>
+    (function(){
+      'use strict';
+      var data={fichas:{},moldes:[],estados:{}};
+      try{data=JSON.parse(document.getElementById('obrador-data').textContent)}catch(e){}
+      var token=(document.querySelector('meta[name="bobmoulds-token"]')||{}).content||'';
+      var cards=[].slice.call(document.querySelectorAll('.card'));
+      var search=document.getElementById('search'),counter=document.getElementById('counter'),empty=document.getElementById('empty');
+      var without=[].slice.call(document.querySelectorAll('[data-without]'));
+      var estadoButtons=[].slice.call(document.querySelectorAll('[data-estado-filter]'));
+      var withMold=document.getElementById('with-mold');
+      var eur=function(v){return v==null?'':v.toLocaleString('es-ES',{style:'currency',currency:'EUR'})};
+      function normalized(v){return String(v).toLocaleLowerCase('es').normalize('NFD').replace(/[̀-ͯ]/g,'')}
+      function pressed(b){return b.getAttribute('aria-pressed')==='true'}
+
+      function filter(){
+        var needle=normalized(search.value.trim()),excluded=without.filter(pressed).map(function(b){return b.dataset.without});
+        var estado=(estadoButtons.filter(pressed)[0]||{dataset:{}}).dataset.estadoFilter||'',visible=0,moldOnly=pressed(withMold);
+        cards.forEach(function(card){
+          var has=(card.dataset.allergens||'').split(' ');
+          var show=(!needle||normalized(card.textContent).indexOf(needle)>=0)&&excluded.every(function(k){return has.indexOf(k)<0})
+            &&(!estado||card.dataset.estado===estado)&&(!moldOnly||card.dataset.molde==='1');
+          card.hidden=!show;if(show)visible++;
+        });
+        counter.textContent=visible+(visible===1?' elaboración':' elaboraciones');
+        empty.textContent=excluded.length?'Ninguna ficha cumple ese filtro. Los alérgenos son previstos y se marcan también las trazas posibles.':'No hay elaboraciones que coincidan con la búsqueda.';
+        empty.classList.toggle('visible',visible===0);
+      }
+      search.addEventListener('input',filter);
+      without.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',String(!pressed(b)));filter()})});
+      estadoButtons.forEach(function(b){b.addEventListener('click',function(){estadoButtons.forEach(function(o){o.setAttribute('aria-pressed',String(o===b))});filter()})});
+      withMold.addEventListener('click',function(){withMold.setAttribute('aria-pressed',String(!pressed(withMold)));filter()});
+
+      // Vista escaparate / obrador
+      var views={escaparate:document.getElementById('view-escaparate'),obrador:document.getElementById('view-obrador')};
+      function setView(name){document.body.classList.toggle('obrador',name==='obrador');Object.keys(views).forEach(function(k){views[k].setAttribute('aria-pressed',String(k===name))});try{localStorage.setItem('bobmoulds-vista',name)}catch(e){}}
+      Object.keys(views).forEach(function(k){views[k].addEventListener('click',function(){setView(k)})});
+      var saved='escaparate';try{saved=localStorage.getItem('bobmoulds-vista')||'escaparate'}catch(e){}
+      setView(saved==='obrador'?'obrador':'escaparate');
+
+      // Banco de trabajo de cada ficha
+      function el(tag,attrs,text){var n=document.createElement(tag);Object.keys(attrs||{}).forEach(function(k){if(k==='class')n.className=attrs[k];else n.setAttribute(k,attrs[k])});if(text!=null)n.textContent=text;return n}
+      function moldText(m){if(!m)return null;var parts=[];if(m.volumen_ml!=null)parts.push(m.volumen_ml+' ml por pieza');if(m.silicona_g!=null)parts.push(m.silicona_g+' g de silicona ('+eur(m.coste_silicona)+')');return parts.join(' · ')||'sin datos en el nombre de archivo'}
+      function stats(){var c={ensayo:0,probada:0,liberada:0},m=0;Object.keys(data.fichas).forEach(function(id){var f=data.fichas[id];c[f.estado]=(c[f.estado]||0)+1;if(f.molde)m++});['ensayo','probada','liberada'].forEach(function(k){document.getElementById('stat-'+k).textContent=c[k]});document.getElementById('stat-moldes').textContent=m}
+      function renderBench(card){
+        var id=card.dataset.id,info=data.fichas[id]||{estado:'ensayo',notas:[]},bench=card.querySelector('.bench');
+        bench.textContent='';
+        var line=el('div',{class:'mold-line'});
+        if(info.molde){line.appendChild(el('b',{},info.molde.carpeta));line.appendChild(document.createTextNode(' · '+moldText(info.molde)+(info.molde_origen==='automatico'?' · vinculado por nombre':'')))}
+        else line.textContent=info.molde_origen==='no_encontrado'?'El molde guardado ('+info.molde_guardado+') ya no está en la carpeta.':'Sin molde vinculado.';
+        bench.appendChild(line);
+        if(info.ajuste){bench.appendChild(el('div',{class:'fit'+(info.ajuste.nivel==='ok'?' ok':'')},info.ajuste.texto+(info.ajuste.nivel==='ok'?' Encaja.':' Revisa gramos por pieza o el molde.')))}
+        var row=el('div',{class:'bench-row'});
+        var f1=el('div',{class:'field'}),s1=el('select',{id:'estado-'+id});f1.appendChild(el('label',{for:'estado-'+id},'Estado'));
+        Object.keys(data.estados||{}).forEach(function(k){var o=el('option',{value:k},data.estados[k]);if(k===info.estado)o.selected=true;s1.appendChild(o)});f1.appendChild(s1);
+        var f2=el('div',{class:'field'}),s2=el('select',{id:'molde-'+id});f2.appendChild(el('label',{for:'molde-'+id},'Molde'));
+        var auto=el('option',{value:'__auto__'},'Automático por nombre');s2.appendChild(auto);s2.appendChild(el('option',{value:''},'Sin molde'));
+        (data.moldes||[]).filter(function(m){return m.archivos_stl>0}).forEach(function(m){s2.appendChild(el('option',{value:m.carpeta},m.carpeta+(m.volumen_ml!=null?' · '+m.volumen_ml+' ml':'')))});
+        if(info.molde_modo==='manual'&&![].some.call(s2.options,function(o){return o.value===info.molde_guardado}))s2.appendChild(el('option',{value:info.molde_guardado},info.molde_guardado+' (no encontrado)'));
+        s2.value=info.molde_modo==='manual'?info.molde_guardado:info.molde_modo==='ninguno'?'':'__auto__';
+        f2.appendChild(s2);row.appendChild(f1);row.appendChild(f2);bench.appendChild(row);
+        var notes=el('ul',{class:'notes'});(info.notas||[]).slice(-2).reverse().forEach(function(n){var li=el('li');li.appendChild(el('time',{},n.fecha));li.appendChild(document.createTextNode(n.texto));notes.appendChild(li)});
+        if((info.notas||[]).length)bench.appendChild(notes);
+        var form=el('form',{class:'note-form'}),input=el('input',{id:'nota-'+id,type:'text',maxlength:'2000',placeholder:'Nota de lote: peso real, textura, cambios…','aria-label':'Nota de lote para '+id});
+        form.appendChild(input);form.appendChild(el('button',{type:'submit'},'Anotar'));bench.appendChild(form);
+        var msg=el('div',{class:'saved',role:'status'});bench.appendChild(msg);
+        function save(payload,done){
+          if(!token||token.indexOf('__')===0){msg.className='saved error';msg.textContent='Abre el catálogo desde el servidor local para guardar.';return}
+          payload.id=id;msg.className='saved';msg.textContent='Guardando…';
+          fetch('/api/obrador/estado',{method:'POST',headers:{'Content-Type':'application/json','X-Bobmoulds-Token':token},body:JSON.stringify(payload)})
+            .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Error');return j})})
+            .then(function(j){data.fichas[id]=j.ficha;card.dataset.estado=j.ficha.estado;card.dataset.molde=j.ficha.molde?'1':'0';var st=card.querySelector('.status');st.dataset.estado=j.ficha.estado;st.textContent=j.ficha.estado_texto;stats();renderBench(card);var m=card.querySelector('.saved');m.textContent='Guardado';if(done)done();filter()})
+            .catch(function(err){msg.className='saved error';msg.textContent=err.message})
+        }
+        s1.addEventListener('change',function(){save({estado:s1.value})});
+        s2.addEventListener('change',function(){save({molde:s2.value==='__auto__'?null:s2.value})});
+        form.addEventListener('submit',function(ev){ev.preventDefault();if(!input.value.trim())return;save({nota:input.value})});
+      }
+      cards.forEach(renderBench);
+
+      // Abrir ficha y modo cocina dentro del catálogo
+      function open(id,cook){
+        if(window.parent===window){location.href='/fichas'+(cook?'?cocina=1':'')+'#'+encodeURIComponent(id);return}
+        window.parent.postMessage({type:cook?'bobmoulds-open-cook':'bobmoulds-open-sheet',id:id},location.origin);
+      }
+      document.querySelectorAll('.card-open').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();open(a.dataset.id,false)})});
+      document.querySelectorAll('[data-cook]').forEach(function(b){b.addEventListener('click',function(){open(b.dataset.cook,true)})});
+      document.querySelectorAll('.edit').forEach(function(button){button.addEventListener('click',function(){if(window.parent===window){location.href='/?edit='+encodeURIComponent(button.dataset.edit);return}window.parent.postMessage({type:'bobmoulds-edit-sheet',id:button.dataset.edit},location.origin)})});
+      filter();
+    })();
+  </script>
+</body>
+</html>

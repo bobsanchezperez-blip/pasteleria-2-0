@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="es" data-ui="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pastelería 2.0 · Catálogo y creador</title>
+  <meta name="bobmoulds-token" content="__CEREBRO_TOKEN__">
+  <style>
+    *{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--ground);color:var(--text);font:16px/1.4 Arial,Helvetica,sans-serif;display:flex;flex-direction:column}
+    .tabs{position:sticky;top:0;z-index:3;display:flex;flex-direction:column;gap:8px;background:var(--ground);border-bottom:1px solid var(--line);color:white;padding:10px clamp(12px,3vw,36px)}
+    .tabs .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}.tabs .spacer{flex:1 1 0;min-width:0}
+    .tabs .sections{border-top:1px solid var(--line);padding-top:8px}
+    .tabs .sections button{padding:7px 12px;font-size:.9rem}
+    .tabs .ghost{border-color:#5a4d42;color:#ebd5c5}.tabs .create{background:#3a2a1f;border-color:#e7aa72;font-weight:700}
+    .brand{font-weight:700;letter-spacing:.03em}.count{font-size:.85rem;color:#ebd5c5}
+    .tabs button{flex:none;border:1px solid #c99b79;border-radius:6px;background:transparent;color:#fff;padding:9px 13px;font:inherit;font-size:.92rem;cursor:pointer;white-space:nowrap}.tabs button:focus-visible{outline:3px solid #e7aa72;outline-offset:2px}.brand,.count{flex:none;white-space:nowrap}
+    .tabs .profile{flex:none;white-space:nowrap;border:1px solid #c99b79;border-radius:999px;background:#fff7ef;color:#4f2b19;padding:8px 14px;font-size:.92rem;text-decoration:none;font-weight:700}
+    .tabs button[aria-selected="true"]{background:var(--gold);color:#1A140F;border-color:var(--gold)}
+    .view{width:100%;flex:1;min-height:0;border:0;display:block;background:var(--ground)}
+    .view[hidden]{display:none}
+    .tabs .brain{border-color:#9fc3b0;color:#d9f2e4}.tabs .brain[aria-expanded="true"]{background:#9fc3b0;color:#1d2a23}
+    .brain-panel{position:fixed;top:0;right:0;bottom:0;z-index:5;width:min(440px,100%);background:#fbf8f3;color:#242321;border-left:1px solid #d9c9b8;box-shadow:-12px 0 40px rgba(0,0,0,.18);display:flex;flex-direction:column}
+    .brain-panel[hidden]{display:none}
+    .brain-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#1d2a23;color:#fff}.brain-head b{margin-right:auto}
+    .brain-head button{border:0;background:transparent;color:#fff;font:inherit;font-size:1.4rem;cursor:pointer;line-height:1}
+    .brain-state{font-size:.78rem;color:#cfe3d7}.brain-state.off{color:#f3b08f}
+    .brain-log{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+    .brain-msg{border-radius:10px;padding:10px 12px;font-size:.92rem;white-space:pre-wrap;overflow-wrap:anywhere}
+    .brain-msg.me{align-self:flex-end;background:#e7aa72;color:#242321;max-width:85%}.brain-msg.bs{background:#fff;border:1px solid #e3d6c8;color:#242321}.brain-msg.err{background:#fdebe3;border:1px solid #f0b79c;color:#7a2e12}
+    .brain-src{margin:8px 0 0;padding-left:20px;font-size:.8rem;white-space:normal}.brain-src a{color:#2d5a45;overflow-wrap:anywhere}
+    .brain-msg small{display:block;color:#8a7a6a;font-size:.72rem;margin-bottom:4px}
+    .brain-empty{color:#7c6d60;font-size:.9rem}.brain-empty li{margin:4px 0;cursor:pointer;text-decoration:underline dotted}
+    .brain-form{border-top:1px solid #e3d6c8;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+    .brain-form select,.brain-form textarea{font:inherit;font-size:.92rem;border:1px solid #d9c9b8;border-radius:8px;padding:8px;background:#fff;width:100%}
+    .brain-form textarea{min-height:70px;resize:vertical}.brain-form .deep{font-size:.8rem;color:#4f4237;display:flex;gap:6px;align-items:center}
+    .brain-form .row{display:flex;gap:8px;align-items:center}.brain-form .row span{font-size:.75rem;color:#8a7a6a;margin-right:auto}
+    .brain-form button{border:0;border-radius:8px;background:#1d2a23;color:#fff;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}.brain-form button:disabled{opacity:.5;cursor:wait}
+    .prefs{flex:none;display:flex;gap:6px}.prefs select{border:1px solid #c99b79;border-radius:6px;background:var(--ground);color:#fff;padding:8px 6px;font:inherit;font-size:.86rem;cursor:pointer}
+    .tabs .areas button{border-radius:999px;padding:8px 15px;font-weight:700}
+    .tabs .areas button[aria-selected="true"]{background:var(--gold);color:#1A140F;border-color:var(--gold)}
+    .tabs .sections[hidden]{display:none}
+    .tabs .sections .lead{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#e7aa72;font-weight:700;margin-right:4px}
+    .home{flex:1;overflow:auto;padding:clamp(18px,3vw,40px) clamp(12px,3vw,36px) 48px}
+    .home[hidden]{display:none}
+    .home h1{font:400 clamp(2.2rem,5vw,4rem)/1 "Iowan Old Style","Palatino Linotype",Georgia,serif;margin:0 0 8px;color:var(--text)}.home h1 em{color:var(--gold)}.home .kicker{font:600 .72rem/1 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:12px}
+    .home .sub{color:var(--muted);margin:0 0 22px;max-width:70ch}
+    .home .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+    .area{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;border-top:5px solid var(--c,#e7aa72)}
+    .area h2{margin:0;color:var(--text);font:400 1.55rem/1.1 "Iowan Old Style","Palatino Linotype",Georgia,serif;display:flex;align-items:center;gap:10px}
+    .area h2 span{font-size:1.4rem}
+    .area p{margin:0;color:var(--muted);font-size:.93rem}
+    .area .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+    .area .tools button,.area .tools a{border:1px solid #5a4d42;border-radius:999px;background:transparent;color:var(--text);padding:7px 13px;font:inherit;font-size:.88rem;cursor:pointer;text-decoration:none}
+    .area .tools button:hover,.area .tools a:hover{background:var(--raised);border-color:var(--gold)}
+    .area .tools button:focus-visible,.area .tools a:focus-visible{outline:3px solid #e7aa72;outline-offset:2px}
+    .area .stat{font-size:.8rem;color:var(--muted)}.area:hover{border-color:#5a4d42}
+    [data-off]{display:none!important}
+    .crumbs{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px clamp(12px,3vw,36px);background:#171411;border-bottom:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+    .crumbs[hidden]{display:none}.crumbs a{color:#ebd5c5;text-decoration:underline;text-underline-offset:3px;padding:4px 2px}.crumbs a:hover{color:var(--gold)}
+    .crumbs a:focus-visible{outline:3px solid #e7aa72;outline-offset:2px}.crumbs [aria-current]{color:var(--text);font-weight:600}.crumbs .sep{color:#8a7a6a}
+    .start,.recent{margin:0 0 26px}.start h2,.recent h2{font:600 .72rem/1 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+    .start ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;counter-reset:paso}
+    .start li{counter-increment:paso;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+    .start li::before{content:counter(paso);font:400 1.5rem/1 "Iowan Old Style","Palatino Linotype",Georgia,serif;color:var(--gold)}
+    .start button,.recent button{border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--text);padding:9px 15px;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer;min-height:44px}
+    .start button:hover,.recent button:hover{background:#3a2a1f}.start button:focus-visible,.recent button:focus-visible{outline:3px solid #e7aa72;outline-offset:2px}
+    .start span{color:var(--muted);font-size:.9rem}
+    .recent[hidden]{display:none}.recent .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+    .recent button{border-color:#5a4d42;border-radius:14px;text-align:left;font-weight:400;display:flex;flex-direction:column;gap:3px;padding:12px 16px}
+    .recent button b{font-weight:600}.recent button small{color:var(--muted);font-size:.8rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.recent button i{font-style:normal;color:var(--gold);font-size:.72rem;letter-spacing:.14em}
+    .skip{position:absolute;left:-9999px;top:0;z-index:9;background:var(--gold);color:#1A140F;padding:10px 14px;font-weight:700;border-radius:0 0 8px 0}
+    .skip:focus{left:0}
+    .gsearch{position:relative;flex:1 1 220px;max-width:420px;min-width:0}
+    .gsearch input{width:100%;border:1px solid #5a4d42;border-radius:999px;background:var(--surface);color:var(--text);padding:8px 14px;font:inherit;font-size:.92rem}
+    .gsearch input::placeholder{color:var(--muted)}
+    .gsearch input:focus-visible,.prefs select:focus-visible,.tabs .profile:focus-visible{outline:3px solid #e7aa72;outline-offset:2px}
+    .gresults{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:6;max-height:min(70vh,520px);overflow:auto;background:var(--surface);border:1px solid #5a4d42;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.5);padding:6px}
+    .gresults[hidden]{display:none}
+    .ggroup{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;padding:8px 10px 4px}
+    .gopt{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px;justify-content:center}
+    .gopt b{font-weight:600;color:var(--text)}.gopt small{color:var(--muted);font-size:.8rem;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .gopt[aria-selected="true"],.gopt:hover{background:#3a2a1f}
+    .gempty{padding:12px 10px;color:var(--muted);font-size:.9rem}
+    .menu-btn{display:none}
+    @media(max-width:700px){
+      .brand,.count,.tabs .top>.spacer{display:none}.tabs .sections .spacer{flex-basis:100%}
+      .gsearch{order:-2;flex:1 1 0;max-width:none;min-width:58%}
+      .tabs .menu-btn{display:inline-flex;align-items:center;gap:6px;order:-1;min-height:44px;font-weight:700}
+      .tabs .menu-btn[aria-expanded="true"]{background:var(--gold);color:#1A140F;border-color:var(--gold)}
+      .tabs:not(.menu-open) .prefs,.tabs:not(.menu-open) .brain,.tabs:not(.menu-open) .profile,.tabs:not(.menu-open) .areas,.tabs:not(.menu-open) .sections{display:none}
+      .tabs{max-height:100dvh;overflow:auto}.gsearch input{min-height:44px}
+    }
+    @media(pointer:coarse){.tabs button,.prefs select,.tabs .profile,.area .tools button,.area .tools a{min-height:44px}.tabs .profile,.area .tools a{display:inline-flex;align-items:center}.gopt{min-height:48px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#/inicio" id="skip">Saltar al contenido</a>
+  <nav class="tabs" aria-label="Secciones de Pastelería 2.0">
+    <div class="row top">
+      <span class="brand">BOBMOULDS · PASTELERÍA 2.0</span>
+      <span class="count">__CATALOG_COUNT__ fichas</span>
+      <span class="spacer"></span>
+      <div class="gsearch" role="search">
+        <input id="gsearch" type="search" autocomplete="off" spellcheck="false" maxlength="80" placeholder="Buscar fichas, glosario, cursos…" aria-label="Buscar en toda la web" role="combobox" aria-expanded="false" aria-controls="gsearch-list" aria-autocomplete="list">
+        <div id="gsearch-list" class="gresults" role="listbox" aria-label="Resultados de la búsqueda" hidden></div>
+      </div>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-areas sections"><span aria-hidden="true">☰</span> Menú</button>
+      <span class="prefs" data-i18n-skip>
+        <select id="pref-lang" aria-label="Idioma · Language · 语言 · Langue · 언어 · 言語" title="Idioma · Language · 语言 · Langue">
+          <option value="es">ES · Español</option><option value="en">EN · English</option><option value="zh">中文</option><option value="fr">FR · Français</option><option value="ko">KO · 한국어</option><option value="ja">JA · 日本語</option>
+        </select>
+        <select id="pref-units" aria-label="Unidades · Units"><option value="metric">g · °C</option><option value="imperial">oz · °F</option></select>
+      </span>
+      <button id="brain-open" class="brain" type="button" aria-controls="brain-panel" aria-expanded="false" hidden title="Pregunta a BrainSpark con el contexto de tus fichas">BrainSpark</button>
+      <a class="profile" href="/vr" target="_blank" rel="noopener" title="Experiencia para Oculus Quest">VR · Quest</a>
+      <!--__PROFILE_CONTROL__-->
+    </div>
+    <div class="row areas" id="menu-areas" role="tablist" aria-label="Áreas de Pastelería 2.0">
+      <button role="tab" type="button" data-area="inicio" aria-selected="true">Inicio</button>
+      <button role="tab" type="button" data-area="produccion" aria-selected="false">Producción</button>
+      <button role="tab" type="button" data-area="panaderia" aria-selected="false">Panadería</button>
+      <button role="tab" type="button" data-area="conocimiento" aria-selected="false">Conocimiento</button>
+      <button role="tab" type="button" data-area="formacion" aria-selected="false">Formación</button>
+      <button role="tab" type="button" data-area="gestion" aria-selected="false">Gestión</button>
+      <button role="tab" type="button" data-area="moldes" aria-selected="false">Moldes</button>
+    </div>
+    <div class="row sections" id="sections" role="tablist" aria-label="Herramientas del área" hidden>
+      <button role="tab" id="tab-indice" data-area="produccion" type="button" aria-controls="view-indice" aria-selected="false">Colección</button>
+      <button role="tab" id="tab-catalogo" data-area="produccion" type="button" aria-controls="view-catalogo" aria-selected="true">Fichas</button>
+      <button role="tab" id="tab-glosario" data-area="conocimiento" type="button" aria-controls="view-glosario" aria-selected="false">Glosario</button>
+      <button role="tab" id="tab-maridaje" data-area="conocimiento" type="button" aria-controls="view-maridaje" aria-selected="false">Maridaje</button>
+      <button role="tab" id="tab-material" data-area="conocimiento" type="button" aria-controls="view-material" aria-selected="false">Material</button>
+      <button role="tab" id="tab-obrador" data-area="formacion" type="button" aria-controls="view-obrador" aria-selected="false">Obrador virtual</button>
+      <button role="tab" id="tab-panaderia" data-area="panaderia" type="button" aria-controls="view-panaderia" aria-selected="false">Panadería</button>
+      <button role="tab" id="tab-parametrico" data-area="moldes" type="button" aria-controls="view-parametrico" aria-selected="false">Tarta paramétrica</button>
+      <button role="tab" id="tab-bombon" data-area="moldes" type="button" aria-controls="view-bombon" aria-selected="false">Diseña tu bombón</button>
+      <button role="tab" id="tab-edificio" data-area="moldes" type="button" aria-controls="view-edificio" aria-selected="false">Bombón arquitectónico</button>
+      <button role="tab" id="tab-disco" data-area="moldes" type="button" aria-controls="view-disco" aria-selected="false">Disco con relieve</button>
+      <button role="tab" id="tab-macarons" data-area="conocimiento" type="button" aria-controls="view-macarons" aria-selected="false">Macarons</button>
+      <button role="tab" id="tab-neuro" data-area="conocimiento" type="button" aria-controls="view-neuro" aria-selected="false">Neurogastronomía</button>
+      <button role="tab" id="tab-mise" data-area="formacion" type="button" aria-controls="view-mise" aria-selected="false">Mise en place</button>
+      <button role="tab" id="tab-escuela" data-area="formacion" type="button" aria-controls="view-escuela" aria-selected="false">Escuela</button>
+      <button role="tab" id="tab-escandallo" data-area="gestion" type="button" aria-controls="view-escandallo" aria-selected="false">Escandallo y lotes</button>
+      <button role="tab" id="tab-etiquetas" data-area="gestion" type="button" aria-controls="view-etiquetas" aria-selected="false">Etiquetas</button>
+      <span class="spacer"></span>
+      <button role="tab" aria-selected="false" id="view-latest" data-area="produccion" class="ghost" type="button" data-id="__LATEST_ID__" title="__LATEST_NAME__ (__LATEST_ID__)">Última: __LATEST_ID__</button>
+      <button role="tab" id="tab-taller" data-area="moldes" class="create" type="button" aria-controls="view-taller" aria-selected="false">Taller de moldes</button>
+      <button role="tab" id="tab-crear" data-area="produccion" class="create" type="button" aria-controls="view-crear" aria-selected="false">+ Crear ficha</button>
+    </div>
+  </nav>
+  <nav class="crumbs" id="crumbs" aria-label="Migas de pan" hidden></nav>
+  <aside class="brain-panel" id="brain-panel" aria-label="Pregunta a BrainSpark" hidden>
+    <div class="brain-head"><b>BrainSpark · segundo cerebro</b><span class="brain-state" id="brain-state">Comprobando…</span><button type="button" id="brain-close" aria-label="Cerrar">×</button></div>
+    <div class="brain-log" id="brain-log" aria-live="polite">
+      <div class="brain-empty">Pregunta con tus fichas como contexto. Por ejemplo:<ul>
+        <li>¿Qué puedo cambiar para que el glaseado quede más brillante?</li>
+        <li>Propón un inserto ácido que combine con esta ficha.</li>
+        <li>¿Qué fichas tengo en ensayo y qué me falta para liberarlas?</li></ul></div>
+    </div>
+    <form class="brain-form" id="brain-form">
+      <select id="brain-ficha" aria-label="Ficha de contexto"><option value="">Sin ficha concreta</option></select>
+      <textarea id="brain-q" maxlength="1200" placeholder="Escribe tu pregunta…" aria-label="Pregunta"></textarea>
+      <label class="deep"><input type="checkbox" id="brain-web"> Buscar en internet: responde con fuentes enlazadas (precios, proveedores, normativa)</label>
+      <label class="deep"><input type="checkbox" id="brain-deep"> A fondo: que investigue en tus archivos antes de responder (más lento)</label>
+      <div class="row"><span>Responde BrainSpark (127.0.0.1:8300) con su memoria y tus notas.</span><button type="submit" id="brain-send">Preguntar</button></div>
+    </form>
+  </aside>
+  <section class="home" id="view-inicio" aria-label="Inicio" tabindex="-1">
+    <span class="kicker">Bobmoulds · Pastelería 2.0</span>
+    <h1>Todo el obrador, por áreas</h1>
+    <p class="sub">Elige un área. Cada una reúne sus herramientas; también puedes moverte con la barra de áreas de arriba.</p>
+    <div class="start">
+      <h2>Empieza aquí</h2>
+      <ol>
+        <li><button type="button" data-go="catalogo">Abre una ficha</button><span>Ingredientes, método, control y alérgenos de cada elaboración.</span></li>
+        <li><button type="button" data-go="glosario">Consulta el glosario</button><span>Cada técnica con su método y su bibliografía.</span></li>
+        <li><button type="button" data-go="escuela">Sigue un curso</button><span>La Escuela ordena las fichas y las técnicas en lecciones.</span></li>
+      </ol>
+    </div>
+    <div class="recent" id="recent" hidden><h2>Últimas fichas</h2><div class="list" id="recent-list"></div></div>
+    <div class="grid">
+      <article class="area" style="--c:#e7aa72"><h2><span aria-hidden="true">📋</span>Producción</h2>
+        <p>Fichas técnicas de producción, colección visual de elaboraciones y creación de fichas nuevas desde una foto.</p>
+        <p class="stat">__CATALOG_COUNT__ fichas en el catálogo</p>
+        <div class="tools"><button type="button" data-go="catalogo">Fichas</button><button type="button" data-go="indice">Colección</button><button type="button" data-go="crear">+ Crear ficha</button></div></article>
+      <article class="area" style="--c:#c8a477"><h2><span aria-hidden="true">🥖</span>Panadería</h2>
+        <p>Panes en porcentaje panadero: calculadora, temperatura del agua, plan del día, fichas de pan y fuentes fiables.</p>
+        <div class="tools"><button type="button" data-go="panaderia">Panadería</button><button type="button" data-go="obrador">Practicar en el obrador</button></div></article>
+      <article class="area" style="--c:#93b9d0"><h2><span aria-hidden="true">📚</span>Conocimiento</h2>
+        <p>Glosario técnico con bibliografía, maridaje y foodpairing, y el material de pastelería con dónde comprarlo.</p>
+        <div class="tools"><button type="button" data-go="glosario">Glosario</button><button type="button" data-go="maridaje">Maridaje</button><button type="button" data-go="material">Material</button><button type="button" data-go="macarons">Macarons</button><button type="button" data-go="neuro">Neurogastronomía</button></div></article>
+      <article class="area" style="--c:#8fd0a2"><h2><span aria-hidden="true">🎓</span>Formación</h2>
+        <p>Escuela con cursos y profesor virtual de BrainSpark, obrador virtual guiado y experiencia en las gafas Quest.</p>
+        <div class="tools"><button type="button" data-go="escuela">Escuela</button><button type="button" data-go="obrador">Obrador virtual</button><button type="button" data-go="mise">Mise en place</button><a href="/vr" target="_blank" rel="noopener">VR · Quest</a></div></article>
+      <article class="area" style="--c:#d98c6c"><h2><span aria-hidden="true">📊</span>Gestión</h2>
+        <p>Escandallo y precios de venta, lotes de validación, etiquetas con alérgenos e información nutricional.</p>
+        <div class="tools"><button type="button" data-go="escandallo">Escandallo y lotes</button><button type="button" data-go="etiquetas">Etiquetas</button></div></article>
+      <article class="area" style="--c:#b49ad1"><h2><span aria-hidden="true">🧩</span>Moldes</h2>
+        <p>Taller técnico de moldes de silicona: modelos de Tripo, revisión de la pieza y apertura en MoldBoxer, generador de tartas paramétricas, diseñador de bombones y turrones desde una imagen y bombones arquitectónicos a partir de fotos de un edificio y discos de piedra con relieve desde una foto, con STL.</p>
+        <div class="tools"><button type="button" data-go="taller">Taller de moldes</button><button type="button" data-go="parametrico">Tarta paramétrica</button><button type="button" data-go="bombon">Diseña tu bombón</button><button type="button" data-go="edificio">Bombón arquitectónico</button><button type="button" data-go="disco">Disco con relieve</button></div></article>
+    </div>
+  </section>
+  <iframe class="view" id="view-indice" title="Índice visual de elaboraciones" hidden></iframe>
+  <iframe class="view" id="view-glosario" title="Glosario técnico de elaboraciones" hidden></iframe>
+  <iframe class="view" id="view-maridaje" title="Maridaje y foodpairing" hidden></iframe>
+  <iframe class="view" id="view-material" title="Glosario de material de pastelería" hidden></iframe>
+  <iframe class="view" id="view-obrador" title="Obrador virtual: práctica guiada de las elaboraciones" allow="xr-spatial-tracking; fullscreen" hidden></iframe>
+  <iframe class="view" id="view-parametrico" title="Tarta paramétrica: diseño 3D y STL de la tarta" hidden></iframe>
+  <iframe class="view" id="view-bombon" title="Diseña tu bombón: relieve de una imagen, molde y STL" hidden></iframe>
+  <iframe class="view" id="view-edificio" title="Bombón arquitectónico: de las fotos de un edificio a un STL paramétrico" hidden></iframe>
+  <iframe class="view" id="view-disco" title="Disco de piedra con relieve: de una foto a un STL paramétrico" hidden></iframe>
+  <iframe class="view" id="view-macarons" title="Macarons: catálogo con fuentes profesionales" hidden></iframe>
+  <iframe class="view" id="view-neuro" title="Neurogastronomía: receta a la inversa" hidden></iframe>
+  <iframe class="view" id="view-mise" title="Mise en place: cocina virtual por puestos" allow="xr-spatial-tracking; fullscreen" hidden></iframe>
+  <iframe class="view" id="view-panaderia" title="Panadería: fichas de pan, calculadora y plan de fermentación" hidden></iframe>
+  <iframe class="view" id="view-escuela" title="Escuela: cursos, consultoría y talleres" hidden></iframe>
+  <iframe class="view" id="view-escandallo" title="Escandallo, precios y lotes de validación" hidden></iframe>
+  <iframe class="view" id="view-etiquetas" title="Etiquetas, alérgenos e información nutricional" hidden></iframe>
+  <iframe class="view" id="view-catalogo" title="Fichas de producción del catálogo" hidden></iframe>
+  <iframe class="view" id="view-taller" title="Taller de moldes: Tripo, revisión técnica y MoldBoxer" hidden></iframe>
+  <iframe class="view" id="view-crear" title="Subir foto y crear ficha de producción" hidden></iframe>
+  <script>
+    (function(){
+      'use strict';
+      var catalog=document.getElementById('view-catalogo');
+      var index=document.getElementById('view-indice');
+      var glossary=document.getElementById('view-glosario');
+      var pairing=document.getElementById('view-maridaje'),pairingTab=document.getElementById('tab-maridaje');
+      var tools=document.getElementById('view-material'),toolsTab=document.getElementById('tab-material');
+      var bench=document.getElementById('view-obrador'),benchTab=document.getElementById('tab-obrador');
+      var costs=document.getElementById('view-escandallo'),costsTab=document.getElementById('tab-escandallo');
+      var school=document.getElementById('view-escuela'),schoolTab=document.getElementById('tab-escuela');
+      var param=document.getElementById('view-parametrico'),paramTab=document.getElementById('tab-parametrico');
+      var bombonV=document.getElementById('view-bombon'),bombonTab=document.getElementById('tab-bombon');
+      var edificioV=document.getElementById('view-edificio'),edificioTab=document.getElementById('tab-edificio');
+      var discoV=document.getElementById('view-disco'),discoTab=document.getElementById('tab-disco');
+      var macs=document.getElementById('view-macarons'),macsTab=document.getElementById('tab-macarons');
+      var neuroV=document.getElementById('view-neuro'),neuroTab=document.getElementById('tab-neuro');
+      var miseV=document.getElementById('view-mise'),miseTab=document.getElementById('tab-mise');
+      var bread=document.getElementById('view-panaderia'),breadTab=document.getElementById('tab-panaderia');
+      var labels=document.getElementById('view-etiquetas'),labelsTab=document.getElementById('tab-etiquetas');
+      var workshop=document.getElementById('view-taller'),workshopTab=document.getElementById('tab-taller');
+      var creator=document.getElementById('view-crear');
+      var indexTab=document.getElementById('tab-indice');
+      var glossaryTab=document.getElementById('tab-glosario');
+      var catalogTab=document.getElementById('tab-catalogo');
+      var creatorTab=document.getElementById('tab-crear');
+      var latest=document.getElementById('view-latest');
+      // Carga una vista sin añadir entradas al historial: el botón atrás lo gobierna solo la barra de direcciones (#/seccion)
+      var pendingSheet='';
+      function load(frame,url){if(blocked.indexOf(frame.id.slice(5))>=0)return;if(frame===catalog){var pm=/#(.+)$/.exec(url);try{pendingSheet=pm?decodeURIComponent(pm[1]):''}catch(e){pendingSheet=''}}if(!frame.getAttribute('src')){frame.src=url;return}try{frame.contentWindow.location.replace(url)}catch(e){frame.src=url}}
+      var routing=false,baseTitle=document.title,SHEET=/^[A-Za-z0-9][A-Za-z0-9_-]{1,39}$/;
+      function sheetId(){try{var id=decodeURIComponent(catalog.contentWindow.location.hash.slice(1));var el=SHEET.test(id)&&catalog.contentDocument.getElementById(id);return el&&el.matches('section.sheet')?id:''}catch(e){return ''}}
+      function syncSheet(){if(catalog.hidden)return;var id=sheetId()||pendingSheet,want='#/catalogo'+(id?'/'+encodeURIComponent(id):'');if(location.hash!==want)history.replaceState(null,'',want);crumbs('catalogo')}
+      // Vistas que esta cuenta no puede abrir (las indica el portal compartido a las cuentas de lectura)
+      var blocked=((document.querySelector('meta[name="bobmoulds-ocultar"]')||{}).content||'').split(',').filter(Boolean);
+      function show(which){
+        if(blocked.indexOf(which)>=0)which='inicio';
+        var creating=which==='crear';
+        var indexing=which==='indice';
+        var glossing=which==='glosario';
+        if(creating && !creator.getAttribute('src'))load(creator,'/');
+        if(which==='catalogo' && !catalog.getAttribute('src'))load(catalog,'/fichas');
+        closeMenu();
+        if(indexing && !index.getAttribute('src'))load(index,'/indice');
+        if(glossing && !glossary.getAttribute('src'))load(glossary,'/glosario');
+        pairing.hidden=which!=='maridaje';pairingTab.setAttribute('aria-selected',String(which==='maridaje'));
+        tools.hidden=which!=='material';toolsTab.setAttribute('aria-selected',String(which==='material'));
+        bench.hidden=which!=='obrador';benchTab.setAttribute('aria-selected',String(which==='obrador'));
+        costs.hidden=which!=='escandallo';costsTab.setAttribute('aria-selected',String(which==='escandallo'));
+        school.hidden=which!=='escuela';schoolTab.setAttribute('aria-selected',String(which==='escuela'));
+        param.hidden=which!=='parametrico';paramTab.setAttribute('aria-selected',String(which==='parametrico'));
+        bombonV.hidden=which!=='bombon';bombonTab.setAttribute('aria-selected',String(which==='bombon'));
+        edificioV.hidden=which!=='edificio';edificioTab.setAttribute('aria-selected',String(which==='edificio'));
+        discoV.hidden=which!=='disco';discoTab.setAttribute('aria-selected',String(which==='disco'));
+        macs.hidden=which!=='macarons';macsTab.setAttribute('aria-selected',String(which==='macarons'));
+        neuroV.hidden=which!=='neuro';neuroTab.setAttribute('aria-selected',String(which==='neuro'));
+        miseV.hidden=which!=='mise';miseTab.setAttribute('aria-selected',String(which==='mise'));
+        bread.hidden=which!=='panaderia';breadTab.setAttribute('aria-selected',String(which==='panaderia'));
+        labels.hidden=which!=='etiquetas';labelsTab.setAttribute('aria-selected',String(which==='etiquetas'));
+        workshop.hidden=which!=='taller';workshopTab.setAttribute('aria-selected',String(which==='taller'));
+        index.hidden=!indexing;glossary.hidden=!glossing;catalog.hidden=which!=='catalogo';creator.hidden=!creating;
+        indexTab.setAttribute('aria-selected',String(indexing));
+        glossaryTab.setAttribute('aria-selected',String(glossing));
+        catalogTab.setAttribute('aria-selected',String(which==='catalogo'));
+        creatorTab.setAttribute('aria-selected',String(creating));
+        home.hidden=which!=='inicio';
+        var tab=document.getElementById('tab-'+which);setArea(which==='inicio'?'inicio':(tab&&tab.dataset.area)||'produccion');
+        if(which!=='inicio')lastIn[(tab&&tab.dataset.area)||'produccion']=which;
+        if(!routing&&(location.hash.split('/')[1]||'inicio')!==which)history.pushState(null,'','#/'+which);
+        if(which==='catalogo')syncSheet();
+        crumbs(which);
+        document.title=which==='inicio'||!tab?baseTitle:tab.textContent.replace(/^\+\s*/,'')+' · Pastelería 2.0';
+      }
+      // Cada sección tiene dirección propia (#/escandallo, #/catalogo/P20-01): funciona atrás, recargar y compartir el enlace
+      function route(){
+        var m=/^#\/([a-z]+)(?:\/([^\/]+))?$/.exec(location.hash)||[],which=m[1]||'inicio',id='';
+        try{id=decodeURIComponent(m[2]||'')}catch(e){}
+        var tab=document.getElementById('tab-'+which),frame=document.getElementById('view-'+which);
+        routing=true;
+        try{
+          if(which==='inicio'||!tab||!frame)show('inicio');
+          else if(which==='catalogo'){if(SHEET.test(id)&&sheetId()!==id)load(catalog,'/fichas#'+encodeURIComponent(id));show('catalogo')}
+          else if(frame.getAttribute('src'))show(which);
+          else tab.click();
+        }finally{routing=false}
+      }
+      // Menú del móvil: áreas, herramientas, idioma y unidades se pliegan tras un botón
+      var nav=document.querySelector('nav.tabs'),menuBtn=document.getElementById('menu-btn');
+      var keepMenu=false;
+      function closeMenu(){if(!nav)return;if(keepMenu){keepMenu=false;return}nav.classList.remove('menu-open');menuBtn.setAttribute('aria-expanded','false')}
+      menuBtn.addEventListener('click',function(){var open=nav.classList.toggle('menu-open');menuBtn.setAttribute('aria-expanded',String(open))});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('menu-open')){closeMenu();menuBtn.focus()}});
+      // Migas de pan: Inicio › Área › Sección › Ficha
+      function crumbs(which){
+        var box=document.getElementById('crumbs'),tab=document.getElementById('tab-'+which);box.textContent='';
+        if(which==='inicio'||!tab){box.hidden=true;return}
+        function sep(){var x=document.createElement('span');x.className='sep';x.setAttribute('aria-hidden','true');x.textContent='›';box.appendChild(x)}
+        function link(text,href,go){var a=document.createElement('a');a.href=href;a.textContent=text;if(go)a.addEventListener('click',function(e){e.preventDefault();go()});box.appendChild(a)}
+        function here(text){var x=document.createElement('span');x.setAttribute('aria-current','page');x.textContent=text;box.appendChild(x)}
+        var areaBtn=document.querySelector('.areas [data-area="'+tab.dataset.area+'"]'),name=tab.textContent.replace(/^\+\s*/,''),id=which==='catalogo'?sheetId():'';
+        link(document.querySelector('.areas [data-area="inicio"]').textContent,'#/inicio');sep();
+        if(areaBtn&&areaBtn.textContent!==name){var t=document.createElement('span');t.textContent=areaBtn.textContent;box.appendChild(t);sep()}
+        if(id){link(name,'#/catalogo',function(){tab.click()});sep();var f=((gdata||{}).fichas||[]).filter(function(x){return x.id===id})[0];here(id+(f?' · '+f.titulo:''))}
+        else here(name);
+        box.hidden=false;
+      }
+      window.addEventListener('popstate',route);
+      catalog.addEventListener('load',function(){pendingSheet='';try{catalog.contentWindow.addEventListener('hashchange',function(){pendingSheet='';syncSheet()})}catch(e){}syncSheet()});
+      // --- Áreas: la barra de arriba muestra solo las herramientas del área elegida
+      var home=document.getElementById('view-inicio'),sections=document.getElementById('sections'),lastIn={};
+      var areaBtns=[].slice.call(document.querySelectorAll('.areas [data-area]'));
+      function setArea(area){
+        areaBtns.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.area===area))});
+        sections.hidden=area==='inicio';
+        [].forEach.call(sections.querySelectorAll('[data-area]'),function(b){b.hidden=b.dataset.area!==area});
+      }
+      areaBtns.forEach(function(b){b.addEventListener('click',function(){
+        var area=b.dataset.area;if(area==='inicio'){show('inicio');return}
+        var target=lastIn[area]||(sections.querySelector('[data-area="'+area+'"]:not(#view-latest):not([data-off])')||{}).id;
+        var btn=document.getElementById(target&&target.indexOf('tab-')===0?target:'tab-'+target);
+        // en el móvil, al elegir un área con varias herramientas el menú sigue abierto para poder elegir cuál
+        keepMenu=nav.classList.contains('menu-open')&&sections.querySelectorAll('button[id^="tab-"][data-area="'+area+'"]:not([data-off])').length>1;
+        if(btn)btn.click();keepMenu=false;
+      })});
+      [].forEach.call(home.querySelectorAll('[data-go]'),function(b){b.addEventListener('click',function(){var t=document.getElementById('tab-'+b.dataset.go);if(t)t.click()})});
+      indexTab.addEventListener('click',function(){load(index,'/indice');show('indice');});
+      glossaryTab.addEventListener('click',function(){load(glossary,'/glosario');show('glosario');});
+      pairingTab.addEventListener('click',function(){if(!pairing.getAttribute('src'))load(pairing,'/maridaje');show('maridaje');});
+      toolsTab.addEventListener('click',function(){if(!tools.getAttribute('src'))load(tools,'/material');show('material');});
+      benchTab.addEventListener('click',function(){if(!bench.getAttribute('src'))load(bench,'/vr?modo=obrador');show('obrador');});
+      costsTab.addEventListener('click',function(){load(costs,'/escandallo');show('escandallo');});
+      schoolTab.addEventListener('click',function(){if(!school.getAttribute('src'))load(school,'/escuela');show('escuela');});
+      paramTab.addEventListener('click',function(){if(!param.getAttribute('src'))load(param,'/parametrico');show('parametrico');});
+      bombonTab.addEventListener('click',function(){if(!bombonV.getAttribute('src'))load(bombonV,'/bombon');show('bombon');});
+      edificioTab.addEventListener('click',function(){if(!edificioV.getAttribute('src'))load(edificioV,'/edificio');show('edificio');});
+      discoTab.addEventListener('click',function(){if(!discoV.getAttribute('src'))load(discoV,'/disco');show('disco');});
+      macsTab.addEventListener('click',function(){if(!macs.getAttribute('src'))load(macs,'/macarons');show('macarons');});
+      neuroTab.addEventListener('click',function(){if(!neuroV.getAttribute('src'))load(neuroV,'/neurogastronomia');show('neuro');});
+      miseTab.addEventListener('click',function(){if(!miseV.getAttribute('src'))load(miseV,'/mise');show('mise');});
+      breadTab.addEventListener('click',function(){if(!bread.getAttribute('src'))load(bread,'/panaderia');show('panaderia');});
+      labelsTab.addEventListener('click',function(){load(labels,'/etiquetas');show('etiquetas');});
+      workshopTab.addEventListener('click',function(){if(!workshop.getAttribute('src'))load(workshop,'/taller');show('taller');});
+      catalogTab.addEventListener('click',function(){load(catalog,'/fichas');show('catalogo');});
+      latest.addEventListener('click',function(){load(catalog,'/fichas#'+encodeURIComponent(latest.dataset.id));show('catalogo');});
+      creatorTab.addEventListener('click',function(){show('crear');});
+      window.addEventListener('message',function(event){
+        if(event.origin!==location.origin || !event.data)return;
+        if(event.data.type==='bobmoulds-go-home'){show('inicio');return;}
+        if(event.source===catalog.contentWindow && event.data.type==='bobmoulds-open-index'){
+          load(index,'/indice');
+          show('indice');
+          return;
+        }
+        if(event.source===workshop.contentWindow && event.data.type==='bobmoulds-open-tab' && event.data.tab==='escandallo'){
+          load(costs,'/escandallo?vista=moldes');
+          show('escandallo');
+          return;
+        }
+        if(event.source===school.contentWindow && event.data.type==='bobmoulds-open-tab' && event.data.tab==='maridaje'){
+          if(!pairing.getAttribute('src'))load(pairing,'/maridaje');
+          show('maridaje');
+          return;
+        }
+        if(!/^[A-Za-z0-9][A-Za-z0-9_-]{1,39}$/.test(event.data.id))return;
+        if((event.source===index.contentWindow || event.source===glossary.contentWindow || event.source===pairing.contentWindow || event.source===tools.contentWindow || event.source===school.contentWindow) && event.data.type==='bobmoulds-open-sheet'){
+          load(catalog,'/fichas#'+encodeURIComponent(event.data.id));
+          show('catalogo');
+          return;
+        }
+        if(event.source===catalog.contentWindow && event.data.type==='bobmoulds-open-etiqueta'){
+          load(labels,'/etiquetas?id='+encodeURIComponent(event.data.id));
+          show('etiquetas');
+          return;
+        }
+        if(event.source===labels.contentWindow && event.data.type==='bobmoulds-open-sheet'){
+          load(catalog,'/fichas#'+encodeURIComponent(event.data.id));
+          show('catalogo');
+          return;
+        }
+        if((event.source===catalog.contentWindow || event.source===index.contentWindow) && event.data.type==='bobmoulds-open-lotes'){
+          load(costs,'/escandallo?vista=lotes&id='+encodeURIComponent(event.data.id));
+          show('escandallo');
+          return;
+        }
+        if(event.source===index.contentWindow && event.data.type==='bobmoulds-open-cook'){
+          load(catalog,'/fichas?cocina=1#'+encodeURIComponent(event.data.id));
+          show('catalogo');
+          return;
+        }
+        if((event.source===index.contentWindow || event.source===catalog.contentWindow) && event.data.type==='bobmoulds-edit-sheet'){
+          load(creator,'/?edit='+encodeURIComponent(event.data.id));
+          show('crear');
+          return;
+        }
+        if(event.source!==creator.contentWindow || event.data.type!=='bobmoulds-catalog-added')return;
+        load(catalog,'/fichas#'+encodeURIComponent(event.data.id));
+        if(index.getAttribute('src'))load(index,'/indice');
+        latest.dataset.id=event.data.id;
+        latest.textContent='Nueva: '+event.data.id;
+        show('catalogo');
+      });
+      // Cuenta de lectura: se ocultan las pestañas, botones y áreas que no puede abrir
+      blocked.forEach(function(v){
+        var t=document.getElementById('tab-'+v);if(t)t.setAttribute('data-off','');
+        [].forEach.call(home.querySelectorAll('[data-go="'+v+'"]'),function(b){b.setAttribute('data-off','')});
+      });
+      if(blocked.length){
+        [].forEach.call(home.querySelectorAll('.area'),function(card){if(!card.querySelector('.tools>*:not([data-off])'))card.setAttribute('data-off','')});
+        [].forEach.call(home.querySelectorAll('.start li'),function(li){if(li.querySelector('button[data-off]'))li.setAttribute('data-off','')});
+        areaBtns.forEach(function(b){if(b.dataset.area!=='inicio'&&!sections.querySelector('button[id^="tab-"][data-area="'+b.dataset.area+'"]:not([data-off])'))b.setAttribute('data-off','')});
+      }
+      // Últimas fichas del catálogo en la portada
+      function recent(){
+        var box=document.getElementById('recent'),list=document.getElementById('recent-list'),items=((gdata||{}).fichas||[]).slice(-4).reverse();
+        list.textContent='';box.hidden=!items.length||blocked.indexOf('catalogo')>=0;
+        items.forEach(function(f){
+          var b=document.createElement('button');b.type='button';
+          var i=document.createElement('i');i.textContent=f.id;b.appendChild(i);
+          var n=document.createElement('b');n.textContent=f.titulo;b.appendChild(n);
+          if(f.detalle){var d=document.createElement('small');d.textContent=f.detalle;b.appendChild(d)}
+          b.addEventListener('click',function(){load(catalog,'/fichas#'+encodeURIComponent(f.id));show('catalogo')});
+          list.appendChild(b);
+        });
+      }
+      route();
+      document.getElementById('skip').addEventListener('click',function(e){e.preventDefault();var v=document.querySelector('.home:not([hidden]),.view:not([hidden])');if(v)v.focus()});
+      // --- Buscador global: fichas, glosario, cursos y secciones, con resultados agrupados
+      var gs=document.getElementById('gsearch'),gl=document.getElementById('gsearch-list'),gdata=null,gopts=[],gsel=-1;
+      function gnorm(v){return String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+      function gfetch(){if(gdata)return;gdata={fichas:[],glosario:[],cursos:[]};fetch('/api/buscar').then(function(r){return r.json()}).then(function(d){if(d&&d.fichas){gdata=d;grender();recent();if(!catalog.hidden)crumbs('catalogo')}}).catch(function(){gdata=null})}
+      function gclose(){gl.hidden=true;gs.setAttribute('aria-expanded','false');gs.removeAttribute('aria-activedescendant');gopts=[];gsel=-1}
+      function gmark(i){gsel=i;gopts.forEach(function(o,n){o.el.setAttribute('aria-selected',String(n===i))});if(i>=0){gs.setAttribute('aria-activedescendant',gopts[i].el.id);gopts[i].el.scrollIntoView({block:'nearest'})}else gs.removeAttribute('aria-activedescendant')}
+      function gpick(o){if(!o)return;gs.value='';gclose();o.go();var v=document.querySelector('.view:not([hidden])');if(v)v.focus()}
+      function grender(){
+        var words=gnorm(gs.value.trim()).split(/\s+/).filter(Boolean);gl.textContent='';gopts=[];gsel=-1;
+        if(!words.length){gclose();return}
+        var secs=[].map.call(sections.querySelectorAll('button[id^="tab-"]:not([data-off])'),function(b){return {titulo:b.textContent.replace(/^\+\s*/,''),tab:b}});
+        var groups=[
+          ['Fichas',(gdata||{}).fichas||[],function(e){return function(){load(catalog,'/fichas#'+encodeURIComponent(e.id));show('catalogo')}}],
+          ['Glosario',(gdata||{}).glosario||[],function(e){return function(){load(glossary,'/glosario?q='+encodeURIComponent(e.titulo));show('glosario')}}],
+          ['Cursos',(gdata||{}).cursos||[],function(){return function(){schoolTab.click()}}],
+          ['Secciones',secs,function(e){return function(){e.tab.click()}}]];
+        groups.forEach(function(g){
+          var hits=g[1].filter(function(e){var hay=gnorm((e.id||'')+' '+e.titulo+' '+(e.detalle||''))+' '+(e.texto||'');return words.every(function(w){return hay.indexOf(w)>=0})});
+          hits.sort(function(a,b){return (gnorm(b.titulo).indexOf(words[0])===0)-(gnorm(a.titulo).indexOf(words[0])===0)});
+          hits=hits.slice(0,6);if(!hits.length)return;
+          var h=document.createElement('div');h.className='ggroup';h.setAttribute('role','presentation');h.textContent=g[0];gl.appendChild(h);
+          hits.forEach(function(e){
+            var o=document.createElement('div');o.className='gopt';o.setAttribute('role','option');o.id='gopt-'+gopts.length;o.setAttribute('aria-selected','false');
+            var b=document.createElement('b');b.textContent=e.titulo;o.appendChild(b);
+            var d=[e.id&&g[0]==='Fichas'?e.id:'',e.detalle||''].filter(Boolean).join(' · ');
+            if(d){var sm=document.createElement('small');sm.textContent=d;o.appendChild(sm)}
+            var item={el:o,go:g[2](e)};gopts.push(item);
+            o.addEventListener('mousedown',function(ev){ev.preventDefault();gpick(item)});
+            gl.appendChild(o);
+          });
+        });
+        if(!gopts.length){var none=document.createElement('div');none.className='gempty';none.textContent='Sin resultados';gl.appendChild(none)}
+        gl.hidden=false;gs.setAttribute('aria-expanded','true');
+      }
+      gfetch();
+      gs.addEventListener('focus',gfetch);gs.addEventListener('input',function(){gfetch();grender()});
+      gs.addEventListener('blur',function(){setTimeout(gclose,120)});
+      gs.addEventListener('keydown',function(e){
+        if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!gopts.length)return;e.preventDefault();var n=gopts.length;gmark(e.key==='ArrowDown'?(gsel+1)%n:(gsel<=0?n-1:gsel-1))}
+        else if(e.key==='Enter'){e.preventDefault();gpick(gopts[gsel>=0?gsel:0])}
+        else if(e.key==='Escape'){gs.value='';gclose()}
+      });
+      document.addEventListener('keydown',function(e){
+        var t=e.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);
+        if((e.key==='k'&&(e.ctrlKey||e.metaKey))||(e.key==='/'&&!typing)){e.preventDefault();gs.focus();gs.select()}
+      });
+      // --- Idioma y unidades: se guardan en este navegador y los iframes se actualizan solos
+      var prefLang=document.getElementById('pref-lang'),prefUnits=document.getElementById('pref-units');
+      function syncPrefs(){if(window.bobI18n){prefLang.value=window.bobI18n.lang;prefUnits.value=window.bobI18n.units;}}
+      syncPrefs();document.addEventListener('DOMContentLoaded',syncPrefs);window.addEventListener('load',syncPrefs);
+      prefLang.addEventListener('change',function(){if(window.bobI18n)window.bobI18n.set(prefLang.value,null);});
+      prefUnits.addEventListener('change',function(){if(window.bobI18n)window.bobI18n.set(null,prefUnits.value);});
+      // --- BrainSpark: segundo cerebro --------------------------------------------
+      var token=(document.querySelector('meta[name="bobmoulds-token"]')||{}).content||'';
+      var brainBtn=document.getElementById('brain-open'),brainPanel=document.getElementById('brain-panel');
+      var brainLog=document.getElementById('brain-log'),brainState=document.getElementById('brain-state');
+      var brainSel=document.getElementById('brain-ficha'),brainQ=document.getElementById('brain-q'),brainSend=document.getElementById('brain-send');
+      var loaded=false;
+      if(token && token.indexOf('__')!==0)brainBtn.hidden=false;
+      function msg(kind,text,label){var d=document.createElement('div');d.className='brain-msg '+kind;if(label){var s=document.createElement('small');s.textContent=label;d.appendChild(s);}d.appendChild(document.createTextNode(text));var empty=brainLog.querySelector('.brain-empty');if(empty)empty.remove();brainLog.appendChild(d);brainLog.scrollTop=brainLog.scrollHeight;return d;}
+      // fuentes de una respuesta de internet: enlaces reales, numerados como las citas [n]
+      function sources(d,list){if(!d||!list||!list.length)return;var ol=document.createElement('ol');ol.className='brain-src';list.forEach(function(f){if(!/^https?:\/\//.test(f.url))return;var li=document.createElement('li');li.value=f.n;var a=document.createElement('a');a.href=f.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=f.titulo||f.url;li.appendChild(a);ol.appendChild(li);});d.appendChild(ol);}
+      window.bobBrainSources=sources;
+      function openBrain(id){
+        brainPanel.hidden=false;brainBtn.setAttribute('aria-expanded','true');
+        fetch('/api/cerebro/estado').then(function(r){return r.json();}).then(function(s){
+          brainState.textContent=s.brainspark?('Conectado · '+s.notas+' notas'):'BrainSpark apagado';brainState.className='brain-state'+(s.brainspark?'':' off');
+        }).catch(function(){brainState.textContent='Sin estado';brainState.className='brain-state off';});
+        if(!loaded){loaded=true;fetch('/api/vr/datos').then(function(r){return r.json();}).then(function(d){
+          (d.fichas||[]).forEach(function(f){var o=document.createElement('option');o.value=f.id;o.textContent=f.id+' · '+f.nombre;brainSel.appendChild(o);});
+          if(id)brainSel.value=id;
+        }).catch(function(){});}
+        else if(id)brainSel.value=id;
+        brainQ.focus();
+      }
+      brainBtn.addEventListener('click',function(){if(brainPanel.hidden)openBrain();else{brainPanel.hidden=true;brainBtn.setAttribute('aria-expanded','false');}});
+      document.getElementById('brain-close').addEventListener('click',function(){brainPanel.hidden=true;brainBtn.setAttribute('aria-expanded','false');});
+      brainLog.addEventListener('click',function(e){if(e.target.tagName==='LI'){brainQ.value=e.target.textContent;brainQ.focus();}});
+      brainQ.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();document.getElementById('brain-form').requestSubmit();}});
+      document.getElementById('brain-form').addEventListener('submit',function(e){
+        e.preventDefault();var q=brainQ.value.trim();if(!q||brainSend.disabled)return;
+        var id=brainSel.value,web=document.getElementById('brain-web').checked;msg('me',q,web?'Buscar en internet':id?('Sobre '+id):'');brainQ.value='';brainSend.disabled=true;brainSend.textContent='Pensando…';
+        var wait=msg('bs',web?'Buscando en internet y leyendo las fuentes…':document.getElementById('brain-deep').checked?'Investigando en tus archivos… puede tardar unos minutos.':'Pensando…','BrainSpark');
+        fetch(web?'/api/cerebro/investigar':'/api/cerebro/preguntar',{method:'POST',headers:{'Content-Type':'application/json','X-Bobmoulds-Token':token},body:JSON.stringify(web?{pregunta:q}:{pregunta:q,ficha:id,a_fondo:document.getElementById('brain-deep').checked,idioma:window.bobI18n?window.bobI18n.lang:'es'})})
+          .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Error');return j;});})
+          .then(function(j){wait.remove();var d=msg('bs',j.respuesta,web?'BrainSpark · internet':'BrainSpark');sources(d,j.fuentes);})
+          .catch(function(err){wait.remove();msg('err',err.message);})
+          .then(function(){brainSend.disabled=false;brainSend.textContent='Preguntar';});
+      });
+      window.addEventListener('message',function(event){
+        if(event.origin!==location.origin||!event.data||event.data.type!=='bobmoulds-ask-brain'||brainBtn.hidden)return;
+        var id=/^[A-Za-z0-9][A-Za-z0-9_-]{1,39}$/.test(event.data.id||'')?event.data.id:'';
+        openBrain(id);if(typeof event.data.pregunta==='string')brainQ.value=event.data.pregunta.slice(0,1200);
+      });
+    })();
+  </script>
+  <script src="/jarvis.js" defer></script>
+</body>
+</html>

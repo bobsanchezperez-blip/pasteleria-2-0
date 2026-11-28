@@ -1,0 +1,42 @@
+{
+  "schema": "brainspark.product-workspace.v1",
+  "product_id": "bs-pasteleria-2-0",
+  "name": "Pastelería 2.0 / Bobmoulds",
+  "version": "0.2.0",
+  "kind": "local_web_application",
+  "status": "operational_prototype",
+  "commercialization_status": "not_released_for_sale",
+  "source_of_truth": "fichas/recetas.json",
+  "entrypoints": {
+    "launcher": "INICIAR_PRODUCTO.cmd",
+    "local_catalog": "http://127.0.0.1:8765/catalogo",
+    "protected_portal_launcher": "creador_fichas/INICIAR_PORTAL_COMPARTIDO.cmd",
+    "protected_catalog": "http://127.0.0.1:8766/catalogo",
+    "offline_mobile": "fichas/FICHAS_PRODUCCION_MOVIL.html"
+  },
+  "capabilities": [
+    "catalog_index",
+    "technical_sheet_reader",
+    "technical_sheet_editor",
+    "recipe_scaling_by_units_weight_and_volume",
+    "image_assisted_draft_generation",
+    "technical_glossary",
+    "invitation_access"
+  ],
+  "invariants": [
+    "recipes_remain_in_fichas/recetas.json",
+    "journal_is_not_modified",
+    "operational_state_is_not_modified",
+    "recipe_identity_is_stable_during_editing",
+    "generated_formulas_are_trials_until_workshop_validation",
+    "no_recipe_is_a_published_commercial_product"
+  ],
+  "validation": {
+    "integration_audit": "audits/PASTELERIA-2-0-INTEGRATION/validation_suite.py",
+    "application_tests": [
+      "products/pasteleria_2_0/creador_fichas/test_catalogo.py",
+      "products/pasteleria_2_0/creador_fichas/test_servidor.py",
+      "products/pasteleria_2_0/creador_fichas/test_portal_compartido.py"
+    ]
+  }
+}

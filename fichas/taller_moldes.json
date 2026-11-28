@@ -1,0 +1,669 @@
+{
+ "expedientes": {
+  "pintadera": {
+   "creado": "2026-10-06",
+   "estado": "revisado",
+   "nombre": "pintadera",
+   "carpeta": "pintadera",
+   "ficha": "",
+   "idea": "pintadera redonda canaria",
+   "prompt_tripo": "",
+   "objetivo": {},
+   "actualizado": "2026-10-06 14:17",
+   "fuente": {
+    "archivo": "pintadera_redonda_corregida.stl",
+    "formato": "stl",
+    "bytes": 286284,
+    "fecha": "2026-10-06 14:26"
+   },
+   "revision": {
+    "triangulos": 5724,
+    "caja": [
+     24.85,
+     25.67,
+     4.87
+    ],
+    "volumen": 1277.026,
+    "area": 1559.23,
+    "cerrada": true,
+    "bordes_abiertos": 0,
+    "bordes_no_manifold": 0,
+    "degenerados": 0,
+    "normales_invertidas": false,
+    "base_mm2": 474.8,
+    "base_pct": 74.4,
+    "retencion_pct": 1.2,
+    "escala": 1.0,
+    "volumen_ml": 1.3,
+    "caja_original": [
+     24.85,
+     25.67,
+     4.87
+    ],
+    "z_arriba": "z",
+    "avisos": [
+     {
+      "nivel": "ok",
+      "texto": "Malla cerrada y estanca: se puede calcular el volumen y generar la caja."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Base plana del 74,4 % de la huella: buena para apoyar el máster."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Retención baja (1,2 %): debería desmoldar bien en un molde de una pieza."
+     },
+     {
+      "nivel": "info",
+      "texto": "Escala aplicada ×1."
+     },
+     {
+      "nivel": "aviso",
+      "texto": "Una de las medidas es de 4,87 mm: revisa la escala (Tripo exporta sin unidades reales)."
+     }
+    ]
+   },
+   "escala": 1.0,
+   "z_arriba": "z",
+   "moldboxer_abierto": "2026-10-06 14:27"
+  },
+  "pieza_cupula_35_mm_bandeja_3x4": {
+   "creado": "2026-11-08",
+   "estado": "revisado",
+   "nombre": "Pieza cupula 35 mm · bandeja 3x4",
+   "carpeta": "pieza_cupula_35_mm_bandeja_3x4",
+   "notas": "Matriz 3 x 4, 4 mm entre piezas. Modelos en modelos_3d/pieza_cupula_35_mm/.",
+   "tipo_molde": "Bandeja de bombones 3x4",
+   "objetivo": {
+    "cavidades": 12.0
+   },
+   "actualizado": "2026-11-08 21:45",
+   "revision": {
+    "triangulos": 470352,
+    "caja": [
+     153.65,
+     114.24,
+     21.98
+    ],
+    "volumen": 162906.36,
+    "area": 41285.64,
+    "cerrada": true,
+    "bordes_abiertos": 0,
+    "bordes_no_manifold": 0,
+    "degenerados": 0,
+    "normales_invertidas": false,
+    "base_mm2": 11755.2,
+    "base_pct": 67.0,
+    "retencion_pct": 0.0,
+    "escala": 1.0,
+    "z_arriba": "z",
+    "volumen_ml": 162.9,
+    "caja_original": [
+     153.65,
+     114.24,
+     21.98
+    ],
+    "avisos": [
+     {
+      "nivel": "ok",
+      "texto": "Malla cerrada y estanca: se puede calcular el volumen y generar la caja."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Base plana del 67,0 % de la huella: buena para apoyar el máster."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Retención baja (0,0 %): debería desmoldar bien en un molde de una pieza."
+     },
+     {
+      "nivel": "info",
+      "texto": "Escala aplicada ×1."
+     }
+    ]
+   },
+   "escala": 1.0,
+   "z_arriba": "z",
+   "fuente": {
+    "archivo": "bandeja_pieza_cupula_35_mm.stl",
+    "formato": "stl",
+    "bytes": 23517684,
+    "fecha": "2026-11-08 21:45"
+   },
+   "moldboxer_abierto": "2026-11-08 21:46"
+  },
+  "bombon_roque_bentayga": {
+   "creado": "2026-11-26",
+   "estado": "revisado",
+   "nombre": "Bombón Roque Bentayga",
+   "carpeta": "bombon_roque_bentayga",
+   "notas": "Generado con bombon_edificio/bombon_roque_bentayga.py. Sólido cerrado, una pieza. ≈ 24,8 g de chocolate macizo.",
+   "idea": "Tableta rectangular 44 × 32 mm con el relieve real del Roque Bentayga (Tejeda, Gran Canaria). MDT05 del IGN a escala 1:15.000; roca exagerada (+60 % y paredes casi verticales).",
+   "tipo_molde": "una pieza",
+   "objetivo": {
+    "lado_mm": 44.0,
+    "cavidades": 1.0
+   },
+   "actualizado": "2026-11-26 08:19",
+   "revision": {
+    "triangulos": 206156,
+    "caja": [
+     44.0,
+     32.0,
+     32.25
+    ],
+    "volumen": 19107.827,
+    "area": 4911.88,
+    "cerrada": true,
+    "bordes_abiertos": 0,
+    "bordes_no_manifold": 0,
+    "degenerados": 0,
+    "normales_invertidas": false,
+    "base_mm2": 1406.0,
+    "base_pct": 99.9,
+    "retencion_pct": 0.0,
+    "escala": 1.0,
+    "volumen_ml": 19.1,
+    "caja_original": [
+     44.0,
+     32.0,
+     32.25
+    ],
+    "z_arriba": "z",
+    "avisos": [
+     {
+      "nivel": "ok",
+      "texto": "Malla cerrada y estanca: se puede calcular el volumen y generar la caja."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Base plana del 99,9 % de la huella: buena para apoyar el máster."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Retención baja (0,0 %): debería desmoldar bien en un molde de una pieza."
+     },
+     {
+      "nivel": "info",
+      "texto": "Escala aplicada ×1."
+     }
+    ]
+   },
+   "escala": 1.0,
+   "z_arriba": "z",
+   "fuente": {
+    "archivo": "bombon_roque_bentayga.stl",
+    "formato": "stl",
+    "bytes": 10308484,
+    "fecha": "2026-11-26 08:18"
+   }
+  },
+  "bombon_auditorio_alfredo_kraus": {
+   "creado": "2026-11-26",
+   "estado": "revisado",
+   "nombre": "Bombón Auditorio Alfredo Kraus",
+   "carpeta": "bombon_auditorio_alfredo_kraus",
+   "notas": "Proyecto paramétrico: bombon_edificio/auditorio_alfredo_kraus.json (se abre en /edificio). ≈ 17 g de chocolate macizo.",
+   "idea": "Auditorio Alfredo Kraus (Las Palmas de Gran Canaria). Contorno del plano de planta, torres y escalones laterales de la foto, cuerpo de la sala, linterna con basamento y cúpula redondeada. 28,9 × 45,9 × 23,1 mm.",
+   "objetivo": {
+    "lado_mm": 45.9,
+    "cavidades": 1.0
+   },
+   "actualizado": "2026-11-26 08:28",
+   "revision": {
+    "triangulos": 3420,
+    "caja": [
+     28.89,
+     45.9,
+     23.1
+    ],
+    "volumen": 13394.592,
+    "area": 4560.29,
+    "cerrada": true,
+    "bordes_abiertos": 0,
+    "bordes_no_manifold": 0,
+    "degenerados": 0,
+    "normales_invertidas": false,
+    "base_mm2": 923.5,
+    "base_pct": 69.6,
+    "retencion_pct": 1.0,
+    "escala": 1.000654,
+    "volumen_ml": 13.4,
+    "caja_original": [
+     28.87,
+     45.87,
+     23.08
+    ],
+    "z_arriba": "z",
+    "avisos": [
+     {
+      "nivel": "ok",
+      "texto": "Malla cerrada y estanca: se puede calcular el volumen y generar la caja."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Base plana del 69,6 % de la huella: buena para apoyar el máster."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Retención baja (1,0 %): debería desmoldar bien en un molde de una pieza."
+     },
+     {
+      "nivel": "info",
+      "texto": "Escala aplicada ×1,0007."
+     }
+    ]
+   },
+   "escala": 1.000654,
+   "z_arriba": "z",
+   "fuente": {
+    "archivo": "auditorio_alfredo_kraus.stl",
+    "formato": "stl",
+    "bytes": 171084,
+    "fecha": "2026-11-26 08:28"
+   },
+   "tipo_molde": "una pieza"
+  },
+  "bombon_balcon_santa_catalina": {
+   "creado": "2026-11-26",
+   "estado": "revisado",
+   "nombre": "Bombón balcón Santa Catalina",
+   "carpeta": "bombon_balcon_santa_catalina",
+   "notas": "Script: bombon_edificio/bombon_balcon_santa_catalina.py. 29,3 × 36,4 × 6,1 mm, ≈ 6,6 g.",
+   "idea": "Tableta en relieve del balcón canario de madera del hotel Santa Catalina (Las Palmas): tres pisos de galería con celosías, columnas pareadas, balaustres, cornisa con dentículos y ménsulas. Alzado frontal rectificado y simétrico.",
+   "objetivo": {
+    "lado_mm": 36.4,
+    "cavidades": 1.0
+   },
+   "actualizado": "2026-11-26 08:28",
+   "revision": {
+    "triangulos": 154110,
+    "caja": [
+     29.22,
+     36.4,
+     6.09
+    ],
+    "volumen": 5066.475,
+    "area": 4759.46,
+    "cerrada": true,
+    "bordes_abiertos": 0,
+    "bordes_no_manifold": 0,
+    "degenerados": 0,
+    "normales_invertidas": false,
+    "base_mm2": 1015.4,
+    "base_pct": 95.5,
+    "retencion_pct": 0.0,
+    "escala": 0.998902,
+    "volumen_ml": 5.1,
+    "caja_original": [
+     29.25,
+     36.44,
+     6.1
+    ],
+    "z_arriba": "z",
+    "avisos": [
+     {
+      "nivel": "ok",
+      "texto": "Malla cerrada y estanca: se puede calcular el volumen y generar la caja."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Base plana del 95,5 % de la huella: buena para apoyar el máster."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Retención baja (0,0 %): debería desmoldar bien en un molde de una pieza."
+     },
+     {
+      "nivel": "info",
+      "texto": "Escala aplicada ×0,9989."
+     }
+    ]
+   },
+   "escala": 0.998902,
+   "z_arriba": "z",
+   "fuente": {
+    "archivo": "bombon_balcon_santa_catalina.stl",
+    "formato": "stl",
+    "bytes": 7705584,
+    "fecha": "2026-11-26 08:28"
+   },
+   "tipo_molde": "una pieza"
+  },
+  "bombon_cupula_santa_catalina": {
+   "creado": "2026-11-26",
+   "estado": "revisado",
+   "nombre": "Bombón cúpula Santa Catalina",
+   "carpeta": "bombon_cupula_santa_catalina",
+   "notas": "Script: bombon_edificio/bombon_cupula_santa_catalina.py. 30,3 × 30,3 × 36,4 mm, ≈ 17,3 g.",
+   "idea": "Torreón octogonal del hotel Santa Catalina: ménsulas, balcón macizo con balaustres en relieve, linterna con pilastras barrocas, óculos y huecos con dintel ondulado, cornisa, cubierta redondeada y pináculo.",
+   "objetivo": {
+    "lado_mm": 36.4,
+    "cavidades": 1.0
+   },
+   "actualizado": "2026-11-26 08:28",
+   "revision": {
+    "triangulos": 28300,
+    "caja": [
+     30.28,
+     30.28,
+     36.4
+    ],
+    "volumen": 13296.883,
+    "area": 5736.16,
+    "cerrada": true,
+    "bordes_abiertos": 0,
+    "bordes_no_manifold": 0,
+    "degenerados": 0,
+    "normales_invertidas": false,
+    "base_mm2": 616.7,
+    "base_pct": 67.3,
+    "retencion_pct": 11.4,
+    "escala": 0.999451,
+    "volumen_ml": 13.3,
+    "caja_original": [
+     30.3,
+     30.3,
+     36.42
+    ],
+    "z_arriba": "z",
+    "avisos": [
+     {
+      "nivel": "ok",
+      "texto": "Malla cerrada y estanca: se puede calcular el volumen y generar la caja."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Base plana del 67,3 % de la huella: buena para apoyar el máster."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Retención baja (11,4 %): debería desmoldar bien en un molde de una pieza."
+     },
+     {
+      "nivel": "info",
+      "texto": "Escala aplicada ×0,9995."
+     }
+    ]
+   },
+   "escala": 0.999451,
+   "z_arriba": "z",
+   "fuente": {
+    "archivo": "bombon_cupula_santa_catalina.stl",
+    "formato": "stl",
+    "bytes": 1415084,
+    "fecha": "2026-11-26 08:28"
+   },
+   "tipo_molde": "two parts"
+  },
+  "bombon_auditorio_de_tenerife": {
+   "creado": "2026-11-26",
+   "estado": "revisado",
+   "nombre": "Bombón Auditorio de Tenerife",
+   "carpeta": "bombon_auditorio_de_tenerife",
+   "notas": "Script: bombon_edificio/bombon_auditorio_tenerife.py. 45,8 × 31,8 × 21,1 mm, ≈ 7,7 g. La punta de la ola vuela 17 mm: zona delicada al desmoldar.",
+   "idea": "Auditorio de Tenerife «Adán Martín» (Calatrava): plinto con la huella de OpenStreetMap, concha de la sala con el arco de la entrada y la ola hasta 58 m. Perfil medido sobre foto de Wikimedia Commons.",
+   "objetivo": {
+    "lado_mm": 45.8,
+    "cavidades": 1.0
+   },
+   "actualizado": "2026-11-26 08:28",
+   "revision": {
+    "triangulos": 1978,
+    "caja": [
+     45.8,
+     31.72,
+     21.12
+    ],
+    "volumen": 5888.855,
+    "area": 3290.15,
+    "cerrada": true,
+    "bordes_abiertos": 0,
+    "bordes_no_manifold": 0,
+    "degenerados": 0,
+    "normales_invertidas": false,
+    "base_mm2": 787.2,
+    "base_pct": 54.2,
+    "retencion_pct": 8.1,
+    "escala": 0.999127,
+    "volumen_ml": 5.9,
+    "caja_original": [
+     45.84,
+     31.75,
+     21.14
+    ],
+    "z_arriba": "z",
+    "avisos": [
+     {
+      "nivel": "ok",
+      "texto": "Malla cerrada y estanca: se puede calcular el volumen y generar la caja."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Base plana del 54,2 % de la huella: buena para apoyar el máster."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Retención baja (8,1 %): debería desmoldar bien en un molde de una pieza."
+     },
+     {
+      "nivel": "info",
+      "texto": "Escala aplicada ×0,9991."
+     }
+    ]
+   },
+   "escala": 0.999127,
+   "z_arriba": "z",
+   "fuente": {
+    "archivo": "bombon_auditorio_tenerife.stl",
+    "formato": "stl",
+    "bytes": 98984,
+    "fecha": "2026-11-26 08:28"
+   },
+   "tipo_molde": "two parts"
+  },
+  "bombon_roque_nublo": {
+   "creado": "2026-11-26",
+   "estado": "revisado",
+   "nombre": "Bombón Roque Nublo",
+   "carpeta": "bombon_roque_nublo",
+   "notas": "Generado con bombon_edificio/bombon_roque_nublo.py (NUBLO_3.obj + nublo_ajuste_obj.npy + nublo_mdt05_5m.npy). Superficie de alturas a 0,5 m: sin contrasalidas, molde de una pieza. ≈ 26,5 g.",
+   "idea": "Tableta 31,7 × 44 mm (lado largo N-S) con el Roque Nublo, La Rana y El Tablón a escala 1:4.545. Rocas y meseta del modelo 3D NUBLO_3.obj encajado sobre el MDT05 del IGN (1 ud = 1,341 m, cima a 1.812 m); alrededor, el MDT tal cual.",
+   "objetivo": {
+    "lado_mm": 44.0,
+    "cavidades": 1.0
+   },
+   "actualizado": "2026-11-26 09:35",
+   "revision": {
+    "triangulos": 234528,
+    "caja": [
+     31.68,
+     44.0,
+     35.02
+    ],
+    "volumen": 19821.533,
+    "area": 5276.97,
+    "cerrada": true,
+    "bordes_abiertos": 0,
+    "bordes_no_manifold": 0,
+    "degenerados": 0,
+    "normales_invertidas": false,
+    "base_mm2": 1393.9,
+    "base_pct": 100.0,
+    "retencion_pct": 0.0,
+    "escala": 1.0,
+    "volumen_ml": 19.8,
+    "caja_original": [
+     31.68,
+     44.0,
+     35.02
+    ],
+    "z_arriba": "z",
+    "avisos": [
+     {
+      "nivel": "ok",
+      "texto": "Malla cerrada y estanca: se puede calcular el volumen y generar la caja."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Base plana del 100,0 % de la huella: buena para apoyar el máster."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Retención baja (0,0 %): debería desmoldar bien en un molde de una pieza."
+     },
+     {
+      "nivel": "info",
+      "texto": "Escala aplicada ×1."
+     }
+    ]
+   },
+   "escala": 1.0,
+   "z_arriba": "z",
+   "fuente": {
+    "archivo": "bombon_roque_nublo.stl",
+    "formato": "stl",
+    "bytes": 5972184,
+    "fecha": "2026-11-26 08:34"
+   },
+   "tipo_molde": "una pieza"
+  },
+  "bombon_sabina_de_el_hierro": {
+   "creado": "2026-11-26",
+   "estado": "revisado",
+   "nombre": "Bombón Sabina de El Hierro",
+   "carpeta": "bombon_sabina_de_el_hierro",
+   "notas": "Generado con bombon_edificio/bombon_sabina_el_hierro_disco.py (foto «El Hierro Sabinar.JPG», Wikimedia Commons). Placa de 5 mm, sabina de 39 mm de ancho, relieve hasta +2,8 mm, canto redondeado 0,8 mm. ≈ 12,3 g. La versión anterior con el contorno de la sabina sigue en bombon_sabina_el_hierro.stl.",
+   "idea": "Disco ovalado de roca volcánica (48 × 46 mm), como el del jameíto, con la Sabina de El Hierro (El Sabinar, La Dehesa) en relieve: copa con textura, troncos y ramas abombados con vetas, sobre su loma de tierra.",
+   "objetivo": {
+    "lado_mm": 48.0,
+    "cavidades": 1.0
+   },
+   "actualizado": "2026-11-26 14:07",
+   "revision": {
+    "triangulos": 514758,
+    "caja": [
+     48.0,
+     46.0,
+     7.64
+    ],
+    "volumen": 9466.655,
+    "area": 4835.37,
+    "cerrada": true,
+    "bordes_abiertos": 0,
+    "bordes_no_manifold": 0,
+    "degenerados": 0,
+    "normales_invertidas": false,
+    "base_mm2": 1731.6,
+    "base_pct": 78.4,
+    "retencion_pct": 0.0,
+    "escala": 1.0,
+    "volumen_ml": 9.5,
+    "caja_original": [
+     48.0,
+     46.0,
+     7.64
+    ],
+    "z_arriba": "z",
+    "avisos": [
+     {
+      "nivel": "ok",
+      "texto": "Malla cerrada y estanca: se puede calcular el volumen y generar la caja."
+     },
+     {
+      "nivel": "aviso",
+      "texto": "514 758 triángulos: MoldBoxer irá lento. Diezma a unos 200 000 conservando el detalle."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Base plana del 78,4 % de la huella: buena para apoyar el máster."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Retención baja (0,0 %): debería desmoldar bien en un molde de una pieza."
+     },
+     {
+      "nivel": "info",
+      "texto": "Escala aplicada ×1."
+     }
+    ]
+   },
+   "escala": 1.0,
+   "z_arriba": "z",
+   "fuente": {
+    "archivo": "bombon_sabina_el_hierro.stl",
+    "formato": "stl",
+    "bytes": 15618784,
+    "fecha": "2026-11-26 11:08"
+   },
+   "tipo_molde": "una pieza"
+  },
+  "bombon_jameito": {
+   "creado": "2026-11-26",
+   "estado": "revisado",
+   "nombre": "Bombón jameíto",
+   "carpeta": "bombon_jameito",
+   "notas": "Generado con bombon_edificio/bombon_jameito.py (modelado procedural; proporciones de la foto «Munidopsis polymorpha (Blind albino crab) (Martyx).jpg», Wikimedia Commons). Placa de 5 mm, relieve hasta +3,1 mm, canto redondeado 0,8 mm. ≈ 12,4 g.",
+   "idea": "Placa ovalada de roca volcánica (48 × 46 mm) con el jameíto (Munidopsis polymorpha), el cangrejo ciego de los Jameos del Agua, en relieve naturalista: caparazón con surcos, abdomen en anillos y abanico caudal, quelípedos largos con pinza, tres pares de patas articuladas y antenas.",
+   "objetivo": {
+    "lado_mm": 48.0,
+    "cavidades": 1.0
+   },
+   "actualizado": "2026-11-26 11:45",
+   "revision": {
+    "triangulos": 379328,
+    "caja": [
+     48.0,
+     46.0,
+     7.88
+    ],
+    "volumen": 9525.886,
+    "area": 4879.08,
+    "cerrada": true,
+    "bordes_abiertos": 0,
+    "bordes_no_manifold": 0,
+    "degenerados": 0,
+    "normales_invertidas": false,
+    "base_mm2": 1731.6,
+    "base_pct": 78.4,
+    "retencion_pct": 0.0,
+    "escala": 1.0,
+    "volumen_ml": 9.5,
+    "caja_original": [
+     48.0,
+     46.0,
+     7.88
+    ],
+    "z_arriba": "z",
+    "avisos": [
+     {
+      "nivel": "ok",
+      "texto": "Malla cerrada y estanca: se puede calcular el volumen y generar la caja."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Base plana del 78,4 % de la huella: buena para apoyar el máster."
+     },
+     {
+      "nivel": "ok",
+      "texto": "Retención baja (0,0 %): debería desmoldar bien en un molde de una pieza."
+     },
+     {
+      "nivel": "info",
+      "texto": "Escala aplicada ×1."
+     }
+    ]
+   },
+   "escala": 1.0,
+   "z_arriba": "z",
+   "fuente": {
+    "archivo": "bombon_jameito.stl",
+    "formato": "stl",
+    "bytes": 18966484,
+    "fecha": "2026-11-26 11:45"
+   },
+   "tipo_molde": "una pieza"
+  }
+ }
+}

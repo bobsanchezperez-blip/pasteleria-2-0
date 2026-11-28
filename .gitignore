@@ -1,0 +1,46 @@
+# Pastelería 2.0 / Bobmoulds · repositorio propio (la raíz de BrainSpark excluye products/)
+
+# Copias de seguridad de cada cambio y papelera: ya están en el historial de git
+_antes_de_claude_*/
+**/_antes_de_claude_*/
+_to_delete/
+**/_to_delete/
+backups/
+**/backups/
+
+# Secretos y datos privados: nunca al repositorio
+creador_fichas/private/
+creador_fichas/vr/certificado/
+creador_fichas/ENLACE_PARA_COMPARTIR.txt
+*.key
+*.pem
+.env
+*.env
+
+# Cachés, registros y ejecución
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+*.err
+server_start.*
+
+# Herramientas externas (se descargan aparte)
+creador_fichas/tools/
+*.exe
+*.dll
+
+# Binarios pesados: modelos 3D, vídeo, audio, PDF y paquetes generados
+*.stl
+*.STL
+*.glb
+*.obj
+*.3mf
+*.npy
+*.mp4
+*.mp3
+*.pdf
+*.zip
+
+# Capturas de auditorías antiguas
+auditoria_*/**/*.png

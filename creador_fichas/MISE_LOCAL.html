@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es" data-ui="base kicker card muted controles">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mise en place · Pastelería 2.0</title>
+  <style>
+    main{max-width:1320px;margin:0 auto;padding:clamp(16px,3vw,32px) clamp(16px,3.5vw,44px) 64px}
+    h1{font:400 clamp(2rem,4.4vw,3.3rem)/1.02 var(--display);margin:12px 0 0}h1 em{color:var(--gold)}
+    .lead{max-width:80ch;margin:10px 0 20px;color:var(--muted)}
+    h2{font:400 1.45rem/1.15 var(--display);margin:0 0 10px}
+    h3{font:600 .72rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:20px 0 8px}
+    .card{margin:0 0 18px}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .seg{display:flex;flex-wrap:wrap;gap:6px}
+    .seg button,.btn{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:8px 15px;cursor:pointer}
+    .seg button[aria-pressed="true"],.btn.primary{background:var(--gold);border-color:var(--gold);color:#1A140F;font-weight:700}
+    .btn.small{padding:4px 10px;font-size:.82rem}.btn:disabled{opacity:.5;cursor:wait}.btn.warn{border-color:#5a3a2a;color:var(--warn)}
+    input[type=text],input[type=url],select,textarea{background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:8px 11px;color:var(--text);min-width:0}
+    textarea{width:100%;min-height:150px}
+    .grow{flex:1 1 280px}
+    #cocina{width:100%;height:min(78vh,760px);border:1px solid var(--line);border-radius:16px;background:#0e0c0a;display:block;margin-top:14px}#cocina[hidden]{display:none}
+    table{width:100%;border-collapse:collapse;font-size:.92rem}
+    th{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 6px;border-bottom:1px solid var(--line)}
+    td{padding:4px 6px;border-bottom:1px solid #2a2520;vertical-align:middle}
+    td input,td select{width:100%}
+    td.x{width:36px;text-align:center}
+    .from{font-size:.72rem;color:var(--blue);display:block;margin-top:2px}
+    .msg{min-height:1.3em;margin:8px 0 0;color:var(--muted)}.msg.ok{color:var(--ok)}.msg.bad{color:var(--warn)}
+    .three{display:grid;grid-template-columns:1fr;gap:6px}
+    .drop{border:1.5px dashed var(--line);border-radius:14px;padding:20px;text-align:center;color:var(--muted);cursor:pointer}
+    .note{font-size:.84rem;color:var(--muted)}
+    .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.8rem;margin:2px}
+    .ok{color:var(--ok)}
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Pastelería 2.0 · Formación</div>
+  <h1>Mise en <em>place</em></h1>
+  <p class="lead">Antes del servicio, todo en su sitio. Entra en la cocina virtual, elige tu puesto —partida fría, caliente o de postres— y deja cada material y cada producto en su zona; después completa las tareas de tu partida: picar, preelaborar y controlar. Las listas parten de un básico y se pueden editar y completar con recetas.</p>
+
+  <section class="card" aria-label="Entrar en la cocina">
+    <h2>Entrar en la cocina</h2>
+    <div class="row">
+      <input type="text" id="persona" class="grow" maxlength="60" placeholder="Tu nombre (queda en el registro)" aria-label="Tu nombre">
+      <div class="seg" id="puesto" role="group" aria-label="Puesto">
+        <button type="button" data-p="fria" aria-pressed="true">Partida fría</button>
+        <button type="button" data-p="caliente" aria-pressed="false">Partida caliente</button>
+        <button type="button" data-p="postres" aria-pressed="false">Partida de postres</button>
+      </div>
+      <button class="btn primary" type="button" id="b-entrar">Entrar en la cocina 3D</button>
+    </div>
+    <p class="note">Toca algo del carro y después la zona donde va; las tareas se marcan en el panel de la izquierda. Arrastra para mirar alrededor. En las gafas Quest: abre la experiencia VR y elige «Mise en place» en la barra.</p>
+    <iframe id="cocina" title="Cocina virtual de mise en place" allow="xr-spatial-tracking; fullscreen" hidden></iframe>
+  </section>
+
+  <section class="card" aria-label="Mi cocina">
+    <div class="row" style="justify-content:space-between"><h2>Mi cocina</h2><span class="pill" id="k-estado">Cocina tipo</span></div>
+    <p class="note">Sube fotos de tu cocina (hasta 6) y la cocina virtual tendrá la misma disposición. La <b>primera foto</b> marca el frente: lo que ves al entrar. Codex, en este equipo, reconoce los muebles y en qué pared están; después puedes corregir cualquier cosa y ver el plano antes de guardarlo. Lo que no aparezca en las fotos se añade para que todas las zonas de la mise en place existan.</p>
+    <div class="row"><div class="drop grow" id="k-drop" tabindex="0" role="button">Arrastra aquí las fotos de la cocina o pulsa para elegirlas (JPG, PNG o WebP)</div><input type="file" id="k-file" hidden multiple accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"></div>
+    <div class="row" id="k-thumbs" style="margin:8px 0"></div>
+    <div class="row"><button class="btn primary" type="button" id="k-leer">Crear la cocina con las fotos</button><button class="btn" type="button" id="k-manual">Empezar a mano</button><span class="msg" id="k-msg" role="status"></span></div>
+    <div id="k-edit" hidden>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start;margin-top:12px" class="kgrid">
+        <div><svg id="k-plan" viewBox="0 0 600 500" style="width:100%;background:#16120f;border:1px solid var(--line);border-radius:14px" role="img" aria-label="Plano de la cocina visto desde arriba"></svg>
+          <p class="note">Visto desde arriba. El punto dorado es quien entra, mirando al frente. Las líneas discontinuas son zonas añadidas porque no se veían en las fotos.</p></div>
+        <div>
+          <div class="row"><label class="note">Ancho (m) <input type="text" id="k-ancho" style="width:70px"></label><label class="note">Fondo (m) <input type="text" id="k-fondo" style="width:70px"></label><button class="btn small" type="button" id="k-ver">Actualizar plano</button></div>
+          <table style="margin-top:8px"><thead><tr><th>Mueble</th><th>Tipo</th><th>Pared</th><th>Orden</th><th>Ancho</th><th>Zona de mise en place</th><th></th></tr></thead><tbody id="k-rows"></tbody></table>
+          <button class="btn small" type="button" id="k-add" style="margin-top:6px">+ Añadir mueble</button>
+          <p class="note" id="k-notas"></p>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn primary" type="button" id="k-guardar">Guardar esta cocina</button><button class="btn warn" type="button" id="k-tipo">Volver a la cocina tipo</button></div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Preparar la mise en place">
+    <div class="row" style="justify-content:space-between"><h2>Lo que necesita cada puesto</h2>
+      <div class="seg" id="edit-p" role="group" aria-label="Puesto que editas">
+        <button type="button" data-p="fria" aria-pressed="true">Fría</button><button type="button" data-p="caliente" aria-pressed="false">Caliente</button><button type="button" data-p="postres" aria-pressed="false">Postres</button>
+      </div></div>
+    <p class="note">Todo es editable: nombre, cantidad y zona de la cocina donde debe estar. Las filas que vienen de una receta lo indican; al quitar la receta se van con ella.</p>
+    <div id="editor"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" type="button" id="b-guardar">Guardar cambios</button><button class="btn warn" type="button" id="b-basico">Volver al básico</button><span class="msg" id="ed-msg" role="status"></span></div>
+  </section>
+
+  <section class="card" aria-label="Subir una receta">
+    <h2>Añadir una receta</h2>
+    <p class="note">De la receta salen sus productos con cantidad, las tareas de preelaboración (picar, cortar, asar, triturar…) y el material que pide. Revisa la propuesta, corrígela y añádela al puesto.</p>
+    <div class="row" style="margin:8px 0 12px"><span class="note">Para el puesto:</span>
+      <div class="seg" id="rec-p" role="group" aria-label="Puesto de la receta"><button type="button" data-p="fria" aria-pressed="false">Fría</button><button type="button" data-p="caliente" aria-pressed="true">Caliente</button><button type="button" data-p="postres" aria-pressed="false">Postres</button></div></div>
+    <div class="seg" id="modes" role="group" aria-label="Origen de la receta" style="margin-bottom:10px">
+      <button type="button" data-m="texto" aria-pressed="true">Pegar texto</button><button type="button" data-m="archivo" aria-pressed="false">Subir foto o documento</button>
+      <button type="button" data-m="url" aria-pressed="false">Pegar enlace</button><button type="button" data-m="ficha" aria-pressed="false">Mis fichas</button>
+    </div>
+    <div data-v="texto"><input type="text" id="r-titulo" maxlength="120" placeholder="Título" style="width:100%;margin-bottom:8px" aria-label="Título"><textarea id="r-texto" maxlength="30000" placeholder="Pega la receta: «Ingredientes» (uno por línea) y «Elaboración»."></textarea></div>
+    <div data-v="archivo" hidden><div class="drop" id="drop" tabindex="0" role="button">Arrastra una foto de la receta (la lee Codex en este equipo) o un documento (PDF, Word, ODT, TXT, HTML) · o pulsa para elegirlo</div><input type="file" id="file" hidden accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp,.pdf,.docx,.odt,.txt,.md,.html,.htm"></div>
+    <div data-v="url" hidden><input type="url" id="r-url" style="width:100%" placeholder="https://… enlace de la receta"></div>
+    <div data-v="ficha" hidden><select id="r-ficha" style="width:100%"></select></div>
+    <div class="row" style="margin-top:10px"><button class="btn primary" type="button" id="b-leer">Leer la receta</button><span class="msg" id="r-msg" role="status"></span></div>
+    <div id="preview" hidden>
+      <h3 id="pv-title"></h3><div id="pv-editor"></div>
+      <div class="row" style="margin-top:10px"><button class="btn primary" type="button" id="b-anadir">Añadir a la mise en place</button><button class="btn" type="button" id="b-descartar">Descartar</button></div>
+    </div>
+    <h3>Recetas añadidas</h3><div id="recetas" class="note">Ninguna todavía.</div>
+  </section>
+
+  <section class="card" aria-label="Registro">
+    <h2>Registro</h2>
+    <table><thead><tr><th>Fecha</th><th>Persona</th><th>Puesto</th><th>Completado</th><th>Errores</th><th>Tiempo</th></tr></thead><tbody id="registro"></tbody></table>
+  </section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var token = (document.querySelector('meta[name="bobmoulds-token"]') || {}).content || '';
+  var DATA = null, edit = 'fria', recP = 'caliente', mode = 'texto', draft = null, proposal = null;
+  var PUESTO_N = { fria: 'Partida fría', caliente: 'Partida caliente', postres: 'Partida de postres' };
+  var KINDS = [['material', 'Material'], ['productos', 'Productos'], ['tareas', 'Tareas']];
+  var TIPOS = [['higiene', 'Higiene'], ['control', 'Control'], ['picar', 'Picar y cortar'], ['preelaboracion', 'Preelaborar']];
+  function api(body) {
+    return fetch('/api/mise', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Bobmoulds-Token': token }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status); return j; }); });
+  }
+  function msg(id, t, k) { var m = $(id); m.textContent = t || ''; m.className = 'msg' + (k ? ' ' + k : ''); }
+  function seg(id, value, onPick) {
+    [].forEach.call($(id).children, function (b) { b.addEventListener('click', function () { [].forEach.call($(id).children, function (x) { x.setAttribute('aria-pressed', String(x === b)); }); onPick(b.dataset.p || b.dataset.m); }); });
+  }
+  function el(tag, attrs, text) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+  function zoneSelect(value) { var s = el('select', { 'aria-label': 'Zona' }); Object.keys(DATA.zonas).forEach(function (z) { var o = el('option', { value: z }, DATA.zonas[z]); if (z === value) o.selected = true; s.appendChild(o); }); return s; }
+  // editor de las tres listas (sirve para el puesto y para la propuesta de una receta)
+  function renderLists(box, lists, recNames) {
+    box.textContent = '';
+    KINDS.forEach(function (kk) {
+      var kind = kk[0], list = lists[kind];
+      box.appendChild(el('h3', {}, kk[1] + ' · ' + list.length));
+      var t = el('table'), head = el('tr');
+      (kind === 'tareas' ? ['Tarea', 'Tipo', ''] : ['Nombre', 'Cantidad', 'Zona de la cocina', '']).forEach(function (h) { head.appendChild(el('th', {}, h)); });
+      var thead = el('thead'); thead.appendChild(head); t.appendChild(thead); var tb = el('tbody'); t.appendChild(tb);
+      list.forEach(function (it, i) {
+        var tr = el('tr');
+        if (kind === 'tareas') {
+          var td = el('td'), inp = el('input', { type: 'text', maxlength: '200', 'aria-label': 'Tarea' }); inp.value = it.texto; inp.addEventListener('input', function () { it.texto = inp.value; }); td.appendChild(inp);
+          if (it.receta && recNames[it.receta]) td.appendChild(el('span', { class: 'from' }, 'De la receta: ' + recNames[it.receta])); tr.appendChild(td);
+          var ts = el('select', { 'aria-label': 'Tipo' }); TIPOS.forEach(function (x) { var o = el('option', { value: x[0] }, x[1]); if (x[0] === it.tipo) o.selected = true; ts.appendChild(o); }); ts.addEventListener('change', function () { it.tipo = ts.value; });
+          var td2 = el('td'); td2.appendChild(ts); tr.appendChild(td2);
+        } else {
+          var a = el('td'), n = el('input', { type: 'text', maxlength: '120', 'aria-label': 'Nombre' }); n.value = it.nombre; n.addEventListener('input', function () { it.nombre = n.value; }); a.appendChild(n);
+          if (it.receta && recNames[it.receta]) a.appendChild(el('span', { class: 'from' }, 'De la receta: ' + recNames[it.receta])); tr.appendChild(a);
+          var b = el('td'), q = el('input', { type: 'text', maxlength: '40', 'aria-label': 'Cantidad' }); q.value = it.cantidad || ''; q.addEventListener('input', function () { it.cantidad = q.value; }); b.appendChild(q); b.style.width = '140px'; tr.appendChild(b);
+          var c = el('td'), zs = zoneSelect(it.zona); zs.addEventListener('change', function () { it.zona = zs.value; }); c.appendChild(zs); c.style.width = '290px'; tr.appendChild(c);
+        }
+        var x = el('td', { class: 'x' }), del = el('button', { type: 'button', class: 'btn small', 'aria-label': 'Quitar' }, '×'); del.addEventListener('click', function () { list.splice(i, 1); renderLists(box, lists, recNames); }); x.appendChild(del); tr.appendChild(x);
+        tb.appendChild(tr);
+      });
+      box.appendChild(t);
+      var add = el('button', { type: 'button', class: 'btn small', style: 'margin-top:6px' }, '+ Añadir ' + (kind === 'tareas' ? 'tarea' : kind === 'material' ? 'material' : 'producto'));
+      add.addEventListener('click', function () { list.push(kind === 'tareas' ? { texto: '', tipo: 'preelaboracion' } : { nombre: '', cantidad: '', zona: kind === 'productos' ? ({ fria: 'refri_fria', caliente: 'refri_caliente', postres: 'abatidor' })[edit] : ({ fria: 'fria', caliente: 'fogones', postres: 'postres' })[edit] }); renderLists(box, lists, recNames); });
+      box.appendChild(add);
+    });
+  }
+  function recNames() { var m = {}; (DATA.recetas || []).forEach(function (r) { m[r.id] = r.titulo; }); return m; }
+  function renderRegistro() {
+    var tb = $('registro'); tb.textContent = '';
+    (DATA.registro || []).slice().reverse().slice(0, 40).forEach(function (r) {
+      var tr = el('tr'); [r.fecha, r.persona, PUESTO_N[r.puesto] || r.puesto, r.hechos + ' / ' + r.total + (r.completo ? ' ✓' : ''), r.errores, Math.floor(r.segundos / 60) + ' min ' + (r.segundos % 60) + ' s'].forEach(function (v, i) { var td = el('td', {}, String(v)); if (i === 3 && r.completo) td.className = 'ok'; tr.appendChild(td); }); tb.appendChild(tr);
+    });
+    if (!(DATA.registro || []).length) { var tr = el('tr'), td = el('td', { colspan: '6' }, 'Aún no hay ninguna mise en place registrada.'); tr.appendChild(td); tb.appendChild(tr); }
+  }
+  function render() {
+    draft = JSON.parse(JSON.stringify(DATA.puestos[edit]));
+    renderLists($('editor'), draft, recNames());
+    var box = $('recetas'); box.textContent = '';
+    if (!DATA.recetas.length) box.textContent = 'Ninguna todavía.';
+    DATA.recetas.forEach(function (r) {
+      var row = el('div', { class: 'row', style: 'margin:4px 0' }); row.appendChild(el('span', { class: 'pill' }, PUESTO_N[r.puesto]));
+      row.appendChild(el('span', {}, r.titulo + ' · ' + r.fecha)); var q = el('button', { type: 'button', class: 'btn small warn' }, 'Quitar');
+      q.addEventListener('click', function () { api({ accion: 'quitar_receta', id: r.id }).then(function (d) { DATA = d; render(); }); }); row.appendChild(q); box.appendChild(row);
+    });
+    renderRegistro();
+  }
+  function load() { return fetch('/api/mise').then(function (r) { return r.json(); }).then(function (d) { DATA = d; render(); }); }
+  var puesto = 'fria';
+  seg('puesto', 'fria', function (p) { puesto = p; });
+  seg('edit-p', 'fria', function (p) { edit = p; render(); msg('ed-msg', ''); });
+  seg('rec-p', 'caliente', function (p) { recP = p; });
+  seg('modes', 'texto', function (m) { mode = m; [].forEach.call(document.querySelectorAll('[data-v]'), function (v) { v.hidden = v.dataset.v !== m; }); if (m === 'ficha' && !$('r-ficha').options.length) fillSheets(); });
+  $('b-entrar').addEventListener('click', function () {
+    var f = $('cocina'); f.hidden = false; f.src = '/vr?modo=mise&puesto=' + encodeURIComponent(puesto) + '&persona=' + encodeURIComponent($('persona').value.trim());
+    f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  $('b-guardar').addEventListener('click', function () {
+    api({ accion: 'guardar', puesto: edit, listas: draft }).then(function (d) { DATA = d; render(); msg('ed-msg', 'Guardado. Quien entre ahora en la cocina lo verá así.', 'ok'); }).catch(function (e) { msg('ed-msg', 'No se pudo guardar: ' + e.message, 'bad'); });
+  });
+  $('b-basico').addEventListener('click', function () {
+    if (!confirm('¿Volver al básico de ' + PUESTO_N[edit] + '? Se pierden sus cambios y las recetas añadidas a este puesto.')) return;
+    api({ accion: 'restablecer', puesto: edit }).then(function (d) { DATA = d; render(); msg('ed-msg', 'Puesto restablecido al básico.', 'ok'); });
+  });
+  function fillSheets() { fetch('/api/neuro/receta', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Bobmoulds-Token': token }, body: '{"accion":"fichas"}' }).then(function (r) { return r.json(); }).then(function (j) { (j.fichas || []).forEach(function (f) { $('r-ficha').appendChild(el('option', { value: f.id }, f.id + ' · ' + f.nombre)); }); }); }
+  var fileData = null;
+  $('drop').addEventListener('click', function () { $('file').click(); });
+  $('file').addEventListener('change', function () { var f = $('file').files[0]; if (!f) return; if (f.size > 12 * 1024 * 1024) { msg('r-msg', 'Pesa más de 12 MB.', 'bad'); return; } var rd = new FileReader(); rd.onload = function () { fileData = { nombre: f.name, datos: String(rd.result) }; $('drop').textContent = 'Archivo: ' + f.name + ' · pulsa «Leer la receta»'; }; rd.readAsDataURL(f); $('file').value = ''; });
+  ['dragenter', 'dragover'].forEach(function (ev) { $('drop').addEventListener(ev, function (e) { e.preventDefault(); }); });
+  $('drop').addEventListener('drop', function (e) { e.preventDefault(); var f = e.dataTransfer.files[0]; if (f) { var dt = new DataTransfer(); dt.items.add(f); $('file').files = dt.files; $('file').dispatchEvent(new Event('change')); } });
+  $('b-leer').addEventListener('click', function () {
+    var body = { accion: 'importar', puesto: recP, origen: mode };
+    if (mode === 'texto') { body.texto = $('r-texto').value; body.titulo = $('r-titulo').value; if (!body.texto.trim()) return; }
+    if (mode === 'url') { body.url = $('r-url').value.trim(); if (!body.url) return; }
+    if (mode === 'ficha') body.id = $('r-ficha').value;
+    if (mode === 'archivo') { if (!fileData) { msg('r-msg', 'Elige primero un archivo.', 'bad'); return; } body.nombre = fileData.nombre; body.datos = fileData.datos; }
+    $('b-leer').disabled = true; msg('r-msg', mode === 'archivo' && /\.(jpe?g|png|webp)$/i.test(body.nombre || '') ? 'Codex está leyendo la foto… (puede tardar un minuto)' : 'Leyendo la receta…');
+    api(body).then(function (p) {
+      proposal = p; $('preview').hidden = false; $('pv-title').textContent = 'Propuesta para ' + PUESTO_N[p.puesto] + ': ' + p.titulo;
+      renderLists($('pv-editor'), p, {}); msg('r-msg', p.productos.length + ' productos, ' + p.tareas.length + ' tareas y ' + p.material.length + ' materiales. Revísalos antes de añadirlos.', 'ok');
+    }).catch(function (e) { msg('r-msg', 'No se pudo leer: ' + e.message, 'bad'); }).then(function () { $('b-leer').disabled = false; });
+  });
+  $('b-anadir').addEventListener('click', function () {
+    if (!proposal) return;
+    api({ accion: 'anadir_receta', puesto: proposal.puesto, titulo: proposal.titulo, fuente: proposal.fuente, material: proposal.material, productos: proposal.productos, tareas: proposal.tareas })
+      .then(function (d) { DATA = d; edit = proposal.puesto; [].forEach.call($('edit-p').children, function (x) { x.setAttribute('aria-pressed', String(x.dataset.p === edit)); }); render(); $('preview').hidden = true; msg('r-msg', 'Añadida a ' + PUESTO_N[proposal.puesto] + '.', 'ok'); proposal = null; })
+      .catch(function (e) { msg('r-msg', 'No se pudo añadir: ' + e.message, 'bad'); });
+  });
+  $('b-descartar').addEventListener('click', function () { proposal = null; $('preview').hidden = true; msg('r-msg', ''); });
+  // ---------- mi cocina ----------
+  var MUEBLES = { mesa: 'Mesa de trabajo', mesa_postres: 'Banco de pastelería', bajo: 'Bajo-mostrador refrigerado', fogones: 'Fogones y plancha', horno: 'Horno', camara: 'Cámara frigorífica', abatidor: 'Abatidor', estante: 'Estantería', estante_secos: 'Economato', pase: 'Pase', fregadero: 'Fregadero', lavavajillas: 'Lavavajillas' };
+  var PAREDES = { frente: 'Frente', derecha: 'Derecha', detras: 'Detrás', izquierda: 'Izquierda', isla: 'Isla (centro)' };
+  var ZCOL = { fria: '#8fd0a2', refri_fria: '#8fd0a2', fogones: '#e2725f', horno: '#e2725f', refri_caliente: '#e2725f', postres: '#d9a36c', abatidor: '#93b9d0', camara: '#93b9d0', economato: '#d9a36c', estante: '#b3a595', pase: '#f3ece4' };
+  var kfotos = [], kitchen = null;
+  function kopts(sel, map, value, extra) { if (extra) sel.appendChild(el('option', { value: '' }, extra)); Object.keys(map).forEach(function (k) { var o = el('option', { value: k }, map[k]); if (k === value) o.selected = true; sel.appendChild(o); }); return sel; }
+  function kRows() {
+    var tb = $('k-rows'); tb.textContent = '';
+    kitchen.elementos.forEach(function (e, i) {
+      var tr = el('tr');
+      var n = el('input', { type: 'text', maxlength: '60', 'aria-label': 'Mueble' }); n.value = e.nombre; n.addEventListener('input', function () { e.nombre = n.value; });
+      var t = kopts(el('select', { 'aria-label': 'Tipo' }), MUEBLES, e.tipo); t.addEventListener('change', function () { e.tipo = t.value; });
+      var p = kopts(el('select', { 'aria-label': 'Pared' }), PAREDES, e.pared); p.addEventListener('change', function () { e.pared = p.value; kPlan(); });
+      var o = el('input', { type: 'text', 'aria-label': 'Orden', style: 'width:46px' }); o.value = e.orden; o.addEventListener('change', function () { e.orden = parseInt(o.value, 10) || 0; kPlan(); });
+      var w = el('input', { type: 'text', 'aria-label': 'Ancho', style: 'width:52px' }); w.value = e.ancho; w.addEventListener('change', function () { e.ancho = parseFloat(String(w.value).replace(',', '.')) || 1; kPlan(); });
+      var z = kopts(el('select', { 'aria-label': 'Zona' }), DATA.zonas, e.zona || '', 'Sin mise en place'); z.addEventListener('change', function () { e.zona = z.value || null; kPlan(); });
+      var d = el('button', { type: 'button', class: 'btn small', 'aria-label': 'Quitar' }, '×'); d.addEventListener('click', function () { kitchen.elementos.splice(i, 1); kRows(); kPlan(); });
+      [n, t, p, o, w, z, d].forEach(function (x) { var td = el('td'); td.appendChild(x); tr.appendChild(td); }); tb.appendChild(tr);
+    });
+  }
+  function kDraw(plano) {
+    var g = $('k-plan'), NS = 'http://www.w3.org/2000/svg'; g.textContent = '';
+    function s(tag, a) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); g.appendChild(e); return e; }
+    var W = plano.ancho, D = plano.fondo, sc = Math.min(540 / W, 440 / D), ox = 300, oy = 250;
+    s('rect', { x: ox - W * sc / 2, y: oy - D * sc / 2, width: W * sc, height: D * sc, fill: '#2a2420', stroke: '#6d6157', 'stroke-width': 3 });
+    var fr = s('text', { x: ox, y: oy - D * sc / 2 - 6, fill: '#d9a441', 'font-size': 13, 'text-anchor': 'middle', 'font-family': 'Segoe UI,Arial' }); fr.textContent = 'FRENTE';
+    plano.elementos.forEach(function (e) {
+      var w = e.ancho_real * sc, h = e.fondo * sc, x = ox + e.x * sc, y = oy + e.z * sc;
+      var r = s('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 4, fill: e.zona ? ZCOL[e.zona] : '#55504a', 'fill-opacity': e.zona ? 0.75 : 0.5, stroke: '#14110f', 'stroke-width': 1.5, transform: 'rotate(' + (-e.rot) + ' ' + x + ' ' + y + ')' });
+      if (e.anadido) { r.setAttribute('stroke', '#f3ece4'); r.setAttribute('stroke-dasharray', '5 4'); r.setAttribute('fill-opacity', 0.25); }
+      var t = s('text', { x: x, y: y + 4, fill: '#120c09', 'font-size': 10.5, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'Segoe UI,Arial' }); t.textContent = e.nombre.length > 18 ? e.nombre.slice(0, 17) + '…' : e.nombre;
+      if (e.anadido) t.setAttribute('fill', '#f3ece4');
+    });
+    s('circle', { cx: ox, cy: oy, r: 9, fill: '#d9a441' }); s('path', { d: 'M' + ox + ' ' + (oy - 22) + ' l-7 10 h14 z', fill: '#d9a441' });
+  }
+  function kPlan() { api({ accion: 'cocina_plano', cocina: kPayload() }).then(function (r) { kDraw(r.plano); }).catch(function (e) { msg('k-msg', e.message, 'bad'); }); }
+  function kPayload() { return { ancho: parseFloat(String($('k-ancho').value).replace(',', '.')), fondo: parseFloat(String($('k-fondo').value).replace(',', '.')), elementos: kitchen.elementos, notas: kitchen.notas || '', fotos: kitchen.fotos || [] }; }
+  function kShow(cocina, plano) {
+    kitchen = JSON.parse(JSON.stringify(cocina)); $('k-edit').hidden = false;
+    $('k-ancho').value = cocina.ancho; $('k-fondo').value = cocina.fondo; $('k-notas').textContent = cocina.notas ? 'Notas de la lectura: ' + cocina.notas : '';
+    kRows(); if (plano) kDraw(plano); else kPlan();
+    var th = $('k-thumbs'); if (!kfotos.length) { th.textContent = ''; (cocina.fotos || []).forEach(function (f) { th.appendChild(el('img', { src: '/mise/foto/' + f, alt: 'Foto de la cocina', style: 'height:64px;border-radius:8px;border:1px solid var(--line)' })); }); }
+  }
+  function kState() { $('k-estado').textContent = DATA.cocina ? 'Cocina propia' : 'Cocina tipo'; if (DATA.cocina && !kitchen) kShow(DATA.cocina, DATA.plano); }
+  $('k-drop').addEventListener('click', function () { $('k-file').click(); });
+  ['dragenter', 'dragover'].forEach(function (ev) { $('k-drop').addEventListener(ev, function (e) { e.preventDefault(); }); });
+  function kAdd(files) {
+    var list = [].slice.call(files || []).slice(0, 6 - kfotos.length), th = $('k-thumbs'); if (!kfotos.length) th.textContent = '';
+    list.forEach(function (f) { if (f.size > 9 * 1024 * 1024) { msg('k-msg', f.name + ' pesa más de 9 MB.', 'bad'); return; } var rd = new FileReader(); rd.onload = function () { kfotos.push({ nombre: f.name, datos: String(rd.result) }); var im = el('img', { src: String(rd.result), alt: f.name, style: 'height:64px;border-radius:8px;border:1px solid var(--line)' }); th.appendChild(im); msg('k-msg', kfotos.length + ' foto(s) lista(s). La primera es el frente.'); }; rd.readAsDataURL(f); });
+  }
+  $('k-file').addEventListener('change', function () { kAdd($('k-file').files); $('k-file').value = ''; });
+  $('k-drop').addEventListener('drop', function (e) { e.preventDefault(); kAdd(e.dataTransfer.files); });
+  $('k-leer').addEventListener('click', function () {
+    if (!kfotos.length) { msg('k-msg', 'Añade primero las fotos.', 'bad'); return; }
+    $('k-leer').disabled = true; msg('k-msg', 'Codex está mirando las fotos… (puede tardar un par de minutos)');
+    api({ accion: 'cocina_fotos', fotos: kfotos }).then(function (r) { kShow(r.cocina, r.plano); msg('k-msg', r.cocina.elementos.length + ' muebles reconocidos. Revisa el plano y guárdalo.', 'ok'); kfotos = []; })
+      .catch(function (e) { msg('k-msg', 'No se pudo: ' + e.message, 'bad'); }).then(function () { $('k-leer').disabled = false; });
+  });
+  $('k-manual').addEventListener('click', function () { kShow(DATA.cocina || { ancho: 6, fondo: 5, elementos: [{ tipo: 'fogones', nombre: 'Fogones', pared: 'frente', orden: 0, ancho: 1.2, zona: 'fogones' }], notas: '', fotos: [] }); });
+  $('k-ver').addEventListener('click', kPlan);
+  $('k-add').addEventListener('click', function () { kitchen.elementos.push({ tipo: 'mesa', nombre: 'Mesa de trabajo', pared: 'frente', orden: kitchen.elementos.length, ancho: 1.2, zona: null }); kRows(); kPlan(); });
+  $('k-guardar').addEventListener('click', function () { api({ accion: 'cocina_guardar', cocina: kPayload() }).then(function (d) { DATA = d; kState(); kDraw(d.plano); msg('k-msg', 'Cocina guardada: la cocina virtual ya tiene esta disposición.', 'ok'); }).catch(function (e) { msg('k-msg', 'No se pudo guardar: ' + e.message, 'bad'); }); });
+  $('k-tipo').addEventListener('click', function () { if (!confirm('¿Volver a la cocina tipo? Se olvida la distribución de tu cocina (las fotos se quedan en el equipo).')) return; api({ accion: 'cocina_restablecer' }).then(function (d) { DATA = d; kitchen = null; $('k-edit').hidden = true; $('k-thumbs').textContent = ''; kState(); msg('k-msg', 'De vuelta a la cocina tipo.', 'ok'); }); });
+
+  load().then(kState).catch(function (e) { msg('ed-msg', 'No se pudo cargar la mise en place: ' + e.message, 'bad'); });
+  // el registro se actualiza solo (lo que se completa en la cocina 3D o en las gafas) sin tocar lo que estás editando
+  setInterval(function () { fetch('/api/mise').then(function (r) { return r.json(); }).then(function (d) { if (DATA) { DATA.registro = d.registro; renderRegistro(); } }).catch(function () {}); }, 15000);
+})();
+</script>
+</body>
+</html>

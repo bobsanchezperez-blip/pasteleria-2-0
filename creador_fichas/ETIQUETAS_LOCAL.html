@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="es" data-ui="base controles pagina kicker titulo subtitulo lead vistas tabla pill card muted campo btn msg hint">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Etiquetas y alérgenos · Pastelería 2.0</title>
+  <style>
+    h2{font:400 1.7rem/1.1 var(--display);margin:0 0 12px}
+    .view[hidden]{display:none}
+    .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+    @media(max-width:960px){.grid2{grid-template-columns:minmax(0,1fr)}}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+    label.grow{flex:1 1 220px}label.f{min-width:0;max-width:100%}label.f select,label.f input,label.f textarea{min-width:0;max-width:100%}label.grow select{width:100%}
+    input[type=number],input[type=text],input[type=date],input[type=search],select,textarea{background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+    input[type=number]{width:100px;text-align:right}
+    textarea{width:100%;min-height:70px;resize:vertical}
+    label.check{display:flex;gap:8px;align-items:center;font-size:.92rem;cursor:pointer}
+    .chips{display:flex;flex-wrap:wrap;gap:6px}
+    .chips label{cursor:pointer}.chips input{position:absolute;opacity:0;pointer-events:none}
+    .chips span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:.82rem}
+    .chips input:checked+span{background:var(--gold);border-color:var(--gold);color:#1A140F;font-weight:700}
+    .chips.traces input:checked+span{background:transparent;border-color:var(--gold);color:var(--gold)}
+    .chips input:disabled+span{opacity:.3;cursor:not-allowed}
+    .chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+    .alerts{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;font-size:.9rem}
+    .alerts li{border-left:3px solid var(--warn);padding:4px 10px;background:#241c17;border-radius:0 8px 8px 0}
+    .alerts li.ok{border-color:var(--ok);background:#18211b}
+    .alerts li.info{border-color:var(--blue);background:#172028}
+    .pill.orient{color:var(--warn);border-color:#5a3a2a}.pill.ok{color:var(--ok);border-color:#2f5240}
+    .ing-table td:first-child{width:72px}
+    /* Matriz de alérgenos */
+    .matrix th.al{writing-mode:vertical-rl;transform:rotate(180deg);height:130px;padding:8px 4px;text-align:left;letter-spacing:.06em}
+    .matrix td.al{text-align:center;padding:6px 4px;font-size:1.05rem}
+    .matrix .has{color:var(--gold)}.matrix .trace{color:var(--muted)}
+    .matrix td.name{white-space:nowrap}
+    /* Etiqueta (vista previa a tamaño real en pantalla, papel blanco) */
+    .stage{background:#2b2622;border-radius:14px;padding:18px;display:flex;overflow:auto}.stage>*{margin:0 auto;flex:none}
+    .label{background:#fff;color:#111;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;font-size:6.4pt;line-height:1.2;padding:3mm 3.2mm;
+           overflow:hidden;display:flex;flex-direction:column;gap:1.1mm;box-shadow:0 8px 24px rgba(0,0,0,.45);color-scheme:light}
+    .label.fmt-s{width:100mm;height:70mm}.label.fmt-m{width:100mm;height:100mm;font-size:7pt}.label.fmt-l{width:100mm;height:150mm;font-size:8pt}.label.fmt-a4{width:105mm;height:74mm}
+    .label .lin b{font-weight:700}
+    .label .den{font-weight:700;font-size:1.32em;line-height:1.1}
+    .label .den small{font-weight:400;font-size:.78em}
+    .label .ing b{font-weight:800;text-transform:uppercase}
+    .label .cols{display:flex;gap:2.5mm;align-items:flex-start}
+    .label .cols>div{min-width:0}
+    .label .facts{flex:1}
+    .label .facts p{margin:0}
+    .label table.nut{border-collapse:collapse;font-size:.9em;flex:none;width:auto}
+    .label table.nut td:first-child,.label table.nut th:first-child{white-space:nowrap}
+    .label table.nut th,.label table.nut td{border:.25mm solid #111;padding:.1mm .9mm;color:#111;font-size:1em;letter-spacing:0;text-transform:none;font-weight:400}
+    .label table.nut th{font-weight:700;text-align:left}
+    .label table.nut td.n{text-align:right;white-space:nowrap}
+    .label table.nut .sub td:first-child{padding-left:2.5mm}
+    .label .big{font-weight:700;font-size:1.12em}
+    .label .op{margin-top:auto;font-size:.88em;color:#333;border-top:.25mm solid #999;padding-top:.8mm}
+    .label p{margin:0}
+    .fit{font-size:.85rem;margin-top:8px}.fit.bad{color:var(--warn)}.fit.ok{color:var(--ok)}
+    #print-area{display:none}
+    @media print{
+      body{background:#fff}
+      main{display:none}
+      #print-area{display:block}
+      #print-area.sheet-a4{display:grid;grid-template-columns:105mm 105mm;grid-auto-rows:74mm}
+      #print-area .label{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+      #print-area.single .label{page-break-after:always;break-after:page}
+      #print-area .matrix-print{color:#111;font:9pt Arial,sans-serif}
+      #print-area .matrix-print table{border-collapse:collapse;width:100%}
+      #print-area .matrix-print th,#print-area .matrix-print td{border:.3mm solid #444;padding:1.2mm;color:#111}
+      #print-area .matrix-print th.al{writing-mode:vertical-rl;transform:rotate(180deg);height:34mm;font-size:8pt;text-transform:none;letter-spacing:0}
+      #print-area .matrix-print td.al{text-align:center;font-size:11pt}
+      #print-area .matrix-print h2{font:700 15pt Arial,sans-serif;margin:0 0 3mm}
+      #print-area .matrix-print p{margin:2mm 0 0;font-size:8pt}
+    }
+  </style>
+  <style id="page-size">@page{size:100mm 70mm;margin:0}</style>
+</head>
+<body>
+<main>
+  <span class="kicker">Bobmoulds · Pastelería 2.0 · Etiquetas</span>
+  <h1>Etiquetas y <em>alérgenos</em></h1>
+  <p class="lead">Etiqueta de cada ficha calculada desde sus ingredientes: lista ordenada por peso, alérgenos resaltados, trazas, porcentaje de los ingredientes del nombre, información nutricional, lote y fecha de caducidad. Lista para imprimir.</p>
+
+  <nav class="views" role="tablist" aria-label="Vistas">
+    <button role="tab" type="button" data-view="etiqueta" aria-selected="true">Etiqueta</button>
+    <button role="tab" type="button" data-view="matriz" aria-selected="false">Alérgenos del catálogo</button>
+    <button role="tab" type="button" data-view="materias" aria-selected="false">Materias primas</button>
+    <button role="tab" type="button" data-view="marcas" aria-selected="false">Productos de marca</button>
+    <button role="tab" type="button" data-view="empresa" aria-selected="false">Datos de la empresa</button>
+  </nav>
+
+  <!-- ETIQUETA -->
+  <section class="view" id="view-etiqueta">
+    <div class="grid2">
+      <div class="card">
+        <div class="row">
+          <label class="f grow">Ficha<select id="l-ficha"></select></label>
+          <button class="btn ghost" type="button" id="l-open">Ver ficha</button>
+        </div>
+        <h3>Esta tirada</h3>
+        <div class="row">
+          <label class="f">Elaboración<input type="date" id="l-made"></label>
+          <label class="f">Lote<input type="text" id="l-lot" maxlength="30" list="l-lots" style="width:150px"></label>
+          <datalist id="l-lots"></datalist>
+          <label class="f">Copias<input type="number" id="l-copies" min="1" max="200" value="8"></label>
+          <label class="f">Formato<select id="l-format">
+            <option value="m">100 × 100 mm (rollo)</option>
+            <option value="l">100 × 150 mm (rollo, recetas largas)</option>
+            <option value="s">100 × 70 mm (rollo)</option>
+            <option value="a4">A4 · 8 etiquetas de 105 × 74 mm</option>
+          </select></label>
+        </div>
+        <h3>Datos fijos de esta ficha</h3>
+        <div class="row">
+          <label class="f grow">Denominación de venta<input type="text" id="l-den" maxlength="160"></label>
+          <label class="f">Peso neto (g)<input type="number" id="l-weight" min="1" step="1"></label>
+          <label class="f">Vida útil (días)<input type="number" id="l-days" min="0" max="730" step="1"></label>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <label class="f grow">Conservación<input type="text" id="l-keep" maxlength="200"></label>
+          <label class="f grow">Modo de empleo<input type="text" id="l-use" maxlength="200"></label>
+        </div>
+        <div class="row" style="margin-top:12px;gap:18px">
+          <label class="check"><input type="checkbox" id="l-thawed"> Se vende descongelado</label>
+          <label class="check"><input type="checkbox" id="l-nut"> Incluir información nutricional</label>
+        </div>
+        <h3>Trazas (contaminación cruzada en tu obrador)</h3>
+        <div class="chips traces" id="l-traces"></div>
+        <h3>Ingredientes</h3>
+        <p class="hint">Ordenados de mayor a menor peso en una pieza. Marca los que deben llevar porcentaje porque aparecen en el nombre o en la imagen del producto.</p>
+        <div class="tablewrap" tabindex="0" role="region" aria-label="Tabla desplazable" style="background:transparent">
+          <table class="ing-table"><thead><tr><th>% en nombre</th><th>Ingrediente</th><th class="num">g / pieza</th><th class="num">%</th></tr></thead><tbody id="l-ings"></tbody></table>
+        </div>
+        <p class="row" style="margin-top:14px"><button class="btn" type="button" id="l-save">Guardar datos de la ficha</button><button class="btn ghost" type="button" id="l-auto">Porcentajes automáticos</button></p>
+        <p class="msg" id="l-msg"></p>
+      </div>
+      <div>
+        <div class="card">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <h2 style="margin:0">Vista previa</h2>
+            <button class="btn" type="button" id="l-print">Imprimir etiquetas</button>
+          </div>
+          <p class="hint">Tamaño real. La etiqueta se imprime siempre en español y en unidades métricas, como exige la normativa en España.</p>
+          <div class="stage" tabindex="0" role="region" aria-label="Vista previa de la etiqueta"><div id="l-preview"></div></div>
+          <p class="fit" id="l-fit"></p>
+        </div>
+        <div class="card" style="margin-top:18px">
+          <h3 style="margin-top:0">Revisión antes de imprimir</h3>
+          <ul class="alerts" id="l-alerts"></ul>
+          <p class="hint" style="margin-top:12px">Herramienta de ayuda: la responsabilidad de la etiqueta es del operador. Confirma composición, alérgenos y valores con las fichas técnicas de tus proveedores.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATRIZ -->
+  <section class="view" id="view-matriz" hidden>
+    <div class="row" style="justify-content:space-between;margin-bottom:14px;align-items:center">
+      <p class="muted" style="margin:0;max-width:70ch">Información de alérgenos de todas las fichas. Imprímela como cartel para la vitrina o el mostrador: es obligatoria también para lo que se vende sin envasar.</p>
+      <button class="btn" type="button" id="m-print">Imprimir cartel</button>
+    </div>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table class="matrix" id="m-table"></table></div>
+    <p class="hint" style="margin-top:10px">● contiene · ○ puede contener trazas</p>
+  </section>
+
+  <!-- MATERIAS -->
+  <section class="view" id="view-materias" hidden>
+    <div class="grid2">
+      <div>
+        <div class="row" style="margin-bottom:12px"><input type="search" id="mt-search" placeholder="Buscar materia prima…" aria-label="Buscar materia prima" style="flex:1 1 240px"></div>
+        <div class="tablewrap" tabindex="0" role="region" aria-label="Tabla desplazable">
+          <table><thead><tr><th>Materia prima</th><th>Alérgenos</th><th class="num">kcal</th><th>Datos</th></tr></thead><tbody id="mt-rows"></tbody></table>
+        </div>
+      </div>
+      <div class="card" id="mt-editor" hidden>
+        <h2 id="mt-title"></h2>
+        <p class="hint" id="mt-note"></p>
+        <label class="f">Producto de marca que usas<select id="mt-ref"></select></label>
+        <p class="hint" style="margin:4px 0 12px">Al elegirlo se rellenan composición, alérgenos, trazas y valores con los datos de la marca. Revísalos y pulsa «Guardar materia prima».</p>
+        <label class="f">Denominación en la etiqueta<input type="text" id="mt-den" maxlength="120"></label>
+        <label class="f" style="margin-top:10px">Composición (si es un ingrediente compuesto)<textarea id="mt-comp" maxlength="600" placeholder="Por ejemplo: azúcar, manteca de cacao, leche entera en polvo, emulgente: lecitina de soja"></textarea></label>
+        <h3>Contiene</h3>
+        <div class="chips" id="mt-all"></div>
+        <h3>Puede contener trazas</h3>
+        <div class="chips traces" id="mt-traces"></div>
+        <h3>Valores por <span data-i18n-skip>100 g</span></h3>
+        <div class="row" id="mt-nut"></div>
+        <p class="row" style="margin-top:14px"><button class="btn" type="button" id="mt-save">Guardar materia prima</button></p>
+        <p class="msg" id="mt-msg"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARCAS -->
+  <section class="view" id="view-marcas" hidden>
+    <p class="muted" style="margin:0 0 14px;max-width:80ch">Referencias de mercado de las marcas profesionales más usadas: chocolates, pralinés, purés, texturizantes, lácteos y vainillas. Datos recogidos de las webs oficiales y de distribuidores; confírmalos con la ficha técnica del lote antes de etiquetar.</p>
+    <div class="row" style="margin-bottom:12px">
+      <input type="search" id="rf-search" placeholder="Buscar producto, marca o ingrediente…" aria-label="Buscar producto de marca" style="flex:1 1 260px">
+      <select id="rf-brand" aria-label="Marca"></select>
+      <select id="rf-type" aria-label="Tipo"></select>
+    </div>
+    <p class="hint" id="rf-count"></p>
+    <div class="grid2">
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Tabla desplazable" style="max-height:900px;overflow:auto">
+        <table><thead><tr><th>Marca</th><th>Producto</th><th>Alérgenos</th><th class="num">kcal</th><th>Datos</th></tr></thead><tbody id="rf-rows"></tbody></table>
+      </div>
+      <div class="card" id="rf-detail" hidden>
+        <span class="kicker" id="rf-brandline"></span>
+        <h2 id="rf-title" style="margin-top:8px"></h2>
+        <div class="row" id="rf-facts" style="gap:18px;margin-bottom:6px"></div>
+        <h3>Composición</h3><p id="rf-comp" data-i18n-skip></p>
+        <h3>Alérgenos</h3><p id="rf-al"></p>
+        <h3>Valores por <span data-i18n-skip>100 g</span></h3><div id="rf-nut"></div>
+        <h3>Uso</h3><p id="rf-use"></p>
+        <p class="hint" id="rf-src"></p>
+        <h3>Usar en mis etiquetas</h3>
+        <div class="row">
+          <label class="f grow">Como materia prima<select id="rf-target"></select></label>
+          <button class="btn" type="button" id="rf-apply">Aplicar y guardar</button>
+        </div>
+        <p class="msg" id="rf-msg"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPRESA -->
+  <section class="view" id="view-empresa" hidden>
+    <div class="card" style="max-width:720px">
+      <h2>Operador responsable</h2>
+      <p class="muted">Aparece al pie de cada etiqueta. Es obligatorio indicar el nombre o razón social y la dirección.</p>
+      <div class="row">
+        <label class="f grow">Nombre o razón social<input type="text" id="e-name" maxlength="200"></label>
+        <label class="f grow">N.º RGSEAA (si lo tienes)<input type="text" id="e-rgseaa" maxlength="200"></label>
+      </div>
+      <label class="f" style="margin-top:10px">Dirección<input type="text" id="e-address" maxlength="200"></label>
+      <label class="f" style="margin-top:10px">Contacto (web, teléfono o correo, opcional)<input type="text" id="e-contact" maxlength="200"></label>
+      <p class="row" style="margin-top:14px"><button class="btn" type="button" id="e-save">Guardar</button></p>
+      <p class="msg" id="e-msg"></p>
+    </div>
+  </section>
+</main>
+<div id="print-area"></div>
+<script>
+(function(){
+  'use strict';
+  var token=(document.querySelector('meta[name="bobmoulds-token"]')||{}).content||'';
+  var DATA=null,current=null,quidEdit=null,matEdit=null;
+  var NUT=[['kcal','kcal'],['grasas','Grasas'],['saturadas','Saturadas'],['hidratos','Hidratos'],['azucares','Azúcares'],['proteinas','Proteínas'],['sal','Sal']];
+  function $(id){return document.getElementById(id)}
+  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+  function say(id,text,kind){var n=$(id);n.textContent=text||'';n.className='msg'+(kind?' '+kind:'')}
+  function post(body){return fetch('/api/etiquetas',{method:'POST',headers:{'Content-Type':'application/json','X-Bobmoulds-Token':token},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Error');return j})})}
+  function load(){return fetch('/api/etiquetas').then(function(r){return r.json()}).then(function(d){DATA=d;return d})}
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function dmy(s){var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+  function addDays(s,n){var d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)}
+  function alName(k){return DATA.alergenos[k]||k}
+  function chips(box,selected,onChange,exclude){
+    box.textContent='';Object.keys(DATA.alergenos).forEach(function(k){
+      var l=el('label'),i=el('input');i.type='checkbox';i.value=k;i.checked=selected.indexOf(k)>=0;
+      if(exclude&&exclude.indexOf(k)>=0){i.disabled=true}
+      i.addEventListener('change',onChange||function(){});l.appendChild(i);l.appendChild(el('span',null,alName(k)));box.appendChild(l)})
+  }
+  function picked(box){return [].map.call(box.querySelectorAll('input:checked:not(:disabled)'),function(i){return i.value})}
+
+  // ---------- vistas
+  var tabs=[].slice.call(document.querySelectorAll('.views button'));
+  function view(name){tabs.forEach(function(b){var on=b.dataset.view===name;b.setAttribute('aria-selected',String(on));$('view-'+b.dataset.view).hidden=!on});
+    if(name==='matriz')paintMatrix();if(name==='materias')paintMaterials();if(name==='marcas')paintRefs();if(name==='empresa')paintCompany()}
+  tabs.forEach(function(b){b.addEventListener('click',function(){view(b.dataset.view)})});
+
+  // ---------- etiqueta
+  function fill(){
+    var sel=$('l-ficha');sel.textContent='';
+    Object.keys(DATA.fichas).forEach(function(id){var f=DATA.fichas[id];sel.appendChild(el('option',null,id+' · '+f.nombre)).value=id});
+    var want=new URLSearchParams(location.search).get('id');
+    sel.value=want&&DATA.fichas[want]?want:Object.keys(DATA.fichas)[0];
+    $('l-made').value=iso(new Date());
+    pick(sel.value);
+  }
+  function lotCode(){return current.id+'-'+$('l-made').value.slice(2).replace(/-/g,'')}
+  function pick(id){
+    current=DATA.fichas[id];var a=current.ajustes;quidEdit=null;
+    $('l-den').value=a.denominacion||'';$('l-den').placeholder=current.denominacion;
+    $('l-weight').value=a.peso_neto||'';$('l-weight').placeholder=String(current.peso_neto);
+    $('l-days').value=a.vida_util_dias;$('l-keep').value=a.conservacion||'';$('l-use').value=a.uso||'';
+    $('l-thawed').checked=!!a.descongelado;$('l-nut').checked=a.nutricion!==false;
+    chips($('l-traces'),current.trazas,paint,current.alergenos);
+    $('l-lot').value=lotCode();
+    var dl=$('l-lots');dl.textContent='';(DATA.lotes[id]||[]).forEach(function(f){var o=el('option');o.value=id+'-'+f.slice(2,10).replace(/-/g,'');dl.appendChild(o)});
+    paintIngredients();paint();say('l-msg','');
+  }
+  function quidSet(){if(quidEdit)return quidEdit;return current.ingredientes.filter(function(r){return r.quid}).map(function(r){return r.clave})}
+  function paintIngredients(){
+    var body=$('l-ings');body.textContent='';var q=quidSet();
+    current.ingredientes.forEach(function(r){
+      var tr=el('tr'),c=el('td'),i=el('input');i.type='checkbox';i.disabled=!r.clave;i.checked=!!r.clave&&q.indexOf(r.clave)>=0;
+      i.setAttribute('aria-label','Indicar porcentaje');
+      i.addEventListener('change',function(){quidEdit=[].map.call(body.querySelectorAll('input:checked'),function(x){return x.dataset.k});paint()});
+      i.dataset.k=r.clave||'';c.appendChild(i);tr.appendChild(c);
+      var name=el('td',null,r.nombre+(r.composicion?' ('+r.composicion+')':''));if(r.sin_datos)name.appendChild(el('span','pill orient',' sin datos'));
+      var rp=ref(r.producto_ref);if(rp){var bh=el('div','hint',rp.marca+' · '+rp.producto);bh.setAttribute('data-i18n-skip','');name.appendChild(bh)}
+      tr.appendChild(name);tr.appendChild(el('td','num',r.g.toLocaleString('es-ES',{maximumFractionDigits:1})));
+      tr.appendChild(el('td','num',r.pct.toLocaleString('es-ES',{maximumFractionDigits:1})));body.appendChild(tr)})
+  }
+  function ingredientText(){
+    var q=quidSet();
+    return current.ingredientes.map(function(r){
+      var text=r.nombre;
+      if(r.clave&&q.indexOf(r.clave)>=0)text+=' '+(r.pct<10?r.pct.toFixed(1):Math.round(r.pct).toString()).replace('.',',')+' %';
+      return text+(r.composicion?' ('+r.composicion+')':'')}).join(', ')
+  }
+  var EMPH=/\b(trigo|gluten|cebada|centeno|avena|espelta|kamut|huevos?|leche(?! de coco)|lactosa|mantequilla|nata|soja|almendras?|avellanas?|pistachos?|nuez|nueces|anacardos?|pecanas?|macadamias?|cacahuetes?|sésamo|apio|mostaza|sulfitos|altramuces|pescado|crustáceos|moluscos)\b/gi;
+  function emphasise(node,text){var last=0,m;EMPH.lastIndex=0;
+    while((m=EMPH.exec(text))){if(m.index>last)node.appendChild(document.createTextNode(text.slice(last,m.index)));node.appendChild(el('b',null,m[0]));last=m.index+m[0].length}
+    if(last<text.length)node.appendChild(document.createTextNode(text.slice(last)))}
+  function settings(){return{denominacion:$('l-den').value.trim(),peso_neto:$('l-weight').value?Number($('l-weight').value):null,
+    vida_util_dias:Number($('l-days').value||0),conservacion:$('l-keep').value.trim(),uso:$('l-use').value.trim(),
+    descongelado:$('l-thawed').checked,nutricion:$('l-nut').checked,trazas:picked($('l-traces'))}}
+  function buildLabel(fmt){
+    var s=settings(),L=el('div','label fmt-'+fmt);L.setAttribute('data-i18n-skip','');L.setAttribute('lang','es');
+    var den=el('p','den',s.denominacion||current.denominacion);if(s.descongelado)den.appendChild(el('small',null,' · descongelado'));L.appendChild(den);
+    var ing=el('p','ing');ing.appendChild(el('b',null,'Ingredientes: '));ing.firstChild.style.textTransform='none';emphasise(ing,ingredientText()+'.');L.appendChild(ing);
+    var traces=s.trazas.slice();current.trazas.forEach(function(t){if(traces.indexOf(t)<0&&current.alergenos.indexOf(t)<0)traces.push(t)});
+    if(traces.length)L.appendChild(el('p',null,'Puede contener trazas de '+traces.map(function(t){return alName(t).toLowerCase()}).join(', ')+'.'));
+    var cols=el('div','cols'),facts=el('div','facts');
+    var w=s.peso_neto||current.peso_neto;
+    facts.appendChild(el('p','big','Peso neto: '+String(w).replace('.',',')+' g'));
+    facts.appendChild(el('p',null,'Lote: '+($('l-lot').value||lotCode())));
+    var made=$('l-made').value||iso(new Date());
+    facts.appendChild(el('p','big','Fecha de caducidad: '+dmy(addDays(made,s.vida_util_dias))));
+    if(s.conservacion)facts.appendChild(el('p',null,s.conservacion));
+    if(s.descongelado)facts.appendChild(el('p',null,'Producto descongelado. No volver a congelar.'));
+    if(s.uso)facts.appendChild(el('p',null,s.uso));
+    cols.appendChild(facts);
+    var n=current.nutricion_texto;
+    if(s.nutricion&&fmt!=='m'&&fmt!=='l'){L.appendChild(cols);
+      var lin=el('p','lin');lin.appendChild(el('b',null,'Información nutricional por 100 g: '));
+      lin.appendChild(document.createTextNode('valor energético '+n.kj+' kJ / '+n.kcal+' kcal; grasas '+n.grasas+' g, de las cuales saturadas '+n.saturadas+' g; hidratos de carbono '+n.hidratos+' g, de los cuales azúcares '+n.azucares+' g; proteínas '+n.proteinas+' g; sal '+n.sal+' g.'));
+      L.appendChild(lin);cols=null}
+    else if(s.nutricion){var t=el('table','nut');
+      var head=el('tr');head.appendChild(el('th',null,'Valores medios'));head.appendChild(el('th',null,'por 100 g'));t.appendChild(head);
+      [['Valor energético',n.kj+' kJ / '+n.kcal+' kcal',''],['Grasas',n.grasas+' g',''],['de las cuales saturadas',n.saturadas+' g','sub'],['Hidratos de carbono',n.hidratos+' g',''],
+       ['de los cuales azúcares',n.azucares+' g','sub'],['Proteínas',n.proteinas+' g',''],['Sal',n.sal+' g','']].forEach(function(r){var tr=el('tr',r[2]);tr.appendChild(el('td',null,r[0]));tr.appendChild(el('td','n',r[1]));t.appendChild(tr)});
+      cols.appendChild(t)}
+    if(cols)L.appendChild(cols);
+    var c=DATA.empresa,op=[c.razon_social,c.direccion].filter(Boolean).join(' · ');
+    var foot=el('p','op',(op||'Falta el nombre y la dirección del operador')+(c.rgseaa?' · RGSEAA '+c.rgseaa:'')+(c.contacto?' · '+c.contacto:''));L.appendChild(foot);
+    return L
+  }
+  function paint(){
+    if(!current)return;var fmt=$('l-format').value,box=$('l-preview');box.textContent='';var L=buildLabel(fmt);box.appendChild(L);
+    var over=L.scrollHeight>L.clientHeight+1||L.scrollWidth>L.clientWidth+1,fit=$('l-fit');
+    fit.className='fit '+(over?'bad':'ok');fit.textContent=over?'El texto no cabe en este formato: usa uno más grande o acorta la denominación o la conservación.':'El texto cabe en este formato con la letra mínima legal.';
+    alerts();
+  }
+  function alerts(){
+    var ul=$('l-alerts');ul.textContent='';
+    function add(text,kind){ul.appendChild(el('li',kind||'',text))}
+    var r=current.revisar;
+    if(r.faltan_en_ficha.length)add('La ficha no menciona '+r.faltan_en_ficha.map(alName).join(', ').toLowerCase()+', pero sus ingredientes lo contienen. Corrige el apartado de alérgenos de la ficha.');
+    if(r.sobran_en_ficha.length)add('La ficha menciona '+r.sobran_en_ficha.map(alName).join(', ').toLowerCase()+' y ningún ingrediente lo contiene. Si es por contaminación cruzada, márcalo en trazas.','info');
+    if(current.sin_asignar.length)add('Ingredientes sin materia prima asignada en el escandallo: '+current.sin_asignar.join(', ')+'.');
+    var orient=current.ingredientes.filter(function(x){return x.orientativo}).length;
+    if(orient)add(orient+' materias primas tienen datos de etiqueta orientativos. Confírmalos con la ficha técnica del proveedor en «Materias primas».','info');
+    if(current.sin_datos.length)add('Sin valores nutricionales: '+current.sin_datos.join(', ')+'. La tabla solo cubre el '+current.nutricion_cobertura+' % del peso.');
+    if(!DATA.empresa.razon_social||!DATA.empresa.direccion)add('Falta el nombre y la dirección del operador en «Datos de la empresa».');
+    var w=Number($('l-weight').value||current.peso_neto);if(Math.abs(w-current.peso_pieza_calculado)>current.peso_pieza_calculado*0.1)add('El peso neto ('+w+' g) se aleja más de un 10 % del calculado con la ficha ('+current.peso_pieza_calculado+' g). Pésalo en el primer lote.','info');
+    current.notas.forEach(function(n){add(n,'info')});
+    if(!ul.children.length)add('Todo en orden.','ok');
+  }
+  ['l-den','l-weight','l-days','l-keep','l-use','l-lot','l-thawed','l-nut','l-format'].forEach(function(id){$(id).addEventListener('input',paint);$(id).addEventListener('change',paint)});
+  $('l-made').addEventListener('change',function(){$('l-lot').value=lotCode();paint()});
+  $('l-ficha').addEventListener('change',function(){history.replaceState(null,'','?id='+encodeURIComponent(this.value));pick(this.value)});
+  $('l-open').addEventListener('click',function(){if(window.parent!==window)window.parent.postMessage({type:'bobmoulds-open-sheet',id:current.id},location.origin);else location.href='/fichas#'+encodeURIComponent(current.id)});
+  $('l-auto').addEventListener('click',function(){quidEdit=null;var body={fichas:{}};body.fichas[current.id]={quid:null};
+    post(body).then(load).then(function(){pick(current.id);say('l-msg','Porcentajes calculados según el nombre de la ficha.','ok')}).catch(function(e){say('l-msg',e.message,'err')})});
+  $('l-save').addEventListener('click',function(){
+    if(!token){say('l-msg','Abre esta página desde el catálogo local para guardar.','err');return}
+    var s=settings(),body={fichas:{}};if(quidEdit)s.quid=quidEdit;body.fichas[current.id]=s;
+    post(body).then(load).then(function(){pick(current.id);say('l-msg','Guardado.','ok')}).catch(function(e){say('l-msg',e.message,'err')})});
+  $('l-print').addEventListener('click',function(){
+    var fmt=$('l-format').value,n=Math.max(1,Math.min(200,Number($('l-copies').value||1))),area=$('print-area');area.textContent='';
+    area.className=fmt==='a4'?'sheet-a4':'single';
+    $('page-size').textContent=fmt==='a4'?'@page{size:A4 portrait;margin:0}':fmt==='m'?'@page{size:100mm 100mm;margin:0}':fmt==='l'?'@page{size:100mm 150mm;margin:0}':'@page{size:100mm 70mm;margin:0}';
+    for(var i=0;i<n;i++)area.appendChild(buildLabel(fmt));
+    window.print();
+  });
+
+  // ---------- matriz
+  function paintMatrix(){
+    var t=$('m-table');t.textContent='';t.appendChild(matrixRows(false))
+  }
+  function matrixRows(){
+    var frag=document.createDocumentFragment(),head=el('tr');head.appendChild(el('th',null,'Ficha'));
+    Object.keys(DATA.alergenos).forEach(function(k){head.appendChild(el('th','al',DATA.alergenos[k]))});frag.appendChild(head);
+    Object.keys(DATA.fichas).forEach(function(id){var f=DATA.fichas[id],tr=el('tr');
+      var name=el('td','name');name.appendChild(el('b',null,f.nombre));name.appendChild(el('span','muted',' '+id));tr.appendChild(name);
+      Object.keys(DATA.alergenos).forEach(function(k){var has=f.alergenos.indexOf(k)>=0,tr2=f.trazas.indexOf(k)>=0;
+        var td=el('td','al '+(has?'has':tr2?'trace':''),has?'●':tr2?'○':'');td.title=DATA.alergenos[k];tr.appendChild(td)});
+      frag.appendChild(tr)});
+    return frag
+  }
+  $('m-print').addEventListener('click',function(){
+    var area=$('print-area');area.textContent='';area.className='';$('page-size').textContent='@page{size:A4 landscape;margin:10mm}';
+    var box=el('div','matrix-print');box.setAttribute('data-i18n-skip','');box.appendChild(el('h2',null,'Información sobre alérgenos'+(DATA.empresa.razon_social?' · '+DATA.empresa.razon_social:'')));
+    var t=el('table');t.appendChild(matrixRows());box.appendChild(t);
+    box.appendChild(el('p',null,'● contiene · ○ puede contener trazas. Reglamento (UE) 1169/2011. Si tienes alguna alergia o intolerancia, consulta a nuestro personal.'));
+    area.appendChild(box);window.print();
+  });
+
+  // ---------- materias
+  function paintMaterials(){
+    var q=($('mt-search').value||'').toLowerCase(),body=$('mt-rows');body.textContent='';
+    Object.keys(DATA.materias).forEach(function(k){var m=DATA.materias[k];
+      if(q&&(m.nombre+' '+m.denominacion).toLowerCase().indexOf(q)<0)return;
+      var tr=el('tr','pick'+(k===matEdit?' on':''));tr.appendChild(el('td',null,m.nombre));
+      tr.appendChild(el('td','muted',m.alergenos.map(alName).join(', ')||'—'));
+      tr.appendChild(el('td','num',m.nutricion?String(Math.round(m.nutricion.kcal)):'—'));
+      var st=el('td');st.appendChild(el('span','pill '+(m.orientativo?'orient':'ok'),m.orientativo?'por confirmar':'confirmado'));
+      var rp=ref(m.producto_ref);if(rp){var b=el('div','hint',rp.marca+' · '+rp.producto);b.setAttribute('data-i18n-skip','');st.appendChild(b)}tr.appendChild(st);
+      tr.addEventListener('click',function(){editMaterial(k)});body.appendChild(tr)})
+  }
+  $('mt-search').addEventListener('input',paintMaterials);
+  function editMaterial(k){
+    matEdit=k;var m=DATA.materias[k];$('mt-editor').hidden=false;$('mt-title').textContent=m.nombre;
+    $('mt-note').textContent=m.aviso||'';$('mt-den').value=m.denominacion;$('mt-comp').value=m.composicion||'';
+    chips($('mt-all'),m.alergenos);chips($('mt-traces'),m.trazas||[]);
+    fillRefSelect($('mt-ref'),k,m.producto_ref);
+    var box=$('mt-nut');box.textContent='';NUT.forEach(function(n){var l=el('label','f',n[1]+(n[0]==='kcal'?'':' (g)')),i=el('input');i.type='number';i.min='0';i.step='0.1';i.id='mt-n-'+n[0];
+      i.value=m.nutricion?m.nutricion[n[0]]:'';l.appendChild(i);box.appendChild(l)});
+    say('mt-msg','');paintMaterials();
+  }
+  $('mt-save').addEventListener('click',function(){
+    if(!token){say('mt-msg','Abre esta página desde el catálogo local para guardar.','err');return}
+    var nut={},empty=true;NUT.forEach(function(n){var v=$('mt-n-'+n[0]).value;if(v!=='')empty=false;nut[n[0]]=v===''?0:Number(v)});
+    var change={denominacion:$('mt-den').value,composicion:$('mt-comp').value,alergenos:picked($('mt-all')),trazas:picked($('mt-traces')),nutricion:empty?null:nut,producto_ref:$('mt-ref').value||null};
+    var body={materias:{}};body.materias[matEdit]=change;
+    post(body).then(load).then(function(){var id=current&&current.id;if(id)current=DATA.fichas[id];editMaterial(matEdit);say('mt-msg','Guardado. Las etiquetas ya usan estos datos.','ok')}).catch(function(e){say('mt-msg',e.message,'err')})});
+
+  // ---------- productos de marca
+  var refSel=null;
+  function refs(){return (DATA.referencias&&DATA.referencias.productos)||[]}
+  function ref(id){if(!id)return null;for(var i=0,a=refs();i<a.length;i++)if(a[i].id===id)return a[i];return null}
+  function full(p){return !!(p.composicion&&p.nutricion)}
+  function fillRefSelect(sel,key,current){
+    sel.textContent='';var none=el('option',null,'Genérico (sin marca)');none.value='';sel.appendChild(none);
+    var sug=refs().filter(function(p){return p.materia===key});
+    function group(label,list){if(!list.length)return;var g=document.createElement('optgroup');g.label=label;
+      list.forEach(function(p){var o=el('option',null,p.marca+' · '+p.producto+(full(p)?'':' (datos parciales)'));o.value=p.id;g.appendChild(o)});sel.appendChild(g)}
+    group('Sugeridos para esta materia',sug);
+    var brands={};refs().forEach(function(p){if(p.materia!==key)(brands[p.marca]=brands[p.marca]||[]).push(p)});
+    Object.keys(brands).sort().forEach(function(b){group(b,brands[b])});
+    sel.value=current&&ref(current)?current:'';
+  }
+  function applyRef(p){
+    if(p.composicion)$('mt-comp').value=p.composicion.replace(/^\s*ingredientes:\s*/i,'');
+    chips($('mt-all'),p.alergenos||[]);if(p.trazas)chips($('mt-traces'),p.trazas);
+    if(p.nutricion)NUT.forEach(function(n){$('mt-n-'+n[0]).value=p.nutricion[n[0]]});
+    say('mt-msg',p.nutricion?'Datos de '+p.marca+' cargados. Revisa y guarda.':'Datos de '+p.marca+' cargados. Esta referencia no trae valores nutricionales: se mantienen los anteriores.','');
+  }
+  $('mt-ref').addEventListener('change',function(){var p=ref(this.value);if(p)applyRef(p)});
+  function opts(sel,label,values){var keep=sel.value;sel.textContent='';var o=el('option',null,label);o.value='';sel.appendChild(o);
+    values.forEach(function(v){var x=el('option',null,v[1]);x.value=v[0];sel.appendChild(x)});sel.value=keep}
+  var TIPOS={choco_negro:'Chocolate negro',choco_leche:'Chocolate con leche',choco_blanco:'Chocolate blanco',choco_color:'Chocolate de color o sabor',cacao:'Cacao en polvo y nibs',manteca_cacao:'Manteca de cacao',
+    praline_almendra:'Praliné de almendra',praline_avellana:'Praliné de avellana',pasta_pistacho:'Pistacho',pasta_avellana:'Pasta de avellana',pasta_almendra:'Pasta de almendra',harina_fruto_seco:'Harina de fruto seco',
+    pure_fruta:'Puré de fruta',fruta_liofilizada:'Fruta liofilizada y crispies',nata:'Nata',mantequilla:'Mantequilla',leche_polvo:'Leche en polvo',gelatina:'Gelatina',pectina:'Pectina',agar:'Agar',gelificante:'Gelificantes',
+    espesante:'Espesantes',estabilizante:'Estabilizantes',emulgente:'Emulgentes',azucar_especial:'Azúcares técnicos',glucosa:'Glucosa',vainilla:'Vainilla',colorante:'Colorantes',glaseado:'Glaseados',relleno:'Rellenos',crujiente:'Crujientes',acido:'Ácidos',otro:'Otros'};
+  function paintRefs(){
+    var all=refs(),brands={},types={};all.forEach(function(p){brands[p.marca]=(brands[p.marca]||0)+1;types[p.tipo]=1});
+    opts($('rf-brand'),'Todas las marcas',Object.keys(brands).sort().map(function(b){return[b,b+' ('+brands[b]+')']}));
+    opts($('rf-type'),'Todos los tipos',Object.keys(types).sort(function(a,b){return (TIPOS[a]||a).localeCompare(TIPOS[b]||b)}).map(function(t){return[t,TIPOS[t]||t]}));
+    var q=($('rf-search').value||'').toLowerCase(),fb=$('rf-brand').value,ft=$('rf-type').value,body=$('rf-rows');body.textContent='';var n=0;
+    all.forEach(function(p){
+      if(fb&&p.marca!==fb||ft&&p.tipo!==ft)return;
+      if(q&&(p.marca+' '+p.producto+' '+(p.linea||'')+' '+(p.composicion||'')).toLowerCase().indexOf(q)<0)return;n++;
+      var tr=el('tr','pick'+(p.id===refSel?' on':''));tr.appendChild(el('td',null,p.marca));var name=el('td',null,p.producto);name.setAttribute('data-i18n-skip','');tr.appendChild(name);
+      tr.appendChild(el('td','muted',(p.alergenos||[]).map(alName).join(', ')||'—'));
+      tr.appendChild(el('td','num',p.nutricion?String(Math.round(p.nutricion.kcal)):'—'));
+      var st=el('td');st.appendChild(el('span','pill '+(full(p)?'ok':'orient'),full(p)?'completo':'parcial'));tr.appendChild(st);
+      tr.addEventListener('click',function(){showRef(p.id)});body.appendChild(tr)});
+    $('rf-count').textContent=n+' de '+all.length+' productos';
+    if(!all.length)$('rf-count').textContent='No se han cargado los productos de marca: cierra la ventana del servidor y vuelve a abrir Pastelería (INICIAR_PRODUCTO.cmd) para que lea los datos nuevos.';
+  }
+  ['rf-search','rf-brand','rf-type'].forEach(function(id){$(id).addEventListener('input',paintRefs)});
+  function pc(v){return v==null?null:String(v).replace('.',',')+' %'}
+  function showRef(id){
+    refSel=id;var p=ref(id);$('rf-detail').hidden=false;
+    $('rf-brandline').textContent=p.marca+(p.linea?' · '+p.linea:'');$('rf-title').textContent=p.producto;$('rf-title').setAttribute('data-i18n-skip','');
+    var f=$('rf-facts');f.textContent='';
+    [['Referencia',p.referencia],['Cacao',pc(p.cacao_pct)],['Grasa',pc(p.grasa_pct)],['Azúcar',pc(p.azucar_pct)],
+     ['Leche',pc(p.leche_pct)],['Fruta',pc(p.fruta_pct)],['Origen',p.origen],['Formato',p.formato]].forEach(function(x){
+      if(x[1]==null||x[1]==='')return;var d=el('div');d.appendChild(el('div','muted',x[0]));var v=el('div',null,String(x[1]));v.setAttribute('data-i18n-skip','');d.appendChild(v);f.appendChild(d)});
+    $('rf-comp').textContent=p.composicion||'Sin dato publicado.';
+    $('rf-al').textContent=((p.alergenos||[]).length?'Contiene: '+p.alergenos.map(alName).join(', '):'Sin alérgenos declarados')+'. '+(p.trazas==null?'Trazas: sin dato.':(p.trazas.length?'Puede contener: '+p.trazas.map(alName).join(', ')+'.':'Sin trazas declaradas.'));
+    var nb=$('rf-nut');nb.textContent='';
+    if(p.nutricion){var t=el('table');NUT.forEach(function(n){var tr=el('tr');tr.appendChild(el('td',null,n[1]));tr.appendChild(el('td','num',String(p.nutricion[n[0]]).replace('.',',')+(n[0]==='kcal'?'':' g')));t.appendChild(tr)});nb.appendChild(t)}
+    else nb.appendChild(el('p','muted','Sin tabla nutricional publicada.'));
+    var use=[p.notas_uso,p.dosis?'Dosis: '+p.dosis:null,p.conservacion?'Conservación: '+p.conservacion:null].filter(Boolean).join(' · ');$('rf-use').textContent=use||'—';
+    var src=$('rf-src');src.textContent='Fuente: ';(p.fuente||'').split(/\s*[|;]\s*/).filter(Boolean).forEach(function(u,i){if(!/^https?:\/\//.test(u))return;var a=el('a',null,u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]);a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.style.color='var(--gold)';if(i)src.appendChild(document.createTextNode(' · '));src.appendChild(a)});
+    var sel=$('rf-target');sel.textContent='';Object.keys(DATA.materias).forEach(function(k){var o=el('option',null,DATA.materias[k].nombre);o.value=k;sel.appendChild(o)});
+    sel.value=p.materia&&DATA.materias[p.materia]?p.materia:Object.keys(DATA.materias)[0];say('rf-msg','');paintRefs();
+  }
+  $('rf-apply').addEventListener('click',function(){
+    if(!token){say('rf-msg','Abre esta página desde el catálogo local para guardar.','err');return}
+    var p=ref(refSel),key=$('rf-target').value,change={producto_ref:p.id,alergenos:p.alergenos||[]};
+    if(p.composicion)change.composicion=p.composicion.replace(/^\s*ingredientes:\s*/i,'');if(p.trazas)change.trazas=p.trazas;if(p.nutricion)change.nutricion=p.nutricion;
+    var body={materias:{}};body.materias[key]=change;
+    post(body).then(load).then(function(){if(current)current=DATA.fichas[current.id];say('rf-msg','Guardado: «'+DATA.materias[key].nombre+'» usa ahora '+p.marca+' · '+p.producto+'.','ok')}).catch(function(e){say('rf-msg',e.message,'err')})});
+
+  // ---------- empresa
+  function paintCompany(){var c=DATA.empresa;$('e-name').value=c.razon_social;$('e-address').value=c.direccion;$('e-rgseaa').value=c.rgseaa;$('e-contact').value=c.contacto}
+  $('e-save').addEventListener('click',function(){
+    if(!token){say('e-msg','Abre esta página desde el catálogo local para guardar.','err');return}
+    post({empresa:{razon_social:$('e-name').value,direccion:$('e-address').value,rgseaa:$('e-rgseaa').value,contacto:$('e-contact').value}})
+      .then(load).then(function(){say('e-msg','Guardado.','ok');if(current){current=DATA.fichas[current.id];paint()}}).catch(function(e){say('e-msg',e.message,'err')})});
+
+  load().then(function(){fill();var v=new URLSearchParams(location.search).get('vista');if(v&&$('view-'+v))view(v)})
+    .catch(function(){document.querySelector('.lead').textContent='No se pudieron cargar las etiquetas. ¿Está en marcha el servidor local?'});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+Modelos 3D de Pastelería 2.0
+
+Cada carpeta es un diseño de la «Tarta paramétrica»:
+  pieza_*.stl            la pieza (tarta o bombón) en milímetros, apoyada en Z = 0
+  bandeja_FxC_*.stl      la pieza repetida en matriz (filas x columnas) para llevar a MoldBoxer
+  parametros.json        forma, medidas, patrón, matriz y fecha
+
+El molde de silicona se genera dentro de MoldBoxer (complemento de Blender) a partir de la bandeja.

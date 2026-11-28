@@ -1,0 +1,231 @@
+{
+  "aviso": "Fichas retiradas de Pastelería 2.0 por decisión de Chago. No se muestran en la web ni en el libro; se conservan aquí para poder recuperarlas.",
+  "recetas": [
+    {
+      "id": "P20-15",
+      "nombre": "Abisal de Pistacho, Mandarina y Sésamo",
+      "subtitulo": "Glaseado verde agua aterciopelado · Mousse de pistacho y vainilla · Inserto de mandarina y albaricoque · Biscuit de sésamo negro y pistacho",
+      "color": "#e8d1ba",
+      "gramos_por_unidad": 161,
+      "rendimiento_unidades": 8,
+      "perfil": "Propuesta original y provisional inspirada únicamente en la estética marina de la imagen: pistacho cremoso, mandarina ácida, sésamo negro tostado y vainilla, con contraste de texturas.",
+      "alergenos": "Previstos: leche y derivados, huevo, pistacho, almendra, sésamo y gluten de trigo. El chocolate, colorantes, purés, pectina, gelatina y demás materias primas deben revisarse por posibles trazas y contaminación cruzada declaradas por cada proveedor.",
+      "acabado": "Por validar en obrador. Molde declarado: ",
+      "volumen_ml": 0.0,
+      "capas": [
+        {
+          "nombre": "Glaseado verde agua aterciopelado",
+          "g": 18,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Mousse de pistacho y vainilla",
+          "g": 85,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Inserto de mandarina y albaricoque",
+          "g": 30,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Biscuit de sésamo negro y pistacho",
+          "g": 28,
+          "color": "#e8d1ba"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Glaseado verde agua aterciopelado",
+          "uso_g": 144,
+          "ingredientes": [
+            [
+              "Chocolate blanco",
+              55
+            ],
+            [
+              "Leche entera",
+              38
+            ],
+            [
+              "Nata 35 % MG",
+              30
+            ],
+            [
+              "Glucosa",
+              20
+            ],
+            [
+              "Gelatina 200 Bloom",
+              3
+            ],
+            [
+              "Agua para hidratar la gelatina",
+              15
+            ],
+            [
+              "Ralladura fina de mandarina",
+              1
+            ],
+            [
+              "Colorante alimentario verde azulado liposoluble o hidrosoluble compatible",
+              0.4
+            ],
+            [
+              "Colorante alimentario blanco",
+              0.6
+            ],
+            [
+              "Vainilla",
+              1
+            ]
+          ],
+          "proceso": "Hidratar la gelatina en sus 15 g de agua durante 10 minutos. Calentar leche, nata, glucosa y ralladura a 80–85 °C. Retirar, incorporar la gelatina y verter sobre el chocolate blanco. Emulsionar sin introducir aire; añadir vainilla y colorantes gradualmente. Colar y madurar tapado 8–12 horas a 4 °C. Usar a 28–32 °C sobre piezas congeladas a aproximadamente −18 °C. Para el aspecto moteado, reservar una pequeña porción marfil y aplicarla de forma irregular antes del glaseado principal."
+        },
+        {
+          "nombre": "Mousse de pistacho y vainilla",
+          "uso_g": 680,
+          "ingredientes": [
+            [
+              "Leche entera",
+              145
+            ],
+            [
+              "Yemas pasteurizadas",
+              55
+            ],
+            [
+              "Azúcar",
+              48
+            ],
+            [
+              "Pasta pura de pistacho",
+              115
+            ],
+            [
+              "Chocolate blanco",
+              105
+            ],
+            [
+              "Gelatina 200 Bloom",
+              8
+            ],
+            [
+              "Agua para hidratar la gelatina",
+              40
+            ],
+            [
+              "Nata 35 % MG semimontada",
+              285
+            ],
+            [
+              "Vainilla",
+              2
+            ]
+          ],
+          "proceso": "Hidratar la gelatina en el agua durante 10 minutos. Calentar la leche con la vainilla. Mezclar yemas y azúcar; cocer con la leche como crema inglesa hasta 82–84 °C durante aproximadamente 1 minuto, sin hervir. Incorporar la gelatina, verter sobre el chocolate y la pasta de pistacho y emulsionar. Enfriar a 30–32 °C. Integrar la nata semimontada en dos o tres adiciones. Utilizar inmediatamente para el montaje; mantener la preparación por debajo de 10 °C durante las esperas."
+        },
+        {
+          "nombre": "Inserto de mandarina y albaricoque",
+          "uso_g": 240,
+          "ingredientes": [
+            [
+              "Puré de mandarina",
+              135
+            ],
+            [
+              "Puré de albaricoque",
+              70
+            ],
+            [
+              "Azúcar",
+              38
+            ],
+            [
+              "Pectina NH",
+              4
+            ],
+            [
+              "Zumo de limón",
+              12
+            ],
+            [
+              "Mantequilla",
+              18
+            ],
+            [
+              "Ralladura fina de mandarina",
+              1
+            ]
+          ],
+          "proceso": "Mezclar el azúcar con la pectina. Calentar los purés y la ralladura a 40 °C; añadir la mezcla en lluvia batiendo. Llevar a ebullición y mantener 60–90 segundos. Retirar, agregar el zumo de limón y enfriar a 45 °C antes de emulsionar la mantequilla. Dosificar 30 g por inserto o en una plancha para cortar. Congelar al menos 4 horas a −18 °C."
+        },
+        {
+          "nombre": "Biscuit de sésamo negro y pistacho",
+          "uso_g": 224,
+          "ingredientes": [
+            [
+              "Claras pasteurizadas",
+              72
+            ],
+            [
+              "Azúcar",
+              48
+            ],
+            [
+              "Harina de almendra",
+              42
+            ],
+            [
+              "Harina de trigo",
+              25
+            ],
+            [
+              "Pistacho molido",
+              28
+            ],
+            [
+              "Pasta de sésamo negro",
+              24
+            ],
+            [
+              "Mantequilla fundida",
+              16
+            ],
+            [
+              "Sal fina",
+              1
+            ]
+          ],
+          "proceso": "Precalentar el horno a 170 °C. Montar las claras y añadir el azúcar progresivamente hasta obtener un merengue flexible. Incorporar los ingredientes secos tamizados, después la pasta de sésamo y la mantequilla a 35–40 °C. Extender a 8–10 mm. Hornear 10–14 minutos a 170 °C, hasta que el centro recupere su forma al tocarlo. Enfriar, cortar bases adaptadas al molde y congelar protegidas."
+        }
+      ],
+      "montaje": "Lote previsto: 8 unidades. Preparar insertos de mandarina y congelarlos. En moldes individuales aptos para congelación y contacto alimentario, dosificar parte de la mousse, haciendo que suba por las paredes. Colocar el inserto congelado centrado, cubrir con mousse y cerrar con el biscuit, dejando la base enrasada. Peso teórico antes del glaseado: unos 143 g por unidad; acabado aproximado: 161 g por unidad. Congelar un mínimo de 8 horas a −18 °C. Desmoldar completamente congelado, glasear a 28–32 °C y decorar de manera abstracta con relieves o pequeñas piezas de chocolate para evocar la referencia sin reproducirla literalmente. Descongelar bajo refrigeración, idealmente entre 4 y 6 horas a 4 °C, y servir a 8–10 °C.",
+      "control": "Ficha de ensayo, no validada. Verificar pesos reales de llenado antes de producir el lote completo. Controlar crema inglesa a 82–84 °C, cocción del gel durante 60–90 segundos, glaseado a 28–32 °C y congelación del centro hasta alcanzar aproximadamente −18 °C. Emplear materias primas pasteurizadas, utensilios higienizados y cadena de frío continua. Comprobar emulsiones sin separación, mousse homogénea, inserto centrado, ausencia de burbujas grandes, biscuit completamente cocido y glaseado fino sin escurrimiento excesivo. Registrar merma, rendimiento, temperaturas y tiempo de descongelación. No establecer venta, transporte ni vida útil hasta realizar validación de proceso e inocuidad.",
+      "imagenes": [
+        {
+          "ruta": "imagenes/2eec8448556bbd79d59c1a424f2abcdb3da1f74c8bf2ceb83949679316eb0162.png",
+          "descripcion": "erizo.png",
+          "tipo": "Referencia visual"
+        }
+      ],
+      "estado": "ENSAYO_NO_LIBERADO",
+      "origen_hash": "12895ea728b8a0cb2686551af3bd90232882ee6875e44ef4963e9956e49aec95",
+      "editor": {
+        "schema": "bobmoulds-ficha-v1",
+        "mold": "",
+        "volume": 0.0,
+        "finish": "",
+        "storage": "",
+        "notes": "La capacidad y geometría reales del molde son desconocidas; los pesos por unidad y el número efectivo de piezas deben comprobarse mediante una prueba de volumen.\nNo se ha confirmado que el molde sea apto para contacto alimentario, congelación, desmoldeo ni para las temperaturas de trabajo propuestas.\nEl rendimiento es teórico: las fórmulas incluyen margen de proceso, pero las pérdidas por cocción, trasvase, adherencia, recorte, aireación y glaseado pueden modificarlo.\nEl perfil de alérgenos es provisional y depende de las fichas técnicas, trazas declaradas y prácticas reales de prevención de contaminación cruzada.\nLa receta, estabilidad, descongelación, seguridad microbiológica y vida útil no están validadas; deben determinarse mediante ensayos y controles aplicables antes de servir o comercializar.\nLa intensidad y compatibilidad de los colorantes varían por fabricante; debe verificarse su autorización, dosificación y comportamiento en medios grasos o acuosos.",
+        "component_flavors": [
+          "Chocolate blanco, vainilla y matiz cítrico",
+          "Pistacho tostado, lácteo suave y vainilla",
+          "Cítrico vivo, afrutado y moderadamente ácido",
+          "Frutos secos tostados con fondo de sésamo"
+        ]
+      },
+      "retirada": "2026-11-14"
+    }
+  ]
+}

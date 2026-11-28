@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es" data-ui="base kicker subtitulo lead card muted msg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarta paramétrica · Pastelería 2.0</title>
+  <style>
+    main{max-width:1380px;margin:0 auto;padding:clamp(16px,3vw,32px) clamp(16px,3.5vw,44px) 48px}
+    h1{font:400 clamp(2rem,4.4vw,3.4rem)/1 var(--display);margin:12px 0 0}h1 em{color:var(--gold)}
+    .lead{max-width:74ch;margin:10px 0 18px}
+    .wrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+    @media(max-width:900px){.wrap{grid-template-columns:1fr}}
+    h3{font:600 .72rem/1 var(--sans);color:var(--gold);margin:18px 0 10px}h3:first-child{margin-top:0}
+    label.f{display:block;margin:0 0 10px;font-size:.78rem;letter-spacing:.06em;color:var(--muted)}
+    label.f span.v{float:right;color:var(--text);font-variant-numeric:tabular-nums}
+    input[type=range]{width:100%;accent-color:var(--gold)}
+    select{width:100%;background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--text);font:inherit}
+    .seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+    .seg button,.btn{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit}
+    .seg button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1A140F;font-weight:700}
+    .btn.primary{background:var(--gold);border-color:var(--gold);color:#1A140F;font-weight:700}
+    .btn:hover{border-color:var(--gold)}
+    #view{position:relative;background:radial-gradient(circle at 50% 35%,#2a241f,#0e0c0a);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:480px;height:min(68vh,640px)}
+    #view canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+    .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+    .stats{display:flex;flex-wrap:wrap;gap:22px;margin:14px 0 0}
+    .stats div{min-width:110px}.stats small{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+    .stats b{font:400 1.5rem/1.2 var(--display);color:var(--gold)}
+    .tray{margin-top:22px}.tray .row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+    .tray label.f{margin:0;min-width:120px}.tray input[type=number],.tray input[type=text]{width:100%;background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--text);font:inherit}
+    .tray .res{margin:12px 0 0;font-size:.9rem}.tray .res code{color:var(--gold);word-break:break-all}.tray .res .bad{color:#F0A07A}
+    .msg{color:var(--ok);min-height:1.3em}
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Pastelería 2.0 · Diseño</div>
+  <h1>Tarta <em>paramétrica</em></h1>
+  <p class="lead">Elige la forma (o usa el contorno de una imagen tuya), el tamaño (desde 25 mm, para bombones, hasta 260 mm), la profundidad y el patrón y ves el diseño final de la tarta en 3D. Descarga el modelo en STL (milímetros, base plana y relieve hacia arriba) para llevarlo a MoldBoxer y generar allí el molde de silicona.</p>
+  <div class="wrap">
+    <section class="card" aria-label="Parámetros">
+      <h3>Forma</h3>
+      <div class="seg" id="forma" role="group" aria-label="Forma"></div>
+      <label class="f"><span id="t-diametro">Diámetro / lado</span> <span class="v" id="v-diametro"></span><input type="range" id="diametro" min="25" max="260" step="1"></label>
+      <label class="f" id="l-hueco">Hueco del rosco <span class="v" id="v-hueco"></span><input type="range" id="hueco" min="10" max="70" step="5"></label>
+      <label class="f">Altura de la tarta <span class="v" id="v-altura"></span><input type="range" id="altura" min="5" max="80" step="1"></label>
+      <label class="f" title="Franja recta inferior con la misma silueta: el relieve superior empieza encima y nunca la corta">Base lisa antes del relieve <span class="v" id="v-base_lisa"></span><input type="range" id="base_lisa" min="0" max="79" step="0.5"></label>
+      <div id="cont-box" hidden>
+        <p class="muted" style="margin:0 0 10px">Sube una imagen: su silueta da la forma de la pieza, «Altura» la levanta y la propia imagen queda en relieve en la cara superior. La pieza mide de largo lo que marques en «Lado mayor».</p>
+        <div class="seg">
+          <button type="button" id="cont-file-btn">Subir imagen…</button>
+          <button type="button" id="cont-demo">Ejemplo</button>
+        </div>
+        <input type="file" id="cont-file" accept=".svg,image/svg+xml,image/png,image/jpeg,image/webp" hidden>
+        <div style="display:flex;gap:10px;align-items:flex-start;margin:0 0 10px">
+          <canvas id="cont-prev" width="160" height="160" aria-label="Silueta y relieve que se usarán" style="width:120px;height:120px;border:1px solid var(--line);border-radius:10px;background:#000;display:block"></canvas>
+          <p class="muted" id="cont-name" style="margin:0;font-size:.8rem"></p>
+        </div>
+        <h3>Contorno</h3>
+        <label class="f">Cómo se separa la pieza del fondo<select id="cont_modo"><option value="auto">Automático: transparencia o fondo liso</option><option value="oscuro">Lo oscuro sobre fondo claro</option></select></label>
+        <label class="f"><span id="t-cont_ajuste">Tolerancia del fondo</span> <span class="v" id="v-cont_ajuste"></span><input type="range" id="cont_ajuste" min="0.02" max="0.9" step="0.01"></label>
+        <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="cont_principal" checked> Solo la pieza principal (quita motas sueltas)</label>
+        <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="cont_invertir"> Invertir (usar el fondo como pieza)</label>
+        <h3>Relieve de la imagen</h3>
+        <label class="f">Profundidad del relieve <span class="v" id="v-relieve_img_alto"></span><input type="range" id="relieve_img_alto" min="0" max="10" step="0.1"></label>
+        <label class="f">Suavizado <span class="v" id="v-cont_suave"></span><input type="range" id="cont_suave" min="0" max="6" step="1"></label>
+        <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="relieve_img_invertir"> Lo oscuro sobresale (por defecto sobresale lo claro)</label>
+        <p class="muted" id="cont-msg" role="status"></p>
+      </div>
+      <h3>Patrón</h3>
+      <div class="seg" id="patron" role="group" aria-label="Patrón"></div>
+      <label class="f">Brazos <span class="v" id="v-brazos"></span><input type="range" id="brazos" min="1" max="16" step="1"></label>
+      <label class="f">Torsión de la espiral <span class="v" id="v-torsion"></span><input type="range" id="torsion" min="0" max="14" step="0.5"></label>
+      <label class="f">Profundidad del relieve <span class="v" id="v-profundidad"></span><input type="range" id="profundidad" min="0" max="35" step="0.5"></label>
+      <label class="f">Crecimiento hacia el borde <span class="v" id="v-crecimiento"></span><input type="range" id="crecimiento" min="0" max="1" step="0.05"></label>
+      <label class="f">Ángulo de desmoldeo <span class="v" id="v-desmoldeo"></span><input type="range" id="desmoldeo" min="0" max="20" step="0.5"></label>
+      <label class="f">Perfil de la cresta<select id="perfil"><option value="suave">Suave (ondulado)</option><option value="afilado">Afilado (triangular)</option><option value="sierra">Escalón (cámaras)</option></select></label>
+      <h3>Imagen sobre la cara superior</h3>
+      <div class="seg">
+        <button type="button" id="logo-file-btn">Importar imagen (SVG, PNG)…</button>
+        <button type="button" id="logo-demo">Usar ejemplo</button>
+        <button type="button" id="logo-clear" hidden>Quitar</button>
+      </div>
+      <input type="file" id="logo-file" accept=".svg,image/svg+xml,image/png,image/jpeg" hidden>
+      <div id="logo-box" hidden>
+        <canvas id="logo-prev" width="120" height="120" aria-label="Vista previa de la imagen importada" style="width:96px;height:96px;border:1px solid var(--line);border-radius:10px;background:#000;display:block;margin:0 0 10px"></canvas>
+        <p class="muted" id="logo-name" style="margin:0 0 8px"></p>
+        <label class="f">Modo<select id="logo_modo"><option value="relieve">Relieve (sobresale)</option><option value="bajorrelieve">Bajorrelieve (grabado)</option></select></label>
+        <label class="f">Altura / profundidad del relieve <span class="v" id="v-logo_altura"></span><input type="range" id="logo_altura" min="0.2" max="12" step="0.1"></label>
+        <label class="f">Escala (% del ancho) <span class="v" id="v-logo_escala"></span><input type="range" id="logo_escala" min="5" max="150" step="1"></label>
+        <label class="f">Posición X <span class="v" id="v-logo_x"></span><input type="range" id="logo_x" min="-100" max="100" step="0.5"></label>
+        <label class="f">Posición Y <span class="v" id="v-logo_y"></span><input type="range" id="logo_y" min="-100" max="100" step="0.5"></label>
+        <label class="f">Rotación <span class="v" id="v-logo_rot"></span><input type="range" id="logo_rot" min="-180" max="180" step="1"></label>
+        <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="logo_invertir"> Invertir (lo oscuro pasa a ser fondo)</label>
+        <p class="muted" id="logo-msg" role="status"></p>
+      </div>
+      <h3>Calidad</h3>
+      <label class="f">Paso de malla (menor = más detalle; en piezas pequeñas se ajusta solo) <span class="v" id="v-paso"></span><input type="range" id="paso" min="0.3" max="3" step="0.1"></label>
+      <h3>Ejemplos</h3>
+      <div class="seg" id="ejemplos"></div>
+    </section>
+    <section>
+      <div class="bar">
+        <div class="seg" id="vista" role="group" aria-label="Pieza" style="margin:0"></div>
+        <button type="button" class="btn primary" id="stl">Descargar STL de la tarta</button>
+        <span class="msg" id="msg" role="status"></span>
+      </div>
+      <div id="view"><canvas id="cv" aria-label="Vista 3D: arrastra para girar, rueda para acercar"></canvas></div>
+      <div class="stats" id="stats"></div>
+      <p class="muted">Arrastra para girar y usa la rueda para acercar. Medidas en milímetros; el volumen es el de la tarta terminada. El modelo es un sólido cerrado con la base plana en z = 0 y las paredes inclinadas según el ángulo de desmoldeo (la base es la parte más ancha). Con 0° las paredes son verticales. Comprueba en MoldBoxer la escala antes de generar el molde.</p>
+      <section class="card tray" id="tray" aria-label="Bandeja de moldes">
+        <h3>Bandeja de moldes (MoldBoxer)</h3>
+        <p class="muted" style="margin:0 0 12px">Repite esta pieza en una matriz y deja la bandeja lista para generar el molde de silicona en MoldBoxer. Todos los modelos se guardan en la carpeta <b>modelos_3d</b> de Pastelería 2.0.</p>
+        <div class="row">
+          <label class="f" style="flex:1 1 220px">Nombre<input type="text" id="t-nombre" maxlength="60" placeholder="Bombón espiral"></label>
+          <label class="f">Filas<input type="number" id="t-filas" min="1" max="20" value="3"></label>
+          <label class="f">Columnas<input type="number" id="t-cols" min="1" max="20" value="4"></label>
+          <label class="f">Separación (mm)<input type="number" id="t-sep" min="0" max="100" step="0.5" value="6"></label>
+        </div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;margin-top:14px">
+          <canvas id="t-prev" width="360" height="220" aria-label="Esquema de la matriz" style="width:360px;max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#0e0c0a"></canvas>
+          <div style="flex:1 1 260px">
+            <p class="muted" id="t-info" style="margin:0 0 10px"></p>
+            <label class="f" style="display:flex;gap:8px;align-items:center;margin:0 0 12px"><input type="checkbox" id="t-open" checked> Abrir MoldBoxer (Blender) con la bandeja al terminar</label>
+            <div class="seg" style="margin:0">
+              <button type="button" class="btn primary" id="t-make">Crear bandeja y enviar a MoldBoxer</button>
+              <button type="button" class="btn" id="t-save">Guardar solo la pieza en la carpeta</button>
+            </div>
+          </div>
+        </div>
+        <p class="res" id="t-res" role="status"></p>
+      </section>
+    </section>
+  </div>
+</main>
+<script src="/parametrico/gen.js"></script>
+<script type="module">
+import * as THREE from '/vr/three.module.js';
+const P = window.Parametrico, $ = (id) => document.getElementById(id);
+const state = Object.assign({}, P.defaults), view = { mode: 'tarta' };
+const NAMES = { redonda: 'Redonda', cuadrada: 'Cuadrada', rosco: 'Rosco', cupula: 'Cúpula', contorno: 'Contorno de imagen', ninguno: 'Liso', espiral: 'Espiral logarítmica', nautilus: 'Nautilus' };
+const EXAMPLES = [
+  ['Remolino', { forma: 'redonda', patron: 'espiral', brazos: 5, torsion: 4, profundidad: 12, perfil: 'suave', crecimiento: 0.6, altura: 40 }],
+  ['Nautilus', { forma: 'cupula', patron: 'nautilus', brazos: 1, torsion: 6, profundidad: 14, crecimiento: 0.8, altura: 55, diametro: 150 }],
+  ['Rosco ondulado', { forma: 'rosco', patron: 'espiral', brazos: 18, torsion: 2, profundidad: 6, perfil: 'suave', crecimiento: 0, altura: 36, diametro: 180, hueco: 30 }],
+  ['Bombón 25 mm', { forma: 'redonda', diametro: 25, altura: 15, patron: 'espiral', brazos: 3, torsion: 3, profundidad: 3, perfil: 'suave', crecimiento: 0.5, desmoldeo: 5 }],
+  ['Bombón cuadrado', { forma: 'cuadrada', diametro: 25, altura: 14, patron: 'espiral', brazos: 2, torsion: 3, profundidad: 3, perfil: 'afilado', crecimiento: 0.5, desmoldeo: 5 }],
+  ['Cuadrada en espiral', { forma: 'cuadrada', patron: 'espiral', brazos: 3, torsion: 5, profundidad: 10, perfil: 'afilado', crecimiento: 0.5, altura: 38 }],
+];
+function seg(id, items, key, onPick) {
+  const box = $(id); box.textContent = '';
+  items.forEach(([val, label]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.dataset.v = val;
+    b.addEventListener('click', () => onPick(val)); box.appendChild(b); });
+}
+function paintSeg(id, val) { [].forEach.call($(id).children, (b) => b.setAttribute('aria-pressed', String(b.dataset.v === val))); }
+seg('forma', P.formas.map((f) => [f, NAMES[f]]), 'forma', (v) => { if (v === 'contorno' && !state.contornoMask) { pendingContour = true; $('cont-file').click(); } state.forma = v; if (v === 'rosco' && state.patron === 'espiral') state.torsion = Math.min(state.torsion, 4); sync(); });
+seg('vista', [['tarta', 'Tarta con relieve'], ['base', 'Base (forma sin relieve)']], 'vista', (v) => { view.mode = v; sync(); });
+seg('patron', P.patrones.map((f) => [f, NAMES[f]]), 'patron', (v) => { state.patron = v; sync(); });
+let pendingContour = false;
+const ex = $('ejemplos'); EXAMPLES.forEach(([n, o]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { Object.assign(state, P.defaults, o); sync(); }); ex.appendChild(b); });
+['diametro', 'hueco', 'altura', 'brazos', 'torsion', 'profundidad', 'crecimiento', 'desmoldeo', 'paso', 'logo_altura', 'logo_escala', 'logo_x', 'logo_y', 'logo_rot', 'relieve_img_alto', 'base_lisa'].forEach((k) => $(k).addEventListener('input', () => { state[k] = parseFloat($(k).value); sync(true); }));
+$('relieve_img_invertir').addEventListener('change', () => { state.relieve_img_invertir = $('relieve_img_invertir').checked; sync(); });
+// ajustes del contorno: se recalculan la silueta y el gris a partir de la imagen subida
+Object.assign(state, { cont_modo: 'auto', cont_ajuste: 0.15, cont_suave: 1, cont_principal: true, cont_invertir: false });
+$('cont_modo').addEventListener('change', () => { state.cont_modo = $('cont_modo').value; state.cont_ajuste = state.cont_modo === 'oscuro' ? 0.5 : 0.15; buildContour(); sync(); });
+['cont_ajuste', 'cont_suave'].forEach((k) => $(k).addEventListener('input', () => { state[k] = parseFloat($(k).value); clearTimeout(buildContour.t); buildContour.t = setTimeout(() => { buildContour(); sync(true); }, 60); $('v-' + k).textContent = state[k]; }));
+['cont_principal', 'cont_invertir'].forEach((k) => $(k).addEventListener('change', () => { state[k] = $(k).checked; buildContour(); sync(); }));
+$('logo_modo').addEventListener('change', () => { state.logo_modo = $('logo_modo').value; sync(); });
+$('logo_invertir').addEventListener('change', () => { state.logo_invertir = $('logo_invertir').checked; sync(); });
+
+// ---- imagen importada: se rasteriza a una máscara 0..1 (alfa si la imagen tiene transparencia, si no, lo oscuro)
+const XMLNS = 'http:' + '//www.w3.org/2000/svg';
+const DEMO_SVG = '<svg xmlns="' + XMLNS + '" viewBox="0 0 200 200"><polygon points="100,12 122,72 188,76 138,118 154,184 100,148 46,184 62,118 12,76 78,72" fill="#000"/></svg>';
+// Rasteriza la imagen a una máscara 0..1 (lado mayor de 640 px): alfa si tiene transparencia; si no, lo oscuro.
+function rasterize(img, msgId) {
+  const long = 640, ratio = (img.naturalWidth || img.width || 1) / (img.naturalHeight || img.height || 1);
+  const w = ratio >= 1 ? long : Math.max(2, Math.round(long * ratio)), hh = ratio >= 1 ? Math.max(2, Math.round(long / ratio)) : long;
+  const c = document.createElement('canvas'); c.width = w; c.height = hh; const x = c.getContext('2d', { willReadFrequently: true });
+  x.clearRect(0, 0, w, hh); x.drawImage(img, 0, 0, w, hh);
+  let d; try { d = x.getImageData(0, 0, w, hh).data; } catch (e) { $(msgId).textContent = 'No se pudo leer la imagen (el navegador la considera no segura). Prueba con otro SVG o con un PNG.'; return null; }
+  let alpha = false; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) { alpha = true; break; }
+  const m = new Float32Array(w * hh); let ink = 0;
+  for (let i = 0, k = 0; i < d.length; i += 4, k++) { const a = d[i + 3] / 255, lum = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255; m[k] = alpha ? a : (1 - lum) * a + 0; ink += m[k]; }
+  return { w, h: hh, data: m, ink: ink / m.length, rgba: d, alpha };
+}
+// Dibuja una máscara en una miniatura de 120 × 120; con umbral, en blanco y negro tal como se usará.
+function paintMask(canvasId, mk, umbral, invertir) {
+  const pv = $(canvasId).getContext('2d'); pv.fillStyle = '#000'; pv.fillRect(0, 0, 120, 120); if (!mk) return;
+  const w = mk.w, hh = mk.h, s = Math.min(120 / w, 120 / hh), m = mk.data;
+  const t = document.createElement('canvas'); t.width = w; t.height = hh; const tc = t.getContext('2d'), id = tc.createImageData(w, hh);
+  for (let k = 0; k < m.length; k++) { let v = invertir ? 1 - m[k] : m[k]; if (umbral != null) v = v >= umbral ? 1 : 0; v = Math.round(v * 255);
+    if (umbral != null) { id.data[k * 4] = v ? 232 : 30; id.data[k * 4 + 1] = v ? 199 : 26; id.data[k * 4 + 2] = v ? 154 : 22; } else { id.data[k * 4] = v; id.data[k * 4 + 1] = v; id.data[k * 4 + 2] = v; }
+    id.data[k * 4 + 3] = 255; }
+  tc.putImageData(id, 0, 0); pv.drawImage(t, (120 - w * s) / 2, (120 - hh * s) / 2, w * s, hh * s);
+}
+function setMask(img, name) {
+  const mk = rasterize(img, 'logo-msg'); if (!mk) return;
+  if (mk.ink > 0.97 || mk.ink === 0) { $('logo-msg').textContent = 'La imagen queda casi toda llena o vacía: activa «Invertir» o revisa que tenga trazos oscuros o transparencia.'; } else $('logo-msg').textContent = '';
+  state.logoMask = { w: mk.w, h: mk.h, data: mk.data }; $('logo-name').textContent = name + ' · ' + mk.w + ' × ' + mk.h + ' px';
+  paintMask('logo-prev', state.logoMask);
+  sync();
+}
+function setContour(img, name) {
+  const mk = rasterize(img, 'cont-msg'); if (!mk) return;
+  state.contRaw = { w: mk.w, h: mk.h, rgba: mk.rgba, alpha: mk.alpha, name };
+  // primera vez: la pieza muestra su imagen, sin patrón matemático encima
+  if (state.forma !== 'contorno') state.patron = 'ninguno';
+  state.forma = 'contorno'; state.patron = 'ninguno';
+  buildContour(); sync();
+}
+// Silueta (0/1) y gris (0..1, claro = alto) de la imagen subida, con los ajustes del panel.
+function buildContour() {
+  const R = state.contRaw; if (!R) return;
+  const w = R.w, h = R.h, n = w * h, d = R.rgba, lum = new Float32Array(n), inside = new Uint8Array(n);
+  for (let k = 0; k < n; k++) lum[k] = (0.299 * d[k * 4] + 0.587 * d[k * 4 + 1] + 0.114 * d[k * 4 + 2]) / 255;
+  let modo = state.cont_modo;
+  if (modo === 'oscuro') { for (let k = 0; k < n; k++) inside[k] = (1 - lum[k]) * d[k * 4 + 3] / 255 >= state.cont_ajuste ? 1 : 0; }
+  else if (R.alpha) { for (let k = 0; k < n; k++) inside[k] = d[k * 4 + 3] >= 128 ? 1 : 0; }
+  else { // fondo liso: color medio del borde y relleno desde el borde con la tolerancia
+    let r = 0, g = 0, b = 0, c = 0; const add = (k) => { r += d[k * 4]; g += d[k * 4 + 1]; b += d[k * 4 + 2]; c++; };
+    for (let x = 0; x < w; x++) { add(x); add((h - 1) * w + x); } for (let y = 0; y < h; y++) { add(y * w); add(y * w + w - 1); }
+    r /= c; g /= c; b /= c; const tol = state.cont_ajuste * 441.7, bg = new Uint8Array(n), q = new Int32Array(n); let qh = 0, qt = 0;
+    const near = (k) => Math.hypot(d[k * 4] - r, d[k * 4 + 1] - g, d[k * 4 + 2] - b) <= tol;
+    const push = (k) => { if (!bg[k] && near(k)) { bg[k] = 1; q[qt++] = k; } };
+    for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); } for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
+    while (qh < qt) { const k = q[qh++], x = k % w; if (x > 0) push(k - 1); if (x < w - 1) push(k + 1); if (k >= w) push(k - w); if (k < n - w) push(k + w); }
+    for (let k = 0; k < n; k++) inside[k] = bg[k] ? 0 : 1;
+  }
+  if (state.cont_invertir) for (let k = 0; k < n; k++) inside[k] = 1 - inside[k];
+  if (state.cont_principal) { // se queda con la mancha más grande
+    const lab = new Int32Array(n), q = new Int32Array(n); let best = 0, bestSize = 0, id = 0;
+    for (let s0 = 0; s0 < n; s0++) { if (!inside[s0] || lab[s0]) continue; id++; let qh = 0, qt = 0; q[qt++] = s0; lab[s0] = id;
+      while (qh < qt) { const k = q[qh++], x = k % w; const nb = [x > 0 ? k - 1 : -1, x < w - 1 ? k + 1 : -1, k - w, k + w];
+        for (const j of nb) if (j >= 0 && j < n && inside[j] && !lab[j]) { lab[j] = id; q[qt++] = j; } }
+      if (qt > bestSize) { bestSize = qt; best = id; } }
+    for (let k = 0; k < n; k++) inside[k] = lab[k] === best ? 1 : 0;
+  }
+  // gris suavizado (caja horizontal y vertical, dos pasadas) y estirado al rango de dentro de la pieza
+  let gray = Float32Array.from(lum); const rad = Math.round(state.cont_suave || 0);
+  for (let pass = 0; pass < (rad ? 2 : 0); pass++) {
+    const t = new Float32Array(n);
+    for (let y = 0; y < h; y++) { let acc = 0, cnt = 0; for (let x = -rad; x < w; x++) { if (x + rad < w) { acc += gray[y * w + x + rad]; cnt++; } if (x - rad - 1 >= 0) { acc -= gray[y * w + x - rad - 1]; cnt--; } if (x >= 0) t[y * w + x] = acc / cnt; } }
+    for (let x = 0; x < w; x++) { let acc = 0, cnt = 0; for (let y = -rad; y < h; y++) { if (y + rad < h) { acc += t[(y + rad) * w + x]; cnt++; } if (y - rad - 1 >= 0) { acc -= t[(y - rad - 1) * w + x]; cnt--; } if (y >= 0) gray[y * w + x] = acc / cnt; } }
+  }
+  const vals = []; for (let k = 0; k < n; k += 3) if (inside[k]) vals.push(gray[k]); vals.sort((a, b) => a - b);
+  const lo = vals.length ? vals[Math.floor(vals.length * 0.02)] : 0, hi = vals.length ? vals[Math.floor(vals.length * 0.98)] : 1, span = Math.max(0.04, hi - lo);
+  for (let k = 0; k < n; k++) gray[k] = Math.min(1, Math.max(0, (gray[k] - lo) / span));
+  // se recorta al rectángulo de la pieza: así «Lado mayor» es la medida real de la pieza, no de la imagen
+  let x0 = w, x1 = -1, y0 = h, y1 = -1, area = 0;
+  for (let k = 0; k < n; k++) if (inside[k]) { const x = k % w, y = (k / w) | 0; area++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const frac = area / n;
+  if (area) {
+    const cw = x1 - x0 + 1, ch = y1 - y0 + 1, mask = new Float32Array(cw * ch), gr = new Float32Array(cw * ch);
+    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) { const k = (y + y0) * w + x + x0; mask[y * cw + x] = inside[k]; gr[y * cw + x] = gray[k]; }
+    state.contornoMask = { w: cw, h: ch, data: mask }; state.contornoGray = { w: cw, h: ch, data: gr };
+  } else { state.contornoMask = null; state.contornoGray = null; }
+  $('cont-msg').textContent = frac < 0.01 ? 'No se encuentra la pieza: sube la tolerancia, cambia el modo o activa «Invertir».' : frac > 0.97 ? 'La pieza ocupa toda la imagen (no se ha encontrado fondo). Prueba con un PNG transparente, con fondo liso o con «Lo oscuro sobre fondo claro».' : '';
+  $('cont-name').textContent = R.name + ' · ' + w + ' × ' + h + ' px · la pieza ocupa el ' + Math.round(frac * 100) + ' % de la imagen';
+  paintContour();
+}
+// miniatura: el relieve en gris dentro de la silueta y el fondo oscuro
+function paintContour() {
+  const pv = $('cont-prev').getContext('2d'); pv.fillStyle = '#0e0c0a'; pv.fillRect(0, 0, 160, 160);
+  const M = state.contornoMask, G = state.contornoGray; if (!M) return;
+  const w = M.w, h = M.h, s = Math.min(160 / w, 160 / h), t = document.createElement('canvas'); t.width = w; t.height = h;
+  const tc = t.getContext('2d'), id = tc.createImageData(w, h);
+  for (let k = 0; k < w * h; k++) { let g = G ? G.data[k] : 1; if (state.relieve_img_invertir) g = 1 - g; const v = 0.35 + 0.65 * g;
+    if (M.data[k]) { id.data[k * 4] = 232 * v; id.data[k * 4 + 1] = 199 * v; id.data[k * 4 + 2] = 154 * v; id.data[k * 4 + 3] = 255; } }
+  tc.putImageData(id, 0, 0); pv.drawImage(t, (160 - w * s) / 2, (160 - h * s) / 2, w * s, h * s);
+}
+function loadImageFile(file, done) {
+  done = done || setMask;
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) { alert('La imagen pesa más de 5 MB.'); return; }
+  const rd = new FileReader();
+  rd.onload = () => {
+    let url = String(rd.result);
+    const img = new Image(); img.onload = () => done(img, file.name); img.onerror = () => { $('logo-msg').textContent = 'No se pudo abrir la imagen.'; $('logo-box').hidden = false; };
+    img.src = url;
+  };
+  if (/svg/i.test(file.type) || /\.svg$/i.test(file.name)) {
+    const rs = new FileReader(); rs.onload = () => { // el SVG necesita tamaño propio para dibujarse a resolución
+      let t = String(rs.result), vb = t.match(/viewBox\s*=\s*["']\s*([-\d.eE]+)[\s,]+([-\d.eE]+)[\s,]+([-\d.eE]+)[\s,]+([-\d.eE]+)/);
+      t = t.replace(/<svg\b([^>]*)>/i, (m, a) => { a = a.replace(/\s(width|height)\s*=\s*("[^"]*"|'[^']*')/gi, ''); const W = vb ? Math.abs(parseFloat(vb[3])) : 512, H = vb ? Math.abs(parseFloat(vb[4])) : 512;
+        return '<svg' + a + ' width="' + (W || 512) + '" height="' + (H || 512) + '">'; });
+      if (!/xmlns\s*=/.test(t)) t = t.replace(/<svg\b/i, '<svg xmlns="' + XMLNS + '"');
+      const img = new Image(); img.onload = () => done(img, file.name); img.onerror = () => { $('logo-msg').textContent = 'No se pudo abrir el SVG.'; };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t);
+    }; rs.readAsText(file);
+  } else rd.readAsDataURL(file);
+}
+$('logo-file-btn').addEventListener('click', () => $('logo-file').click());
+$('logo-file').addEventListener('change', () => { loadImageFile($('logo-file').files[0]); $('logo-file').value = ''; });
+$('logo-demo').addEventListener('click', () => { const img = new Image(); img.onload = () => setMask(img, 'Ejemplo (estrella)'); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(DEMO_SVG); });
+$('cont-file-btn').addEventListener('click', () => $('cont-file').click());
+$('cont-file').addEventListener('change', () => { const f = $('cont-file').files[0]; pendingContour = false; loadImageFile(f, setContour); $('cont-file').value = ''; });
+const HEART_SVG = '<svg xmlns="' + XMLNS + '" viewBox="0 0 200 184"><path d="M100 176 C40 128 8 96 8 58 C8 28 32 8 60 8 C78 8 92 18 100 34 C108 18 122 8 140 8 C168 8 192 28 192 58 C192 96 160 128 100 176 Z" fill="#3a2214"/>'
+  + '<path d="M100 150 C56 114 32 90 32 62 C32 42 48 30 64 30 C80 30 92 40 100 56 C108 40 120 30 136 30 C152 30 168 42 168 62 C168 90 144 114 100 150 Z" fill="none" stroke="#f2e2c8" stroke-width="7"/>'
+  + '<circle cx="100" cy="88" r="16" fill="#f2e2c8"/><circle cx="66" cy="64" r="7" fill="#f2e2c8"/><circle cx="134" cy="64" r="7" fill="#f2e2c8"/></svg>';
+$('cont-demo').addEventListener('click', () => { const img = new Image(); img.onload = () => setContour(img, 'Ejemplo (corazón)'); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(HEART_SVG); });
+$('logo-clear').addEventListener('click', () => { state.logoMask = null; $('logo-msg').textContent = ''; sync(); });
+$('perfil').addEventListener('change', () => { state.perfil = $('perfil').value; sync(); });
+
+// ---- 3D
+const cv = $('cv'), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, 0.5, 3000);
+scene.add(new THREE.HemisphereLight(0xfff1de, 0x2a2420, 1.1));
+const key = new THREE.DirectionalLight(0xffe2c0, 2.2); key.position.set(-150, -200, 260); scene.add(key);
+const rim = new THREE.DirectionalLight(0xb9d0ff, 0.8); rim.position.set(200, 150, 120); scene.add(rim);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(400, 64), new THREE.MeshStandardMaterial({ color: 0x1a1613, roughness: 0.9 })); floor.position.z = -0.5; scene.add(floor);
+let mesh = null, last = null; const orbit = { yaw: -0.6, pitch: 0.95, dist: 380 };
+function place() { const d = orbit.dist, cp = Math.cos(orbit.pitch), t = new THREE.Vector3(0, 0, state.altura / 2);
+  camera.up.set(0, 0, 1); camera.position.set(Math.sin(orbit.yaw) * cp * d, -Math.cos(orbit.yaw) * cp * d, Math.sin(orbit.pitch) * d + state.altura / 2); camera.lookAt(t); }
+function size() { const w = $('view').clientWidth, h = $('view').clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+function draw() { size(); place(); renderer.render(scene, camera); }
+let drag = null;
+cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+cv.addEventListener('pointermove', (e) => { if (!drag) return; orbit.yaw -= (e.clientX - drag.x) * 0.008; orbit.pitch = Math.max(0.05, Math.min(1.55, orbit.pitch + (e.clientY - drag.y) * 0.008)); drag = { x: e.clientX, y: e.clientY }; draw(); });
+cv.addEventListener('pointerup', () => { drag = null; cv.style.cursor = 'grab'; });
+cv.addEventListener('wheel', (e) => { e.preventDefault(); orbit.dist = Math.max(25, Math.min(900, orbit.dist * (e.deltaY > 0 ? 1.08 : 0.92))); draw(); }, { passive: false });
+addEventListener('resize', draw);
+
+function baseParams() { return Object.assign({}, state, { patron: 'ninguno', profundidad: 0, logoMask: null, relieve_img_alto: 0 }); }
+let lastDia = 0;
+function render() {
+  if (state.diametro !== lastDia) { lastDia = state.diametro; orbit.dist = Math.max(60, state.diametro * 2.3 + 40); }
+  const cakeM = P.build(state, 'tarta'), baseM = P.build(baseParams(), 'tarta');
+  const m = view.mode === 'base' ? baseM : cakeM; last = m;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(m.positions, 3)); g.setIndex(new THREE.BufferAttribute(m.indices, 1)); g.computeVertexNormals();
+  if (mesh) { mesh.geometry.dispose(); scene.remove(mesh); }
+  mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: view.mode === 'base' ? 0xcfd8dc : 0xe8c79a, roughness: 0.7, metalness: 0.02 }));
+  scene.add(mesh); draw();
+  const s = m.stats, st = $('stats'); st.textContent = '';
+  const rows = [[view.mode === 'base' ? 'Volumen de la base' : 'Volumen', s.volumen_ml + ' ml']];
+  if (view.mode === 'tarta') rows.push(['Relieve retirado', Math.round((baseM.stats.volumen_ml - cakeM.stats.volumen_ml) * 100) / 100 + ' ml']);
+  else rows.push(['Con el relieve', cakeM.stats.volumen_ml + ' ml']);
+  rows.push(['Desmoldeo', s.desmoldeo + ' °'], ['Medidas', (state.forma === 'contorno' && state.contornoMask && s.medidas ? s.medidas[0] + ' × ' + s.medidas[1] : s.ancho + ' × ' + s.ancho) + ' × ' + s.alto + ' mm'], ['Triángulos', s.triangulos.toLocaleString('es')]);
+  rows.forEach(([a, b]) => { const d = document.createElement('div'), sm = document.createElement('small'), bb = document.createElement('b'); sm.textContent = a; bb.textContent = b; d.appendChild(sm); d.appendChild(bb); st.appendChild(d); });
+  $('stl').textContent = view.mode === 'base' ? 'Descargar STL de la base' : 'Descargar STL de la tarta';
+}
+function sync(light) {
+  const p = P.norm(state); Object.assign(state, p);
+  const half = Math.round(state.diametro / 2 + 10); ['logo_x', 'logo_y'].forEach((k) => { $(k).min = -half; $(k).max = half; });
+  ['diametro', 'hueco', 'altura', 'brazos', 'torsion', 'profundidad', 'crecimiento', 'desmoldeo', 'paso', 'logo_altura', 'logo_escala', 'logo_x', 'logo_y', 'logo_rot', 'relieve_img_alto', 'base_lisa'].forEach((k) => { $(k).value = state[k]; $('v-' + k).textContent = (Math.round(state[k] * 100) / 100) + (['brazos', 'crecimiento', 'torsion'].includes(k) ? '' : (k === 'hueco' || k === 'logo_escala') ? ' %' : (k === 'desmoldeo' || k === 'logo_rot') ? ' °' : ' mm'); });
+  $('logo_modo').value = state.logo_modo; $('logo_invertir').checked = !!state.logo_invertir;
+  $('logo-box').hidden = !state.logoMask; $('logo-clear').hidden = !state.logoMask;
+  $('perfil').value = state.perfil; paintSeg('forma', state.forma); paintSeg('patron', state.patron); paintSeg('vista', view.mode);
+  $('base_lisa').max = Math.max(0, state.altura - 1);
+  $('l-hueco').style.display = state.forma === 'rosco' ? '' : 'none';
+  $('cont-box').hidden = state.forma !== 'contorno';
+  $('cont_modo').value = state.cont_modo; $('cont_ajuste').value = state.cont_ajuste; $('v-cont_ajuste').textContent = state.cont_ajuste; $('cont_suave').value = state.cont_suave; $('v-cont_suave').textContent = state.cont_suave;
+  $('cont_principal').checked = !!state.cont_principal; $('cont_invertir').checked = !!state.cont_invertir; $('relieve_img_invertir').checked = !!state.relieve_img_invertir;
+  $('t-cont_ajuste').textContent = state.cont_modo === 'oscuro' ? 'Umbral de oscuro' : 'Tolerancia del fondo';
+  $('t-diametro').textContent = state.forma === 'contorno' ? 'Lado mayor' : 'Diámetro / lado';
+  if (state.forma === 'contorno') { paintContour(); if (!state.contornoMask && !$('cont-msg').textContent) $('cont-msg').textContent = 'Sin imagen todavía: mientras tanto se muestra una pieza redonda.'; }
+  $('perfil').disabled = state.patron === 'nautilus';
+  clearTimeout(sync.t); if (light) sync.t = setTimeout(render, 40); else render();
+}
+$('stl').addEventListener('click', () => {
+  const isBase = view.mode === 'base', bytes = P.stl(P.build(isBase ? baseParams() : state, 'tarta'), (isBase ? 'base ' : 'tarta parametrica ') + state.forma + (isBase ? '' : ' ' + state.patron));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], { type: 'model/stl' }));
+  a.download = (isBase ? 'base_' + state.forma + '_' : 'tarta_' + state.forma + '_' + state.patron + '_') + Math.round(state.diametro) + 'mm.stl'; document.body.appendChild(a); a.click(); a.remove();
+  $('msg').textContent = 'STL descargado (' + (bytes.length / 1e6).toFixed(1) + ' MB).'; setTimeout(() => { $('msg').textContent = ''; }, 5000);
+});
+// ---- bandeja de moldes
+const token = (document.querySelector('meta[name="bobmoulds-token"]') || {}).content || '';
+function trayGeo() {
+  const f = Math.max(1, Math.min(20, parseInt($('t-filas').value, 10) || 1)), c = Math.max(1, Math.min(20, parseInt($('t-cols').value, 10) || 1)), s = Math.max(0, Math.min(100, parseFloat($('t-sep').value) || 0));
+  const d = state.diametro; return { f, c, s, w: c * d + (c - 1) * s, h: f * d + (f - 1) * s, d };
+}
+// silueta del contorno (con umbral e inversión) para el esquema de la bandeja
+let trayCache = { key: '', cv: null };
+function trayShape() {
+  const M = state.contornoMask; if (!M) return null;
+  const key = M.w + 'x' + M.h;
+  if (trayCache.key === key && trayCache.mask === M) return trayCache.cv;
+  const c = document.createElement('canvas'); c.width = M.w; c.height = M.h; const t = c.getContext('2d'), id = t.createImageData(M.w, M.h);
+  for (let k = 0; k < M.data.length; k++) { if (M.data[k] >= 0.5) { id.data[k * 4] = 217; id.data[k * 4 + 1] = 163; id.data[k * 4 + 2] = 108; id.data[k * 4 + 3] = 255; } }
+  t.putImageData(id, 0, 0); trayCache = { key, cv: c, mask: M }; return c;
+}
+function drawTray() {
+  const g = trayGeo(), cv2 = $('t-prev'), x = cv2.getContext('2d'); x.clearRect(0, 0, cv2.width, cv2.height);
+  const k = Math.min((cv2.width - 24) / g.w, (cv2.height - 24) / g.h), ox = (cv2.width - g.w * k) / 2, oy = (cv2.height - g.h * k) / 2;
+  x.strokeStyle = '#3A332C'; x.strokeRect(ox - 4, oy - 4, g.w * k + 8, g.h * k + 8); x.fillStyle = '#D9A36C';
+  for (let r = 0; r < g.f; r++) for (let q = 0; q < g.c; q++) {
+    const cx = ox + (q * (g.d + g.s) + g.d / 2) * k, cy = oy + (r * (g.d + g.s) + g.d / 2) * k;
+    if (state.forma === 'contorno' && trayShape()) { const T = trayShape(), sc = g.d * k / Math.max(T.width, T.height); x.drawImage(T, cx - T.width * sc / 2, cy - T.height * sc / 2, T.width * sc, T.height * sc); continue; }
+    x.beginPath(); if (state.forma === 'cuadrada') x.rect(cx - g.d * k / 2, cy - g.d * k / 2, g.d * k, g.d * k); else x.arc(cx, cy, g.d * k / 2, 0, 7);
+    if (state.forma === 'rosco') { x.arc(cx, cy, g.d * k * state.hueco / 200, 0, 7, true); }
+    x.fill('evenodd');
+  }
+  $('t-info').textContent = g.f * g.c + ' cavidades · bandeja de ' + g.w.toFixed(1).replace('.', ',') + ' × ' + g.h.toFixed(1).replace('.', ',') + ' mm · pieza de ' + g.d + ' mm' + (g.s < 4 ? ' · separación corta: la pared de silicona quedará muy fina' : '');
+}
+['t-filas', 't-cols', 't-sep'].forEach((id) => $(id).addEventListener('input', drawTray));
+const _sync = sync; sync = function (l) { _sync(l); drawTray(); };
+function toB64(bytes) { return new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = ko; r.readAsDataURL(new Blob([bytes])); }); }
+function showRes(html, bad) { const el = $('t-res'); el.textContent = ''; el.className = 'res'; (Array.isArray(html) ? html : [html]).forEach((t) => { const d = document.createElement('div'); d.textContent = t; if (bad) d.className = 'bad'; el.appendChild(d); }); }
+async function sendTray(kind) {
+  const nombre = $('t-nombre').value.trim() || ('Pieza ' + state.forma + ' ' + Math.round(state.diametro) + ' mm'), g = trayGeo();
+  const params = {}; Object.keys(state).forEach((k) => { if (!['logoMask', 'contornoMask', 'contornoGray', 'contRaw'].includes(k)) params[k] = state[k]; });
+  $('t-make').disabled = $('t-save').disabled = true; showRes('Generando el modelo… (puede tardar unos segundos)');
+  try {
+    const stl = await toB64(P.stl(P.build(state, 'tarta'), 'pieza ' + nombre));
+    const body = kind === 'bandeja' ? { accion: 'bandeja', nombre, filas: g.f, columnas: g.c, separacion: g.s, stl, parametros: params, abrir_moldboxer: $('t-open').checked }
+      : { accion: 'guardar', nombre, stl, parametros: params };
+    const r = await fetch('/api/bandeja', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Bobmoulds-Token': token }, body: JSON.stringify(body) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Error');
+    const lines = [kind === 'bandeja' ? ('Bandeja creada: ' + j.cavidades + ' cavidades, ' + j.bandeja_mm[0] + ' × ' + j.bandeja_mm[1] + ' mm, ' + j.volumen_total_ml + ' ml de masa en total.') : 'Pieza guardada.', 'Carpeta: ' + j.carpeta, 'Archivos: ' + j.archivos.join(', ')];
+    if (kind === 'bandeja') lines.push(j.moldboxer === 'abierto' ? 'MoldBoxer (Blender) abierto con la bandeja. Genera el molde allí y exporta en: ' + j.exportar_en : j.moldboxer === 'no pedido' ? 'La bandeja está en el Taller de moldes: ábrela en MoldBoxer desde allí.' : 'MoldBoxer: ' + j.moldboxer + '. La bandeja está en el Taller de moldes.');
+    (j.avisos || []).forEach((a) => lines.push('Aviso: ' + a)); showRes(lines);
+  } catch (e) { showRes('No se pudo completar: ' + e.message, true); }
+  $('t-make').disabled = $('t-save').disabled = false;
+}
+$('t-make').addEventListener('click', () => sendTray('bandeja')); $('t-save').addEventListener('click', () => sendTray('pieza'));
+drawTray();
+sync();
+</script>
+</body>
+</html>

@@ -1,0 +1,1779 @@
+{
+  "version": 1,
+  "metodos": {
+    "Bizcocho": {
+      "objetivo": "Obtener una base horneada uniforme, estable y compatible con el montaje.",
+      "pasos": [
+        "Preparar molde, papel o tapete; pesar ingredientes y llevar huevos y grasas a la temperatura indicada por la fórmula.",
+        "Crear la aireación prevista: montar huevos, claras o grasa con azúcar sin exceder el punto estable.",
+        "Tamizar los secos e incorporarlos por tandas con movimientos envolventes; añadir grasas o líquidos al final sin perder volumen.",
+        "Extender al espesor previsto, hornear hasta cocción homogénea y enfriar sobre rejilla.",
+        "Recortar, pesar y proteger; aplicar almíbar sólo con una dosificación registrada."
+      ],
+      "parametros": "Espesor, temperatura y tiempo dependen de la fórmula; el centro debe estar cocido y el peso ser repetible.",
+      "verificacion": "Miga regular, sin franja cruda ni hundimiento; disco plano y corte limpio.",
+      "conservacion": "Enfriar por completo, envolver y usar según ensayo; congelar protegido si forma parte de un montaje posterior."
+    },
+    "Génoise": {
+      "objetivo": "Conservar el máximo aire de los huevos para una miga ligera.",
+      "pasos": [
+        "Preparar molde y tamizar harina; fundir la grasa si la fórmula la contiene.",
+        "Templar huevos y azúcar al baño maría sin coagular y montar hasta punto de cinta estable.",
+        "Incorporar los secos en dos o tres tandas con plegado amplio.",
+        "Mezclar primero una pequeña porción de batido con la grasa y devolverla al conjunto.",
+        "Hornear de inmediato, desmoldar cuando proceda y enfriar sobre rejilla."
+      ],
+      "parametros": "Batido voluminoso y templado; horno precalentado y plegado mínimo.",
+      "verificacion": "Miga elástica y uniforme, sin capa gomosa en la base.",
+      "conservacion": "Envolver fría; calar y montar dentro de la ventana definida por el ensayo."
+    },
+    "Joconde": {
+      "objetivo": "Producir una plancha fina de almendra, flexible y de espesor constante.",
+      "pasos": [
+        "Montar la mezcla de almendra, azúcar y huevo hasta que gane volumen.",
+        "Preparar un merengue separado al punto indicado.",
+        "Integrar harina tamizada y después el merengue con plegado breve.",
+        "Añadir mantequilla fundida mediante una premezcla para evitar que se deposite.",
+        "Extender con galga o marco, hornear brevemente y cubrir al enfriar para conservar flexibilidad."
+      ],
+      "parametros": "Plancha fina, cocción corta y coloración ligera.",
+      "verificacion": "Se dobla sin quebrarse y mantiene grosor uniforme.",
+      "conservacion": "Entre hojas protectoras, refrigerada o congelada según planificación."
+    },
+    "Dacquoise": {
+      "objetivo": "Crear una base aireada de fruto seco con superficie seca e interior tierno.",
+      "pasos": [
+        "Tamizar azúcar, fruto seco molido y harina si la fórmula la utiliza.",
+        "Montar claras y añadir azúcar gradualmente hasta merengue firme y flexible.",
+        "Plegar los secos sin aplastar el merengue.",
+        "Escudillar o extender al espesor previsto y espolvorear si la fórmula lo indica.",
+        "Hornear hasta estructura seca, enfriar y recortar sin comprimir."
+      ],
+      "parametros": "Merengue estable; cocción suficiente para despegar sin dejar el interior quebradizo.",
+      "verificacion": "Base ligera, sin exudación y con corte nítido.",
+      "conservacion": "Guardar seca y protegida; aislar de rellenos húmedos cuando se necesite crujiente."
+    },
+    "Financier": {
+      "objetivo": "Lograr una miga húmeda de almendra con notas de mantequilla tostada.",
+      "pasos": [
+        "Preparar mantequilla avellanada y colarla; dejarla bajar de temperatura.",
+        "Mezclar secos tamizados con almendra molida.",
+        "Incorporar claras sin montarlas en exceso y emulsionar después la mantequilla.",
+        "Reposar la masa si la fórmula lo requiere, dosificar por peso y hornear.",
+        "Desmoldar, enfriar y recortar al espesor de montaje."
+      ],
+      "parametros": "Mantequilla color avellana sin sólidos quemados; dosificación idéntica por cavidad.",
+      "verificacion": "Exterior dorado, interior húmedo y sin grasa separada.",
+      "conservacion": "Proteger del aire tras enfriar; congelar bien envuelto si se planifica por lotes."
+    },
+    "Pâte sucrée": {
+      "objetivo": "Obtener una masa dulce friable que conserve la geometría del molde.",
+      "pasos": [
+        "Cremar grasa y azúcar sin incorporar aire excesivo; añadir huevo de forma gradual.",
+        "Incorporar secos sólo hasta homogeneizar y formar un disco sin amasar.",
+        "Reposar en frío, laminar con espesor uniforme y volver a enfriar.",
+        "Fonzar sin estirar, congelar o reposar y recortar bordes.",
+        "Hornear en blanco o con relleno según la ficha; impermeabilizar si recibirá humedad."
+      ],
+      "parametros": "Masa siempre fría y relajada; espesor y coloración uniformes.",
+      "verificacion": "Sin retracción, grietas ni fondo crudo.",
+      "conservacion": "Conservar seca; la masa cruda puede refrigerarse o congelarse protegida."
+    },
+    "Pâte à choux": {
+      "objetivo": "Formar una pieza hueca y ligera mediante vapor.",
+      "pasos": [
+        "Llevar a ebullición líquidos, grasa, sal y azúcar; añadir la harina de una vez.",
+        "Secar la panade al fuego hasta que se separe del recipiente y deje una película fina.",
+        "Pasar a mezcladora, liberar vapor e incorporar huevo gradualmente hasta obtener caída en V.",
+        "Escudillar regular, añadir craquelin si corresponde y hornear sin abrir durante la expansión.",
+        "Secar la pieza, enfriar y perforar antes de rellenar."
+      ],
+      "parametros": "La cantidad final de huevo se decide por consistencia, no sólo por peso teórico.",
+      "verificacion": "Volumen regular, cavidad seca y paredes capaces de soportar el relleno.",
+      "conservacion": "Piezas sin rellenar secas y protegidas; rellenar cerca del servicio según validación."
+    },
+    "Craquelin": {
+      "objetivo": "Regular la expansión del choux y crear una costra fina.",
+      "pasos": [
+        "Mezclar grasa, azúcar y harina sin incorporar aire.",
+        "Laminar entre hojas al espesor definido.",
+        "Enfriar o congelar hasta poder cortar sin deformación.",
+        "Cortar discos proporcionados y colocarlos centrados sobre el choux crudo.",
+        "Hornear junto al choux y comprobar expansión uniforme."
+      ],
+      "parametros": "Espesor fino y diámetro ligeramente inferior o igual al choux escudillado.",
+      "verificacion": "Costra continua, sin deslizamiento ni exceso de peso.",
+      "conservacion": "Congelado entre hojas hasta usar; evitar condensación."
+    },
+    "Streusel": {
+      "objetivo": "Conseguir migas secas, tostadas y crujientes.",
+      "pasos": [
+        "Mezclar secos y frutos secos; añadir grasa fría en dados.",
+        "Trabajar sólo hasta formar grumos del tamaño deseado.",
+        "Enfriar o congelar la mezcla extendida.",
+        "Hornear separada o sobre otra masa hasta secado y color uniforme.",
+        "Enfriar por completo antes de combinar con chocolate o usar como decoración."
+      ],
+      "parametros": "Masa fría y horno suficiente para eliminar humedad interna.",
+      "verificacion": "Migas sueltas, crujientes y sin centro pastoso.",
+      "conservacion": "Recipiente hermético y seco; regenerar sólo si el ensayo lo permite."
+    },
+    "Crujiente de praliné": {
+      "objetivo": "Crear una capa fina que fracture sin impedir el corte.",
+      "pasos": [
+        "Fundir chocolate o manteca y mezclar con praliné hasta homogeneizar.",
+        "Añadir feuilletine, fruto seco u otra inclusión seca al final.",
+        "Extender entre hojas con el espesor registrado.",
+        "Cristalizar en frío y cortar antes de que quede excesivamente rígido.",
+        "Insertar protegido de componentes con agua libre."
+      ],
+      "parametros": "Capa normalmente fina; relación de fase grasa suficiente para aglutinar sin quedar dura.",
+      "verificacion": "Corte limpio, fractura ligera y ausencia de migración grasa.",
+      "conservacion": "Frío y seco, aislado de humedad y olores."
+    },
+    "Mousse": {
+      "objetivo": "Integrar una base de sabor y una fase aireada sin perder volumen.",
+      "pasos": [
+        "Preparar la base y el sistema estabilizante de la fórmula; colar y pesar pérdidas.",
+        "Enfriar la base hasta una temperatura compatible con la fase montada, aún fluida.",
+        "Montar nata o merengue a punto flexible, no seco.",
+        "Incorporar una pequeña parte para igualar densidades y plegar el resto en tandas.",
+        "Dosificar inmediatamente, eliminar bolsas grandes de aire y congelar o refrigerar según montaje."
+      ],
+      "parametros": "La temperatura de mezcla se valida por chocolate, gelificante y volumen; como referencia suele estar templada, no caliente.",
+      "verificacion": "Textura uniforme, sin vetas, grumos ni separación después de descongelar.",
+      "conservacion": "Mantener dentro del sistema frío validado; no volver a congelar producto descongelado."
+    },
+    "Bavaroise": {
+      "objetivo": "Transformar una crema inglesa en una crema aireada y estable.",
+      "pasos": [
+        "Cocer la crema inglesa removiendo hasta napar, sin hervir ni coagular.",
+        "Disolver la gelatina hidratada en la base caliente y colar.",
+        "Enfriar con agitación hasta que siga fluida pero no funda la nata.",
+        "Plegar nata semimontada en dos o tres tandas.",
+        "Dosificar y enfriar o congelar sin demora."
+      ],
+      "parametros": "Crema inglesa habitualmente alrededor de 82-84 °C; temperatura de mezcla ajustada a la fórmula.",
+      "verificacion": "Corte liso, aire uniforme y sin sinéresis.",
+      "conservacion": "Refrigerada o congelada dentro del montaje, con tiempos validados."
+    },
+    "Crème légère": {
+      "objetivo": "Aligerar crema pastelera manteniendo estabilidad y sabor.",
+      "pasos": [
+        "Preparar crema pastelera y enfriarla rápidamente cubierta a contacto.",
+        "Alisar la crema fría con batidor sin licuarla.",
+        "Montar nata a pico suave.",
+        "Igualar densidades con una primera porción y plegar el resto.",
+        "Usar para rellenar y devolver inmediatamente al frío."
+      ],
+      "parametros": "Base fría y lisa; nata flexible para evitar grumos y textura cortada.",
+      "verificacion": "Crema ligera, homogénea y capaz de mantener el escudillado.",
+      "conservacion": "Refrigerada y protegida; ventana corta definida por la evaluación de inocuidad."
+    },
+    "Crème chiboust": {
+      "objetivo": "Combinar una pastelera estabilizada con merengue para obtener ligereza.",
+      "pasos": [
+        "Preparar crema pastelera y disolver en ella la gelatina hidratada.",
+        "Elaborar el merengue indicado por la fórmula.",
+        "Templar una parte del merengue con la crema aún maleable.",
+        "Plegar el resto sin perder volumen.",
+        "Dosificar inmediatamente y enfriar hasta estabilizar."
+      ],
+      "parametros": "Ambas fases deben permanecer compatibles en temperatura y fluidez.",
+      "verificacion": "Volumen uniforme, sin grumos de crema ni líquido separado.",
+      "conservacion": "Refrigerada; producir y servir bajo un plan higiénico validado."
+    },
+    "Crema pastelera": {
+      "objetivo": "Cocer una crema lisa, estable y segura para relleno o bases derivadas.",
+      "pasos": [
+        "Calentar leche y aromas; mezclar yemas o huevos con azúcar y almidón sin dejarlos reposar juntos.",
+        "Templar con parte de la leche y devolver todo al fuego.",
+        "Cocer batiendo hasta ebullición y mantener el tiempo necesario para gelatinizar el almidón.",
+        "Retirar, incorporar grasa o aroma final y extender en capa fina.",
+        "Cubrir a contacto y enfriar rápidamente antes de almacenar."
+      ],
+      "parametros": "Ebullición controlada y enfriamiento rápido; registrar lote y hora.",
+      "verificacion": "Sin sabor a almidón crudo, grumos ni exudación.",
+      "conservacion": "Refrigerada, cubierta y con vida útil validada en el obrador."
+    },
+    "Crème brûlée": {
+      "objetivo": "Cuajar una crema muy lisa sin burbujas ni sobrecocción.",
+      "pasos": [
+        "Infusionar la fase láctea y colarla.",
+        "Mezclar yemas y azúcar sin airear; incorporar el líquido caliente gradualmente.",
+        "Colar, retirar espuma y dosificar.",
+        "Cocer a baja temperatura o baño maría hasta que el centro apenas tiemble.",
+        "Enfriar; caramelizar azúcar sólo cerca del servicio si se desea costra."
+      ],
+      "parametros": "Cocción suave; temperatura central determinada por la fórmula y el formato.",
+      "verificacion": "Superficie lisa, sin poros y textura cremosa, no granulada.",
+      "conservacion": "Refrigerada; la costra de caramelo pierde calidad con humedad."
+    },
+    "Cremoso": {
+      "objetivo": "Obtener una emulsión densa, brillante y fundente.",
+      "pasos": [
+        "Preparar y cocer la base líquida indicada; colar.",
+        "Verter gradualmente sobre chocolate, grasa o pasta de sabor.",
+        "Emulsionar desde el centro y completar con batidora de inmersión sin incorporar aire.",
+        "Añadir gelificante o mantequilla a la temperatura prevista.",
+        "Dosificar, cubrir y cristalizar antes de congelar o montar."
+      ],
+      "parametros": "Temperatura compatible con la grasa y mezcla sin burbujas.",
+      "verificacion": "Brillo, textura continua y corte sin líquido libre.",
+      "conservacion": "Refrigerado o congelado según fórmula; protegido de olores y desecación."
+    },
+    "Ganache": {
+      "objetivo": "Construir una emulsión estable de chocolate y fase acuosa.",
+      "pasos": [
+        "Picar o fundir parcialmente el chocolate y calentar la fase líquida con sus aromas.",
+        "Verter el líquido en varias adiciones y mezclar desde el centro.",
+        "Emulsionar sin aire; incorporar mantequilla o líquido frío cuando la fórmula lo indique.",
+        "Para ganache montada, añadir nata fría, cubrir y madurar en frío.",
+        "Cristalizar para relleno o montar a velocidad media hasta pico flexible."
+      ],
+      "parametros": "Temperatura final acorde al chocolate; evitar sobrebatido en versión montada.",
+      "verificacion": "Emulsión brillante, sin grasa libre ni grano.",
+      "conservacion": "Cubierta y refrigerada; respetar vida útil de la fase láctea."
+    },
+    "Chantilly": {
+      "objetivo": "Montar nata con burbuja fina y estabilidad suficiente para el uso previsto.",
+      "pasos": [
+        "Enfriar nata, bol y varillas; disolver azúcar y aromas compatibles.",
+        "Montar a velocidad media para formar burbuja uniforme.",
+        "Detener en pico suave o firme según acabado, antes de aspecto granulado.",
+        "Usar inmediatamente o pasar a manga sin manipular en exceso."
+      ],
+      "parametros": "Nata fría y contenido graso adecuado; no superar el punto de montado.",
+      "verificacion": "Superficie lisa, pico definido y ausencia de líquido.",
+      "conservacion": "Refrigerada y protegida; rebatir sólo si el ensayo confirma que conserva calidad."
+    },
+    "Sabayon": {
+      "objetivo": "Montar y cocer yemas con azúcar y líquido sin coagulación.",
+      "pasos": [
+        "Combinar yemas, azúcar y líquido en un recipiente adecuado.",
+        "Batir sobre baño maría suave sin que el fondo toque el agua.",
+        "Mantener movimiento hasta ganar volumen y formar cinta.",
+        "Retirar del calor y continuar batiendo si debe enfriarse.",
+        "Servir o incorporar a la elaboración prevista de inmediato."
+      ],
+      "parametros": "Calor gradual; evitar zonas calientes y coagulación de yema.",
+      "verificacion": "Espuma estable, lisa y sin sabor a huevo crudo.",
+      "conservacion": "Uso inmediato o enfriamiento rápido según aplicación y plan higiénico."
+    },
+    "Merengue francés": {
+      "objetivo": "Montar claras con azúcar para una espuma ligera.",
+      "pasos": [
+        "Desengrasar útiles y llevar las claras a la temperatura definida.",
+        "Iniciar el batido y añadir azúcar gradualmente cuando aparezca espuma uniforme.",
+        "Continuar hasta el punto de pico necesario, sin secar el merengue.",
+        "Incorporar secos con plegado o escudillar enseguida.",
+        "Hornear o secar conforme al producto final."
+      ],
+      "parametros": "Azúcar bien disuelto y pico compatible con la mezcla posterior.",
+      "verificacion": "Espuma brillante, sin líquido y con burbuja fina.",
+      "conservacion": "Usar recién montado; piezas secas en recipiente hermético."
+    },
+    "Merengue italiano": {
+      "objetivo": "Estabilizar claras con almíbar caliente.",
+      "pasos": [
+        "Pesar claras y preparar el almíbar; comenzar el batido en el momento coordinado.",
+        "Cocer el almíbar hasta el punto definido, habitualmente 118-121 °C.",
+        "Verter en hilo fino por la pared del bol con la máquina en marcha.",
+        "Batir hasta obtener pico firme, brillo y descenso de temperatura.",
+        "Usar en mousse, crema o cobertura sin dejarlo secar en el recipiente."
+      ],
+      "parametros": "Temperatura del almíbar y sincronización con el punto espumoso de las claras.",
+      "verificacion": "Pico firme, masa brillante y sin cristales de azúcar.",
+      "conservacion": "Uso inmediato; el producto final sigue su propia conservación."
+    },
+    "Confit de fruta": {
+      "objetivo": "Concentrar fruta en un inserto de sabor intenso y corte estable.",
+      "pasos": [
+        "Mezclar parte del azúcar con pectina u otro gelificante seco.",
+        "Calentar el puré y añadir la mezcla en lluvia con agitación.",
+        "Llevar al punto de cocción indicado y ajustar ácido al final si corresponde.",
+        "Verter al espesor previsto, enfriar y después congelar para insertar.",
+        "Comprobar textura tras una descongelación completa de muestra."
+      ],
+      "parametros": "pH, sólidos y temperatura final dependen de fruta y pectina.",
+      "verificacion": "Gel uniforme, sabor limpio y ausencia de sinéresis.",
+      "conservacion": "Refrigerado o congelado, cubierto y con vida útil ensayada."
+    },
+    "Compota": {
+      "objetivo": "Cocer fruta conservando parte de su identidad y textura.",
+      "pasos": [
+        "Seleccionar, lavar, pelar y cortar la fruta de forma regular.",
+        "Combinar con azúcar, ácido y aromas según la fórmula.",
+        "Cocer suavemente hasta ablandar y evaporar el exceso de agua.",
+        "Triturar sólo la fracción prevista y ajustar textura.",
+        "Enfriar rápidamente antes de usar como inserto."
+      ],
+      "parametros": "Tamaño de corte, evaporación y textura final registrados por lote.",
+      "verificacion": "Fruta reconocible, sin agua libre y acidez equilibrada.",
+      "conservacion": "Refrigerada o congelada conforme al ensayo microbiológico."
+    },
+    "Coulis": {
+      "objetivo": "Crear una salsa lisa de fruta con fluidez controlada.",
+      "pasos": [
+        "Preparar puré de fruta y colarlo cuando semillas o fibras no sean deseadas.",
+        "Mezclar azúcar, ácido y aroma; calentar sólo si la fórmula lo requiere.",
+        "Reducir o estabilizar hasta la viscosidad objetivo.",
+        "Enfriar rápidamente y pasar a recipiente dosificador.",
+        "Probar fluidez a la temperatura real de servicio."
+      ],
+      "parametros": "Viscosidad, acidez y dulzor definidos para servicio o inserto.",
+      "verificacion": "Salsa homogénea, sin separación ni sabor cocido no deseado.",
+      "conservacion": "Refrigerada y etiquetada; congelar sólo si mantiene textura."
+    },
+    "Gelée": {
+      "objetivo": "Transformar un líquido aromático en una capa o gel estable.",
+      "pasos": [
+        "Elegir gelificante según pH, alcohol, sales y congelación prevista.",
+        "Dispersarlo o hidratarlo siguiendo su técnica específica.",
+        "Calentar la fracción necesaria para activarlo sin degradar el sabor.",
+        "Mezclar, colar y verter al espesor objetivo.",
+        "Gelificar, cortar o triturar según uso y ensayar tras descongelación."
+      ],
+      "parametros": "Concentración y activación propias de gelatina, pectina, agar u otro sistema.",
+      "verificacion": "Textura uniforme y estable, sin agua libre.",
+      "conservacion": "Refrigerada o congelada según gelificante y validación."
+    },
+    "Curd": {
+      "objetivo": "Concentrar cítrico en una crema lisa y emulsionada.",
+      "pasos": [
+        "Mezclar zumo, ralladura, azúcar y huevo según la fórmula.",
+        "Cocer con agitación hasta espesar sin coagular.",
+        "Colar para retirar ralladura y posibles partículas.",
+        "Enfriar hasta la temperatura de incorporación de mantequilla y emulsionar.",
+        "Cubrir a contacto y enfriar rápidamente."
+      ],
+      "parametros": "Cocción controlada; mantequilla incorporada cuando la base no la funda de forma agresiva.",
+      "verificacion": "Crema brillante, ácida y sin grumos.",
+      "conservacion": "Refrigerada o congelada según formulación y ensayo."
+    },
+    "Almíbar de calado": {
+      "objetivo": "Ajustar humedad y aroma del bizcocho con una dosificación repetible.",
+      "pasos": [
+        "Disolver agua y azúcar con calentamiento breve.",
+        "Enfriar antes de añadir alcohol, zumos o aromas volátiles.",
+        "Pesar el bizcocho y definir gramos de almíbar por pieza.",
+        "Aplicar de forma uniforme con brocha, dosificador o pulverizador alimentario.",
+        "Dejar equilibrar y comprobar que el corte no exuda."
+      ],
+      "parametros": "Concentración, temperatura y gramos aplicados registrados.",
+      "verificacion": "Miga húmeda sin zonas empapadas ni líquido libre.",
+      "conservacion": "Almíbar cubierto y refrigerado cuando contenga ingredientes perecederos."
+    },
+    "Glaseado espejo": {
+      "objetivo": "Cubrir una pieza congelada con una película fina, lisa y brillante.",
+      "pasos": [
+        "Preparar la base, activar el gelificante y emulsionar color y chocolate sin aire.",
+        "Madurar cubierta a contacto cuando la fórmula lo requiera.",
+        "Recalentar suavemente y homogeneizar con batidora sumergida.",
+        "Ajustar a la temperatura y viscosidad de trabajo; desmoldar la pieza congelada.",
+        "Glasear de una pasada, retirar exceso, limpiar la base y trasladar al soporte."
+      ],
+      "parametros": "Temperatura exacta se valida por fórmula; pieza completamente congelada y glaseado sin burbujas.",
+      "verificacion": "Capa continua, fina, brillante y sin colas gruesas.",
+      "conservacion": "Descongelar el producto terminado en refrigeración; no dejar condensar al descubierto."
+    },
+    "Efecto terciopelo": {
+      "objetivo": "Depositar microgotas de chocolate que cristalicen con aspecto mate.",
+      "pasos": [
+        "Preparar mezcla de chocolate y manteca de cacao, colar y cargar equipo exclusivo alimentario.",
+        "Congelar completamente la pieza y proteger área, operador y superficies.",
+        "Ajustar temperatura de mezcla y presión mediante una prueba sobre soporte.",
+        "Pulverizar a distancia constante mientras la pieza gira.",
+        "Dejar cristalizar, trasladar sin tocar y limpiar el equipo antes de que solidifique."
+      ],
+      "parametros": "Mezcla fluida, pieza muy fría y capa fina; seguir seguridad del equipo y protección respiratoria.",
+      "verificacion": "Grano uniforme, sin zonas mojadas, grietas ni acumulaciones.",
+      "conservacion": "Descongelar en refrigeración dentro de protección que limite condensación."
+    },
+    "Praliné": {
+      "objetivo": "Obtener una pasta lisa de frutos secos caramelizados.",
+      "pasos": [
+        "Tostar los frutos secos y mantenerlos templados.",
+        "Preparar caramelo al color objetivo sin quemarlo.",
+        "Combinar, extender y dejar enfriar por completo.",
+        "Romper y triturar por etapas hasta que la grasa liberada forme una pasta.",
+        "Medir textura, añadir sal o ajustar sólo según fórmula y envasar."
+      ],
+      "parametros": "Tostado y color de caramelo definidos; evitar sobrecalentar durante molienda.",
+      "verificacion": "Pasta aromática, sin cristales grandes ni amargor quemado.",
+      "conservacion": "Hermética, fresca y protegida de luz; vigilar oxidación del fruto seco."
+    },
+    "Nougatine": {
+      "objetivo": "Formar una lámina crujiente de caramelo y fruto seco.",
+      "pasos": [
+        "Preparar superficie, rodillo y plantillas antes de cocer.",
+        "Cocer azúcar o glucosa hasta caramelo uniforme.",
+        "Añadir fruto seco caliente y mezclar rápidamente.",
+        "Volcar entre tapetes, laminar y cortar o moldear mientras está maleable.",
+        "Enfriar completamente y almacenar con desecante alimentario si procede."
+      ],
+      "parametros": "Caramelo sin cristalizar y trabajo rápido con protección térmica.",
+      "verificacion": "Lámina fina, seca y con fractura limpia.",
+      "conservacion": "Hermética y muy seca; no refrigerar si provoca condensación."
+    },
+    "Templado de chocolate": {
+      "objetivo": "Formar cristales estables de manteca de cacao.",
+      "pasos": [
+        "Fundir completamente el chocolate sin contacto con agua.",
+        "Enfriar mediante siembra, tablage u otro método hasta iniciar precristalización.",
+        "Recalentar suavemente a temperatura de trabajo propia del tipo de chocolate.",
+        "Comprobar una muestra fina antes de moldear o extender.",
+        "Mantener agitación y temperatura durante el uso; dejar cristalizar sin mover."
+      ],
+      "parametros": "Curva específica del fabricante para negro, leche o blanco.",
+      "verificacion": "Muestra endurece con brillo, sin vetas y se contrae correctamente.",
+      "conservacion": "Lugar fresco, seco, sin olores y lejos de cambios térmicos."
+    },
+    "Isomalt": {
+      "objetivo": "Crear una decoración transparente y estable de azúcar técnico.",
+      "pasos": [
+        "Preparar moldes, tapete, guantes térmicos y zona libre de humedad.",
+        "Fundir el isomalt de forma gradual hasta completa transparencia.",
+        "Dejar bajar burbujas, colorear con producto compatible y colar si procede.",
+        "Verter, estirar o moldear con protección contra quemaduras.",
+        "Enfriar sin mover, desmoldar y guardar inmediatamente."
+      ],
+      "parametros": "Seguir temperatura del fabricante; el material fundido causa quemaduras graves.",
+      "verificacion": "Pieza transparente, sin burbujas indeseadas ni pegajosidad.",
+      "conservacion": "Hermética con control de humedad; colocar cerca del servicio."
+    },
+    "Teja": {
+      "objetivo": "Producir una lámina fina y crujiente que pueda moldearse.",
+      "pasos": [
+        "Preparar una masa lisa y dejarla reposar si la fórmula lo exige.",
+        "Extender sobre plantilla o tapete con espesor constante.",
+        "Hornear hasta color uniforme y bordes secos.",
+        "Despegar y moldear inmediatamente sobre el soporte elegido.",
+        "Enfriar sin mover y almacenar en seco."
+      ],
+      "parametros": "Espesor muy fino y ventana de moldeado de pocos segundos.",
+      "verificacion": "Curva estable y fractura seca, sin centro flexible.",
+      "conservacion": "Recipiente hermético con protección frente a humedad."
+    },
+    "Chip de fruta o verdura": {
+      "objetivo": "Deshidratar láminas uniformes conservando forma y sabor.",
+      "pasos": [
+        "Seleccionar producto firme, lavar y cortar con mandolina al grosor definido.",
+        "Aplicar tratamiento antioxidante o almíbar cuando corresponda.",
+        "Disponer sin solapar sobre tapete o rejilla.",
+        "Secar a temperatura controlada, girando si es necesario.",
+        "Enfriar por completo antes de evaluar y envasar."
+      ],
+      "parametros": "Grosor, temperatura y tiempo dependen del contenido de agua y azúcar.",
+      "verificacion": "Piezas secas o flexibles según objetivo, sin zonas húmedas.",
+      "conservacion": "Hermética y seca; descartar si recupera humedad de forma no controlada."
+    },
+    "Papel de fruta": {
+      "objetivo": "Convertir puré en una lámina uniforme y flexible.",
+      "pasos": [
+        "Preparar puré fino, colar y ajustar azúcar, ácido y espesante si procede.",
+        "Extender sobre tapete con galga uniforme.",
+        "Deshidratar a baja temperatura hasta que se desprenda sin romperse.",
+        "Cortar o moldear antes de que pierda flexibilidad.",
+        "Separar capas con papel y envasar inmediatamente."
+      ],
+      "parametros": "Espesor constante y secado suficiente sin caramelización excesiva.",
+      "verificacion": "Lámina continua, no pegajosa y con sabor limpio.",
+      "conservacion": "Hermética, seca y protegida de luz."
+    },
+    "Cristal de azúcar": {
+      "objetivo": "Crear una lámina transparente o translúcida con fractura limpia.",
+      "pasos": [
+        "Preparar tapete, marco, inclusiones secas y protección térmica.",
+        "Cocer el jarabe sin agitar una vez disuelto para evitar cristalización.",
+        "Retirar espuma y alcanzar el punto previsto.",
+        "Verter una capa fina o formar la pieza, evitando humedad y contacto directo.",
+        "Enfriar completamente antes de despegar y almacenar."
+      ],
+      "parametros": "Punto de caramelo duro según composición; extrema precaución por temperatura.",
+      "verificacion": "Transparencia uniforme y rotura seca, sin pegajosidad.",
+      "conservacion": "Hermética con control de humedad; montar al final."
+    },
+    "Macaron": {
+      "objetivo": "Obtener conchas lisas, regulares y con pie, unidas por relleno.",
+      "pasos": [
+        "Tamizar almendra y azúcar; preparar bandejas y plantilla.",
+        "Elaborar el merengue del método elegido y añadir color compatible.",
+        "Realizar macaronage hasta que la masa fluya en cinta lenta.",
+        "Escudillar, eliminar burbujas y reposar sólo si el método lo requiere.",
+        "Hornear, enfriar antes de despegar, rellenar por peso y madurar en frío."
+      ],
+      "parametros": "Punto de macaronage, diámetro y curva de horno registrados.",
+      "verificacion": "Superficie lisa, pie regular, interior cocido y concha no hueca.",
+      "conservacion": "Con relleno, refrigerado; atemperar para servicio según ensayo."
+    },
+    "Pasta de fruta": {
+      "objetivo": "Gelificar puré concentrado en piezas cortables.",
+      "pasos": [
+        "Mezclar pectina con una parte del azúcar y calentar el puré.",
+        "Añadir la mezcla en lluvia y llevar a ebullición.",
+        "Incorporar el azúcar restante y glucosa por etapas.",
+        "Cocer hasta sólidos o temperatura objetivo; añadir ácido al final.",
+        "Verter en marco, dejar gelificar, cortar y recubrir según diseño."
+      ],
+      "parametros": "Sólidos solubles, pH y tipo de pectina deben corresponder a la fruta.",
+      "verificacion": "Gel firme pero tierno, sin sudoración ni cristalización.",
+      "conservacion": "Seca, protegida y con actividad de agua validada antes de venta."
+    },
+    "Montaje inverso": {
+      "objetivo": "Construir una pieza desde su exterior hacia la base para lograr acabado preciso.",
+      "pasos": [
+        "Preparar molde, base, insertos congelados y todas las masas a temperatura de uso.",
+        "Depositar mousse en el fondo y subirla por las paredes para expulsar aire.",
+        "Colocar insertos centrados y presionar hasta la cota marcada.",
+        "Completar con mousse, añadir crujiente y cerrar con bizcocho o base.",
+        "Enrasar, congelar por completo, desmoldar y aplicar acabado."
+      ],
+      "parametros": "Orden, orientación, pesos y cotas de cada capa documentados.",
+      "verificacion": "Inserto centrado, paredes sin huecos y base nivelada.",
+      "conservacion": "Congelado protegido hasta acabado; descongelación controlada en refrigeración."
+    },
+    "Mise en place": {
+      "objetivo": "Preparar recursos y secuencia antes de iniciar procesos sensibles.",
+      "pasos": [
+        "Leer la ficha completa y marcar operaciones dependientes de tiempo o temperatura.",
+        "Comprobar existencias, lote, alérgenos, equipos y capacidad del molde.",
+        "Pesar y etiquetar ingredientes en recipientes separados.",
+        "Preparar moldes, mangas, bandejas y zonas fría y caliente.",
+        "Registrar hora de inicio y ejecutar en el orden planificado."
+      ],
+      "parametros": "Cero ingredientes sin identificar; equipos listos antes de mezclar.",
+      "verificacion": "Lista de comprobación completa y pesos conciliados con la fórmula.",
+      "conservacion": "Mantener cada ingrediente en su rango seguro hasta utilizarlo."
+    },
+    "Emulsión": {
+      "objetivo": "Dispersar de forma estable una fase grasa y otra acuosa.",
+      "pasos": [
+        "Ajustar ambas fases a temperaturas compatibles.",
+        "Añadir la fase líquida gradualmente sobre la grasa o chocolate.",
+        "Mezclar desde el centro hasta crear un núcleo brillante y elástico.",
+        "Ampliar la emulsión con el resto del líquido.",
+        "Terminar con batidora de inmersión totalmente sumergida y colar si procede."
+      ],
+      "parametros": "Temperatura, proporción de fases y cizalla definidas por fórmula.",
+      "verificacion": "Brillo uniforme y ausencia de grasa o agua separada.",
+      "conservacion": "Cubierta a contacto y a la temperatura indicada por el producto final."
+    },
+    "Gelatina hidratada": {
+      "objetivo": "Hidratar y dispersar gelatina sin grumos ni pérdida de capacidad gelificante.",
+      "pasos": [
+        "Pesar gelatina y agua fría según la proporción de la ficha.",
+        "Espolvorear polvo sobre agua o sumergir hojas sin amontonarlas.",
+        "Dejar hidratar completamente en frío.",
+        "Escurrir hojas o usar toda la masa de gelatina pesada.",
+        "Fundir dentro de una base caliente sin hervir y mezclar uniformemente."
+      ],
+      "parametros": "Fuerza Bloom y proporción de agua registradas; no hervir.",
+      "verificacion": "Disolución total, sin filamentos ni grumos.",
+      "conservacion": "Masa hidratada refrigerada, tapada y usada dentro del plazo validado."
+    },
+    "Abatimiento y congelación": {
+      "objetivo": "Reducir temperatura rápidamente y fijar la geometría de los componentes.",
+      "pasos": [
+        "Dividir en recipientes o espesores que permitan enfriamiento eficaz.",
+        "Etiquetar producto, lote, peso, hora y temperatura inicial.",
+        "Introducir en abatidor o congelador sin bloquear circulación de aire.",
+        "Registrar tiempo y temperatura alcanzada.",
+        "Proteger, almacenar y planificar descongelación completa en refrigeración."
+      ],
+      "parametros": "Curva real medida en el centro del producto y capacidad del equipo.",
+      "verificacion": "Temperatura objetivo alcanzada sin deformación ni quemadura por frío.",
+      "conservacion": "Congelado estable y protegido; no recongelar tras descongelación."
+    },
+    "Afinidad de sabores": {
+      "objetivo": "Diseñar una combinación equilibrada antes de cerrar la receta.",
+      "pasos": [
+        "Elegir un sabor principal y describir su intensidad, dulzor, acidez, amargor y aroma.",
+        "Seleccionar un sabor de apoyo y uno de contraste con una función explícita.",
+        "Asignar cada sabor a una textura y definir su proporción estimada.",
+        "Preparar microensayos de componentes por separado y combinados.",
+        "Registrar resultado, límites y ajuste; aceptar sólo después de cata repetible."
+      ],
+      "parametros": "Máximo protagonismo claro y contraste suficiente sin enmascarar.",
+      "verificacion": "El panel identifica la intención y ninguna capa desaparece o domina por accidente.",
+      "conservacion": "Repetir la cata a la temperatura y tiempo de servicio reales."
+    },
+    "Contraste de texturas": {
+      "objetivo": "Construir una secuencia sensorial legible en cada bocado.",
+      "pasos": [
+        "Clasificar cada componente como aireado, cremoso, húmedo, firme o crujiente.",
+        "Dibujar la sección y comprobar que cada porción contiene las capas esenciales.",
+        "Definir espesores para equilibrar fuerza de corte y presencia en boca.",
+        "Montar un prototipo y evaluarlo recién descongelado y al final del servicio.",
+        "Corregir migración de humedad, dureza o pérdida de crujiente y documentar el cambio."
+      ],
+      "parametros": "Espesor, temperatura y tiempo de servicio son parte del diseño.",
+      "verificacion": "Corte estable y contraste perceptible sin dificultar la degustación.",
+      "conservacion": "Validar de nuevo después del tiempo máximo de conservación previsto."
+    },
+    "Masa de hojaldre": {
+      "objetivo": "Estandarizar Masa de hojaldre con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Pesar y acondicionar los ingredientes; preparar el molde o superficie.",
+        "Mezclar en el orden de la fórmula sin desarrollar más estructura de la necesaria.",
+        "Reposar en frío, estirar o formar con espesor uniforme.",
+        "Cocer hasta alcanzar color y estructura; enfriar antes de rellenar o conservar."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Masa de hojaldre: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Masa quebrada": {
+      "objetivo": "Estandarizar Masa quebrada con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Pesar y acondicionar los ingredientes; preparar el molde o superficie.",
+        "Mezclar en el orden de la fórmula sin desarrollar más estructura de la necesaria.",
+        "Reposar en frío, estirar o formar con espesor uniforme.",
+        "Cocer hasta alcanzar color y estructura; enfriar antes de rellenar o conservar."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Masa quebrada: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Crema inglesa": {
+      "objetivo": "Estandarizar Crema inglesa con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar y pesar por separado fase líquida, azúcares, huevos, almidones, chocolate o grasa según la fórmula.",
+        "Calentar y ligar con control de temperatura, evitando grumos y coagulación.",
+        "Emulsionar o montar sólo cuando corresponda; extender para enfriado rápido.",
+        "Usar a la temperatura de trabajo y verificar textura antes del relleno."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Crema inglesa: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Crema de mantequilla": {
+      "objetivo": "Estandarizar Crema de mantequilla con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar y pesar por separado fase líquida, azúcares, huevos, almidones, chocolate o grasa según la fórmula.",
+        "Calentar y ligar con control de temperatura, evitando grumos y coagulación.",
+        "Emulsionar o montar sólo cuando corresponda; extender para enfriado rápido.",
+        "Usar a la temperatura de trabajo y verificar textura antes del relleno."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Crema de mantequilla: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Crema de almendras": {
+      "objetivo": "Estandarizar Crema de almendras con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar y pesar por separado fase líquida, azúcares, huevos, almidones, chocolate o grasa según la fórmula.",
+        "Calentar y ligar con control de temperatura, evitando grumos y coagulación.",
+        "Emulsionar o montar sólo cuando corresponda; extender para enfriado rápido.",
+        "Usar a la temperatura de trabajo y verificar textura antes del relleno."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Crema de almendras: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Crema de limón": {
+      "objetivo": "Estandarizar Crema de limón con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar y pesar por separado fase líquida, azúcares, huevos, almidones, chocolate o grasa según la fórmula.",
+        "Calentar y ligar con control de temperatura, evitando grumos y coagulación.",
+        "Emulsionar o montar sólo cuando corresponda; extender para enfriado rápido.",
+        "Usar a la temperatura de trabajo y verificar textura antes del relleno."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Crema de limón: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Ganache de chocolate": {
+      "objetivo": "Estandarizar Ganache de chocolate con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar y pesar por separado fase líquida, azúcares, huevos, almidones, chocolate o grasa según la fórmula.",
+        "Calentar y ligar con control de temperatura, evitando grumos y coagulación.",
+        "Emulsionar o montar sólo cuando corresponda; extender para enfriado rápido.",
+        "Usar a la temperatura de trabajo y verificar textura antes del relleno."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Ganache de chocolate: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Caramelo": {
+      "objetivo": "Estandarizar Caramelo con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Pesar los componentes y preparar un recipiente limpio y resistente al calor.",
+        "Cocer o emulsionar hasta la concentración prevista sin quemar los azúcares.",
+        "Colar si procede y ajustar la textura después de enfriar una muestra.",
+        "Conservar tapada, etiquetada y dosificar de forma repetible."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Caramelo: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Caramelo salado": {
+      "objetivo": "Estandarizar Caramelo salado con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Pesar los componentes y preparar un recipiente limpio y resistente al calor.",
+        "Cocer o emulsionar hasta la concentración prevista sin quemar los azúcares.",
+        "Colar si procede y ajustar la textura después de enfriar una muestra.",
+        "Conservar tapada, etiquetada y dosificar de forma repetible."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Caramelo salado: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Salsa de chocolate": {
+      "objetivo": "Estandarizar Salsa de chocolate con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Pesar los componentes y preparar un recipiente limpio y resistente al calor.",
+        "Cocer o emulsionar hasta la concentración prevista sin quemar los azúcares.",
+        "Colar si procede y ajustar la textura después de enfriar una muestra.",
+        "Conservar tapada, etiquetada y dosificar de forma repetible."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Salsa de chocolate: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Nata chantillí": {
+      "objetivo": "Estandarizar Nata chantillí con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar y pesar por separado fase líquida, azúcares, huevos, almidones, chocolate o grasa según la fórmula.",
+        "Calentar y ligar con control de temperatura, evitando grumos y coagulación.",
+        "Emulsionar o montar sólo cuando corresponda; extender para enfriado rápido.",
+        "Usar a la temperatura de trabajo y verificar textura antes del relleno."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Nata chantillí: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Coulis de frutos rojos": {
+      "objetivo": "Estandarizar Coulis de frutos rojos con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Pesar los componentes y preparar un recipiente limpio y resistente al calor.",
+        "Cocer o emulsionar hasta la concentración prevista sin quemar los azúcares.",
+        "Colar si procede y ajustar la textura después de enfriar una muestra.",
+        "Conservar tapada, etiquetada y dosificar de forma repetible."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Coulis de frutos rojos: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Compota de frutos rojos": {
+      "objetivo": "Estandarizar Compota de frutos rojos con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Seleccionar, limpiar y pesar la fruta; registrar merma y acidez.",
+        "Cocer con azúcar y espesante sólo hasta la textura prevista.",
+        "Enfriar rápidamente y comprobar que no libera líquido.",
+        "Dosificar en inserto, relleno o acompañamiento y conservar protegida."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Compota de frutos rojos: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Glaseado": {
+      "objetivo": "Estandarizar Glaseado con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la pieza y estabilizar su temperatura antes del acabado.",
+        "Cocer o emulsionar el glaseado evitando incorporar aire.",
+        "Enfriar hasta la temperatura de aplicación establecida.",
+        "Aplicar de una sola vez, escurrir el exceso y comprobar cobertura y brillo."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Glaseado: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Glaseado de chocolate": {
+      "objetivo": "Estandarizar Glaseado de chocolate con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la pieza y estabilizar su temperatura antes del acabado.",
+        "Cocer o emulsionar el glaseado evitando incorporar aire.",
+        "Enfriar hasta la temperatura de aplicación establecida.",
+        "Aplicar de una sola vez, escurrir el exceso y comprobar cobertura y brillo."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Glaseado de chocolate: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Flan": {
+      "objetivo": "Estandarizar Flan con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar moldes y pesar la mezcla con los ingredientes a temperatura controlada.",
+        "Mezclar sin incorporar aire innecesario y colar cuando corresponda.",
+        "Cocer de forma suave y uniforme hasta que el centro quede ligado.",
+        "Enfriar con rapidez, respetar el reposo y desmoldar sólo con estructura suficiente."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Flan: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Panna cotta": {
+      "objetivo": "Estandarizar Panna cotta con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Hidratar correctamente el gelificante y preparar la base aromática.",
+        "Disolverlo en la fracción caliente sin hervirlo de forma innecesaria.",
+        "Homogeneizar, dosificar y enfriar sin mover hasta que gelifique.",
+        "Comprobar corte, sinéresis y textura a temperatura de servicio."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Panna cotta: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Crema quemada": {
+      "objetivo": "Estandarizar Crema quemada con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar moldes y pesar la mezcla con los ingredientes a temperatura controlada.",
+        "Mezclar sin incorporar aire innecesario y colar cuando corresponda.",
+        "Cocer de forma suave y uniforme hasta que el centro quede ligado.",
+        "Enfriar con rapidez, respetar el reposo y desmoldar sólo con estructura suficiente."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Crema quemada: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Arroz con leche": {
+      "objetivo": "Estandarizar Arroz con leche con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar moldes y pesar la mezcla con los ingredientes a temperatura controlada.",
+        "Mezclar sin incorporar aire innecesario y colar cuando corresponda.",
+        "Cocer de forma suave y uniforme hasta que el centro quede ligado.",
+        "Enfriar con rapidez, respetar el reposo y desmoldar sólo con estructura suficiente."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Arroz con leche: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Isla flotante": {
+      "objetivo": "Estandarizar Isla flotante con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar por separado bases, rellenos, inserciones y acabados; comprobar temperaturas y texturas.",
+        "Montar en el orden previsto, pesando cada capa para repetir el perfil.",
+        "Aplicar el reposo, frío o congelación necesarios antes de desmoldar.",
+        "Terminar, porcionar y validar un corte que muestre capas estables y proporcionadas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Isla flotante: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Mousse de chocolate": {
+      "objetivo": "Estandarizar Mousse de chocolate con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la base de sabor y estabilizarla a la temperatura adecuada.",
+        "Montar la fase aireada a punto flexible, sin sobrebatir.",
+        "Igualar densidades e incorporar con movimientos envolventes.",
+        "Dosificar, enfriar y verificar volumen, corte y ausencia de separación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Mousse de chocolate: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Torrijas": {
+      "objetivo": "Estandarizar Torrijas con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la mezcla, respetar su reposo y ajustar la fluidez.",
+        "Calentar la superficie de cocción y engrasar de forma mínima y uniforme.",
+        "Porcionar con el mismo peso y cocer ambas caras hasta color homogéneo.",
+        "Servir o enfriar sin apilar en caliente cuando pueda generarse condensación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Torrijas: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Crepes": {
+      "objetivo": "Estandarizar Crepes con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la mezcla, respetar su reposo y ajustar la fluidez.",
+        "Calentar la superficie de cocción y engrasar de forma mínima y uniforme.",
+        "Porcionar con el mismo peso y cocer ambas caras hasta color homogéneo.",
+        "Servir o enfriar sin apilar en caliente cuando pueda generarse condensación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Crepes: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Tortitas con arándanos": {
+      "objetivo": "Estandarizar Tortitas con arándanos con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la mezcla, respetar su reposo y ajustar la fluidez.",
+        "Calentar la superficie de cocción y engrasar de forma mínima y uniforme.",
+        "Porcionar con el mismo peso y cocer ambas caras hasta color homogéneo.",
+        "Servir o enfriar sin apilar en caliente cuando pueda generarse condensación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Tortitas con arándanos: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Pastel de yogur": {
+      "objetivo": "Estandarizar Pastel de yogur con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar molde, pesar ingredientes y llevarlos a la temperatura indicada.",
+        "Crear la emulsión o aireación prevista y añadir los secos tamizados sin sobremezclar.",
+        "Dosificar por peso y hornear hasta cocción uniforme.",
+        "Enfriar sobre rejilla, registrar rendimiento y proteger de la desecación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Pastel de yogur: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Pan de maíz": {
+      "objetivo": "Estandarizar Pan de maíz con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar molde, pesar ingredientes y llevarlos a la temperatura indicada.",
+        "Crear la emulsión o aireación prevista y añadir los secos tamizados sin sobremezclar.",
+        "Dosificar por peso y hornear hasta cocción uniforme.",
+        "Enfriar sobre rejilla, registrar rendimiento y proteger de la desecación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Pan de maíz: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Pastel marmolado": {
+      "objetivo": "Estandarizar Pastel marmolado con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar molde, pesar ingredientes y llevarlos a la temperatura indicada.",
+        "Crear la emulsión o aireación prevista y añadir los secos tamizados sin sobremezclar.",
+        "Dosificar por peso y hornear hasta cocción uniforme.",
+        "Enfriar sobre rejilla, registrar rendimiento y proteger de la desecación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Pastel marmolado: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Pastel de chocolate": {
+      "objetivo": "Estandarizar Pastel de chocolate con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar molde, pesar ingredientes y llevarlos a la temperatura indicada.",
+        "Crear la emulsión o aireación prevista y añadir los secos tamizados sin sobremezclar.",
+        "Dosificar por peso y hornear hasta cocción uniforme.",
+        "Enfriar sobre rejilla, registrar rendimiento y proteger de la desecación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Pastel de chocolate: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Brownie": {
+      "objetivo": "Estandarizar Brownie con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar molde, pesar ingredientes y llevarlos a la temperatura indicada.",
+        "Crear la emulsión o aireación prevista y añadir los secos tamizados sin sobremezclar.",
+        "Dosificar por peso y hornear hasta cocción uniforme.",
+        "Enfriar sobre rejilla, registrar rendimiento y proteger de la desecación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Brownie: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Pastel de chocolate trufado": {
+      "objetivo": "Estandarizar Pastel de chocolate trufado con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar por separado bases, rellenos, inserciones y acabados; comprobar temperaturas y texturas.",
+        "Montar en el orden previsto, pesando cada capa para repetir el perfil.",
+        "Aplicar el reposo, frío o congelación necesarios antes de desmoldar.",
+        "Terminar, porcionar y validar un corte que muestre capas estables y proporcionadas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Pastel de chocolate trufado: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Crumble de manzanas": {
+      "objetivo": "Estandarizar Crumble de manzanas con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la fruta y controlar su humedad antes de colocarla en el molde.",
+        "Mezclar la cobertura hasta obtener migas de tamaño regular sin compactarla.",
+        "Distribuirla sin presionar y hornear hasta que la fruta burbujee y la superficie esté dorada.",
+        "Enfriar lo suficiente para estabilizar los jugos antes del servicio."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Crumble de manzanas: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Clafoutis": {
+      "objetivo": "Estandarizar Clafoutis con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar moldes y pesar la mezcla con los ingredientes a temperatura controlada.",
+        "Mezclar sin incorporar aire innecesario y colar cuando corresponda.",
+        "Cocer de forma suave y uniforme hasta que el centro quede ligado.",
+        "Enfriar con rapidez, respetar el reposo y desmoldar sólo con estructura suficiente."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Clafoutis: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Pastel de zanahoria": {
+      "objetivo": "Estandarizar Pastel de zanahoria con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar molde, pesar ingredientes y llevarlos a la temperatura indicada.",
+        "Crear la emulsión o aireación prevista y añadir los secos tamizados sin sobremezclar.",
+        "Dosificar por peso y hornear hasta cocción uniforme.",
+        "Enfriar sobre rejilla, registrar rendimiento y proteger de la desecación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Pastel de zanahoria: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Glaseado de queso crema": {
+      "objetivo": "Estandarizar Glaseado de queso crema con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la pieza y estabilizar su temperatura antes del acabado.",
+        "Cocer o emulsionar el glaseado evitando incorporar aire.",
+        "Enfriar hasta la temperatura de aplicación establecida.",
+        "Aplicar de una sola vez, escurrir el exceso y comprobar cobertura y brillo."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Glaseado de queso crema: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Pan de plátano": {
+      "objetivo": "Estandarizar Pan de plátano con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar molde, pesar ingredientes y llevarlos a la temperatura indicada.",
+        "Crear la emulsión o aireación prevista y añadir los secos tamizados sin sobremezclar.",
+        "Dosificar por peso y hornear hasta cocción uniforme.",
+        "Enfriar sobre rejilla, registrar rendimiento y proteger de la desecación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Pan de plátano: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Pan de jengibre": {
+      "objetivo": "Estandarizar Pan de jengibre con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar molde, pesar ingredientes y llevarlos a la temperatura indicada.",
+        "Crear la emulsión o aireación prevista y añadir los secos tamizados sin sobremezclar.",
+        "Dosificar por peso y hornear hasta cocción uniforme.",
+        "Enfriar sobre rejilla, registrar rendimiento y proteger de la desecación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Pan de jengibre: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Masa bomba": {
+      "objetivo": "Estandarizar Masa bomba con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Escaldar líquido, grasa, sal y harina hasta formar una panada seca y homogénea.",
+        "Incorporar huevo gradualmente hasta obtener una masa lisa con caída controlada.",
+        "Escudillar piezas iguales y hornear sin abrir antes de fijar la estructura.",
+        "Secar, enfriar, perforar si procede y rellenar cerca del servicio."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Masa bomba: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Lionesas": {
+      "objetivo": "Estandarizar Lionesas con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Escaldar líquido, grasa, sal y harina hasta formar una panada seca y homogénea.",
+        "Incorporar huevo gradualmente hasta obtener una masa lisa con caída controlada.",
+        "Escudillar piezas iguales y hornear sin abrir antes de fijar la estructura.",
+        "Secar, enfriar, perforar si procede y rellenar cerca del servicio."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Lionesas: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Lionesas de praliné": {
+      "objetivo": "Estandarizar Lionesas de praliné con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Escaldar líquido, grasa, sal y harina hasta formar una panada seca y homogénea.",
+        "Incorporar huevo gradualmente hasta obtener una masa lisa con caída controlada.",
+        "Escudillar piezas iguales y hornear sin abrir antes de fijar la estructura.",
+        "Secar, enfriar, perforar si procede y rellenar cerca del servicio."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Lionesas de praliné: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Lionesas de chantillí": {
+      "objetivo": "Estandarizar Lionesas de chantillí con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Escaldar líquido, grasa, sal y harina hasta formar una panada seca y homogénea.",
+        "Incorporar huevo gradualmente hasta obtener una masa lisa con caída controlada.",
+        "Escudillar piezas iguales y hornear sin abrir antes de fijar la estructura.",
+        "Secar, enfriar, perforar si procede y rellenar cerca del servicio."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Lionesas de chantillí: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Profiteroles": {
+      "objetivo": "Estandarizar Profiteroles con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Escaldar líquido, grasa, sal y harina hasta formar una panada seca y homogénea.",
+        "Incorporar huevo gradualmente hasta obtener una masa lisa con caída controlada.",
+        "Escudillar piezas iguales y hornear sin abrir antes de fijar la estructura.",
+        "Secar, enfriar, perforar si procede y rellenar cerca del servicio."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Profiteroles: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Lionesas cubiertas de chocolate": {
+      "objetivo": "Estandarizar Lionesas cubiertas de chocolate con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Escaldar líquido, grasa, sal y harina hasta formar una panada seca y homogénea.",
+        "Incorporar huevo gradualmente hasta obtener una masa lisa con caída controlada.",
+        "Escudillar piezas iguales y hornear sin abrir antes de fijar la estructura.",
+        "Secar, enfriar, perforar si procede y rellenar cerca del servicio."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Lionesas cubiertas de chocolate: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Petisús de chocolate": {
+      "objetivo": "Estandarizar Petisús de chocolate con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Escaldar líquido, grasa, sal y harina hasta formar una panada seca y homogénea.",
+        "Incorporar huevo gradualmente hasta obtener una masa lisa con caída controlada.",
+        "Escudillar piezas iguales y hornear sin abrir antes de fijar la estructura.",
+        "Secar, enfriar, perforar si procede y rellenar cerca del servicio."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Petisús de chocolate: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Petisús de caramelo": {
+      "objetivo": "Estandarizar Petisús de caramelo con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Escaldar líquido, grasa, sal y harina hasta formar una panada seca y homogénea.",
+        "Incorporar huevo gradualmente hasta obtener una masa lisa con caída controlada.",
+        "Escudillar piezas iguales y hornear sin abrir antes de fijar la estructura.",
+        "Secar, enfriar, perforar si procede y rellenar cerca del servicio."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Petisús de caramelo: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Saint-Honoré rosa": {
+      "objetivo": "Estandarizar Saint-Honoré rosa con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar por separado bases, rellenos, inserciones y acabados; comprobar temperaturas y texturas.",
+        "Montar en el orden previsto, pesando cada capa para repetir el perfil.",
+        "Aplicar el reposo, frío o congelación necesarios antes de desmoldar.",
+        "Terminar, porcionar y validar un corte que muestre capas estables y proporcionadas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Saint-Honoré rosa: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Paris-Brest": {
+      "objetivo": "Estandarizar Paris-Brest con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Escaldar líquido, grasa, sal y harina hasta formar una panada seca y homogénea.",
+        "Incorporar huevo gradualmente hasta obtener una masa lisa con caída controlada.",
+        "Escudillar piezas iguales y hornear sin abrir antes de fijar la estructura.",
+        "Secar, enfriar, perforar si procede y rellenar cerca del servicio."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Paris-Brest: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Milhojas": {
+      "objetivo": "Estandarizar Milhojas con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Laminar o acondicionar el hojaldre conservando capas frías y regulares.",
+        "Cortar sin aplastar los bordes y reposar antes de hornear.",
+        "Hornear hasta secado y color uniformes; enfriar sin cubrir.",
+        "Montar con el relleno frío y servir antes de que migre humedad a las capas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Milhojas: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Tarta de Reyes": {
+      "objetivo": "Estandarizar Tarta de Reyes con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Laminar o acondicionar el hojaldre conservando capas frías y regulares.",
+        "Cortar sin aplastar los bordes y reposar antes de hornear.",
+        "Hornear hasta secado y color uniformes; enfriar sin cubrir.",
+        "Montar con el relleno frío y servir antes de que migre humedad a las capas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Tarta de Reyes: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Tarta de mascarpone": {
+      "objetivo": "Estandarizar Tarta de mascarpone con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar por separado bases, rellenos, inserciones y acabados; comprobar temperaturas y texturas.",
+        "Montar en el orden previsto, pesando cada capa para repetir el perfil.",
+        "Aplicar el reposo, frío o congelación necesarios antes de desmoldar.",
+        "Terminar, porcionar y validar un corte que muestre capas estables y proporcionadas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Tarta de mascarpone: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Tarta de queso clásica": {
+      "objetivo": "Estandarizar Tarta de queso clásica con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar moldes y pesar la mezcla con los ingredientes a temperatura controlada.",
+        "Mezclar sin incorporar aire innecesario y colar cuando corresponda.",
+        "Cocer de forma suave y uniforme hasta que el centro quede ligado.",
+        "Enfriar con rapidez, respetar el reposo y desmoldar sólo con estructura suficiente."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Tarta de queso clásica: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Fiadone": {
+      "objetivo": "Estandarizar Fiadone con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar moldes y pesar la mezcla con los ingredientes a temperatura controlada.",
+        "Mezclar sin incorporar aire innecesario y colar cuando corresponda.",
+        "Cocer de forma suave y uniforme hasta que el centro quede ligado.",
+        "Enfriar con rapidez, respetar el reposo y desmoldar sólo con estructura suficiente."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Fiadone: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Mont-Blanc": {
+      "objetivo": "Estandarizar Mont-Blanc con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar por separado bases, rellenos, inserciones y acabados; comprobar temperaturas y texturas.",
+        "Montar en el orden previsto, pesando cada capa para repetir el perfil.",
+        "Aplicar el reposo, frío o congelación necesarios antes de desmoldar.",
+        "Terminar, porcionar y validar un corte que muestre capas estables y proporcionadas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Mont-Blanc: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Tiramisú": {
+      "objetivo": "Estandarizar Tiramisú con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar por separado bases, rellenos, inserciones y acabados; comprobar temperaturas y texturas.",
+        "Montar en el orden previsto, pesando cada capa para repetir el perfil.",
+        "Aplicar el reposo, frío o congelación necesarios antes de desmoldar.",
+        "Terminar, porcionar y validar un corte que muestre capas estables y proporcionadas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Tiramisú: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Tronco de café": {
+      "objetivo": "Estandarizar Tronco de café con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Extender el batido en una capa uniforme y hornear sin resecar.",
+        "Desmoldar y preformar mientras conserve flexibilidad.",
+        "Aplicar un relleno estable dejando margen en el borde y enrollar con tensión regular.",
+        "Enfriar, recortar extremos y comprobar una espiral continua en el corte."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Tronco de café: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Brazo de gitano": {
+      "objetivo": "Estandarizar Brazo de gitano con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Extender el batido en una capa uniforme y hornear sin resecar.",
+        "Desmoldar y preformar mientras conserve flexibilidad.",
+        "Aplicar un relleno estable dejando margen en el borde y enrollar con tensión regular.",
+        "Enfriar, recortar extremos y comprobar una espiral continua en el corte."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Brazo de gitano: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Charlotte de chocolate": {
+      "objetivo": "Estandarizar Charlotte de chocolate con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar por separado bases, rellenos, inserciones y acabados; comprobar temperaturas y texturas.",
+        "Montar en el orden previsto, pesando cada capa para repetir el perfil.",
+        "Aplicar el reposo, frío o congelación necesarios antes de desmoldar.",
+        "Terminar, porcionar y validar un corte que muestre capas estables y proporcionadas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Charlotte de chocolate: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Pastel de semillas de amapola": {
+      "objetivo": "Estandarizar Pastel de semillas de amapola con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar molde, pesar ingredientes y llevarlos a la temperatura indicada.",
+        "Crear la emulsión o aireación prevista y añadir los secos tamizados sin sobremezclar.",
+        "Dosificar por peso y hornear hasta cocción uniforme.",
+        "Enfriar sobre rejilla, registrar rendimiento y proteger de la desecación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Pastel de semillas de amapola: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Pastel de galletas": {
+      "objetivo": "Estandarizar Pastel de galletas con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar por separado bases, rellenos, inserciones y acabados; comprobar temperaturas y texturas.",
+        "Montar en el orden previsto, pesando cada capa para repetir el perfil.",
+        "Aplicar el reposo, frío o congelación necesarios antes de desmoldar.",
+        "Terminar, porcionar y validar un corte que muestre capas estables y proporcionadas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Pastel de galletas: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Vacherin": {
+      "objetivo": "Estandarizar Vacherin con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar componentes fríos y aireados con densidades compatibles.",
+        "Montar sin bolsas de aire y congelar con rapidez.",
+        "Desmoldar y acabar manteniendo la cadena de frío.",
+        "Definir un tiempo de atemperado y validar textura y estabilidad durante el servicio."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Vacherin: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Selva negra": {
+      "objetivo": "Estandarizar Selva negra con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar por separado bases, rellenos, inserciones y acabados; comprobar temperaturas y texturas.",
+        "Montar en el orden previsto, pesando cada capa para repetir el perfil.",
+        "Aplicar el reposo, frío o congelación necesarios antes de desmoldar.",
+        "Terminar, porcionar y validar un corte que muestre capas estables y proporcionadas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Selva negra: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Tarta Ópera casera": {
+      "objetivo": "Estandarizar Tarta Ópera casera con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar por separado bases, rellenos, inserciones y acabados; comprobar temperaturas y texturas.",
+        "Montar en el orden previsto, pesando cada capa para repetir el perfil.",
+        "Aplicar el reposo, frío o congelación necesarios antes de desmoldar.",
+        "Terminar, porcionar y validar un corte que muestre capas estables y proporcionadas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Tarta Ópera casera: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Macarons de vainilla": {
+      "objetivo": "Estandarizar Macarons de vainilla con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Tamizar almendra y azúcar; preparar el merengue con recipiente libre de grasa.",
+        "Macaronar hasta que la masa fluya de forma continua sin licuarse.",
+        "Escudillar piezas iguales, eliminar burbujas y respetar el secado si la técnica lo requiere.",
+        "Hornear, enfriar, rellenar y madurar en frío antes de servir."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Macarons de vainilla: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Macarons de chocolate": {
+      "objetivo": "Estandarizar Macarons de chocolate con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Tamizar almendra y azúcar; preparar el merengue con recipiente libre de grasa.",
+        "Macaronar hasta que la masa fluya de forma continua sin licuarse.",
+        "Escudillar piezas iguales, eliminar burbujas y respetar el secado si la técnica lo requiere.",
+        "Hornear, enfriar, rellenar y madurar en frío antes de servir."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Macarons de chocolate: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Macarons de fresa": {
+      "objetivo": "Estandarizar Macarons de fresa con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Tamizar almendra y azúcar; preparar el merengue con recipiente libre de grasa.",
+        "Macaronar hasta que la masa fluya de forma continua sin licuarse.",
+        "Escudillar piezas iguales, eliminar burbujas y respetar el secado si la técnica lo requiere.",
+        "Hornear, enfriar, rellenar y madurar en frío antes de servir."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Macarons de fresa: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Macarons de caramelo": {
+      "objetivo": "Estandarizar Macarons de caramelo con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Tamizar almendra y azúcar; preparar el merengue con recipiente libre de grasa.",
+        "Macaronar hasta que la masa fluya de forma continua sin licuarse.",
+        "Escudillar piezas iguales, eliminar burbujas y respetar el secado si la técnica lo requiere.",
+        "Hornear, enfriar, rellenar y madurar en frío antes de servir."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Macarons de caramelo: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Pavlova": {
+      "objetivo": "Estandarizar Pavlova con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Usar claras limpias y recipiente sin grasa; pesar el azúcar con precisión.",
+        "Montar incorporando el azúcar según la técnica hasta obtener brillo y estabilidad.",
+        "Escudillar o extender con espesor regular.",
+        "Secar o cocer a temperatura controlada y proteger de la humedad tras enfriar."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Pavlova: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Mini merengues de colores": {
+      "objetivo": "Estandarizar Mini merengues de colores con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Usar claras limpias y recipiente sin grasa; pesar el azúcar con precisión.",
+        "Montar incorporando el azúcar según la técnica hasta obtener brillo y estabilidad.",
+        "Escudillar o extender con espesor regular.",
+        "Secar o cocer a temperatura controlada y proteger de la humedad tras enfriar."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Mini merengues de colores: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Torre de merengues": {
+      "objetivo": "Estandarizar Torre de merengues con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Usar claras limpias y recipiente sin grasa; pesar el azúcar con precisión.",
+        "Montar incorporando el azúcar según la técnica hasta obtener brillo y estabilidad.",
+        "Escudillar o extender con espesor regular.",
+        "Secar o cocer a temperatura controlada y proteger de la humedad tras enfriar."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Torre de merengues: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Magdalenas": {
+      "objetivo": "Estandarizar Magdalenas con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar molde, pesar ingredientes y llevarlos a la temperatura indicada.",
+        "Crear la emulsión o aireación prevista y añadir los secos tamizados sin sobremezclar.",
+        "Dosificar por peso y hornear hasta cocción uniforme.",
+        "Enfriar sobre rejilla, registrar rendimiento y proteger de la desecación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Magdalenas: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Muffins con arándanos": {
+      "objetivo": "Estandarizar Muffins con arándanos con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar molde, pesar ingredientes y llevarlos a la temperatura indicada.",
+        "Crear la emulsión o aireación prevista y añadir los secos tamizados sin sobremezclar.",
+        "Dosificar por peso y hornear hasta cocción uniforme.",
+        "Enfriar sobre rejilla, registrar rendimiento y proteger de la desecación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Muffins con arándanos: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Muffins de plátano": {
+      "objetivo": "Estandarizar Muffins de plátano con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar molde, pesar ingredientes y llevarlos a la temperatura indicada.",
+        "Crear la emulsión o aireación prevista y añadir los secos tamizados sin sobremezclar.",
+        "Dosificar por peso y hornear hasta cocción uniforme.",
+        "Enfriar sobre rejilla, registrar rendimiento y proteger de la desecación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Muffins de plátano: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Cupcakes de chocolate": {
+      "objetivo": "Estandarizar Cupcakes de chocolate con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar molde, pesar ingredientes y llevarlos a la temperatura indicada.",
+        "Crear la emulsión o aireación prevista y añadir los secos tamizados sin sobremezclar.",
+        "Dosificar por peso y hornear hasta cocción uniforme.",
+        "Enfriar sobre rejilla, registrar rendimiento y proteger de la desecación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Cupcakes de chocolate: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Cupcakes black & white": {
+      "objetivo": "Estandarizar Cupcakes black & white con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar molde, pesar ingredientes y llevarlos a la temperatura indicada.",
+        "Crear la emulsión o aireación prevista y añadir los secos tamizados sin sobremezclar.",
+        "Dosificar por peso y hornear hasta cocción uniforme.",
+        "Enfriar sobre rejilla, registrar rendimiento y proteger de la desecación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Cupcakes black & white: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Cupcakes rosa": {
+      "objetivo": "Estandarizar Cupcakes rosa con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar molde, pesar ingredientes y llevarlos a la temperatura indicada.",
+        "Crear la emulsión o aireación prevista y añadir los secos tamizados sin sobremezclar.",
+        "Dosificar por peso y hornear hasta cocción uniforme.",
+        "Enfriar sobre rejilla, registrar rendimiento y proteger de la desecación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Cupcakes rosa: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Bollos ingleses": {
+      "objetivo": "Estandarizar Bollos ingleses con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Pesar y acondicionar los ingredientes; preparar el molde o superficie.",
+        "Mezclar en el orden de la fórmula sin desarrollar más estructura de la necesaria.",
+        "Reposar en frío, estirar o formar con espesor uniforme.",
+        "Cocer hasta alcanzar color y estructura; enfriar antes de rellenar o conservar."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Bollos ingleses: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Financiers de té matcha": {
+      "objetivo": "Estandarizar Financiers de té matcha con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar molde, pesar ingredientes y llevarlos a la temperatura indicada.",
+        "Crear la emulsión o aireación prevista y añadir los secos tamizados sin sobremezclar.",
+        "Dosificar por peso y hornear hasta cocción uniforme.",
+        "Enfriar sobre rejilla, registrar rendimiento y proteger de la desecación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Financiers de té matcha: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Cannelés": {
+      "objetivo": "Estandarizar Cannelés con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar moldes y pesar la mezcla con los ingredientes a temperatura controlada.",
+        "Mezclar sin incorporar aire innecesario y colar cuando corresponda.",
+        "Cocer de forma suave y uniforme hasta que el centro quede ligado.",
+        "Enfriar con rapidez, respetar el reposo y desmoldar sólo con estructura suficiente."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Cannelés: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Donuts": {
+      "objetivo": "Estandarizar Donuts con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la masa, respetar fermentación o reposo y porcionar de forma uniforme.",
+        "Calentar aceite limpio a temperatura estable sin sobrecargar el recipiente.",
+        "Freír por tandas, girar para lograr color homogéneo y escurrir inmediatamente.",
+        "Acabar sólo cuando la superficie esté libre de exceso de grasa."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Donuts: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Glaseado de sirope de arce": {
+      "objetivo": "Estandarizar Glaseado de sirope de arce con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la pieza y estabilizar su temperatura antes del acabado.",
+        "Cocer o emulsionar el glaseado evitando incorporar aire.",
+        "Enfriar hasta la temperatura de aplicación establecida.",
+        "Aplicar de una sola vez, escurrir el exceso y comprobar cobertura y brillo."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Glaseado de sirope de arce: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Cookies de chocolate": {
+      "objetivo": "Estandarizar Cookies de chocolate con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Cremar o mezclar según la fórmula manteniendo controlada la temperatura de la grasa.",
+        "Incorporar secos sin trabajar de más y reposar la masa en frío.",
+        "Porcionar con el mismo peso y separación suficiente.",
+        "Hornear hasta el punto previsto, enfriar en rejilla y almacenar sin humedad."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Cookies de chocolate: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Galletas especiadas": {
+      "objetivo": "Estandarizar Galletas especiadas con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Cremar o mezclar según la fórmula manteniendo controlada la temperatura de la grasa.",
+        "Incorporar secos sin trabajar de más y reposar la masa en frío.",
+        "Porcionar con el mismo peso y separación suficiente.",
+        "Hornear hasta el punto previsto, enfriar en rejilla y almacenar sin humedad."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Galletas especiadas: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Sablés de nueces": {
+      "objetivo": "Estandarizar Sablés de nueces con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Cremar o mezclar según la fórmula manteniendo controlada la temperatura de la grasa.",
+        "Incorporar secos sin trabajar de más y reposar la masa en frío.",
+        "Porcionar con el mismo peso y separación suficiente.",
+        "Hornear hasta el punto previsto, enfriar en rejilla y almacenar sin humedad."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Sablés de nueces: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Galletas bretonas": {
+      "objetivo": "Estandarizar Galletas bretonas con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Cremar o mezclar según la fórmula manteniendo controlada la temperatura de la grasa.",
+        "Incorporar secos sin trabajar de más y reposar la masa en frío.",
+        "Porcionar con el mismo peso y separación suficiente.",
+        "Hornear hasta el punto previsto, enfriar en rejilla y almacenar sin humedad."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Galletas bretonas: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Tarta Tatin": {
+      "objetivo": "Estandarizar Tarta Tatin con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la base, reposarla y precocerla cuando el relleno lo exija.",
+        "Elaborar el relleno y controlar su humedad antes de dosificar.",
+        "Hornear o estabilizar hasta que base y relleno alcancen su punto sin sobrecocción.",
+        "Enfriar, terminar y comprobar que el corte mantiene forma y capas definidas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Tarta Tatin: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Tarta fina de manzanas": {
+      "objetivo": "Estandarizar Tarta fina de manzanas con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la base, reposarla y precocerla cuando el relleno lo exija.",
+        "Elaborar el relleno y controlar su humedad antes de dosificar.",
+        "Hornear o estabilizar hasta que base y relleno alcancen su punto sin sobrecocción.",
+        "Enfriar, terminar y comprobar que el corte mantiene forma y capas definidas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Tarta fina de manzanas: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Tarta de ruibarbo": {
+      "objetivo": "Estandarizar Tarta de ruibarbo con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la base, reposarla y precocerla cuando el relleno lo exija.",
+        "Elaborar el relleno y controlar su humedad antes de dosificar.",
+        "Hornear o estabilizar hasta que base y relleno alcancen su punto sin sobrecocción.",
+        "Enfriar, terminar y comprobar que el corte mantiene forma y capas definidas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Tarta de ruibarbo: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Tarta de limón merengada": {
+      "objetivo": "Estandarizar Tarta de limón merengada con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la base, reposarla y precocerla cuando el relleno lo exija.",
+        "Elaborar el relleno y controlar su humedad antes de dosificar.",
+        "Hornear o estabilizar hasta que base y relleno alcancen su punto sin sobrecocción.",
+        "Enfriar, terminar y comprobar que el corte mantiene forma y capas definidas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Tarta de limón merengada: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Tartaletas de kiwi y mascarpone": {
+      "objetivo": "Estandarizar Tartaletas de kiwi y mascarpone con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la base, reposarla y precocerla cuando el relleno lo exija.",
+        "Elaborar el relleno y controlar su humedad antes de dosificar.",
+        "Hornear o estabilizar hasta que base y relleno alcancen su punto sin sobrecocción.",
+        "Enfriar, terminar y comprobar que el corte mantiene forma y capas definidas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Tartaletas de kiwi y mascarpone: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Tartaletas de fresa": {
+      "objetivo": "Estandarizar Tartaletas de fresa con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la base, reposarla y precocerla cuando el relleno lo exija.",
+        "Elaborar el relleno y controlar su humedad antes de dosificar.",
+        "Hornear o estabilizar hasta que base y relleno alcancen su punto sin sobrecocción.",
+        "Enfriar, terminar y comprobar que el corte mantiene forma y capas definidas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Tartaletas de fresa: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Tarta de vainilla": {
+      "objetivo": "Estandarizar Tarta de vainilla con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la base, reposarla y precocerla cuando el relleno lo exija.",
+        "Elaborar el relleno y controlar su humedad antes de dosificar.",
+        "Hornear o estabilizar hasta que base y relleno alcancen su punto sin sobrecocción.",
+        "Enfriar, terminar y comprobar que el corte mantiene forma y capas definidas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Tarta de vainilla: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Tarta de chocolate": {
+      "objetivo": "Estandarizar Tarta de chocolate con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la base, reposarla y precocerla cuando el relleno lo exija.",
+        "Elaborar el relleno y controlar su humedad antes de dosificar.",
+        "Hornear o estabilizar hasta que base y relleno alcancen su punto sin sobrecocción.",
+        "Enfriar, terminar y comprobar que el corte mantiene forma y capas definidas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Tarta de chocolate: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Tarta de flan": {
+      "objetivo": "Estandarizar Tarta de flan con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la base, reposarla y precocerla cuando el relleno lo exija.",
+        "Elaborar el relleno y controlar su humedad antes de dosificar.",
+        "Hornear o estabilizar hasta que base y relleno alcancen su punto sin sobrecocción.",
+        "Enfriar, terminar y comprobar que el corte mantiene forma y capas definidas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Tarta de flan: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Tarta de pecanas": {
+      "objetivo": "Estandarizar Tarta de pecanas con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar la base, reposarla y precocerla cuando el relleno lo exija.",
+        "Elaborar el relleno y controlar su humedad antes de dosificar.",
+        "Hornear o estabilizar hasta que base y relleno alcancen su punto sin sobrecocción.",
+        "Enfriar, terminar y comprobar que el corte mantiene forma y capas definidas."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Tarta de pecanas: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Coulants de chocolate": {
+      "objetivo": "Estandarizar Coulants de chocolate con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar molde, pesar ingredientes y llevarlos a la temperatura indicada.",
+        "Crear la emulsión o aireación prevista y añadir los secos tamizados sin sobremezclar.",
+        "Dosificar por peso y hornear hasta cocción uniforme.",
+        "Enfriar sobre rejilla, registrar rendimiento y proteger de la desecación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Coulants de chocolate: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Como un cuatro cuartos": {
+      "objetivo": "Estandarizar Como un cuatro cuartos con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Preparar molde, pesar ingredientes y llevarlos a la temperatura indicada.",
+        "Crear la emulsión o aireación prevista y añadir los secos tamizados sin sobremezclar.",
+        "Dosificar por peso y hornear hasta cocción uniforme.",
+        "Enfriar sobre rejilla, registrar rendimiento y proteger de la desecación."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Como un cuatro cuartos: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Cookies blandos": {
+      "objetivo": "Estandarizar Cookies blandos con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Cremar o mezclar según la fórmula manteniendo controlada la temperatura de la grasa.",
+        "Incorporar secos sin trabajar de más y reposar la masa en frío.",
+        "Porcionar con el mismo peso y separación suficiente.",
+        "Hornear hasta el punto previsto, enfriar en rejilla y almacenar sin humedad."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Cookies blandos: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    },
+    "Casi unas Oreo": {
+      "objetivo": "Estandarizar Casi unas Oreo con textura, cocción y acabado repetibles.",
+      "pasos": [
+        "Cremar o mezclar según la fórmula manteniendo controlada la temperatura de la grasa.",
+        "Incorporar secos sin trabajar de más y reposar la masa en frío.",
+        "Porcionar con el mismo peso y separación suficiente.",
+        "Hornear hasta el punto previsto, enfriar en rejilla y almacenar sin humedad."
+      ],
+      "parametros": "Usar la fórmula autorizada de producción y registrar peso por unidad, temperatura, tiempo, merma y rendimiento del lote.",
+      "verificacion": "Casi unas Oreo: aspecto uniforme, estructura estable, sabor limpio y resultado repetible antes de liberarlo para venta.",
+      "conservacion": "Definir mediante ensayo la vida útil, el envase y la temperatura; etiquetar lote y alérgenos. No asumir estabilidad sin validación."
+    }
+  }
+}

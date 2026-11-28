@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="es" data-ui="base controles pagina kicker titulo subtitulo lead vistas tabla pill card muted btn msg hint estado">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escandallo y lotes · Pastelería 2.0</title>
+  <style>
+    h2{font:400 1.7rem/1.1 var(--display);margin:0 0 12px}
+    .view[hidden]{display:none}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:20px}
+    .stat{background:var(--surface);padding:12px 16px}.stat b{display:block;font:400 1.8rem/1.1 var(--display);font-variant-numeric:tabular-nums}.stat span{font-size:.78rem;color:var(--muted)}
+    .stat.warn b{color:var(--warn)}
+    td{padding:9px 10px}
+    
+    .pill.orient{color:var(--warn);border-color:#5a3a2a}
+    .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;margin-top:18px}
+    @media(max-width:900px){.grid2{grid-template-columns:1fr}}
+    .bar{display:flex;height:22px;border-radius:999px;overflow:hidden;background:var(--raised);margin:8px 0 12px}
+    .bar i{display:block;height:100%}
+    .legend{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:.9rem}
+    .legend .dot{width:10px;height:10px;border-radius:3px}
+    .big{font:400 2.4rem/1 var(--display);font-variant-numeric:tabular-nums}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    label.f{display:flex;flex-direction:column;gap:4px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+    label.f input,label.f select{font-size:.95rem;letter-spacing:normal;text-transform:none;color:var(--text);font-weight:400}
+    input[type=number],input[type=text],input[type=search],select,textarea{background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+    input[type=number]{width:110px;text-align:right}
+    textarea{width:100%;min-height:90px;resize:vertical}
+    .req{list-style:none;padding:0;margin:8px 0 12px;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+    .req li::before{content:"○ ";color:var(--muted)}.req li.ok::before{content:"✓ ";color:var(--ok)}.req li.ok{color:var(--text)}.req li{color:var(--muted)}
+    .stars{display:flex;gap:4px}.stars label{cursor:pointer}.stars input{position:absolute;opacity:0;pointer-events:none}
+    .stars span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);font-weight:700}
+    .stars input:checked+span{background:var(--gold);border-color:var(--gold);color:#1A140F}
+    .stars input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+    .cata{display:grid;grid-template-columns:110px 1fr;gap:10px 14px;align-items:center}
+    .dev.ok{color:var(--ok)}.dev.bad{color:var(--warn)}
+    .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.thumbs img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+    .lot{border-top:1px solid var(--line);padding:14px 0}.lot:first-child{border-top:0}
+    .lot header{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}.lot header b{font:400 1.2rem var(--display)}
+    .search{flex:1 1 240px}
+    details summary{cursor:pointer;color:var(--gold);margin:14px 0 8px}
+  </style>
+</head>
+<body>
+<main>
+  <span class="kicker">Bobmoulds · Pastelería 2.0 · Escandallo y lotes</span>
+  <h1>Lo que cuesta y lo que funciona</h1>
+  <p class="lead">Coste real por pieza y precio de venta de cada ficha, y registro de lotes reales con fotos, pesos, temperaturas y cata para pasar las fichas de «En ensayo» a «Liberada».</p>
+
+  <nav class="views" role="tablist" aria-label="Vistas">
+    <button role="tab" type="button" data-view="costes" aria-selected="true">Costes</button>
+    <button role="tab" type="button" data-view="lotes" aria-selected="false">Lotes y validación</button>
+    <button role="tab" type="button" data-view="moldes" aria-selected="false">Moldes</button>
+    <button role="tab" type="button" data-view="precios" aria-selected="false">Precios</button>
+    <button role="tab" type="button" data-view="parametros" aria-selected="false">Parámetros</button>
+  </nav>
+
+  <!-- COSTES -->
+  <section class="view" id="view-costes">
+    <div class="stats" id="cost-stats"></div>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Tabla desplazable">
+      <table>
+        <thead><tr><th>Ficha</th><th>Estado</th><th class="num">Lote</th><th class="num">Piezas</th><th class="num">Coste / pieza</th><th class="num">PVP</th><th class="num">Food cost</th></tr></thead>
+        <tbody id="cost-rows"></tbody>
+      </table>
+    </div>
+    <div class="grid2" id="cost-detail" hidden>
+      <div class="card">
+        <h2 id="cd-title"></h2>
+        <div class="row" style="gap:28px">
+          <div><div class="muted">Coste por pieza</div><div class="big" id="cd-cost"></div></div>
+          <div><div class="muted">PVP sugerido (con IGIC)</div><div class="big" id="cd-pvp" style="color:var(--gold)"></div></div>
+          <div><div class="muted">Sin IGIC</div><div class="big" id="cd-net" style="font-size:1.6rem"></div></div>
+        </div>
+        <div class="bar" id="cd-bar"></div>
+        <div class="legend" id="cd-legend"></div>
+        <p class="muted" id="cd-yield"></p>
+        <h3>Tiempos del lote</h3>
+        <div class="row">
+          <label class="f">Mano de obra (min)<input type="number" min="0" step="5" id="t-mano"></label>
+          <label class="f">Horno (min)<input type="number" min="0" step="5" id="t-horno"></label>
+          <label class="f">Abatidor (min)<input type="number" min="0" step="10" id="t-abatidor"></label>
+          <button class="btn ghost" type="button" id="t-save">Guardar tiempos</button>
+        </div>
+        <p class="hint">Vacío = cálculo automático a partir de la ficha. Los minutos se reparten entre las piezas del lote.</p>
+        <p class="msg" id="t-msg"></p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Ingredientes del lote</h3>
+        <div class="tablewrap" tabindex="0" role="region" aria-label="Tabla desplazable" style="border:0;background:transparent">
+          <table><thead><tr><th>Ingrediente</th><th class="num">g</th><th class="num">€/kg</th><th class="num">€</th></tr></thead><tbody id="cd-lines"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOTES -->
+  <section class="view" id="view-lotes" hidden>
+    <div class="row">
+      <label class="f" style="flex:1 1 320px">Ficha<select id="lot-ficha"></select></label>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2>Registrar un lote real</h2>
+        <form id="lot-form">
+          <div class="row">
+            <label class="f">Piezas previstas<input type="number" min="1" max="1000" id="lot-prev" required></label>
+            <label class="f">Piezas buenas obtenidas<input type="number" min="0" max="1000" id="lot-got" required></label>
+          </div>
+          <h3>Pesos y temperaturas reales</h3>
+          <div class="tablewrap" tabindex="0" role="region" aria-label="Tabla desplazable" style="background:transparent">
+            <table><thead><tr><th>Medida</th><th class="num">Ficha</th><th class="num">Real</th><th></th></tr></thead><tbody id="lot-measures"></tbody></table>
+          </div>
+          <h3>Cata (1 a 5)</h3>
+          <div class="cata" id="lot-cata"></div>
+          <h3>Fotos del lote y del corte (máx. 4)</h3>
+          <input type="file" id="lot-photos" aria-label="Fotos del lote" accept="image/jpeg,image/png,image/webp" multiple>
+          <div class="thumbs" id="lot-preview"></div>
+          <h3>Notas</h3>
+          <textarea id="lot-notes" aria-label="Notas del lote" maxlength="2000" placeholder="Qué ha salido bien, qué cambiarías, incidencias del desmoldado…"></textarea>
+          <p class="row" style="margin-top:14px"><button class="btn" type="submit" id="lot-save">Guardar lote</button></p>
+          <p class="msg" id="lot-msg"></p>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Validación</h2>
+        <p class="muted">Estado actual: <span id="lot-state"></span></p>
+        <h3>Para pasar a «Probada»</h3>
+        <ul class="req" id="req-probada"></ul>
+        <button class="btn ghost" type="button" id="to-probada" disabled>Marcar como probada</button>
+        <h3>Para pasar a «Liberada»</h3>
+        <ul class="req" id="req-liberada"></ul>
+        <button class="btn" type="button" id="to-liberada" disabled>Liberar ficha</button>
+        <p class="msg" id="state-msg"></p>
+        <h3>Lotes registrados</h3>
+        <div id="lot-history"><p class="muted">Todavía no hay lotes de esta ficha.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOLDES -->
+  <section class="view" id="view-moldes" hidden>
+    <div class="stats" id="mold-stats"></div>
+    <p class="hint" id="mold-status"></p>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Tabla desplazable">
+      <table>
+        <thead><tr><th>Molde</th><th class="num">Piezas impresas</th><th class="num">Filamento</th><th class="num">Horas</th><th class="num">Juego impreso</th><th class="num">Silicona</th><th class="num">Coste / molde</th><th class="num">PVP sugerido</th><th class="num">Tu precio</th></tr></thead>
+        <tbody id="mold-rows"></tbody>
+      </table>
+    </div>
+    <div class="grid2" id="mold-detail" hidden>
+      <div class="card">
+        <h2 id="md-title"></h2>
+        <div class="row" style="gap:28px">
+          <div><div class="muted">Coste por molde de silicona</div><div class="big" id="md-cost"></div></div>
+          <div><div class="muted">PVP sugerido (con IGIC)</div><div class="big" id="md-pvp" style="color:var(--gold)"></div></div>
+        </div>
+        <h3>Juego impreso (una vez por diseño)</h3>
+        <div class="legend" id="md-set"></div>
+        <h3>Cada molde de silicona</h3>
+        <div class="legend" id="md-unit"></div>
+        <p class="muted" id="md-note"></p>
+        <h3>Ajustes de este molde</h3>
+        <div class="row">
+          <label class="f">Impresora<select id="md-machine"></select></label>
+          <label class="f">Filamento<select id="md-filament"></select></label>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <label class="f">Filamento real (g)<input type="number" min="0" step="1" id="md-grams"></label>
+          <label class="f">Horas reales<input type="number" min="0" step="0.5" id="md-hours"></label>
+          <label class="f">Silicona (g)<input type="number" min="0" step="1" id="md-silicone"></label>
+          <label class="f">Tu precio de venta (€)<input type="number" min="0" step="0.5" id="md-price"></label>
+        </div>
+        <p class="hint">Vacío = estimado a partir de los STL. Si tu laminador (Bambu Studio, Cura, PrusaSlicer…) te da gramos y horas, escríbelos aquí y serán exactos.</p>
+        <p class="row"><button class="btn ghost" type="button" id="md-save">Guardar ajustes del molde</button></p>
+        <p class="msg" id="md-msg"></p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Piezas que se imprimen</h3>
+        <div class="tablewrap" tabindex="0" role="region" aria-label="Tabla desplazable" style="border:0;background:transparent"><table><thead><tr><th>Archivo</th><th class="num">Volumen (cm³)</th><th class="num">Filamento (g)</th></tr></thead><tbody id="md-pieces"></tbody></table></div>
+        <p class="hint">Filamento estimado = paredes + relleno + soportes, según los parámetros de impresión. El archivo silicone_mold no se imprime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRECIOS -->
+  <section class="view" id="view-precios" hidden>
+    <div class="row" style="margin-bottom:12px">
+      <input type="search" class="search" id="price-search" placeholder="Buscar materia prima…" aria-label="Buscar materia prima">
+      <span class="muted" id="price-count"></span>
+      <button class="btn" type="button" id="price-save" disabled>Guardar cambios</button>
+    </div>
+    <p class="hint">Precios sin IGIC. Los marcados como «orientativo» son de partida: cámbialos por los de tus albaranes. Para líquidos el precio es por litro (densidad 1 por defecto).</p>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Tabla desplazable">
+      <table>
+        <thead><tr><th>Materia prima</th><th class="num">Precio</th><th>Unidad</th><th>Proveedor</th><th>Actualizado</th><th class="num">Usado en</th></tr></thead>
+        <tbody id="price-rows"></tbody>
+      </table>
+    </div>
+    <p class="msg" id="price-msg"></p>
+    <details>
+      <summary>Ingredientes de las fichas y su materia prima</summary>
+      <p class="hint">Cada ingrediente se asigna solo a una materia prima por su nombre. Si alguno está mal, cámbialo aquí.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table><thead><tr><th>Ingrediente en la ficha</th><th>Materia prima</th></tr></thead><tbody id="assign-rows"></tbody></table></div>
+    </details>
+  </section>
+
+  <!-- PARÁMETROS -->
+  <section class="view" id="view-parametros" hidden>
+    <div class="card" style="max-width:820px">
+      <form id="param-form">
+        <h3 style="margin-top:0">Mano de obra y energía</h3>
+        <div class="row">
+          <label class="f">Coste hora (€)<input type="number" step="0.5" min="0" data-p="coste_hora"></label>
+          <label class="f">Precio kWh (€)<input type="number" step="0.01" min="0" data-p="kwh"></label>
+          <label class="f">Horno (kW)<input type="number" step="0.1" min="0" data-p="horno_kw"></label>
+          <label class="f">Abatidor (kW)<input type="number" step="0.1" min="0" data-p="abatidor_kw"></label>
+        </div>
+        <h3>Packaging por pieza (€)</h3>
+        <div class="row">
+          <label class="f">Caja<input type="number" step="0.01" min="0" data-p="caja"></label>
+          <label class="f">Base<input type="number" step="0.01" min="0" data-p="base"></label>
+          <label class="f">Etiqueta<input type="number" step="0.01" min="0" data-p="etiqueta"></label>
+        </div>
+        <h3>Molde</h3>
+        <div class="row">
+          <label class="f">Desmoldes que aguanta<input type="number" step="10" min="1" data-p="molde_usos"></label>
+        </div>
+        <p class="hint">El coste de la silicona del molde vinculado (Oh! Mold) se reparte entre sus desmoldes.</p>
+        <h3>Precio de venta</h3>
+        <div class="row">
+          <label class="f">Margen bruto (%)<input type="number" step="1" min="0" max="95" data-p="margen"></label>
+          <label class="f">IGIC<select data-p="igic"><option value="7">7 % · venta al público</option><option value="3">3 % · venta a hostelería</option><option value="0">0 %</option></select></label>
+        </div>
+        <p class="hint">PVP = coste por pieza ÷ (1 − margen) + IGIC. En Canarias la repostería vendida al consumidor final tributa al 7 % y la vendida a hoteles y cafeterías para revender, al 3 % (consulta con tu gestoría).</p>
+        <h3>Impresión 3D y fabricación de moldes</h3>
+        <div class="row">
+          <label class="f">Relleno (%)<input type="number" step="1" min="0" max="100" data-m="relleno_pct"></label>
+          <label class="f">Paredes (mm)<input type="number" step="0.1" min="0" data-m="pared_mm"></label>
+          <label class="f">Soportes y purga (%)<input type="number" step="1" min="0" data-m="soportes_pct"></label>
+          <label class="f">Fallos (%)<input type="number" step="1" min="0" data-m="fallos_pct"></label>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <label class="f">Diseño por molde (min)<input type="number" step="5" min="0" data-m="diseno_min"></label>
+          <label class="f">Posprocesado (min)<input type="number" step="5" min="0" data-m="postprocesado_min"></label>
+          <label class="f">Colada de silicona (min)<input type="number" step="5" min="0" data-m="colada_min"></label>
+          <label class="f">Moldes por juego impreso<input type="number" step="1" min="1" data-m="coladas_por_juego"></label>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <label class="f">Silicona (€/kg)<input type="number" step="0.1" min="0" data-m="silicona_eur_kg"></label>
+          <label class="f">Densidad silicona (g/cm³)<input type="number" step="0.01" min="0" data-m="silicona_densidad"></label>
+          <label class="f">Silicona alrededor (mm)<input type="number" step="1" min="0" data-m="margen_silicona_mm"></label>
+          <label class="f">Packaging del molde (€)<input type="number" step="0.1" min="0" data-m="packaging_molde"></label>
+          <label class="f">Margen del molde (%)<input type="number" step="1" min="0" max="95" data-m="margen_molde"></label>
+        </div>
+        <p class="hint">El juego impreso (máster, base, caja y clips) se hace una vez por diseño y se reparte entre los moldes de silicona que salen de él. «Silicona alrededor» solo se usa para estimar los gramos cuando el nombre del archivo no los dice.</p>
+        <p class="row" style="margin-top:14px"><button class="btn" type="submit">Guardar parámetros</button></p>
+        <p class="msg" id="param-msg"></p>
+      </form>
+    </div>
+    <div class="card" style="max-width:1100px;margin-top:18px">
+      <h2>Impresoras</h2>
+      <p class="hint">Amortización por hora = precio ÷ horas de vida + mantenimiento (boquillas, placas, correas). La velocidad en g/h sirve para estimar las horas cuando no las escribes.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Tabla desplazable" style="background:transparent">
+        <table><thead><tr><th>Nombre</th><th class="num">Precio (€)</th><th class="num">Vida (h)</th><th class="num">Consumo (W)</th><th class="num">Mantenimiento (€/h)</th><th class="num">Velocidad (g/h)</th><th class="num">€/h total</th><th></th></tr></thead><tbody id="machine-rows"></tbody></table>
+      </div>
+      <p class="row" style="margin-top:12px"><button class="btn ghost" type="button" id="machine-add">+ Añadir impresora</button><button class="btn" type="button" id="machine-save">Guardar impresoras</button></p>
+      <p class="msg" id="machine-msg"></p>
+      <h2 style="margin-top:22px">Filamentos</h2>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Tabla desplazable" style="background:transparent">
+        <table><thead><tr><th>Filamento</th><th class="num">Precio (€/kg)</th><th class="num">Densidad (g/cm³)</th></tr></thead><tbody id="filament-rows"></tbody></table>
+      </div>
+      <p class="row" style="margin-top:12px"><button class="btn" type="button" id="filament-save">Guardar filamentos</button></p>
+      <p class="msg" id="filament-msg"></p>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  'use strict';
+  var token=(document.querySelector('meta[name="bobmoulds-token"]')||{}).content||'';
+  var $=function(id){return document.getElementById(id)};
+  var DATA=null,OBR=null,NAMES={},CURRENT=null,pending={},photos=[];
+  var COLORS={ingredientes:'#D9A36C',mano_obra:'#93B9D0',energia:'#E3B65E',packaging:'#B3A595',molde:'#8FD0A2'};
+  var LABELS={ingredientes:'Ingredientes',mano_obra:'Mano de obra',energia:'Energía',packaging:'Packaging',molde:'Molde'};
+  var CATA=[['sabor','Sabor'],['textura','Textura'],['aspecto','Aspecto'],['desmoldado','Desmoldado']];
+  function lang(){return window.bobI18n?({es:'es-ES',en:'en-GB',zh:'zh-CN',fr:'fr-FR',ko:'ko-KR',ja:'ja-JP'})[window.bobI18n.lang]:'es-ES'}
+  function eur(v){return v==null?'—':Number(v).toLocaleString(lang(),{style:'currency',currency:'EUR'})}
+  function num(v,d){return v==null?'—':Number(v).toLocaleString(lang(),{maximumFractionDigits:d==null?1:d})}
+  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+  function td(text,cls){return el('td',cls,text)}
+  function post(url,body){return fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-Bobmoulds-Token':token},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Error');return j})})}
+  function say(id,text,kind){var m=$(id);m.textContent=text;m.className='msg'+(kind?' '+kind:'')}
+
+  // ---- vistas
+  var buttons=document.querySelectorAll('.views button');
+  function show(view){buttons.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.view===view))});
+    document.querySelectorAll('.view').forEach(function(v){v.hidden=v.id!=='view-'+view})}
+  buttons.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.view)})});
+
+  function load(){
+    return Promise.all([
+      fetch('/api/escandallo').then(function(r){return r.json()}),
+      fetch('/api/obrador').then(function(r){return r.ok?r.json():{fichas:{}}}).catch(function(){return{fichas:{}}}),
+      fetch('/api/vr/datos').then(function(r){return r.json()}).catch(function(){return{fichas:[]}})
+    ]).then(function(res){DATA=res[0];OBR=res[1];(res[2].fichas||[]).forEach(function(f){NAMES[f.id]=f.nombre});paintCosts();paintPrices();paintParams();paintMolds();fillSelect()});
+  }
+
+  // ---- costes
+  function paintCosts(){
+    var ids=Object.keys(DATA.fichas),rows=$('cost-rows');rows.textContent='';
+    var costs=ids.map(function(i){return DATA.fichas[i]});
+    var avg=function(k){return costs.reduce(function(a,c){return a+(c[k]||0)},0)/Math.max(costs.length,1)};
+    var stats=$('cost-stats');stats.textContent='';
+    [[eur(avg('coste_pieza')),'Coste medio por pieza'],[eur(avg('pvp')),'PVP medio sugerido'],[num(avg('food_cost'))+' %','Food cost medio'],
+     [String(Object.values(DATA.materias).filter(function(m){return m.orientativo}).length),'Precios orientativos por revisar',true]].forEach(function(s){
+      var d=el('div','stat'+(s[2]&&s[0]!=='0'?' warn':''));d.appendChild(el('b',null,s[0]));d.appendChild(el('span',null,s[1]));stats.appendChild(d)});
+    ids.forEach(function(id){var c=DATA.fichas[id],info=(OBR.fichas||{})[id]||{};
+      var tr=el('tr','pick');tr.dataset.id=id;
+      var name=td('');name.appendChild(el('b',null,id+' '));name.appendChild(document.createTextNode(NAMES[id]||''));tr.appendChild(name);
+      var st=td('');st.appendChild(el('span','pill '+(info.estado||'ensayo'),info.estado_texto||'En ensayo'));tr.appendChild(st);
+      tr.appendChild(td(eur(c.lote_eur),'num'));tr.appendChild(td(num(c.piezas_efectivas),'num'));
+      tr.appendChild(td(eur(c.coste_pieza),'num'));tr.appendChild(td(eur(c.pvp),'num'));tr.appendChild(td(c.food_cost==null?'—':num(c.food_cost)+' %','num'));
+      tr.addEventListener('click',function(){detail(id)});rows.appendChild(tr)});
+    if(CURRENT&&DATA.fichas[CURRENT])detail(CURRENT);
+  }
+  function detail(id){
+    CURRENT=id;var c=DATA.fichas[id];
+    document.querySelectorAll('#cost-rows tr').forEach(function(tr){tr.classList.toggle('on',tr.dataset.id===id)});
+    $('cost-detail').hidden=false;$('cd-title').textContent=id+' · '+(NAMES[id]||'');
+    $('cd-cost').textContent=eur(c.coste_pieza);$('cd-pvp').textContent=eur(c.pvp);$('cd-net').textContent=eur(c.pvp_sin_igic);
+    var bar=$('cd-bar'),leg=$('cd-legend');bar.textContent='';leg.textContent='';
+    Object.keys(LABELS).forEach(function(k){var v=c.por_pieza[k]||0;var i=el('i');i.style.width=(c.coste_pieza?v/c.coste_pieza*100:0)+'%';i.style.background=COLORS[k];i.title=LABELS[k];bar.appendChild(i);
+      var dot=el('span','dot');dot.style.background=COLORS[k];leg.appendChild(dot);leg.appendChild(el('span',null,LABELS[k]));leg.appendChild(el('span','num',eur(v)))});
+    $('cd-yield').textContent=c.lotes_con_rendimiento?('Rendimiento real de '+c.lotes_con_rendimiento+' lote(s): '+num(c.rendimiento*100,0)+' % → '+num(c.piezas_efectivas)+' piezas buenas de '+num(c.piezas_previstas,0)+' previstas.'):('Sin lotes reales todavía: se calcula con las '+num(c.piezas_previstas,0)+' piezas previstas. Registra un lote para usar el rendimiento real.');
+    var t=c.tiempos;[['t-mano','mano_obra_min'],['t-horno','horno_min'],['t-abatidor','abatidor_min']].forEach(function(p){var i=$(p[0]);i.value=t.auto[p[1]]?'':t[p[1]];i.placeholder=String(Math.round(t[p[1]]))+' auto'});
+    var lines=$('cd-lines');lines.textContent='';
+    c.lineas.forEach(function(l){if(l.materia==='total')return;var tr=el('tr');tr.appendChild(td(l.ingrediente));tr.appendChild(td(num(l.g),'num'));
+      tr.appendChild(td(l.eur_kg==null?'sin precio':num(l.eur_kg,2),'num'+(l.eur_kg==null?' dev bad':'')));tr.appendChild(td(eur(l.eur),'num'));lines.appendChild(tr)});
+    say('t-msg','');
+  }
+  $('t-save').addEventListener('click',function(){if(!CURRENT)return;var ch={};
+    [['t-mano','mano_obra_min'],['t-horno','horno_min'],['t-abatidor','abatidor_min']].forEach(function(p){ch[p[1]]=$(p[0]).value===''?null:Number($(p[0]).value)});
+    var body={fichas:{}};body.fichas[CURRENT]=ch;say('t-msg','Guardando…');
+    post('/api/escandallo',body).then(load).then(function(){say('t-msg','Tiempos guardados.','ok')}).catch(function(e){say('t-msg',e.message,'err')})});
+
+  // ---- precios
+  function usage(){var u={};Object.values(DATA.fichas).forEach(function(c){c.lineas.forEach(function(l){if(l.materia){u[l.materia]=u[l.materia]||new Set();u[l.materia].add(c.id)}})});return u}
+  function paintPrices(){
+    var rows=$('price-rows'),use=usage(),q=$('price-search').value.trim().toLowerCase();rows.textContent='';var shown=0;
+    Object.keys(DATA.materias).forEach(function(key){var m=DATA.materias[key];if(key==='total'||key==='agua')return;
+      if(q&&(m.nombre||'').toLowerCase().indexOf(q)<0)return;shown++;
+      var tr=el('tr'),n=td('');n.appendChild(el('span',null,m.nombre+' '));if(m.orientativo)n.appendChild(el('span','pill orient','orientativo'));tr.appendChild(n);
+      var pc=td('','num'),inp=el('input');inp.type='number';inp.step='0.01';inp.min='0';
+      if(key==='masa_gelatina_5'){pc.textContent='= gelatina ÷ 6'}else{inp.value=m.precio==null?'':m.precio;inp.setAttribute('aria-label','Precio de '+m.nombre);
+        inp.addEventListener('input',function(){mark(key,{precio:inp.value===''?null:Number(inp.value)})});pc.appendChild(inp)}
+      tr.appendChild(pc);
+      var uc=td(''),sel=el('select');sel.setAttribute('aria-label','Unidad de precio de '+m.nombre);[['kg','€/kg'],['l','€/l'],['ud','€/ud']].forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];if(m.unidad===o[0])op.selected=true;sel.appendChild(op)});
+      var gu=el('input');gu.type='number';gu.min='0';gu.step='1';gu.placeholder='g/ud';gu.title='Gramos por unidad';gu.style.width='80px';gu.style.marginLeft='6px';gu.value=m.g_por_ud||'';gu.hidden=m.unidad!=='ud';gu.setAttribute('aria-label','Gramos por unidad de '+m.nombre);
+      gu.addEventListener('input',function(){mark(key,{g_por_ud:gu.value===''?null:Number(gu.value)})});
+      sel.addEventListener('change',function(){gu.hidden=sel.value!=='ud';mark(key,{unidad:sel.value})});uc.appendChild(sel);uc.appendChild(gu);tr.appendChild(uc);
+      var prov=td(''),pi=el('input');pi.type='text';pi.value=m.proveedor||'';pi.placeholder='Proveedor';pi.setAttribute('aria-label','Proveedor de '+m.nombre);pi.addEventListener('input',function(){mark(key,{proveedor:pi.value})});prov.appendChild(pi);tr.appendChild(prov);
+      tr.appendChild(td(m.fecha||'—','muted'));tr.appendChild(td(use[key]?String(use[key].size)+' fichas':'—','num muted'));rows.appendChild(tr)});
+    $('price-count').textContent=shown+' materias primas';
+    var ar=$('assign-rows');ar.textContent='';var names={};Object.values(DATA.fichas).forEach(function(c){c.lineas.forEach(function(l){names[l.ingrediente]=l.materia})});
+    Object.keys(names).sort().forEach(function(name){var tr=el('tr');tr.appendChild(td(name));var c=td(''),s=el('select');s.setAttribute('aria-label','Materia prima de '+name);
+      var none=el('option',null,'— sin asignar —');none.value='';s.appendChild(none);
+      Object.keys(DATA.materias).forEach(function(k){var o=el('option',null,DATA.materias[k].nombre);o.value=k;if(names[name]===k)o.selected=true;s.appendChild(o)});
+      s.addEventListener('change',function(){pending.asignaciones=pending.asignaciones||{};pending.asignaciones[name]=s.value;$('price-save').disabled=false});c.appendChild(s);tr.appendChild(c);ar.appendChild(tr)});
+  }
+  function mark(key,change){pending.materias=pending.materias||{};pending.materias[key]=Object.assign(pending.materias[key]||{},change);$('price-save').disabled=false}
+  $('price-search').addEventListener('input',paintPrices);
+  $('price-save').addEventListener('click',function(){say('price-msg','Guardando…');$('price-save').disabled=true;
+    post('/api/escandallo',pending).then(function(){pending={};return load()}).then(function(){say('price-msg','Precios guardados. Los costes ya están recalculados.','ok')}).catch(function(e){$('price-save').disabled=false;say('price-msg',e.message,'err')})});
+
+  // ---- parámetros
+  function paintParams(){document.querySelectorAll('[data-p]').forEach(function(i){i.value=DATA.parametros[i.dataset.p]});
+    var M=DATA.moldes||{};document.querySelectorAll('[data-m]').forEach(function(i){i.value=(M.parametros_molde||{})[i.dataset.m]});paintMachines();paintFilaments()}
+  $('param-form').addEventListener('submit',function(ev){ev.preventDefault();var p={},m={};document.querySelectorAll('[data-p]').forEach(function(i){p[i.dataset.p]=Number(i.value)});
+    document.querySelectorAll('[data-m]').forEach(function(i){m[i.dataset.m]=Number(i.value)});
+    say('param-msg','Guardando…');post('/api/escandallo',{parametros:p,parametros_molde:m}).then(load).then(function(){say('param-msg','Parámetros guardados.','ok')}).catch(function(e){say('param-msg',e.message,'err')})});
+  var MFIELDS=['precio_eur','vida_horas','potencia_w','mantenimiento_eur_h','velocidad_g_h'];
+  function machineRow(m){var tr=el('tr'),n=td(''),ni=el('input');ni.type='text';ni.value=m.nombre;ni.dataset.f='nombre';ni.setAttribute('aria-label','Nombre de la impresora');n.appendChild(ni);
+    if(m.orientativo)n.appendChild(el('span','pill orient','orientativo'));tr.appendChild(n);tr.dataset.id=m.id||'';
+    MFIELDS.forEach(function(f){var c=td('','num'),i=el('input');i.type='number';i.min='0';i.step='any';i.value=m[f];i.dataset.f=f;i.setAttribute('aria-label',f);i.addEventListener('input',function(){rate(tr)});c.appendChild(i);tr.appendChild(c)});
+    tr.appendChild(td('','num rate'));var rm=td(''),b=el('button','btn ghost','×');b.type='button';b.title='Quitar impresora';b.setAttribute('aria-label','Quitar impresora');b.addEventListener('click',function(){tr.remove()});rm.appendChild(b);tr.appendChild(rm);rate(tr);return tr}
+  function rate(tr){var v=function(f){return Number(tr.querySelector('[data-f="'+f+'"]').value)||0};
+    var r=v('precio_eur')/Math.max(v('vida_horas'),1)+v('mantenimiento_eur_h')+v('potencia_w')/1000*(DATA.parametros.kwh||0);tr.querySelector('.rate').textContent=eur(r)}
+  function paintMachines(){var b=$('machine-rows');b.textContent='';((DATA.moldes||{}).maquinas||[]).forEach(function(m){b.appendChild(machineRow(m))})}
+  $('machine-add').addEventListener('click',function(){var n=$('machine-rows').children.length+1;$('machine-rows').appendChild(machineRow({id:'impresora_'+Date.now().toString(36),nombre:'Impresora '+n,precio_eur:650,vida_horas:5000,potencia_w:150,mantenimiento_eur_h:0.05,velocidad_g_h:18}))});
+  $('machine-save').addEventListener('click',function(){var list=[].map.call($('machine-rows').children,function(tr){var m={id:tr.dataset.id||undefined};
+      tr.querySelectorAll('[data-f]').forEach(function(i){m[i.dataset.f]=i.dataset.f==='nombre'?i.value:Number(i.value)});if(!m.id)m.id=m.nombre;return m});
+    say('machine-msg','Guardando…');post('/api/escandallo',{maquinas:list}).then(load).then(function(){say('machine-msg','Impresoras guardadas.','ok')}).catch(function(e){say('machine-msg',e.message,'err')})});
+  function paintFilaments(){var b=$('filament-rows');b.textContent='';var F=(DATA.moldes||{}).filamentos||{};
+    Object.keys(F).forEach(function(k){var f=F[k],tr=el('tr');tr.dataset.k=k;var n=td('');n.appendChild(el('span',null,f.nombre+' '));if(f.orientativo)n.appendChild(el('span','pill orient','orientativo'));tr.appendChild(n);
+      ['precio_kg','densidad'].forEach(function(x){var c=td('','num'),i=el('input');i.type='number';i.min='0';i.step='any';i.value=f[x];i.dataset.f=x;i.setAttribute('aria-label',f.nombre+' '+x);c.appendChild(i);tr.appendChild(c)});b.appendChild(tr)})}
+  $('filament-save').addEventListener('click',function(){var out={};[].forEach.call($('filament-rows').children,function(tr){var o={};tr.querySelectorAll('[data-f]').forEach(function(i){o[i.dataset.f]=Number(i.value)});out[tr.dataset.k]=o});
+    say('filament-msg','Guardando…');post('/api/escandallo',{filamentos:out}).then(load).then(function(){say('filament-msg','Filamentos guardados.','ok')}).catch(function(e){say('filament-msg',e.message,'err')})});
+
+  // ---- moldes
+  var MOLD=null,poll=null;
+  function paintMolds(){var M=DATA.moldes||{moldes:{}},names=Object.keys(M.moldes||{}),rows=$('mold-rows');rows.textContent='';
+    var list=names.map(function(n){return M.moldes[n]});var avg=function(f){return list.reduce(function(a,m){return a+(m[f]||0)},0)/Math.max(list.length,1)};
+    var st=$('mold-stats');st.textContent='';[[String(list.length),'Moldes en la carpeta'],[eur(avg('juego_total')),'Juego impreso medio'],[eur(avg('coste_molde')),'Coste medio por molde'],[eur(avg('pvp')),'PVP medio sugerido']].forEach(function(s){var d=el('div','stat');d.appendChild(el('b',null,s[0]));d.appendChild(el('span',null,s[1]));st.appendChild(d)});
+    var a=M.analisis||{};$('mold-status').textContent=a.running?('Midiendo los STL de tus moldes: '+a.done+' de '+a.total+'… (los archivos grandes tardan unos segundos)'):(a.error?'Error al medir: '+a.error:'Medidas de '+names.length+' moldes al día. Carpeta: '+(M.carpeta||''));
+    if(a.running&&!poll){poll=setInterval(function(){fetch('/api/escandallo').then(function(r){return r.json()}).then(function(d){DATA.moldes=d.moldes;DATA.fichas=d.fichas;paintMolds();if(!d.moldes.analisis.running){clearInterval(poll);poll=null;paintCosts()}})},3000)}
+    names.forEach(function(n){var m=M.moldes[n],tr=el('tr','pick');tr.dataset.id=n;var nm=td('');nm.appendChild(el('b',null,n));tr.appendChild(nm);
+      tr.appendChild(td(String(m.piezas.length)+(m.stl_pendientes?' (+'+m.stl_pendientes+' midiendo)':''),'num'));
+      tr.appendChild(td(num(m.gramos,0)+' g','num'));tr.appendChild(td(num(m.horas)+' h','num'));tr.appendChild(td(eur(m.juego_total),'num'));
+      tr.appendChild(td(m.silicona_g==null?'—':num(m.silicona_g,0)+' g'+(m.silicona_origen==='estimada'?' *':''),'num'));
+      tr.appendChild(td(eur(m.coste_molde),'num'));tr.appendChild(td(eur(m.pvp),'num'));
+      var own=td(m.precio_venta==null?'—':eur(m.precio_venta),'num');if(m.precio_venta!=null){var net=m.precio_venta/(1+DATA.parametros.igic/100),mg=(net-m.coste_molde-m.packaging)/net*100;own.appendChild(el('div','dev '+(mg>=0?'ok':'bad'),'margen '+num(mg,0)+' %'))}tr.appendChild(own);
+      tr.addEventListener('click',function(){moldDetail(n)});rows.appendChild(tr)});
+    if(MOLD&&M.moldes[MOLD])moldDetail(MOLD)}
+  function legend(box,obj,labels){box.textContent='';Object.keys(labels).forEach(function(k){box.appendChild(el('span','dot'));box.lastChild.style.background='var(--line)';box.appendChild(el('span',null,labels[k]));box.appendChild(el('span','num',eur(obj[k])))})}
+  function moldDetail(n){MOLD=n;var M=DATA.moldes,m=M.moldes[n];document.querySelectorAll('#mold-rows tr').forEach(function(tr){tr.classList.toggle('on',tr.dataset.id===n)});
+    $('mold-detail').hidden=false;$('md-title').textContent=n;$('md-cost').textContent=eur(m.coste_molde);$('md-pvp').textContent=eur(m.pvp);
+    legend($('md-set'),m.juego_impreso,{filamento:'Filamento',electricidad:'Electricidad',maquina:'Amortización y mantenimiento de la impresora',diseno:'Diseño y posprocesado'});
+    var unit=Object.assign({},m.por_molde,{packaging:m.packaging});legend($('md-unit'),unit,{impresion:'Parte del juego impreso',silicona:'Silicona',colada:'Colada (mano de obra)',packaging:'Packaging del molde'});
+    $('md-note').textContent='Juego impreso: '+eur(m.juego_total)+' entre '+num(M.parametros_molde.coladas_por_juego,0)+' moldes de silicona. Silicona '+(m.silicona_origen==='estimada'?'estimada a partir del tamaño de la pieza':m.silicona_origen==='manual'?'indicada por ti':'según el nombre del archivo')+'.';
+    var ms=$('md-machine');ms.textContent='';M.maquinas.forEach(function(x){var o=el('option',null,x.nombre);o.value=x.id;if(x.id===m.maquina)o.selected=true;ms.appendChild(o)});
+    var fs=$('md-filament');fs.textContent='';Object.keys(M.filamentos).forEach(function(k){var o=el('option',null,M.filamentos[k].nombre);o.value=k;if(k===m.filamento)o.selected=true;fs.appendChild(o)});
+    $('md-grams').value=m.auto.gramos?'':m.gramos;$('md-grams').placeholder=num(m.gramos,0)+' auto';$('md-hours').value=m.auto.horas?'':m.horas;$('md-hours').placeholder=num(m.horas)+' auto';
+    $('md-silicone').value=m.silicona_origen==='manual'?m.silicona_g:'';$('md-silicone').placeholder=m.silicona_g==null?'':num(m.silicona_g,0)+' '+m.silicona_origen;$('md-price').value=m.precio_venta==null?'':m.precio_venta;
+    var pb=$('md-pieces');pb.textContent='';m.piezas.forEach(function(x){var tr=el('tr');tr.appendChild(td(x.archivo));tr.appendChild(td(num(x.volumen_cm3),'num'));tr.appendChild(td(num(x.g),'num'));pb.appendChild(tr)});say('md-msg','')}
+  $('md-save').addEventListener('click',function(){if(!MOLD)return;var ch={maquina:$('md-machine').value,filamento:$('md-filament').value};
+    [['md-grams','gramos'],['md-hours','horas'],['md-silicone','silicona_g'],['md-price','precio_venta']].forEach(function(p){ch[p[1]]=$(p[0]).value===''?null:Number($(p[0]).value)});
+    var body={moldes:{}};body.moldes[MOLD]=ch;say('md-msg','Guardando…');post('/api/escandallo',body).then(load).then(function(){say('md-msg','Ajustes guardados.','ok')}).catch(function(e){say('md-msg',e.message,'err')})});
+
+  // ---- lotes
+  function fillSelect(){var s=$('lot-ficha'),keep=s.value||new URLSearchParams(location.search).get('id');s.textContent='';
+    Object.keys(DATA.fichas).forEach(function(id){var o=el('option',null,id+' · '+(NAMES[id]||''));o.value=id;s.appendChild(o)});
+    if(keep&&DATA.fichas[keep])s.value=keep;loadLots()}
+  $('lot-ficha').addEventListener('change',function(){say('lot-msg','');say('state-msg','');loadLots()});
+  var LOT=null;
+  function loadLots(){var id=$('lot-ficha').value;if(!id)return;
+    fetch('/api/lotes?id='+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(d){LOT=d;paintLots()})}
+  function paintLots(){
+    var d=LOT,info=(OBR.fichas||{})[d.id]||{};
+    $('lot-prev').value=d.piezas_previstas;$('lot-got').value='';
+    var mt=$('lot-measures');mt.textContent='';
+    d.plantilla.forEach(function(row){var tr=el('tr');tr.appendChild(td(row.nombre));
+      var target=row.rango&&row.rango[0]!==row.rango[1]?num(row.rango[0],0)+'–'+num(row.rango[1],0):num(row.objetivo);
+      var tc=td('','num');var span=el('span',null,target+' ');var unit=el('span','muted',row.unidad);unit.setAttribute('data-i18n-skip','');tc.appendChild(span);tc.appendChild(unit);tr.appendChild(tc);
+      var rc=td('','num'),inp=el('input');inp.type='number';inp.step='0.1';inp.dataset.key=row.clave;inp.setAttribute('aria-label',row.nombre+' real');rc.appendChild(inp);tr.appendChild(rc);
+      var dv=td('','dev');tr.appendChild(dv);
+      inp.addEventListener('input',function(){var v=parseFloat(inp.value);if(isNaN(v)){dv.textContent='';return}
+        var ok,txt;if(row.unidad==='°C'){var lo=row.rango[0],hi=row.rango[1];ok=v>=lo-2&&v<=hi+2;txt=ok?'en rango':'fuera de rango'}
+        else{var pct=(v-row.objetivo)/row.objetivo*100;ok=Math.abs(pct)<=5;txt=(pct>0?'+':'')+num(pct)+' %'}
+        dv.textContent=txt;dv.className='dev '+(ok?'ok':'bad')});mt.appendChild(tr)});
+    var cata=$('lot-cata');cata.textContent='';
+    CATA.forEach(function(c){cata.appendChild(el('span',null,c[1]));var s=el('div','stars');s.setAttribute('role','radiogroup');s.setAttribute('aria-label',c[1]);
+      for(var i=1;i<=5;i++){var l=el('label'),r=el('input');r.type='radio';r.name='cata-'+c[0];r.value=i;l.appendChild(r);l.appendChild(el('span',null,String(i)));s.appendChild(l)}cata.appendChild(s)});
+    $('lot-state').textContent='';$('lot-state').appendChild(el('span','pill '+(info.estado||'ensayo'),info.estado_texto||'En ensayo'));
+    [['req-probada','probada'],['req-liberada','liberada']].forEach(function(p){var ul=$(p[0]);ul.textContent='';d.requisitos[p[1]].forEach(function(r){ul.appendChild(el('li',r.ok?'ok':'',r.texto))})});
+    $('to-probada').disabled=!d.requisitos.puede_probada||info.estado==='probada'||info.estado==='liberada';
+    $('to-liberada').disabled=!d.requisitos.puede_liberada||info.estado==='liberada';
+    var h=$('lot-history');h.textContent='';
+    if(!d.lotes.length){h.appendChild(el('p','muted','Todavía no hay lotes de esta ficha.'))}
+    d.lotes.slice().reverse().forEach(function(l){var box=el('div','lot'),hd=el('header');
+      hd.appendChild(el('b',null,l.fecha));hd.appendChild(el('span','muted',l.piezas_obtenidas+' de '+l.piezas_previstas+' piezas'));
+      var keys=CATA.filter(function(c){return l.cata&&l.cata[c[0]]});if(keys.length){var avg=keys.reduce(function(a,c){return a+l.cata[c[0]]},0)/keys.length;hd.appendChild(el('span','pill',num(avg)+' / 5'))}
+      box.appendChild(hd);
+      var bad=(l.medidas||[]).filter(function(m){return!m.ok});
+      box.appendChild(el('p','muted',(l.medidas||[]).length?((l.medidas.length-bad.length)+' de '+l.medidas.length+' medidas dentro de tolerancia'+(bad.length?': revisar '+bad.map(function(m){return m.nombre}).join(', '):'')):'Sin medidas registradas'));
+      if(l.notas)box.appendChild(el('p',null,l.notas));
+      if(l.fotos&&l.fotos.length){var th=el('div','thumbs');l.fotos.forEach(function(f){var a=el('a');a.href='/lotes/'+d.id+'/'+f;a.target='_blank';a.rel='noopener';var img=el('img');img.src='/lotes/'+d.id+'/'+f;img.alt='Foto del lote '+l.fecha;a.appendChild(img);th.appendChild(a)});box.appendChild(th)}
+      h.appendChild(box)});
+    photos=[];$('lot-preview').textContent='';$('lot-photos').value='';$('lot-notes').value='';
+  }
+  function shrink(file){return new Promise(function(resolve,reject){var reader=new FileReader();
+    reader.onerror=function(){reject(new Error('No se pudo leer la foto '+file.name))};
+    reader.onload=function(){var img=new Image();
+      img.onload=function(){var s=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',0.85))};
+      img.onerror=function(){reject(new Error('No se pudo leer la foto '+file.name))};img.src=reader.result};
+    reader.readAsDataURL(file)})}
+  $('lot-photos').addEventListener('change',function(ev){var files=[].slice.call(ev.target.files||[]).slice(0,4);
+    Promise.all(files.map(shrink)).then(function(list){photos=list;var p=$('lot-preview');p.textContent='';list.forEach(function(src){var i=el('img');i.src=src;i.alt='Vista previa';p.appendChild(i)})}).catch(function(e){say('lot-msg',e.message,'err')})});
+  $('lot-form').addEventListener('submit',function(ev){ev.preventDefault();if(!token){say('lot-msg','Abre esta página desde el catálogo local para guardar.','err');return}
+    var medidas={};document.querySelectorAll('#lot-measures input').forEach(function(i){if(i.value!=='')medidas[i.dataset.key]=Number(i.value)});
+    var cata={};CATA.forEach(function(c){var r=document.querySelector('input[name="cata-'+c[0]+'"]:checked');if(r)cata[c[0]]=Number(r.value)});
+    $('lot-save').disabled=true;say('lot-msg','Guardando lote…');
+    post('/api/lotes',{id:LOT.id,piezas_previstas:Number($('lot-prev').value),piezas_obtenidas:Number($('lot-got').value),medidas:medidas,cata:cata,notas:$('lot-notes').value,fotos:photos})
+      .then(function(){return load()}).then(function(){say('lot-msg','Lote guardado. El rendimiento real ya cuenta en el escandallo.','ok')})
+      .catch(function(e){say('lot-msg',e.message,'err')}).then(function(){$('lot-save').disabled=false})});
+  function setState(estado){say('state-msg','Guardando…');
+    post('/api/obrador/estado',{id:LOT.id,estado:estado,nota:'Validada con '+LOT.lotes.length+' lote(s) registrados: '+(estado==='liberada'?'liberada para producción':'probada en obrador')+'.'})
+      .then(function(){return load()}).then(function(){say('state-msg',estado==='liberada'?'Ficha liberada.':'Ficha marcada como probada.','ok')}).catch(function(e){say('state-msg',e.message,'err')})}
+  $('to-probada').addEventListener('click',function(){setState('probada')});
+  $('to-liberada').addEventListener('click',function(){setState('liberada')});
+
+  var params=new URLSearchParams(location.search);
+  if(params.get('vista'))show(params.get('vista'));
+  load().catch(function(e){$('cost-stats').textContent='No se pudo cargar el escandallo: '+e.message});
+})();
+</script>
+</body>
+</html>

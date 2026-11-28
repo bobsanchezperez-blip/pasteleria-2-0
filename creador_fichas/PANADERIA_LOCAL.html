@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es" data-ui="base controles pagina kicker titulo subtitulo lead vistas tabla pill card muted campo btn msg hint">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panadería · Pastelería 2.0</title>
+  <style>
+    h2{font:400 1.7rem/1.1 var(--display);margin:0 0 12px}
+    .view[hidden]{display:none}
+    .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+    @media(max-width:960px){.grid2{grid-template-columns:1fr}}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+    label.grow{flex:1 1 220px}
+    input[type=number],input[type=text],input[type=date],input[type=search],select,textarea{background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+    input[type=number]{width:100px;text-align:right}
+    textarea{width:100%;min-height:70px;resize:vertical}
+    label.check{display:flex;gap:8px;align-items:center;font-size:.92rem;cursor:pointer}
+    .chips{display:flex;flex-wrap:wrap;gap:6px}
+    .chips label{cursor:pointer}.chips input{position:absolute;opacity:0;pointer-events:none}
+    .chips span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:.82rem}
+    .chips input:checked+span{background:var(--gold);border-color:var(--gold);color:#1A140F;font-weight:700}
+    .chips.traces input:checked+span{background:transparent;border-color:var(--gold);color:var(--gold)}
+    .chips input:disabled+span{opacity:.3;cursor:not-allowed}
+    .chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+    .alerts{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;font-size:.9rem}
+    .alerts li{border-left:3px solid var(--warn);padding:4px 10px;background:#241c17;border-radius:0 8px 8px 0}
+    .alerts li.ok{border-color:var(--ok);background:#18211b}
+    .alerts li.info{border-color:var(--blue);background:#172028}
+    .pill.orient{color:var(--warn);border-color:#5a3a2a}.pill.ok{color:var(--ok);border-color:#2f5240}
+    .ing-table td:first-child{width:72px}
+    .big{font:400 2.2rem/1 var(--display);color:var(--gold)}
+    .stats{display:flex;flex-wrap:wrap;gap:18px;margin:6px 0 4px}
+    .stats div{min-width:120px}.stats small{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+    .timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+    .timeline li{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:baseline;border-left:3px solid var(--gold);padding:4px 10px;background:#1f1b18;border-radius:0 8px 8px 0}
+    .timeline b{font-variant-numeric:tabular-nums;color:var(--gold)}
+    .ed-rows{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+    .ed-rows .row input[type=text]{flex:1 1 200px}
+    #c-proc ul{margin:0;padding-left:18px}
+    @media print{.views,.noprint{display:none!important}body{background:#fff;color:#000}.card{border-color:#999;background:#fff}}
+  </style>
+</head>
+<body>
+<main>
+  <span class="kicker">Pastelería 2.0 · Panadería</span>
+  <h1>Panes en <em>porcentaje panadero</em></h1>
+  <p class="lead">Escala cualquier pan por piezas, separa prefermento y masa final, calcula la temperatura del agua y planifica el día. Los porcentajes son siempre sobre el total de harina (100 %).</p>
+  <nav class="views" role="tablist">
+    <button role="tab" type="button" data-view="calc" aria-selected="true">Calculadora</button>
+    <button role="tab" type="button" data-view="fichas" aria-selected="false">Fichas de pan</button>
+    <button role="tab" type="button" data-view="biblio" aria-selected="false">Bibliografía</button>
+  </nav>
+
+  <section class="view" id="v-calc">
+    <div class="card noprint">
+      <div class="row">
+        <label class="f grow">Pan<select id="c-pan"></select></label>
+        <label class="f">Piezas<input type="number" id="c-piezas" min="1" max="5000" step="1"></label>
+        <label class="f">Peso por pieza (g)<input type="number" id="c-pieza" min="10" max="5000" step="5"></label>
+        <label class="f">Merma (%)<input type="number" id="c-merma" min="0" max="30" step="0.5" value="2"></label>
+        <label class="f">Levadura<select id="c-lev"><option value="">Como en la ficha</option><option value="fresca">Fresca</option><option value="seca activa">Seca activa</option><option value="instantánea">Instantánea</option></select></label>
+        <label class="f">Empiezo a las<input type="time" id="c-inicio" value="08:00"></label>
+        <button class="btn ghost" type="button" id="c-print">Imprimir</button>
+      </div>
+      <p class="msg" id="c-msg"></p>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <span class="kicker" id="c-tipo"></span>
+      <h2 id="c-nombre"></h2>
+      <p class="muted" id="c-desc"></p>
+      <div class="stats">
+        <div><small>Masa total</small><span class="big" id="s-masa"></span></div>
+        <div><small>Harina total</small><span class="big" id="s-harina"></span></div>
+        <div><small>Hidratación</small><span class="big" id="s-hid"></span></div>
+        <div><small>Estado</small><span class="pill orient" id="s-estado"></span></div>
+      </div>
+      <p class="hint" id="c-alerg"></p>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card"><h3>Fórmula (porcentaje panadero)</h3>
+        <div class="tablewrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table><thead><tr><th>Ingrediente</th><th class="num">%</th><th class="num">Gramos</th></tr></thead><tbody id="t-formula"></tbody></table></div>
+        <p class="hint" id="c-equiv"></p></div>
+      <div class="card"><h3 id="h-pref">Prefermento</h3><div id="c-pref"></div>
+        <h3>Masa final</h3>
+        <div class="tablewrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table><thead><tr><th>Ingrediente</th><th class="num">Gramos</th></tr></thead><tbody id="t-final"></tbody></table></div></div>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card"><h3>Temperatura del agua</h3>
+        <p class="hint">Agua = TMD × n − (harina + ambiente [+ prefermento] + fricción). n = 3, o 4 si hay prefermento. Todo en °C.</p>
+        <div class="row">
+          <label class="f">TMD (°C)<input type="number" id="w-tmd" step="0.5"></label>
+          <label class="f">Harina (°C)<input type="number" id="w-harina" value="20" step="0.5"></label>
+          <label class="f">Ambiente (°C)<input type="number" id="w-amb" value="22" step="0.5"></label>
+          <label class="f">Prefermento (°C)<input type="number" id="w-pref" step="0.5"></label>
+          <label class="f">Fricción (°C)<input type="number" id="w-fric" value="12" step="0.5"></label>
+          <button class="btn" type="button" id="w-go">Calcular</button>
+        </div>
+        <p class="big" id="w-out" style="margin:12px 0 4px"></p><p class="msg err" id="w-warn"></p>
+        <details><summary class="muted">Calibrar la fricción de tu amasadora</summary>
+          <p class="hint">Amasa una vez, mide la masa al terminar y escribe las temperaturas que usaste (harina, ambiente y prefermento se toman de arriba).</p>
+          <div class="row"><label class="f">Masa al terminar (°C)<input type="number" id="f-masa" step="0.5"></label>
+            <label class="f">Agua usada (°C)<input type="number" id="f-agua" step="0.5"></label>
+            <button class="btn ghost" type="button" id="f-go">Calcular fricción</button></div>
+          <p class="msg" id="f-out"></p></details>
+      </div>
+      <div class="card"><h3>Proceso</h3><div id="c-proc"></div>
+        <p style="margin-top:14px" class="noprint"><a class="btn" id="c-vr" href="/vr" target="_blank" rel="noopener">Practicar en el obrador virtual</a></p></div>
+    </div>
+    <div class="card" style="margin-top:18px"><h3>Plan del día</h3><ul class="timeline" id="c-plan"></ul>
+      <p class="hint">Tiempos medios de la ficha. La fermentación manda: mira la masa (volumen, burbujas, prueba del dedo) más que el reloj.</p></div>
+  </section>
+
+  <section class="view" id="v-fichas" hidden>
+    <div class="grid2">
+      <div class="card"><h3>Panes</h3>
+        <div class="tablewrap" tabindex="0" role="region" aria-label="Tabla desplazable"><table><thead><tr><th>Código</th><th>Pan</th><th class="num">Hidr.</th><th>Estado</th></tr></thead><tbody id="l-panes"></tbody></table></div>
+        <p style="margin-top:12px"><button class="btn" type="button" id="e-new">+ Nuevo pan</button></p></div>
+      <div class="card"><h2 id="e-title">Nuevo pan</h2>
+        <div class="row"><label class="f grow">Nombre<input type="text" id="e-nombre" maxlength="90"></label>
+          <label class="f">Tipo<input type="text" id="e-tipo" maxlength="40"></label>
+          <label class="f">Nivel<select id="e-nivel"><option>Iniciación</option><option>Intermedio</option><option>Avanzado</option></select></label></div>
+        <label class="f" style="margin-top:8px">Descripción<textarea id="e-desc" maxlength="400"></textarea></label>
+        <h3>Harinas (suman 100 %)</h3><div class="ed-rows" id="e-harinas"></div><button class="btn ghost" type="button" id="e-add-h">+ Harina</button>
+        <div class="row" style="margin-top:10px"><label class="f">Agua %<input type="number" id="e-agua" step="0.5"></label>
+          <label class="f">Sal %<input type="number" id="e-sal" step="0.1"></label>
+          <label class="f">Levadura<select id="e-levt"><option value="fresca">Fresca</option><option value="seca activa">Seca activa</option><option value="instantánea">Instantánea</option><option value="ninguna">Ninguna</option></select></label>
+          <label class="f">Levadura %<input type="number" id="e-levp" step="0.1"></label></div>
+        <h3>Otros ingredientes (% sobre harina)</h3><div class="ed-rows" id="e-extras"></div><button class="btn ghost" type="button" id="e-add-x">+ Ingrediente</button>
+        <h3>Prefermento</h3>
+        <div class="row"><label class="f">Tipo<select id="e-pt"><option value="ninguno">Ninguno</option><option value="poolish">Poolish</option><option value="biga">Biga</option><option value="masa madre">Masa madre</option></select></label>
+          <label class="f">% de la harina<input type="number" id="e-ph" step="1"></label>
+          <label class="f">Hidratación %<input type="number" id="e-phid" step="5"></label>
+          <label class="f">Levadura %<input type="number" id="e-plev" step="0.05"></label>
+          <label class="f grow">Maduración<input type="text" id="e-pmad" maxlength="80"></label></div>
+        <h3>Pieza, proceso y horno</h3>
+        <div class="row"><label class="f">Pieza (g)<input type="number" id="e-pieza"></label><label class="f">Piezas<input type="number" id="e-piezas"></label>
+          <label class="f">TMD mín.<input type="number" id="e-tmd0" step="0.5"></label><label class="f">TMD máx.<input type="number" id="e-tmd1" step="0.5"></label>
+          <label class="f">Bloque (min)<input type="number" id="e-bloque"></label><label class="f">Final (min)<input type="number" id="e-final"></label>
+          <label class="f">Horno (°C)<input type="number" id="e-horno"></label><label class="f">Horno (min)<input type="number" id="e-hmin"></label>
+          <label class="check"><input type="checkbox" id="e-vapor"> Vapor</label></div>
+        <label class="f" style="margin-top:8px">Amasado<input type="text" id="e-amasado" maxlength="300"></label>
+        <label class="f" style="margin-top:8px">Formado<input type="text" id="e-formado" maxlength="300"></label>
+        <label class="f" style="margin-top:8px">Greñado<input type="text" id="e-grenado" maxlength="300"></label>
+        <h3>Alérgenos</h3><div class="chips" id="e-alerg"></div>
+        <p class="row" style="margin-top:14px"><button class="btn" type="button" id="e-save">Guardar</button><button class="btn ghost" type="button" id="e-del" hidden>Borrar</button></p>
+        <p class="msg" id="e-msg"></p></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-biblio" hidden>
+    <div class="card"><h2>Fuentes fiables de panadería</h2>
+      <p class="muted">Las fórmulas de este apartado son propuestas propias en ensayo, con valores dentro de los rangos habituales del oficio. Las fuentes se citan y se enlazan; no se reproducen sus recetas ni sus textos.</p>
+      <p class="hint" id="b-crit"></p>
+      <div id="b-list"></div></div>
+  </section>
+</main>
+<script>
+(function(){
+  'use strict';
+  var token=(document.querySelector('meta[name="bobmoulds-token"]')||{}).content||'';
+  var D=null,CUR=null,EDIT=null;
+  function $(id){return document.getElementById(id)}
+  function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+  function T(s){return window.bobI18n?window.bobI18n.t(s):s}
+  function g(v){return (Math.round(v*10)/10).toLocaleString('es-ES')+' g'}
+  function post(body){return fetch('/api/panaderia',{method:'POST',headers:{'Content-Type':'application/json','X-Bobmoulds-Token':token},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Error');return j})})}
+  function rows(tb,list,cols){tb.textContent='';list.forEach(function(it){var tr=el('tr');cols.forEach(function(c,i){tr.appendChild(el('td',i?'num':null,c(it)))});tb.appendChild(tr)})}
+  document.querySelectorAll('.views button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.views button').forEach(function(x){x.setAttribute('aria-selected',String(x===b))});
+    ['calc','fichas','biblio'].forEach(function(v){$('v-'+v).hidden=v!==b.dataset.view})})});
+
+  function fillSelect(){var s=$('c-pan'),keep=s.value;s.textContent='';D.panes.forEach(function(p){var o=el('option',null,p.id+' · '+p.nombre);o.value=p.id;s.appendChild(o)});if(keep)s.value=keep;if(!s.value&&D.panes[0])s.value=D.panes[0].id}
+  function pick(){CUR=D.panes.filter(function(p){return p.id===$('c-pan').value})[0];if(!CUR)return;$('c-piezas').value=CUR.piezas;$('c-pieza').value=CUR.pieza_g;$('w-tmd').value=CUR.proceso.tmd[0];
+    $('w-pref').value=CUR.prefermento&&CUR.prefermento.tipo!=='ninguno'?'20':'';$('w-out').textContent='';$('w-warn').textContent='';calc()}
+  function calc(){if(!CUR)return;$('c-msg').textContent='';
+    post({accion:'calcular',id:CUR.id,piezas:$('c-piezas').value,pieza_g:$('c-pieza').value,merma_pct:$('c-merma').value,levadura:$('c-lev').value,inicio:$('c-inicio').value})
+      .then(paint).catch(function(e){$('c-msg').textContent=e.message;$('c-msg').className='msg err'})}
+  function paint(c){var p=CUR,pr=p.proceso,h=pr.horno;
+    $('c-tipo').textContent=p.tipo+' · '+p.nivel;$('c-nombre').textContent=p.id+' · '+p.nombre;$('c-desc').textContent=p.descripcion||'';
+    $('s-masa').textContent=g(c.masa_total_g);$('s-harina').textContent=g(c.harina_total_g);$('s-hid').textContent=c.hidratacion_pct+' %';$('s-estado').textContent=p.estado||'ensayo';
+    $('c-alerg').textContent=p.alergenos.length?T('Alérgenos')+': '+p.alergenos.join(', '):'';
+    rows($('t-formula'),c.formula,[function(i){return i.nombre},function(i){return i.pct+' %'},function(i){return g(i.g)}]);
+    var eq=c.equivalencias,ks=Object.keys(eq||{});$('c-equiv').textContent=ks.length?T('Equivalencias de levadura')+': '+ks.map(function(k){return k+' '+g(eq[k])}).join(' · '):'';
+    var box=$('c-pref');box.textContent='';
+    if(c.prefermento){var pf=c.prefermento;$('h-pref').textContent=T('Prefermento')+' · '+pf.tipo;
+      box.appendChild(el('p','muted',pf.harina_pct+' % '+T('de la harina')+', '+T('hidratación')+' '+pf.hidratacion+' %. '+T('Maduración')+': '+pf.maduracion));
+      var tw=el('div','tablewrap'),t=el('table'),tb=el('tbody');rows(tb,pf.ingredientes,[function(i){return i.nombre+(i.aparte?' ('+T('aparte')+')':'')},function(i){return g(i.g)}]);t.appendChild(tb);tw.appendChild(t);box.appendChild(tw)}
+    else{$('h-pref').textContent=T('Prefermento');box.appendChild(el('p','muted',T('Sin prefermento: método directo.')))}
+    rows($('t-final'),c.masa_final,[function(i){return i.nombre},function(i){return g(i.g)}]);
+    var pc=$('c-proc');pc.textContent='';var ul=el('ul');
+    [['TMD',pr.tmd[0]+'–'+pr.tmd[1]+' °C'],['Autólisis',pr.autolisis_min?pr.autolisis_min+' min':''],['Amasado',pr.amasado],
+     ['Fermentación en bloque',pr.bloque_min[0]+'–'+pr.bloque_min[1]+' min'+(pr.pliegues?' · '+pr.pliegues+' '+T('pliegue(s)'):'')],
+     ['División',pr.division],['Formado',pr.formado],['Fermentación final',pr.final_min[0]+'–'+pr.final_min[1]+' min'],['Greñado',pr['greñado']],
+     ['Horno',h.temp+' °C'+(h.temp_final?' → '+h.temp_final+' °C':'')+' · '+T(h.vapor?'con vapor':'sin vapor')+' · '+h.min[0]+'–'+h.min[1]+' min'],
+     ['Temperatura interna',pr.interna?pr.interna[0]+'–'+pr.interna[1]+' °C':''],['Notas',pr.notas||'']]
+      .forEach(function(r){if(!r[1])return;var li=el('li');li.appendChild(el('b',null,T(r[0])+': '));li.appendChild(document.createTextNode(r[1]));ul.appendChild(li)});pc.appendChild(ul);
+    $('c-vr').href='/vr?modo=obrador&id='+encodeURIComponent(p.id);
+    var tl=$('c-plan');tl.textContent='';(c.plan||[]).forEach(function(s){var li=el('li');li.appendChild(el('b',null,s.inicio));li.appendChild(el('span',null,s.paso));li.appendChild(el('span','muted',s.min?s.min+' min':''));tl.appendChild(li)})}
+  $('c-pan').addEventListener('change',pick);
+  ['c-piezas','c-pieza','c-merma','c-lev','c-inicio'].forEach(function(id){$(id).addEventListener('change',calc)});
+  $('c-print').addEventListener('click',function(){window.print()});
+  $('w-go').addEventListener('click',function(){post({accion:'agua',tmd:$('w-tmd').value,t_harina:$('w-harina').value,t_ambiente:$('w-amb').value,friccion:$('w-fric').value,t_prefermento:$('w-pref').value})
+    .then(function(r){$('w-out').textContent=T('Agua a')+' '+r.agua_c+' °C';$('w-warn').textContent=r.aviso?T(r.aviso):''}).catch(function(e){$('w-warn').textContent=e.message})});
+  $('f-go').addEventListener('click',function(){post({accion:'friccion',t_masa:$('f-masa').value,t_agua:$('f-agua').value,t_harina:$('w-harina').value,t_ambiente:$('w-amb').value,t_prefermento:$('w-pref').value})
+    .then(function(r){$('f-out').textContent=T('Fricción de tu amasadora')+': '+r.friccion_c+' °C';$('w-fric').value=r.friccion_c}).catch(function(e){$('f-out').textContent=e.message})});
+
+  // ---- editor de fichas
+  function line(box,a,b,c){var r=el('div','row'),n=el('input');n.type='text';n.value=a||'';n.placeholder=T('Nombre');n.setAttribute('aria-label','Nombre');var p=el('input');p.type='number';p.step='0.1';p.setAttribute('aria-label','Porcentaje');p.value=b==null?'':b;r.appendChild(n);r.appendChild(p);
+    if(c!==undefined){var l=el('label','check'),cb=el('input');cb.type='checkbox';cb.checked=!!c;l.appendChild(cb);l.appendChild(document.createTextNode(T('Líquido')));r.appendChild(l)}
+    var x=el('button','btn ghost','×');x.type='button';x.setAttribute('aria-label',T('Quitar'));x.addEventListener('click',function(){r.remove()});r.appendChild(x);box.appendChild(r)}
+  function edit(p){EDIT=p||null;var q=p||{harinas:[{nombre:'Harina panificable',pct:100}],agua_pct:65,sal_pct:2,levadura:{tipo:'fresca',pct:1},extras:[],prefermento:{tipo:'ninguno'},pieza_g:500,piezas:4,alergenos:['gluten'],
+      proceso:{tmd:[24,26],bloque_min:[60,90],final_min:[45,60],horno:{temp:230,vapor:true,min:[30,35]},amasado:'',formado:'','greñado':''}};
+    $('e-title').textContent=p?p.id+' · '+p.nombre:T('Nuevo pan');$('e-nombre').value=q.nombre||'';$('e-tipo').value=q.tipo||'';$('e-nivel').value=q.nivel||'Intermedio';$('e-desc').value=q.descripcion||'';
+    $('e-harinas').textContent='';q.harinas.forEach(function(h){line($('e-harinas'),h.nombre,h.pct)});
+    $('e-agua').value=q.agua_pct;$('e-sal').value=q.sal_pct;$('e-levt').value=q.levadura.tipo;$('e-levp').value=q.levadura.pct;
+    $('e-extras').textContent='';q.extras.forEach(function(x){line($('e-extras'),x.nombre,x.pct,x.liquido)});
+    var pf=q.prefermento||{tipo:'ninguno'};$('e-pt').value=pf.tipo;$('e-ph').value=pf.harina_pct||'';$('e-phid').value=pf.hidratacion||'';$('e-plev').value=pf.levadura_pct||'';$('e-pmad').value=pf.maduracion||'';
+    var pr=q.proceso;$('e-pieza').value=q.pieza_g;$('e-piezas').value=q.piezas;$('e-tmd0').value=pr.tmd[0];$('e-tmd1').value=pr.tmd[1];$('e-bloque').value=pr.bloque_min[1];$('e-final').value=pr.final_min[1];
+    $('e-horno').value=pr.horno.temp;$('e-hmin').value=pr.horno.min[1];$('e-vapor').checked=!!pr.horno.vapor;$('e-amasado').value=pr.amasado||'';$('e-formado').value=pr.formado||'';$('e-grenado').value=pr['greñado']||'';
+    var ch=$('e-alerg');ch.textContent='';D.alergenos.forEach(function(a){var l=el('label'),i=el('input');i.type='checkbox';i.value=a;i.checked=q.alergenos.indexOf(a)>=0;l.appendChild(i);l.appendChild(el('span',null,a));ch.appendChild(l)});
+    $('e-del').hidden=!p;$('e-msg').textContent=''}
+  function read(box,liq){return [].map.call(box.children,function(r){var i=r.querySelectorAll('input');var o={nombre:i[0].value,pct:i[1].value};if(liq)o.liquido=i[2].checked;return o}).filter(function(o){return o.nombre.trim()})}
+  $('e-add-h').addEventListener('click',function(){line($('e-harinas'),'',0)});$('e-add-x').addEventListener('click',function(){line($('e-extras'),'',0,false)});
+  $('e-new').addEventListener('click',function(){edit(null)});
+  $('e-save').addEventListener('click',function(){var t=+$('e-bloque').value,f=+$('e-final').value,hm=+$('e-hmin').value;
+    var pan={id:EDIT?EDIT.id:'',nombre:$('e-nombre').value,tipo:$('e-tipo').value,nivel:$('e-nivel').value,descripcion:$('e-desc').value,estado:EDIT?EDIT.estado:'ensayo',
+      harinas:read($('e-harinas')),agua_pct:$('e-agua').value,sal_pct:$('e-sal').value,levadura:{tipo:$('e-levt').value,pct:$('e-levp').value||0},extras:read($('e-extras'),true),
+      prefermento:{tipo:$('e-pt').value,harina_pct:$('e-ph').value||20,hidratacion:$('e-phid').value||100,levadura_pct:$('e-plev').value||0,maduracion:$('e-pmad').value},
+      pieza_g:$('e-pieza').value,piezas:$('e-piezas').value,alergenos:[].map.call(document.querySelectorAll('#e-alerg input:checked'),function(i){return i.value}),
+      proceso:{tmd:[$('e-tmd0').value,$('e-tmd1').value],bloque_min:[Math.round(t*0.8),t],final_min:[Math.round(f*0.75),f],horno:{temp:$('e-horno').value,vapor:$('e-vapor').checked,min:[Math.round(hm*0.85),hm]},
+        amasado:$('e-amasado').value,formado:$('e-formado').value,'greñado':$('e-grenado').value}};
+    post({accion:'guardar',pan:pan}).then(function(r){D=r;list();fillSelect();edit(r.pan);$('e-msg').textContent=T('Guardado');$('e-msg').className='msg ok'})
+      .catch(function(e){$('e-msg').textContent=e.message;$('e-msg').className='msg err'})});
+  $('e-del').addEventListener('click',function(){if(!EDIT)return;post({accion:'borrar',id:EDIT.id}).then(function(r){D=r;list();fillSelect();pick();edit(null)}).catch(function(e){$('e-msg').textContent=e.message})});
+  function list(){var tb=$('l-panes');tb.textContent='';D.panes.forEach(function(p){var tr=el('tr','pick');var hid=p.agua_pct+p.extras.filter(function(x){return x.liquido}).reduce(function(a,x){return a+x.pct},0);
+    [p.id,p.nombre,Math.round(hid*10)/10+' %',p.estado||'ensayo'].forEach(function(t,i){tr.appendChild(el('td',i===2?'num':null,t))});tr.addEventListener('click',function(){edit(p)});tb.appendChild(tr)})}
+  fetch('/api/panaderia').then(function(r){return r.json()}).then(function(d){D=d;fillSelect();pick();list();edit(null);
+    $('b-crit').textContent=d.criterio||'';var box=$('b-list'),groups={};(d.fuentes||[]).forEach(function(f){(groups[f.grupo]=groups[f.grupo]||[]).push(f)});
+    Object.keys(groups).forEach(function(gname){box.appendChild(el('h3',null,gname));var ul=el('ul');groups[gname].forEach(function(f){var li=el('li');
+      if(f.url){var a=el('a',null,f.titulo);a.href=f.url;a.target='_blank';a.rel='noopener noreferrer';li.appendChild(a)}else li.appendChild(el('b',null,f.titulo));
+      li.appendChild(document.createTextNode(' — '+f.autor+'. '+f.editor+', '+f.anio+'. '));li.appendChild(el('span','pill '+(f.verificado?'ok':'orient'),T(f.verificado?'verificada':'por verificar')));
+      li.appendChild(el('span','pill',f.licencia));li.appendChild(el('div','hint',T(f.fiabilidad)+' · '+T(f.uso)+(f.nota?' '+T(f.nota):'')));ul.appendChild(li)});box.appendChild(ul)})})
+    .catch(function(){document.querySelector('.lead').textContent=T('No se pudieron cargar los panes. ¿Está en marcha el servidor local?')});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es" data-ui="base kicker titulo lead btn controles muted">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bombón arquitectónico · Pastelería 2.0</title>
+  <style>
+.be-app {
+  --be-fondo: var(--ground); --be-tarjeta: var(--surface); --be-tinta: var(--text); --be-suave: var(--muted);
+  --be-borde: var(--line); --be-acento: var(--gold); --be-acento-2: #F08A5D; --be-ok: var(--ok); --be-radio: 12px; --be-fuente: var(--sans);
+}
+.be-app * { box-sizing: border-box; }
+.be-app { min-height: 100vh; display: flex; flex-direction: column; }
+.be-cabecera { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; padding: 1rem clamp(12px,3vw,32px); border-bottom: 1px solid var(--be-borde); }
+.be-cabecera h1 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); margin-top: 8px; }
+.be-cabecera .lead { font-size: .92rem; margin-top: 8px; }
+.be-acciones { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.be-cuerpo { flex: 1; display: grid; grid-template-columns: minmax(360px, 480px) 1fr; min-height: 0; }
+.be-panel { border-right: 1px solid var(--be-borde); overflow-y: auto; max-height: calc(100vh - 150px); padding-bottom: 2rem; }
+.be-pasos { display: flex; flex-wrap: wrap; gap: .3rem; padding: .7rem; position: sticky; top: 0; background: var(--be-fondo); z-index: 2; border-bottom: 1px solid var(--be-borde); }
+.be-pasos button { border: 1px solid var(--be-borde); background: var(--raised); border-radius: 999px; padding: .35rem .7rem; font-size: .82rem; cursor: pointer; color: var(--be-tinta); }
+.be-pasos button.activo { background: var(--be-acento); color: #1A140F; border-color: var(--be-acento); font-weight: 700; }
+.be-paso { padding: .4rem 1rem; }
+.be-paso h2 { font-size: 1.1rem; margin: .6rem 0 .4rem; }
+.be-paso h3 { font-size: .95rem; margin: 1.1rem 0 .4rem; }
+.be-paso h4 { font-size: .85rem; margin: .7rem 0 .3rem; color: var(--be-suave); }
+.be-ayuda { color: var(--be-suave); font-size: .85rem; line-height: 1.45; margin: .3rem 0 .6rem; }
+.be-app .btn { padding: 7px 14px; font-size: .86rem; }
+.be-boton { display: inline-flex; align-items: center; gap: .3rem; }
+.be-app button:not(.btn) { font-size: .86rem; border-radius: 8px; padding: .4rem .75rem; cursor: pointer; border: 1px solid var(--be-borde); background: var(--raised); color: var(--text); }
+.be-app .be-mini { padding: .15rem .45rem; font-size: .8rem; background: transparent; }
+.be-app input:not([type=range]):not([type=checkbox]), .be-app select { font-size: .88rem; padding: .35rem .45rem; border: 1px solid var(--be-borde); border-radius: 8px; background: var(--ground); max-width: 100%; }
+.be-app input[type=range] { accent-color: var(--gold); }
+.be-fila { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin: .5rem 0; }
+.be-fila input[type=url] { flex: 1; min-width: 200px; }
+.be-fila label { display: flex; gap: .4rem; align-items: center; font-size: .85rem; }
+.be-soltar { border: 2px dashed var(--be-borde); border-radius: var(--be-radio); padding: 1.1rem; display: flex; gap: .8rem; align-items: center; justify-content: center; color: var(--be-suave); font-size: .9rem; }
+.be-soltar.sobre { border-color: var(--be-acento); background: var(--raised); }
+.be-galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .6rem; margin-top: .8rem; }
+.be-foto { position: relative; background: var(--be-tarjeta); border: 1px solid var(--be-borde); border-radius: var(--be-radio); overflow: hidden; }
+.be-foto img { width: 100%; height: 95px; object-fit: cover; display: block; }
+.be-app .be-foto select { width: 100%; border: 0; border-top: 1px solid var(--be-borde); border-radius: 0; }
+.be-app .be-foto button { position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,.6); border: 0; padding: .1rem .4rem; }
+.be-aviso { background: var(--raised); border: 1px solid var(--be-borde); border-radius: 8px; padding: .6rem .8rem; font-size: .85rem; line-height: 1.45; }
+.be-aviso a { color: var(--be-acento-2); }
+.be-herr { display: flex; gap: .35rem; flex-wrap: wrap; margin: .4rem 0; }
+.be-herr button.activo { background: var(--be-acento) !important; color: #1A140F !important; border-color: var(--be-acento) !important; font-weight: 700; }
+.be-lienzo { border: 1px solid var(--be-borde); border-radius: var(--be-radio); background: #0e0c0a; overflow: hidden; }
+.be-lienzo canvas { width: 100%; height: 320px; display: block; cursor: crosshair; touch-action: none; }
+.be-tabla { width: 100%; border-collapse: collapse; font-size: .82rem; margin: .5rem 0; }
+.be-tabla th { text-align: left; color: var(--be-suave); font-weight: 600; padding: .2rem; font-size: .74rem; }
+.be-tabla td { padding: .15rem; }
+.be-tabla input, .be-tabla select { width: 100%; padding: .25rem .3rem; }
+.be-compacta td:nth-child(n+3) input { width: 4.4em; }
+.be-compacta td:first-child select { min-width: 6.2em; }
+.be-compacta td:nth-child(2) select { min-width: 4em; }
+.be-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .5rem .7rem; }
+.be-rejilla label { display: flex; flex-direction: column; gap: .2rem; font-size: .8rem; color: var(--be-suave); }
+.be-rejilla label small { font-size: .72rem; }
+.be-rejilla .be-check { flex-direction: row; align-items: center; color: var(--be-tinta); }
+.be-hueco { grid-template-columns: repeat(3, 1fr); align-items: end; border-top: 1px dashed var(--be-borde); padding-top: .4rem; margin-top: .4rem; }
+.be-tarjeta { background: var(--be-tarjeta); border: 1px solid var(--be-borde); border-radius: var(--be-radio); padding: .7rem .8rem; margin: .6rem 0; }
+.be-tarjeta-cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; }
+.be-serie { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: end; background: var(--be-tarjeta); border: 1px solid var(--be-borde); border-radius: var(--be-radio); padding: .6rem; font-size: .8rem; }
+.be-serie b { width: 100%; }
+.be-serie label { display: flex; flex-direction: column; gap: .15rem; color: var(--be-suave); }
+.be-serie input { width: 4.5em; }
+.be-avisos { list-style: none; padding: 0; margin: 0; font-size: .85rem; }
+.be-avisos li { padding: .45rem .6rem; border-radius: 6px; margin-bottom: .35rem; }
+.be-avisos .be-aviso { background: rgba(240,138,93,.12); border: 0; color: #F6C3A6; }
+.be-avisos .be-error { background: rgba(224,90,90,.14); color: #F2A7A7; }
+.be-avisos .be-ok { background: rgba(143,208,162,.12); color: var(--be-ok); }
+.be-visor { position: relative; min-height: 420px; background: radial-gradient(circle at 50% 35%, #2a241f, #0e0c0a); }
+#vista3d { position: absolute; inset: 0; }
+#vista3d canvas { width: 100%; height: 100%; display: block; }
+.be-vistas { position: absolute; top: .8rem; right: .8rem; display: flex; gap: .3rem; }
+.be-app .be-vistas button { background: rgba(28,25,22,.85); }
+.be-resumen { position: absolute; left: .8rem; bottom: .8rem; background: rgba(28,25,22,.9); border: 1px solid var(--be-borde); border-radius: var(--be-radio); padding: .6rem .8rem; font-size: .85rem; display: flex; flex-direction: column; gap: .15rem; max-width: calc(100% - 1.6rem); }
+.be-resumen .be-ok { color: var(--be-ok); }
+.be-error { color: #F2A7A7; }
+kbd { background: var(--raised); border: 1px solid var(--be-borde); border-bottom-width: 2px; border-radius: 4px; padding: 0 .3rem; font-size: .8em; }
+@media (max-width: 860px) {
+  .be-cuerpo { grid-template-columns: 1fr; }
+  .be-visor { min-height: 55vh; order: -1; }
+  .be-panel { max-height: none; border-right: 0; }
+}
+
+.be-generar { position: absolute; left: .8rem; top: .8rem; }
+.be-toast { position: absolute; left: 50%; top: 3.6rem; transform: translateX(-50%); max-width: min(92%, 560px); background: var(--raised); border: 1px solid var(--gold); border-radius: 12px; padding: .7rem 1rem; font-size: .88rem; box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+.be-guia { margin-top: 1rem; display: flex; flex-direction: column; gap: .4rem; font-size: .86rem; }
+.be-guia ol { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: .3rem; }
+.be-guia li.hecho { color: var(--ok); }
+.be-guia li.pend { color: var(--muted); }
+.be-guia .be-fila { margin-top: .4rem; }
+.be-auto { background: var(--surface); border: 1px solid var(--be-borde); border-radius: var(--be-radio); padding: .2rem .9rem .8rem; margin: .6rem 0 1rem; }
+.be-auto input[type=text] { flex: 1; min-width: 180px; }
+#autoEdificio { font-size: .95rem; }
+#camposTipo { grid-template-columns: 1fr; } #camposTipo select { max-width: 320px; }
+.be-auto select { max-width: 230px; }
+.be-pasos-auto { list-style: none; padding: 0; margin: .6rem 0; display: flex; flex-direction: column; gap: .3rem; font-size: .86rem; }
+.be-pasos-auto li::before { content: "○"; display: inline-block; width: 1.3em; color: var(--muted); }
+.be-pasos-auto li.curso::before { content: "◌"; color: var(--gold); animation: be-gira 1s linear infinite; }
+.be-pasos-auto li.ok::before { content: "✔"; color: var(--ok); }
+.be-pasos-auto li.aviso::before { content: "!"; color: var(--warn); font-weight: 700; }
+.be-pasos-auto li.error::before { content: "✕"; color: var(--bad); }
+.be-pasos-auto li small { display: block; margin-left: 1.3em; color: var(--muted); }
+@keyframes be-gira { to { transform: rotate(360deg); } }
+.be-res { font-size: .86rem; line-height: 1.5; display: flex; flex-direction: column; gap: .5rem; }
+.be-res a { color: var(--gold); }
+.be-res ul { margin: .2rem 0; padding-left: 1.1rem; }
+.be-res .be-cands { display: flex; flex-direction: column; gap: .25rem; }
+.be-res .be-cands label { display: flex; gap: .4rem; align-items: center; }
+.be-res .be-libre { color: var(--ok); }
+.be-res small { color: var(--muted); }
+    [hidden]{display:none!important}
+  </style>
+  <script type="importmap">
+  { "imports": {
+      "three": "/vr/three.module.js",
+      "three/addons/OrbitControls.js": "/edificio/OrbitControls.js",
+      "manifold-3d": "/edificio/manifold.js"
+  } }
+  </script>
+</head>
+<body>
+<div class="be-app">
+  <header class="be-cabecera">
+    <div>
+      <p class="kicker">Pastelería 2.0 · Moldes</p>
+      <h1>Bombón <em>arquitectónico</em></h1>
+      <p class="lead">De las fotos de un edificio a un bombón paramétrico: contorno sobre la vista superior, alturas sobre el alzado, huecos, salientes y base. STL listo para MoldBoxer.</p>
+    </div>
+    <div class="be-acciones">
+      <select id="preset" title="Plantillas"></select>
+      <button id="btnNuevo" class="btn ghost" title="Borra fotos, contorno, análisis y detalles para empezar de cero">Limpiar</button>
+      <label class="btn ghost be-boton">Abrir JSON<input id="abrirJson" type="file" accept=".json" hidden></label>
+      <button id="btnJson" class="btn ghost">Guardar JSON</button>
+      <button id="btnStl" class="btn">Descargar STL</button>
+    </div>
+  </header>
+
+  <div class="be-cuerpo">
+    <aside class="be-panel">
+      <nav class="be-pasos" id="pasos">
+        <button data-paso="ref" class="activo">1 · Referencias</button>
+        <button data-paso="planta" id="pasoPlanta">2 · Planta</button>
+        <button data-paso="tejado">3 · Alturas</button>
+        <button data-paso="fachadas">4 · Fachadas</button>
+        <button data-paso="salientes">5 · Salientes</button>
+        <button data-paso="molde">6 · Base y molde</button>
+      </nav>
+
+      <!-- 1 · REFERENCIAS -->
+      <section class="be-paso" data-paso="ref">
+        <div class="be-auto">
+          <h2>Análisis automático</h2>
+          <p class="be-ayuda">Escribe qué edificio es, sube una foto o las dos cosas, y pulsa <b>Analizar</b>: Codex lo identifica buscando en internet y BrainSpark lo contrasta; después se traen su contorno real de OpenStreetMap, la vista aérea calibrada de Esri, fotos libres de Wikimedia y vídeos de dron (fotogramas solo de los que tienen licencia Creative Commons), y se monta el bombón. Todo queda editable.</p>
+          <div class="be-fila">
+            <input id="autoEdificio" type="text" maxlength="200" placeholder="¿Qué edificio es? Ej.: Hotel Puntagrande, El Hierro" aria-label="Qué edificio es">
+          </div>
+          <div class="be-fila">
+            <label>Foto <select id="autoFoto"></select></label>
+            <input id="autoPista" type="text" maxlength="200" placeholder="Pista opcional: ciudad o isla">
+          </div>
+          <div class="be-fila"><button id="btnAuto" type="button" class="btn">Analizar automáticamente</button><span id="autoEstado" class="be-ayuda"></span></div>
+          <ol id="autoPasos" class="be-pasos-auto" hidden></ol>
+          <div id="autoResultado"></div>
+        </div>
+        <h2>Fotos y enlaces del edificio</h2>
+        <p class="be-ayuda">Necesitas al menos una <b>vista superior</b> (satélite o dron) para el contorno y, si puedes, un <b>alzado</b> (foto de frente) para las alturas. Sube fotos, arrástralas aquí, pégalas con <kbd>Ctrl+V</kbd> o pega un enlace.</p>
+        <div class="be-soltar" id="zonaSoltar">
+          <label class="btn be-boton">Subir fotos<input id="subirFotos" type="file" accept="image/*" multiple hidden></label>
+          <span>o arrastra / pega aquí</span>
+        </div>
+        <div class="be-fila">
+          <input id="enlace" type="url" placeholder="Enlace a una imagen o a Google Maps">
+          <button id="btnEnlace" class="btn ghost">Añadir</button>
+        </div>
+        <div id="avisoEnlace" class="be-aviso" hidden></div>
+        <div id="galeria" class="be-galeria"></div>
+        <div id="guia" class="be-guia" aria-live="polite"></div>
+      </section>
+
+      <!-- 2 · PLANTA -->
+      <section class="be-paso" data-paso="planta" hidden>
+        <h2 id="tituloContorno">Contorno en planta</h2>
+        <div class="be-fila">
+          <label><span id="rotuloFotoContorno">Vista superior</span> <select id="imgSuperior"></select></label>
+          <label>Opacidad <input id="opSuperior" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+        </div>
+        <div class="be-herr" id="herrPlanta">
+          <button data-modo="calibrar">📏 Calibrar escala</button>
+          <button data-modo="dibujar" class="activo">✏️ Dibujar / mover</button>
+          <button id="btnBorrarVertice" class="btn ghost">Borrar vértice</button>
+          <button id="btnLimpiarPlanta" class="btn ghost">Vaciar</button>
+        </div>
+        <div id="calibInfo" class="be-ayuda"></div>
+        <div class="be-lienzo"><canvas id="lienzoPlanta"></canvas></div>
+        <p class="be-ayuda" id="ayudaContorno">Clic: añadir vértice al final · arrastrar: mover · doble clic sobre una pared: insertar vértice · <b>P0, P1…</b> son los nombres de las paredes. Pon el eje largo del edificio en horizontal: las alturas se definen a lo largo de X.</p>
+        <div class="be-fila">
+          <label id="filaAlinear">Alinear pared <select id="paredAlinear"></select> con el eje X</label>
+          <button id="btnAlinear" class="btn ghost">Alinear</button>
+        </div>
+        <details><summary>Coordenadas (m)</summary><table class="be-tabla" id="tablaPlanta"></table></details>
+      </section>
+
+      <!-- 3 · TEJADO -->
+      <section class="be-paso" data-paso="tejado" hidden>
+        <h2>Alturas a lo largo del edificio</h2>
+        <p class="be-ayuda">Perfil del tejado sobre el eje X (de izquierda a derecha de la planta). La curva describe el tramo que llega a cada punto.</p>
+        <div class="be-fila">
+          <label>Alzado de referencia <select id="imgAlzado"></select></label>
+          <label>Opacidad <input id="opAlzado" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+        </div>
+        <div class="be-herr" id="herrPerfil">
+          <button data-modo="calibrarAlzado">📏 Calibrar alzado</button>
+          <button data-modo="puntos" class="activo">✏️ Puntos</button>
+        </div>
+        <div id="calibAlzInfo" class="be-ayuda"></div>
+        <div class="be-lienzo"><canvas id="lienzoPerfil"></canvas></div>
+        <table class="be-tabla" id="tablaTejado"></table>
+        <button id="btnPuntoTejado" class="btn ghost">+ Punto</button>
+        <div id="bloqueVolumenes" hidden><h3>Volúmenes (cuerpos y torres)</h3><p class="be-ayuda">Partes del edificio a su propia altura, sacadas de OpenStreetMap: se suman al cuerpo principal.</p><div id="listaVolumenes"></div></div>
+        <h3>Pretil y cubierta</h3>
+        <div class="be-rejilla" id="camposMuro"></div>
+      </section>
+
+      <!-- 4 · FACHADAS -->
+      <section class="be-paso" data-paso="fachadas" hidden>
+        <div class="be-auto" id="tarjetaDetalles">
+          <h2>Detalles desde una foto</h2>
+          <p class="be-ayuda">Codex analiza una foto de frente y saca ventanas, puertas y carteles (con sus marcos), los volúmenes que sobresalen o se hunden (balcones, terrazas, cornisas, zócalos, escaleras) y el material del muro, que se graba como textura.</p>
+          <div class="be-fila"><label>Foto <select id="detFoto"></select></label><label id="filaDetPared">Pared <select id="detPared"></select></label></div>
+          <div class="be-fila"><label class="be-check"><input type="checkbox" id="detReemplazar" checked> Sustituir los huecos de esa pared</label></div>
+          <div class="be-fila"><button id="btnDetalles" type="button" class="btn">Analizar detalles</button><span id="detEstado" class="be-ayuda"></span></div>
+        </div>
+        <h2>Huecos y relieves</h2>
+        <p class="be-ayuda"><b>Hueco</b>: ventana o puerta rebajada. <b>Relieve</b>: cartel, cornisa o moldura en positivo. Posición 0–1 a lo largo de la pared, vista desde fuera (de izquierda a derecha).</p>
+        <div class="be-serie">
+          <b>Serie rápida</b>
+          <label>Pared <select id="serPared"></select></label>
+          <label>Nº <input id="serN" type="number" value="5" min="1" max="30"></label>
+          <label>z <input id="serZ" type="number" value="3.6" step="0.1"></label>
+          <label>Ancho <input id="serAncho" type="number" value="1" step="0.1"></label>
+          <label>Alto <input id="serAlto" type="number" value="1.6" step="0.1"></label>
+          <button id="btnSerie" class="btn ghost">Añadir serie</button>
+        </div>
+        <div id="listaElementos"></div>
+        <div id="bloquePlanos" hidden><h3>Volúmenes de la fachada</h3><p class="be-ayuda">Zonas que sobresalen (nivel +) o se hunden (nivel −) respecto a la cara, en mm. Salen del análisis de la foto.</p><div id="listaPlanos"></div></div>
+        <button id="btnElemento" class="btn ghost">+ Elemento</button>
+      </section>
+
+      <!-- 5 · SALIENTES -->
+      <section class="be-paso" data-paso="salientes" hidden>
+        <h2>Volúmenes salientes</h2>
+        <p class="be-ayuda">Cuerpos que sobresalen de una pared: triangulares (definidos por el ángulo con la fachada), en trapecio o rectangulares. El <b>zócalo</b> amplía la base por debajo para poder desmoldar.</p>
+        <div id="listaSalientes"></div>
+        <button id="btnSaliente" class="btn ghost">+ Saliente</button>
+      </section>
+
+      <!-- 6 · MOLDE -->
+      <section class="be-paso" data-paso="molde" hidden>
+        <h2>Tamaño, base y molde</h2>
+        <div class="be-rejilla" id="camposTipo"></div>
+        <p id="ayudaTipo" class="be-ayuda"></p>
+        <div class="be-rejilla" id="camposMolde"></div>
+        <h3>Textura del muro</h3>
+        <div class="be-rejilla" id="camposTextura"></div>
+        <h3 id="tituloBase">Base</h3>
+        <div class="be-rejilla" id="camposBase"></div>
+        <h3>Comprobaciones de moldeo</h3>
+        <ul id="avisos" class="be-avisos"></ul>
+      </section>
+    </aside>
+
+    <main class="be-visor">
+      <div id="vista3d"></div>
+      <div class="be-vistas">
+        <button data-vista="frente">Fachada</button>
+        <button data-vista="iso">3/4</button>
+        <button data-vista="arriba">Planta</button>
+        <button data-vista="lado">Lateral</button>
+      </div>
+      <div class="be-resumen" id="resumen">Cargando motor 3D…</div>
+      <div class="be-generar"><button id="btnGenerar" type="button" class="btn">Generar vista previa</button></div>
+    </main>
+  </div>
+</div>
+<script type="module" src="/edificio/app.js"></script>
+</body>
+</html>

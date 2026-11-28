@@ -1,0 +1,950 @@
+{
+  "version": 1,
+  "estado": "REFERENCIAS_EXTERNAS_NO_VALIDADAS",
+  "politica": "Sólo completa huecos del catálogo; conserva unidades publicadas y no sustituye fórmulas propias.",
+  "formulas": {
+    "Génoise": {
+      "titulo": "Génoise de plancha",
+      "fuente": "Le Cordon Bleu",
+      "url": "https://www.cordonbleu.edu/Files/GLMCEN50426.pdf",
+      "consultado": "2026-09-21",
+      "rendimiento": "plancha de 1 cm",
+      "ingredientes": [
+        {
+          "ingrediente": "Yemas",
+          "cantidad": 480,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar sabayón",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Miel",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Claras",
+          "cantidad": 640,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar merengue",
+          "cantidad": 260,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Leche",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Mantequilla",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Harina T55",
+          "cantidad": 280,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Joconde": {
+      "titulo": "Bizcocho Joconde",
+      "fuente": "Le Cordon Bleu",
+      "url": "https://www.cordonbleu.edu/news/recipe-exotic-jackfruit-sarawak-pepper-tart/en",
+      "consultado": "2026-09-21",
+      "rendimiento": "disco de 18 cm",
+      "ingredientes": [
+        {
+          "ingrediente": "Almendra",
+          "cantidad": 31,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar glas",
+          "cantidad": 31,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Harina",
+          "cantidad": 9,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Huevo",
+          "cantidad": 50,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Clara",
+          "cantidad": 30,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar",
+          "cantidad": 9,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Mantequilla",
+          "cantidad": 6,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Pâte sucrée": {
+      "titulo": "Pâte sucrée de almendra",
+      "fuente": "Le Cordon Bleu",
+      "url": "https://www.cordonbleu.edu/news/recipe-peach-domes/en",
+      "consultado": "2026-09-21",
+      "rendimiento": "componente de domos de melocotón",
+      "ingredientes": [
+        {
+          "ingrediente": "Harina T55",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Mantequilla",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Huevo",
+          "cantidad": 20,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar",
+          "cantidad": 35,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Sal",
+          "cantidad": 1,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Almendra",
+          "cantidad": 15,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Pâte à choux": {
+      "titulo": "Choux para profiteroles",
+      "fuente": "Le Cordon Bleu",
+      "url": "https://www.cordonbleu.edu/news/recipe-chocolate-iced-profiteroles/en",
+      "consultado": "2026-09-21",
+      "rendimiento": "receta publicada",
+      "ingredientes": [
+        {
+          "ingrediente": "Mantequilla",
+          "cantidad": 50,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Agua",
+          "cantidad": 65,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "Leche",
+          "cantidad": 65,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "Sal",
+          "cantidad": 0.5,
+          "unidad": "cucharadita"
+        },
+        {
+          "ingrediente": "Azúcar",
+          "cantidad": 0.5,
+          "unidad": "cucharadita"
+        },
+        {
+          "ingrediente": "Harina",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Huevo",
+          "cantidad": 150,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Craquelin": {
+      "titulo": "Craquelin de cacao",
+      "fuente": "Le Cordon Bleu",
+      "url": "https://www.cordonbleu.edu/news/recipe-chocolate-iced-profiteroles/en",
+      "consultado": "2026-09-21",
+      "rendimiento": "cobertura de profiteroles",
+      "ingredientes": [
+        {
+          "ingrediente": "Mantequilla",
+          "cantidad": 50,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar",
+          "cantidad": 25,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar crudo",
+          "cantidad": 35,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Cacao",
+          "cantidad": 15,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Harina",
+          "cantidad": 40,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Streusel": {
+      "titulo": "Streusel de pan de especias",
+      "fuente": "Valrhona",
+      "url": "https://www.valrhona.com/es/inspirandole/recetas/todas-nuestras-recetas/s-more",
+      "consultado": "2026-09-21",
+      "rendimiento": "415 g",
+      "ingredientes": [
+        {
+          "ingrediente": "Mantequilla",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar moreno",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Almendra",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Harina T55",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Jengibre",
+          "cantidad": 8,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Canela",
+          "cantidad": 5,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Flor de sal",
+          "cantidad": 2,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Bavaroise": {
+      "titulo": "Bavaroise Alpaco 66 %",
+      "fuente": "Valrhona",
+      "url": "https://www.valrhona.com/es/inspirandole/recetas/todas-nuestras-recetas/te-earl",
+      "consultado": "2026-09-21",
+      "rendimiento": "855 g",
+      "ingredientes": [
+        {
+          "ingrediente": "Crema inglesa Earl Grey",
+          "cantidad": 300,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Nata 35 %",
+          "cantidad": 385,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Chocolate Alpaco 66 %",
+          "cantidad": 165,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Gelatina",
+          "cantidad": 5,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Crème légère": {
+      "titulo": "Crème légère de chocolate blanco",
+      "fuente": "Callebaut",
+      "url": "https://www.callebaut.com/pt-BR/recipes/choux-cream-banoffee/3707",
+      "consultado": "2026-09-21",
+      "rendimiento": "18 choux",
+      "ingredientes": [
+        {
+          "ingrediente": "Leche",
+          "cantidad": 335,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Crema",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Glucosa",
+          "cantidad": 15,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Yemas",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Almidón",
+          "cantidad": 25,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Mantequilla",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Nata fresca",
+          "cantidad": 300,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Chocolate blanco",
+          "cantidad": 120,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Crème chiboust": {
+      "titulo": "Chiboust de vainilla",
+      "fuente": "École hôtelière de Versailles",
+      "url": "https://webtv.hotellerie-restauration.ac-versailles.fr/Creme-Chiboust?lang=en",
+      "consultado": "2026-09-21",
+      "rendimiento": "lote docente",
+      "ingredientes": [
+        {
+          "ingrediente": "Yemas",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar pastelera",
+          "cantidad": 25,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Almidón",
+          "cantidad": 45,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Leche",
+          "cantidad": 500,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "Gelatina",
+          "cantidad": 6,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Claras",
+          "cantidad": 125,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar merengue",
+          "cantidad": 125,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Agua",
+          "cantidad": 40,
+          "unidad": "ml"
+        }
+      ]
+    },
+    "Crema pastelera": {
+      "titulo": "Crema pastelera clásica",
+      "fuente": "Le Cordon Bleu",
+      "url": "https://www.cordonbleu.edu/news/celebrate-bastille-day-croquembouche-recipe-lcba/en",
+      "consultado": "2026-09-21",
+      "rendimiento": "relleno de croquembouche",
+      "ingredientes": [
+        {
+          "ingrediente": "Leche",
+          "cantidad": 500,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "Vainilla",
+          "cantidad": 0.25,
+          "unidad": "vaina"
+        },
+        {
+          "ingrediente": "Yemas",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Almidón",
+          "cantidad": 60,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Crème brûlée": {
+      "titulo": "Crème brûlée de rosa",
+      "fuente": "Le Cordon Bleu",
+      "url": "https://www.cordonbleu.edu/news/creme-brulee-with-rose-recipe/en",
+      "consultado": "2026-09-21",
+      "rendimiento": "receta publicada",
+      "ingredientes": [
+        {
+          "ingrediente": "Yemas",
+          "cantidad": 50,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar",
+          "cantidad": 65,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Leche",
+          "cantidad": 150,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "Crème fraîche",
+          "cantidad": 350,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "Agua de rosas",
+          "cantidad": "al gusto",
+          "unidad": "—"
+        },
+        {
+          "ingrediente": "Azúcar moreno",
+          "cantidad": "c/s",
+          "unidad": "—"
+        }
+      ]
+    },
+    "Ganache": {
+      "titulo": "Ganache clásica negra",
+      "fuente": "Valrhona",
+      "url": "https://www.valrhona.com/fr-FR/l-ecole-valrhona/decouvrir-l-ecole-valrhona/lexique-du-chocolat/ganache-chocolat",
+      "consultado": "2026-09-21",
+      "rendimiento": "aprox. 1 kg",
+      "ingredientes": [
+        {
+          "ingrediente": "Nata",
+          "cantidad": 400,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar invertido o glucosa",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Chocolate negro",
+          "cantidad": 450,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Mantequilla opcional",
+          "cantidad": 50,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Chantilly": {
+      "titulo": "Crema Chantilly",
+      "fuente": "Le Cordon Bleu",
+      "url": "https://www.cordonbleu.edu/news/technique-chantilly-cream/en",
+      "consultado": "2026-09-21",
+      "rendimiento": "aprox. 550 g",
+      "ingredientes": [
+        {
+          "ingrediente": "Nata 35 %",
+          "cantidad": 500,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "Azúcar glas",
+          "cantidad": 50,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Vainilla",
+          "cantidad": "c/s",
+          "unidad": "—"
+        }
+      ]
+    },
+    "Sabayon": {
+      "titulo": "Sabayon de Amarula",
+      "fuente": "Callebaut",
+      "url": "https://www.callebaut.com/en-US/recipes/chocolate-mousse-sabayon-marshmallows-passion-fruit/1093?units=metric",
+      "consultado": "2026-09-21",
+      "rendimiento": "300 g; usa yema de avestruz",
+      "ingredientes": [
+        {
+          "ingrediente": "Yema de avestruz",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Amarula",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Leche",
+          "cantidad": 100,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Merengue francés": {
+      "titulo": "Merengue francés de limón",
+      "fuente": "Le Cordon Bleu",
+      "url": "https://www.cordonbleu.edu/news/christmas-recipe-lemon-yule-log/ja?Page=3",
+      "consultado": "2026-09-21",
+      "rendimiento": "150 g más ralladura",
+      "ingredientes": [
+        {
+          "ingrediente": "Claras",
+          "cantidad": 50,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar",
+          "cantidad": 50,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar glas",
+          "cantidad": 50,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Ralladura",
+          "cantidad": 0.25,
+          "unidad": "limón"
+        }
+      ]
+    },
+    "Merengue italiano": {
+      "titulo": "Merengue italiano",
+      "fuente": "Valrhona",
+      "url": "https://www.valrhona.com/vous-inspirer/recettes/toutes-nos-recettes/perle-de-noel",
+      "consultado": "2026-09-21",
+      "rendimiento": "145 g",
+      "ingredientes": [
+        {
+          "ingrediente": "Azúcar",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Agua",
+          "cantidad": 20,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Claras",
+          "cantidad": 50,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Coulis": {
+      "titulo": "Coulis de frutos rojos",
+      "fuente": "Great British Chefs",
+      "url": "https://www.greatbritishchefs.com/recipes/eton-mess-fennel-meringue-recipe",
+      "consultado": "2026-09-21",
+      "rendimiento": "aprox. 172 g",
+      "ingredientes": [
+        {
+          "ingrediente": "Frutos rojos",
+          "cantidad": 125,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Agua",
+          "cantidad": 1,
+          "unidad": "cucharadita"
+        },
+        {
+          "ingrediente": "Azúcar",
+          "cantidad": 30,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Zumo de limón",
+          "cantidad": 17,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Curd": {
+      "titulo": "Crema/curd de limón",
+      "fuente": "Le Cordon Bleu",
+      "url": "https://www.cordonbleu.edu/news/praline-and-lemon-yule-log-recipe/en",
+      "consultado": "2026-09-21",
+      "rendimiento": "aprox. 233 g",
+      "ingredientes": [
+        {
+          "ingrediente": "Gelatina",
+          "cantidad": 3,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Zumo de limón",
+          "cantidad": 50,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "Ralladura",
+          "cantidad": 2,
+          "unidad": "limones"
+        },
+        {
+          "ingrediente": "Huevo",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Mantequilla",
+          "cantidad": 60,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Almíbar de calado": {
+      "titulo": "Almíbar simple",
+      "fuente": "King Arthur Baking",
+      "url": "https://www.kingarthurbaking.com/recipes/simple-syrup-recipe",
+      "consultado": "2026-09-21",
+      "rendimiento": "1 1/3 tazas",
+      "ingredientes": [
+        {
+          "ingrediente": "Agua",
+          "cantidad": 227,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar",
+          "cantidad": 198,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Nougatine": {
+      "titulo": "Nougatine de almendra",
+      "fuente": "Le Cordon Bleu",
+      "url": "https://www.cordonbleu.edu/news/chocolate-nougatine-tartlets-recipe/en",
+      "consultado": "2026-09-21",
+      "rendimiento": "12–14 tartaletas",
+      "ingredientes": [
+        {
+          "ingrediente": "Almendra laminada",
+          "cantidad": 40,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Miel",
+          "cantidad": 30,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Isomalt": {
+      "titulo": "Hilo de isomalt",
+      "fuente": "Sosa Ingredients",
+      "url": "https://www.sosa.cat/recetas/hilo-de-isomalt/",
+      "consultado": "2026-09-21",
+      "rendimiento": "1 lote",
+      "ingredientes": [
+        {
+          "ingrediente": "Isomalt",
+          "cantidad": 600,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Glucosa 40DE",
+          "cantidad": 250,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Agua",
+          "cantidad": 250,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Colorante",
+          "cantidad": "c/s",
+          "unidad": "—"
+        },
+        {
+          "ingrediente": "Aroma",
+          "cantidad": 10,
+          "unidad": "gotas"
+        },
+        {
+          "ingrediente": "Mantequilla",
+          "cantidad": 40,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Teja": {
+      "titulo": "Teja clásica",
+      "fuente": "Great British Chefs",
+      "url": "https://www.greatbritishchefs.com/how-to-cook/how-to-make-tuiles",
+      "consultado": "2026-09-21",
+      "rendimiento": "lote base",
+      "ingredientes": [
+        {
+          "ingrediente": "Harina",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Claras",
+          "cantidad": 3,
+          "unidad": "unidades"
+        },
+        {
+          "ingrediente": "Azúcar",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Mantequilla opcional",
+          "cantidad": 50,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Chip de fruta o verdura": {
+      "titulo": "Crujiente de zanahoria",
+      "fuente": "Sosa Ingredients",
+      "url": "https://blog.sosa.cat/crujiente-de-zanahoria/",
+      "consultado": "2026-09-21",
+      "rendimiento": "base con 300 g de zanahoria cocida",
+      "ingredientes": [
+        {
+          "ingrediente": "Zanahorias crudas",
+          "cantidad": 450,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Zanahoria cocida usada",
+          "cantidad": 300,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar glas",
+          "cantidad": 40,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Isomalt",
+          "cantidad": 65,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Glucosa 40DE",
+          "cantidad": 15,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Procrunx",
+          "cantidad": 10,
+          "unidad": "g"
+        }
+      ]
+    },
+    "Papel de fruta": {
+      "titulo": "Papel de fresa y saúco",
+      "fuente": "Great British Chefs",
+      "url": "https://www.greatbritishchefs.com/recipes/strawberry-elderflower-fruit-leather-recipe",
+      "consultado": "2026-09-21",
+      "rendimiento": "1 lámina",
+      "ingredientes": [
+        {
+          "ingrediente": "Fresas",
+          "cantidad": 200,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Miel",
+          "cantidad": 2,
+          "unidad": "cucharadas"
+        },
+        {
+          "ingrediente": "Flores de saúco",
+          "cantidad": "3–4",
+          "unidad": "racimos"
+        }
+      ]
+    },
+    "Cristal de azúcar": {
+      "titulo": "Caramelo transparente",
+      "fuente": "King Arthur Baking",
+      "url": "https://www.kingarthurbaking.com/recipes/stained-glass-cookies-recipe",
+      "consultado": "2026-09-21",
+      "rendimiento": "6–7 docenas de vidrieras",
+      "ingredientes": [
+        {
+          "ingrediente": "Azúcar",
+          "cantidad": 397,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Jarabe de maíz",
+          "cantidad": 312,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Agua",
+          "cantidad": 113,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Colorante",
+          "cantidad": "c/s",
+          "unidad": "—"
+        }
+      ]
+    },
+    "Macaron": {
+      "titulo": "Macaron por merengue italiano",
+      "fuente": "Callebaut",
+      "url": "https://www.callebaut.com/en/recipes/chocolate-macaron/2733",
+      "consultado": "2026-09-21",
+      "rendimiento": "aprox. 30 macarons",
+      "ingredientes": [
+        {
+          "ingrediente": "Almendra",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Clara para pasta",
+          "cantidad": 55,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar glas",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Agua",
+          "cantidad": 40,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Clara para merengue",
+          "cantidad": 55,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Colorante",
+          "cantidad": "c/s",
+          "unidad": "—"
+        }
+      ]
+    },
+    "Pasta de fruta": {
+      "titulo": "Pâte de fruit de fresa",
+      "fuente": "Sosa Ingredients",
+      "url": "https://blog.sosa.cat/pate-fruit-fresa/",
+      "consultado": "2026-09-21",
+      "rendimiento": "1 524 g antes de evaporación",
+      "ingredientes": [
+        {
+          "ingrediente": "Puré de fresa",
+          "cantidad": 750,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar 1",
+          "cantidad": 635,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Glucosa 40DE",
+          "cantidad": 40,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Azúcar 2",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Pectina Jaune",
+          "cantidad": 18,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "Ácido cítrico",
+          "cantidad": 6,
+          "unidad": "g"
+        }
+      ]
+    }
+  }
+}

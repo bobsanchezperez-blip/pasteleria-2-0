@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es" data-ui="base kicker titulo lead pagina card subtitulo msg btn controles muted">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diseña tu bombón · Pastelería 2.0</title>
+  <style>
+    .lead{max-width:74ch;margin:10px 0 18px}
+    .rl-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:20px;align-items:start;margin:18px 0}
+    @media(max-width:900px){.rl-grid{grid-template-columns:1fr}}
+    .rl-3d{background:radial-gradient(circle at 50% 35%,#2a241f,#0e0c0a);border:1px solid var(--line);border-radius:16px;min-height:320px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .rl-3d canvas{width:100%!important;height:auto!important;display:block;touch-action:none;cursor:grab}
+    .rl-molde{font-size:1rem;line-height:1.5;margin:6px 0 0}
+    .panel{display:flex;flex-direction:column;gap:12px}
+    .panel label{display:flex;flex-direction:column;gap:6px;font-size:.82rem;color:var(--muted)}
+    .panel label output{color:var(--gold);font-variant-numeric:tabular-nums}
+    .panel label.check{flex-direction:row;align-items:center;gap:8px;color:var(--text)}
+    input[type=range]{width:100%;accent-color:var(--gold)}
+    select,input[type=text],input[type=file]{width:100%;background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:var(--text)}
+    .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+    details.geo{border-top:1px solid var(--line);padding-top:10px}
+    details.geo summary{cursor:pointer;font-weight:600;color:var(--text);margin-bottom:8px}
+    details.geo>div{display:flex;flex-direction:column;gap:12px}
+    .save{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:end;margin-top:14px}
+    @media(max-width:700px){.save{grid-template-columns:1fr}}
+    #rl-editando{margin:8px 0 0}
+    .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:12px}
+    .dz{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;padding:12px}
+    .dz.on{border-color:var(--gold)}
+    .dz img{width:96px;height:72px;object-fit:cover;border-radius:10px;background:var(--ground)}
+    .dz b{display:block;overflow-wrap:anywhere}.dz small{display:block;color:var(--muted);margin:2px 0 8px}
+    .dz .btn{padding:6px 12px;font-size:.82rem}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+<main>
+  <p class="kicker">Pastelería 2.0 · Moldes</p>
+  <h1>Diseña tu <em>bombón</em></h1>
+  <p class="lead">Sube una foto, un logo o un dibujo y míralo en relieve sobre un bombón o un turrón. Elige forma, cavidades y geometría, descarga el STL para el molde y guarda el diseño para reabrirlo cuando quieras. También hay bombones paramétricos, como la <em>Caracola áurea</em>.</p>
+
+  <section id="relieve" data-molde='{"pared":6,"sep":6,"cama":260,"borde":5}'>
+    <div class="rl-grid">
+      <div>
+        <div id="rl-3d" class="rl-3d"><p class="muted">Elige una imagen para ver tu bombón en 3D.</p></div>
+        <p id="rl-stats" class="muted"></p>
+        <p id="rl-molde" class="rl-molde"></p>
+        <p class="muted">Arrastra para girar el bombón y usa la rueda del ratón para acercarlo.</p>
+        <div class="save">
+          <div class="panel"><label>Nombre del diseño<input id="rl-nombre" type="text" maxlength="80" placeholder="Turrón con logo, bombón de flor…"></label></div>
+          <button id="rl-guardar" type="button" class="btn" disabled>Guardar diseño</button>
+          <button id="rl-nuevo" type="button" class="btn ghost" disabled>Guardar como nuevo</button>
+          <button id="rl-stl" type="button" class="btn ghost" disabled>Descargar STL</button>
+        </div>
+        <p id="rl-editando" class="muted" hidden>Editando: <b></b></p>
+        <p id="rl-msg" class="msg" role="status"></p>
+      </div>
+
+      <div class="card panel">
+        <label>Origen del relieve<select id="rl-origen" data-rl><option value="imagen" selected>Mi imagen</option><option value="estratos">Estratos (generativo, sin imagen)</option><option value="geoda">Geoda (generativo, sin imagen)</option><option value="caracola">Caracola áurea (bombón paramétrico)</option></select></label>
+        <label id="rl-file-box">Imagen (JPG o PNG)<input id="rl-file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <p class="row"><button id="rl-variacion" type="button" class="btn ghost" hidden>Nueva variación</button></p>
+        <p class="row"><button id="rl-limpiar" type="button" class="btn ghost">Limpiar</button><button id="rl-reset" type="button" class="btn ghost">Restablecer ajustes</button></p>
+        <div id="rl-car-opts" class="panel" hidden>
+          <p class="muted">Bombón paramétrico: cúpula alargada con una caracola en sobrerrelieve que sigue su contorno; cada vuelta mide 1/φ de la anterior (proporción áurea).</p>
+          <label>Radio de la base <output data-for="rl-car-radio" data-u=" mm"></output><input id="rl-car-radio" data-rl type="range" min="10" max="30" step="0.5" value="20"></label>
+          <label>Alto del bombón <output data-for="rl-car-alto" data-u=" mm"></output><input id="rl-car-alto" data-rl type="range" min="10" max="45" step="0.5" value="30"></label>
+          <label>Tamaño de la caracola (largo sobre la cúpula) <output data-for="rl-car-largo" data-u=" mm"></output><input id="rl-car-largo" data-rl type="range" min="10" max="60" step="0.5" value="30"></label>
+          <label>Sobrerrelieve de la caracola <output data-for="rl-car-relieve" data-u=" mm"></output><input id="rl-car-relieve" data-rl type="range" min="0.5" max="4" step="0.1" value="2"></label>
+          <label>Giro de la caracola <output data-for="rl-car-giro" data-u="°"></output><input id="rl-car-giro" data-rl type="range" min="0" max="355" step="5" value="0"></label>
+          <label>Desmoldeo de la pared <output data-for="rl-car-draft" data-u="°"></output><input id="rl-car-draft" data-rl type="range" min="5" max="20" step="1" value="10"></label>
+          <label>Desmoldeo del relieve <output data-for="rl-car-draftrel" data-u="°"></output><input id="rl-car-draftrel" data-rl type="range" min="2" max="15" step="1" value="5"></label>
+          <p class="muted">Donde el borde de la caracola quedaría por debajo de sí mismo (contrasalida), baja en rampa hasta la cúpula con el desmoldeo indicado.</p>
+        </div>
+        <div id="rl-img-opts" class="panel">
+        <label>Forma<select id="rl-forma" data-rl><option value="rect">Rectangular 34 × 22 mm</option><option value="redondo">Redondo Ø 30 mm</option><option value="ovalado">Ovalado 34 × 26 mm</option><option value="barrita">Barrita 50 × 16 mm (turrón, palito)</option><option value="contorno" selected>Contorno de la imagen</option><option value="imagen">Imagen completa (su tamaño y proporción)</option></select></label>
+        <label class="check" id="rl-completo-box"><input id="rl-completo" data-rl type="checkbox"> Logo completo, sin recortar (para empresas)</label>
+        <p class="muted" id="rl-empresas-nota">Para turrones y bombones de empresa: activa «Logo completo» y tu logo se verá entero en la cara superior, en vez de recortado a lo ancho de la forma. Combínalo con la forma «Barrita» para un turrón personalizado.</p>
+        <label class="check" id="rl-mosaico-box"><input id="rl-mosaico" data-rl type="checkbox"> Repetir el logo en mosaico (trama de marca)</label>
+        <div id="rl-mosaico-opts" class="panel" hidden>
+          <label>Tamaño de cada logo <output data-for="rl-pat-tam" data-u=" mm"></output><input id="rl-pat-tam" data-rl type="range" min="4" max="24" step="1" value="10"></label>
+          <label>Separación entre logos <output data-for="rl-pat-sep" data-u=" mm"></output><input id="rl-pat-sep" data-rl type="range" min="0" max="10" step="0.5" value="2"></label>
+          <label>Tipo de trama<select id="rl-pat-trama" data-rl><option value="grid" selected>Cuadrícula (filas alineadas)</option><option value="brick">Ladrillo (filas intercaladas)</option><option value="diagonal">Diagonal (desplazamiento progresivo)</option></select></label>
+          <p class="muted">El mosaico cubre toda la cara superior con copias pequeñas del logo y se recorta a la silueta. No se combina con «Logo completo».</p>
+        </div>
+        <label id="rl-tam-box" hidden>Tamaño del bombón (lado mayor) <output data-for="rl-tam" data-u=" mm"></output><input id="rl-tam" data-rl type="range" min="20" max="60" step="1" value="34"></label>
+        <label id="rl-escala-box">Escala del bombón <output data-for="rl-escala" data-u=" %"></output><input id="rl-escala" data-rl type="range" min="60" max="150" step="5" value="100"></label>
+        <label>Altura del relieve <output data-for="rl-relieve" data-u=" mm"></output><input id="rl-relieve" data-rl type="range" min="0.6" max="8" step="0.1" value="1.4"></label>
+        <label>Suavizado <input id="rl-suave" data-rl type="range" min="0" max="4" step="0.5" value="1.5"></label>
+        <label>Engrosar trazos finos <output data-for="rl-grosor" data-u=" mm"></output><input id="rl-grosor" data-rl type="range" min="0" max="0.6" step="0.05" value="0"></label>
+        <label>Contraste <input id="rl-contraste" data-rl type="range" min="0.5" max="2.5" step="0.1" value="1.2"></label>
+        <label id="rl-zoom-box">Zoom de la imagen <input id="rl-zoom" data-rl type="range" min="0.6" max="2" step="0.05" value="1"></label>
+        <label class="check"><input id="rl-invertir" data-rl type="checkbox"> Invertir (lo claro en relieve)</label>
+        <details class="geo"><summary>Geometría del bombón</summary><div>
+          <label>Tipo de relieve<select id="rl-modo" data-rl><option value="alto" selected>En alto (sobresale)</option><option value="grabado">Grabado (hundido)</option></select></label>
+          <label>Altura del cuerpo <output data-for="rl-cuerpo" data-u=" mm"></output><input id="rl-cuerpo" data-rl type="range" min="3" max="16" step="0.5" value="6"></label>
+          <label>Abombado de la cara <output data-for="rl-cupula" data-u=" mm"></output><input id="rl-cupula" data-rl type="range" min="0" max="4" step="0.25" value="0"></label>
+          <label>Ángulo de desmoldeo <output data-for="rl-desmoldeo" data-u="°"></output><input id="rl-desmoldeo" data-rl type="range" min="3" max="20" step="1" value="8"></label>
+          <p class="row"><button id="rl-girar" type="button" class="btn ghost">Girar 90° (0°)</button><label class="check"><input id="rl-espejo" data-rl type="checkbox"> Espejo</label></p>
+          <div id="rl-mover-box" class="panel"><label>Mover motivo ↔ <output data-for="rl-mx" data-u=" %"></output><input id="rl-mx" data-rl type="range" min="-50" max="50" step="1" value="0"></label>
+          <label>Mover motivo ↕ <output data-for="rl-my" data-u=" %"></output><input id="rl-my" data-rl type="range" min="-50" max="50" step="1" value="0"></label></div>
+          <p class="muted">Menos de 5° de desmoldeo cuesta más de sacar del molde de silicona; 8° es lo habitual.</p></div></details>
+        <details class="geo"><summary>Formas complejas</summary><div>
+          <label>Terrazas del relieve (curvas de nivel) <output data-for="rl-terrazas" data-u=" niveles"></output><input id="rl-terrazas" data-rl type="range" min="0" max="20" step="1" value="0"></label>
+          <label>Paredes escalonadas <output data-for="rl-escalones" data-u=" pisos"></output><input id="rl-escalones" data-rl type="range" min="0" max="8" step="1" value="0"></label>
+          <label>Borde de roca <output data-for="rl-roca" data-u=" mm"></output><input id="rl-roca" data-rl type="range" min="0" max="4" step="0.25" value="0"></label>
+          <label>Textura rugosa <output data-for="rl-textura"></output><input id="rl-textura" data-rl type="range" min="0" max="1" step="0.05" value="0"></label>
+          <p class="muted">Todo sale de una sola dirección (sin contrasalidas), para que el bombón se desmolde bien. Los acabados de color solo cambian la vista.</p></div></details>
+        </div>
+        <label>Molde: número de cavidades<select id="rl-cav" data-rl><option value="1" selected>1 cavidad</option><option value="2">2 cavidades</option><option value="4">4 cavidades</option><option value="6">6 cavidades</option><option value="8">8 cavidades</option><option value="10">10 cavidades</option><option value="12">12 cavidades</option><option value="15">15 cavidades</option><option value="16">16 cavidades</option><option value="20">20 cavidades</option><option value="24">24 cavidades</option><option value="30">30 cavidades</option><option value="35">35 cavidades</option><option value="40">40 cavidades</option><option value="48">48 cavidades</option></select></label>
+          <label>Acabado de la vista previa<select id="rl-acabado" data-rl><option value="negro" selected>Chocolate negro</option><option value="leche">Chocolate con leche</option><option value="blanco">Chocolate blanco</option><option value="lava">Manteca de cacao · lava</option><option value="oceano">Manteca de cacao · océano</option><option value="oro">Manteca de cacao · oro</option></select></label>
+        <p class="muted">La silicona es una estimación con una caja recta alrededor de las cavidades; el peso real lo da MoldBoxer y el precio del molde se calcula en Gestión › Escandallo.</p>
+      </div>
+    </div>
+
+    <h3>Mis diseños</h3>
+    <p id="rl-vacio" class="muted">Aún no has guardado ningún bombón. Cuando guardes uno aparecerá aquí con su STL.</p>
+    <div id="rl-lista" class="lista"></div>
+  </section>
+</main>
+<script type="module" src="/bombon/relieve.js"></script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="es" data-ui="base controles pagina kicker titulo subtitulo lead vistas tabla pill card campo btn msg hint">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escuela · Pastelería 2.0</title>
+  <style>
+    h2{font:400 1.8rem/1.15 var(--display);margin:0 0 10px}
+    .view[hidden],[hidden]{display:none!important}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+    .course{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;text-align:left;cursor:pointer;min-height:220px}
+    .course:hover,.course:focus-visible{border-color:var(--gold)}
+    .course b{font:400 1.5rem/1.15 var(--display)}
+    .course .desc{color:var(--muted);font-size:.92rem}
+    .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+    .pill{padding:2px 10px;font-size:.74rem;color:var(--muted)}
+    .pill.gold{color:var(--gold);border-color:#5a4632}
+    .layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+    @media(max-width:860px){.layout{grid-template-columns:1fr}}
+    .toc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px;position:sticky;top:76px}
+    .toc button{display:flex;gap:10px;width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:9px 10px;cursor:pointer;align-items:flex-start}
+    .toc button[aria-current="true"]{background:var(--raised)}
+    .toc button span.n{color:var(--gold);font-variant-numeric:tabular-nums;min-width:22px}
+    .toc button small{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em}
+    .lesson{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);min-width:0}
+    .lesson p{max-width:72ch}
+    .lesson ol,.lesson ul{padding-left:20px;max-width:72ch}.lesson li{margin:6px 0}
+    .tutor{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px);margin-top:18px}
+    .tutor-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+    .tutor-head b{font:400 1.45rem/1.1 var(--display)}
+    .tutor-state{font-size:.8rem;color:var(--muted)}.tutor-state.ok{color:#8FD0A2}.tutor-state.off{color:#F0A07A}
+    .tutor-rule{font-size:.8rem;color:var(--muted);margin:6px 0 12px}
+    .tutor-log{display:flex;flex-direction:column;gap:10px;max-height:560px;overflow:auto;margin:12px 0}
+    .msgb{border-radius:14px;padding:10px 14px;max-width:92%;line-height:1.5}
+    .msgb.al{align-self:flex-end;background:var(--raised)}
+    .msgb.pr{align-self:flex-start;background:var(--ground);border:1px solid var(--line)}
+    .msgb.pr.warn{border-color:#5a3a2a}
+    .cite{display:inline-block;border:1px solid #5a4632;color:var(--gold);border-radius:6px;padding:0 5px;font-size:.75rem;font-weight:700;cursor:pointer;background:transparent;margin:0 1px}
+    .srcs{margin-top:8px;font-size:.82rem;color:var(--muted)}
+    .srcs details{border-top:1px solid var(--line);padding:4px 0}
+    .srcs summary{cursor:pointer}
+    .srcs p{margin:4px 0 6px;color:var(--text)}
+    .verdict{display:inline-block;border-radius:999px;padding:2px 10px;font-weight:700;font-size:.78rem;margin-bottom:6px}
+    .verdict.correcta{background:#1f3a2a;color:#8FD0A2}.verdict.parcial{background:#3a301f;color:#E3B65E}.verdict.incorrecta{background:#3a221f;color:#F0A07A}
+    .opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+    .opts button{text-align:left}
+    .tutor-form{display:flex;gap:8px;align-items:flex-end}
+    .tutor-form textarea{min-height:46px;flex:1}
+    .prog{font-size:.75rem;color:#8FD0A2;margin-left:4px}
+    .box{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;background:var(--ground)}
+    .box b{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .btn.small{padding:6px 12px;font-size:.85rem}
+    .nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+    input,select,textarea{background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+    textarea{width:100%;min-height:90px;resize:vertical}
+    input[type=number]{width:110px;text-align:right}
+    .editor-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+    .editor-list li{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--ground)}
+    .editor-list li span{flex:1}
+    .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+    @media(max-width:960px){.grid2{grid-template-columns:1fr}}
+    .rows{display:flex;flex-direction:column;gap:8px}
+    .rows .r{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;border:1px solid var(--line);border-radius:12px;padding:10px}
+    /* Presupuesto imprimible */
+    .quote{background:#fffdf9;color:#241b14;border-radius:14px;padding:32px;font-size:.92rem}
+    .quote h2{color:#241b14}.quote th{color:#7a6a5a;border-color:#e3d6c8}.quote td{border-color:#efe5da}
+    .quote .tot td{font-weight:700}.quote .muted{color:#7a6a5a}
+    .internal{margin-top:10px;font-size:.85rem;color:var(--muted)}
+    @media print{
+      body{background:#fff}body *{visibility:hidden}
+      .quote,.quote *{visibility:visible}
+      .quote{position:absolute;left:0;top:0;width:100%;border-radius:0;padding:0}
+    }
+  </style>
+</head>
+<body>
+<main>
+  <span class="kicker">Bobmoulds · Pastelería 2.0 · Escuela</span>
+  <h1>Escuela</h1>
+  <p class="lead">Cursos montados con tus fichas, el glosario, el material y las prácticas del obrador virtual, y la gestión de tus proyectos de consultoría y talleres con presupuesto.</p>
+  <nav class="views" role="tablist" aria-label="Vistas">
+    <button role="tab" type="button" data-view="cursos" aria-selected="true">Cursos</button>
+    <button role="tab" type="button" data-view="consultoria" aria-selected="false" id="tab-consultoria" hidden>Consultoría y talleres</button>
+  </nav>
+
+  <!-- CURSOS -->
+  <section class="view" id="view-cursos">
+    <div id="course-list">
+      <div class="row" style="margin-bottom:14px"><button class="btn ghost" type="button" id="new-course" hidden>+ Nuevo curso</button></div>
+      <div class="grid" id="courses"></div>
+    </div>
+    <div id="course-view" hidden>
+      <div class="row" style="margin-bottom:14px">
+        <button class="btn ghost small" type="button" id="back-courses">← Todos los cursos</button>
+        <button class="btn ghost small" type="button" id="edit-course" hidden>Editar curso</button>
+      </div>
+      <h2 id="cv-title"></h2>
+      <p class="lead" id="cv-desc" style="margin-top:0"></p>
+      <div class="meta" id="cv-meta" style="margin:10px 0 18px"></div>
+      <div class="layout">
+        <nav class="toc" id="toc" aria-label="Lecciones"></nav>
+        <div>
+          <article class="lesson" id="lesson" aria-live="polite"></article>
+          <section class="tutor" id="tutor" aria-label="Profesor virtual">
+            <div class="tutor-head"><b>Profesor · BrainSpark</b><span class="tutor-state" id="tutor-state">Comprobando…</span></div>
+            <p class="tutor-rule">Solo enseña con fuentes contrastadas (bibliografía del glosario, escuelas, fichas técnicas de fabricante y tus fichas) y cita cada dato. Si no lo tiene, te lo dice.</p>
+            <div class="row">
+              <button class="btn small" type="button" id="tutor-explain">Explícame esta lección</button>
+              <button class="btn ghost small" type="button" id="tutor-quiz">Pregúntame</button>
+              <button class="btn ghost small" type="button" id="tutor-clear">Empezar de nuevo</button>
+            </div>
+            <div class="tutor-log" id="tutor-log" aria-live="polite"></div>
+            <form class="tutor-form" id="tutor-form">
+              <textarea id="tutor-q" maxlength="1200" placeholder="Pregunta lo que no entiendas de esta lección…" aria-label="Pregunta al profesor"></textarea>
+              <button class="btn ghost" type="button" id="tutor-mic" title="Pregunta en voz alta (5 s)" aria-label="Preguntar en voz alta">🎙</button>
+              <button class="btn" type="submit" id="tutor-send">Preguntar</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div id="course-editor" hidden>
+      <div class="card">
+        <h2 id="ce-heading">Editar curso</h2>
+        <div class="row">
+          <label class="f" style="flex:1 1 320px">Título<input type="text" id="ce-title" maxlength="120"></label>
+          <label class="f">Nivel<select id="ce-level"></select></label>
+          <label class="f">Horas<input type="number" min="0" step="0.5" id="ce-hours"></label>
+        </div>
+        <label class="f" style="margin-top:10px">Descripción<textarea id="ce-desc" maxlength="1200"></textarea></label>
+        <h3>Lecciones</h3>
+        <ul class="editor-list" id="ce-lessons"></ul>
+        <h3>Añadir lección</h3>
+        <div class="row">
+          <label class="f">Tipo<select id="al-type">
+            <option value="tecnica">Técnica del glosario</option><option value="ficha">Ficha de producción</option>
+            <option value="obrador">Práctica en el obrador virtual</option><option value="taller">Montaje en el taller VR</option>
+            <option value="material">Material</option><option value="texto">Lección de texto</option><option value="maridaje">Maridaje</option>
+          </select></label>
+          <label class="f" style="flex:1 1 260px" id="al-ref-wrap">Contenido<select id="al-ref"></select></label>
+          <label class="f" style="flex:1 1 260px">Título (opcional)<input type="text" id="al-title" maxlength="140"></label>
+        </div>
+        <div id="al-text" hidden>
+          <label class="f" style="margin-top:10px">Texto de la lección<textarea id="al-body" maxlength="6000"></textarea></label>
+          <label class="f" style="margin-top:10px">Puntos clave (uno por línea)<textarea id="al-points"></textarea></label>
+        </div>
+        <p class="row" style="margin-top:10px"><button class="btn ghost" type="button" id="al-add">+ Añadir a la lista</button></p>
+        <p class="row" style="margin-top:18px"><button class="btn" type="button" id="ce-save">Guardar curso</button><button class="btn ghost" type="button" id="ce-cancel">Cancelar</button><button class="btn ghost" type="button" id="ce-delete">Borrar curso</button></p>
+        <p class="msg" id="ce-msg"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSULTORÍA -->
+  <section class="view" id="view-consultoria" hidden>
+    <div class="row" style="margin-bottom:14px"><button class="btn" type="button" id="new-project">+ Nuevo proyecto</button></div>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Tabla desplazable">
+      <table><thead><tr><th>Nº</th><th>Cliente</th><th>Tipo</th><th>Estado</th><th class="num">Total</th><th class="num">Margen</th></tr></thead><tbody id="projects"></tbody></table>
+    </div>
+    <details style="margin-top:14px"><summary class="hint" style="cursor:pointer">Tarifas</summary>
+      <div class="card" style="margin-top:10px">
+        <div class="row">
+          <label class="f">Consultoría (€/h)<input type="number" step="1" min="0" data-t="tarifa_hora"></label>
+          <label class="f">Taller (€/h)<input type="number" step="1" min="0" data-t="tarifa_taller_hora"></label>
+          <label class="f">Material por alumno (€)<input type="number" step="0.5" min="0" data-t="material_alumno"></label>
+          <label class="f">Desplazamiento (€/km)<input type="number" step="0.01" min="0" data-t="km_eur"></label>
+          <label class="f">IGIC servicios (%)<input type="number" step="0.5" min="0" data-t="igic_servicios"></label>
+          <label class="f">Validez (días)<input type="number" step="1" min="1" data-t="validez_dias"></label>
+          <button class="btn ghost" type="button" id="rates-save">Guardar tarifas</button>
+        </div>
+        <p class="hint">Los moldes se valoran con el escandallo de moldes (Escandallo y lotes › Moldes). Consulta con tu gestoría el IGIC de cada servicio.</p>
+        <p class="msg" id="rates-msg"></p>
+      </div>
+    </details>
+    <div class="grid2" id="project-edit" hidden>
+      <div class="card">
+        <h2 id="pe-heading">Proyecto</h2>
+        <div class="row">
+          <label class="f" style="flex:1 1 240px">Cliente<input type="text" id="pe-client" maxlength="120"></label>
+          <label class="f" style="flex:1 1 240px">Contacto<input type="text" id="pe-contact" maxlength="200"></label>
+          <label class="f">Fecha<input type="date" id="pe-date"></label>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <label class="f">Tipo<select id="pe-type"></select></label>
+          <label class="f">Estado<select id="pe-state"></select></label>
+        </div>
+        <label class="f" style="margin-top:10px">Descripción del encargo<textarea id="pe-desc" maxlength="3000"></textarea></label>
+        <h3>Moldes de tu catálogo</h3>
+        <div class="rows" id="pe-existing"></div>
+        <button class="btn ghost small" type="button" id="add-existing">+ Molde existente</button>
+        <h3>Moldes nuevos a medida</h3>
+        <div class="rows" id="pe-new"></div>
+        <button class="btn ghost small" type="button" id="add-new">+ Molde a medida</button>
+        <p class="hint">Si dejas vacíos gramos, horas o silicona se usan valores medios (300 g, 17 h, 400 g).</p>
+        <h3>Consultoría</h3>
+        <label class="f">Horas de consultoría / diseño<input type="number" min="0" step="0.5" id="pe-hours"></label>
+        <h3>Talleres</h3>
+        <div class="rows" id="pe-workshops"></div>
+        <button class="btn ghost small" type="button" id="add-workshop">+ Taller</button>
+        <h3>Desplazamiento</h3>
+        <label class="f">Kilómetros (ida y vuelta)<input type="number" min="0" step="1" id="pe-km"></label>
+        <h3>Entregables</h3>
+        <div class="rows" id="pe-deliver"></div>
+        <button class="btn ghost small" type="button" id="add-deliver">+ Entregable</button>
+        <label class="f" style="margin-top:14px">Notas y condiciones<textarea id="pe-notes" maxlength="3000"></textarea></label>
+        <p class="row" style="margin-top:16px"><button class="btn" type="button" id="pe-save">Guardar y calcular</button><button class="btn ghost" type="button" id="pe-delete">Borrar</button></p>
+        <p class="msg" id="pe-msg"></p>
+      </div>
+      <div class="print-area">
+        <div class="quote" id="quote"></div>
+        <p class="internal" id="internal"></p>
+        <p class="row"><button class="btn" type="button" id="print">Imprimir / guardar PDF</button></p>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  'use strict';
+  var token=(document.querySelector('meta[name="bobmoulds-token"]')||{}).content||'';
+  var local=token&&token.indexOf('__')!==0;
+  var $=function(id){return document.getElementById(id)};
+  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+  function lang(){return window.bobI18n?({es:'es-ES',en:'en-GB',zh:'zh-CN',fr:'fr-FR',ko:'ko-KR',ja:'ja-JP'})[window.bobI18n.lang]:'es-ES'}
+  function eur(v){return v==null?'—':Number(v).toLocaleString(lang(),{style:'currency',currency:'EUR'})}
+  function num(v,d){return Number(v||0).toLocaleString(lang(),{maximumFractionDigits:d==null?1:d})}
+  function say(id,t,k){var m=$(id);m.textContent=t;m.className='msg'+(k?' '+k:'')}
+  function post(url,body){return fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-Bobmoulds-Token':token},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Error');return j})})}
+  function openSheet(id){if(window.parent!==window)window.parent.postMessage({type:'bobmoulds-open-sheet',id:id},location.origin);else location.href='/fichas#'+encodeURIComponent(id)}
+  var TYPE={tecnica:'Técnica',ficha:'Ficha',obrador:'Obrador virtual',taller:'Taller VR',material:'Material',texto:'Lección',maridaje:'Maridaje'};
+
+  // vistas
+  var tabs=document.querySelectorAll('.views button');
+  function show(v){tabs.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.view===v))});document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='view-'+v})}
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.view);if(b.dataset.view==='consultoria')loadProjects()})});
+
+  // ---------------- cursos
+  var S=null,COURSE=null,IDX=0,EDIT=null;
+  function load(){return fetch('/api/escuela').then(function(r){return r.json()}).then(function(d){S=d;paintCourses();if(COURSE){var c=S.cursos.find(function(x){return x.id===COURSE.id});if(c){COURSE=c;openCourse(c.id,IDX)}}})}
+  function paintCourses(){var g=$('courses');g.textContent='';$('new-course').hidden=!local;
+    S.cursos.forEach(function(c){var b=el('button','course');b.type='button';b.appendChild(el('span','kicker',c.nivel));b.appendChild(el('b',null,c.titulo));b.appendChild(el('span','desc',c.descripcion||''));
+      var m=el('div','meta');m.appendChild(el('span','pill gold',c.lecciones.length+' lecciones'));if(c.horas)m.appendChild(el('span','pill',num(c.horas)+' h'));b.appendChild(m);
+      b.addEventListener('click',function(){openCourse(c.id,0)});g.appendChild(b)})}
+  function openCourse(id,i){COURSE=S.cursos.find(function(c){return c.id===id});if(!COURSE)return;IDX=i||0;
+    $('course-list').hidden=true;$('course-editor').hidden=true;$('course-view').hidden=false;$('edit-course').hidden=!local;
+    $('cv-title').textContent=COURSE.titulo;$('cv-desc').textContent=COURSE.descripcion||'';var m=$('cv-meta');m.textContent='';
+    m.appendChild(el('span','pill gold',COURSE.nivel));m.appendChild(el('span','pill',COURSE.lecciones.length+' lecciones'));if(COURSE.horas)m.appendChild(el('span','pill',num(COURSE.horas)+' h'));
+    var toc=$('toc');toc.textContent='';COURSE.lecciones.forEach(function(l,k){var b=el('button');b.type='button';b.setAttribute('aria-current',String(k===IDX));
+      b.appendChild(el('span','n',String(k+1)));var s=el('span');s.appendChild(el('small',null,TYPE[l.tipo]||l.tipo));s.appendChild(document.createTextNode(l.titulo));b.appendChild(s);
+      b.addEventListener('click',function(){openCourse(COURSE.id,k)});toc.appendChild(b)});
+    paintLesson(COURSE.lecciones[IDX]);tutorReset();paintProgress()}
+  function para(box,label,text){if(!text)return;var d=el('div','box');d.appendChild(el('b',null,label));d.appendChild(el('span',null,text));box.appendChild(d)}
+  function paintLesson(l){var box=$('lesson');box.textContent='';if(!l){box.appendChild(el('p','hint','Este curso todavía no tiene lecciones.'));return}
+    box.appendChild(el('span','kicker',(TYPE[l.tipo]||'')+(l.categoria?' · '+l.categoria:'')));box.appendChild(el('h2',null,l.titulo));
+    if(l.aviso)box.appendChild(el('p','msg err',l.aviso));
+    if(l.tipo==='tecnica'){if(l.definicion)box.appendChild(el('p',null,l.definicion));para(box,'Para qué sirve',l.funcion);para(box,'Control de calidad',l.control);
+      if(l.metodo){box.appendChild(el('h3',null,'Método'));if(l.metodo.objetivo)box.appendChild(el('p',null,l.metodo.objetivo));var ol=el('ol');(l.metodo.pasos||[]).forEach(function(p){ol.appendChild(el('li',null,p))});box.appendChild(ol)}
+      if(l.fichas&&l.fichas.length){box.appendChild(el('h3',null,'Fichas donde se usa'));var r=el('div','row');l.fichas.forEach(function(f){var b=el('button','btn ghost small',f);b.type='button';b.addEventListener('click',function(){openSheet(f)});r.appendChild(b)});box.appendChild(r)}}
+    else if(l.tipo==='ficha'){if(l.perfil)box.appendChild(el('p',null,l.perfil));if(l.componentes){box.appendChild(el('h3',null,'Elaboraciones'));var ul=el('ol');l.componentes.forEach(function(c){ul.appendChild(el('li',null,c))});box.appendChild(ul)}
+      var b=el('button','btn',null);b.type='button';b.textContent='Abrir la ficha '+l.ref;b.addEventListener('click',function(){openSheet(l.ref)});box.appendChild(b)}
+    else if(l.tipo==='obrador'||l.tipo==='taller'){box.appendChild(el('p',null,l.tipo==='obrador'?'Practica cada elaboración de '+l.ficha_nombre+': pesar, calentar, montar, dosificar y glasear, con puntuación y explicación de cada error. Funciona en el ordenador y en las Oculus Quest.':'Monta la sección de '+l.ficha_nombre+' en el molde, capa a capa y en el orden correcto.'));
+      var a=el('a','btn');a.href='/vr?modo='+l.tipo+'&id='+encodeURIComponent(l.ref);a.target='_blank';a.rel='noopener';a.textContent=l.tipo==='obrador'?'Practicar en el obrador virtual':'Abrir el taller VR';box.appendChild(a)}
+    else if(l.tipo==='material'){var ul2=el('ul');(l.material||[]).forEach(function(m){var li=el('li');li.appendChild(el('b',null,m.nombre));if(m.nivel)li.appendChild(el('span','pill',m.nivel));li.appendChild(el('div','hint',m.descripcion));ul2.appendChild(li)});box.appendChild(ul2)}
+    else if(l.tipo==='texto'){String(l.contenido||'').split(/\n{2,}/).forEach(function(p){if(p.trim())box.appendChild(el('p',null,p.trim()))});
+      if(l.puntos&&l.puntos.length){var d=el('div','box');d.appendChild(el('b',null,'Puntos clave'));var ul3=el('ul');l.puntos.forEach(function(p){ul3.appendChild(el('li',null,p))});d.appendChild(ul3);box.appendChild(d)}}
+    else if(l.tipo==='maridaje'){box.appendChild(el('p',null,'Explora qué ingredientes combinan, compara aromas y comprueba tus propias combinaciones con FlavorDB2.'));var bm=el('button','btn','Abrir Maridaje');bm.type='button';
+      bm.addEventListener('click',function(){if(window.parent!==window)window.parent.postMessage({type:'bobmoulds-open-tab',tab:'maridaje'},location.origin);else location.href='/maridaje'});box.appendChild(bm)}
+    var nav=el('div','nav'),prev=el('button','btn ghost','← Anterior'),next=el('button','btn','Siguiente →');prev.type=next.type='button';prev.disabled=IDX===0;next.disabled=IDX>=COURSE.lecciones.length-1;
+    prev.addEventListener('click',function(){openCourse(COURSE.id,IDX-1);window.scrollTo(0,0)});next.addEventListener('click',function(){openCourse(COURSE.id,IDX+1);window.scrollTo(0,0)});nav.appendChild(prev);nav.appendChild(next);box.appendChild(nav)}
+  // ---------------- profesor virtual (extensión de BrainSpark)
+  var TUTOR={hist:[],exam:null,busy:false},PROG={};
+  function lessonRef(){var l=COURSE&&COURSE.lecciones[IDX];return l?{tipo:l.tipo,ref:l.ref||'',titulo:l.titulo}:null}
+  function lessonKey(){var l=lessonRef();return l?l.tipo+':'+(l.ref||l.titulo):''}
+  function tutorReset(){TUTOR={hist:[],exam:null,busy:false};$('tutor-log').textContent='';$('tutor-q').value=''}
+  function tutorStatus(){fetch('/api/profesor/estado').then(function(r){return r.json()}).then(function(d){PROG=d.progreso||{};paintProgress();
+    var st=$('tutor-state');st.className='tutor-state '+(d.brainspark.ok?'ok':'off');
+    st.textContent=d.brainspark.ok?'BrainSpark conectado':'BrainSpark apagado: solo podrá citar las fuentes literalmente'}).catch(function(){})}
+  function paintProgress(){if(!COURSE)return;var c=PROG[COURSE.id]||{};[].forEach.call($('toc').children,function(b,k){var l=COURSE.lecciones[k],p=c[l.tipo+':'+(l.ref||l.titulo)];
+    var old=b.querySelector('.prog');if(old)old.remove();if(p){var t=el('span','prog','✓ '+p.mejor+'/10');t.title=p.intentos+' intento(s)';b.querySelector('span:not(.n)').appendChild(t)}})}
+  function bubble(kind,text){var d=el('div','msgb '+kind);$('tutor-log').appendChild(d);if(text!=null)d.appendChild(el('span',null,text));$('tutor-log').scrollTop=1e9;return d}
+  function withCites(node,text,out){var map={};(out.fuentes||[]).forEach(function(f){map[f.id]=f});var last=0,m,re=/\[F(\d{1,2})\]/g;
+    while((m=re.exec(text))){if(m.index>last)node.appendChild(document.createTextNode(text.slice(last,m.index)));var f=map['F'+m[1]];
+      var b=el('button','cite','F'+m[1]);b.type='button';b.title=f?f.titulo+' · '+f.origen:'';b.addEventListener('click',function(id){return function(){var d=node.parentNode.querySelector('details[data-id="'+id+'"]');if(d){d.open=true;d.scrollIntoView({block:'nearest'})}}}('F'+m[1]));
+      node.appendChild(b);last=m.index+m[0].length}
+    if(last<text.length)node.appendChild(document.createTextNode(text.slice(last)))}
+  function sources(box,out){var list=(out.citas&&out.citas.length?out.citas:(out.fuentes||[]).slice(0,3));if(!list.length)return;var s=el('div','srcs');s.appendChild(el('span',null,'Fuentes:'));
+    list.forEach(function(f){var d=el('details');d.dataset.id=f.id;var sm=el('summary',null,f.id+' · '+f.titulo+' — '+f.origen);d.appendChild(sm);if(f.texto){var p=el('p',null,f.texto);p.setAttribute('data-i18n-skip','');d.appendChild(p)}
+      if(f.url&&/^https?:\/\//.test(f.url)){var a=el('a',null,'Ver fuente');a.href=f.url;a.target='_blank';a.rel='noopener noreferrer';a.style.color='var(--gold)';d.appendChild(a)}s.appendChild(d)});box.appendChild(s)}
+  function render(out){
+    var d=bubble('pr'+(out.motivo&&out.motivo!=='ok'&&!out.examen&&!out.veredicto?' warn':''));
+    if(out.veredicto){d.appendChild(el('span','verdict '+out.veredicto,(out.veredicto==='correcta'?'Correcta':out.veredicto==='parcial'?'Parcialmente correcta':'Incorrecta')+' · '+out.puntos+'/10'));d.appendChild(el('br'))}
+    var t=el('span');withCites(t,String(out.texto||''),out);d.appendChild(t);
+    if(out.fuentes_literales)out.fuentes_literales.forEach(function(f){var q=el('p',null,'«'+f.texto+'» ['+f.id+']');q.setAttribute('data-i18n-skip','');d.appendChild(q)});
+    if(out.examen){TUTOR.exam=out.examen;var ex=out.examen;
+      if(ex.opciones&&ex.opciones.length){var o=el('div','opts');ex.opciones.forEach(function(op){var b=el('button','btn ghost small',op);b.type='button';b.addEventListener('click',function(){[].forEach.call(o.children,function(x){x.disabled=true});answer(op)});o.appendChild(b)});d.appendChild(o)}
+      else d.appendChild(el('div','hint','Escribe tu respuesta abajo y pulsa «Responder».'));$('tutor-send').textContent='Responder'}
+    if(out.texto){var sp=el('button','btn ghost small','🔊 Escuchar');sp.type='button';sp.style.marginTop='8px';sp.addEventListener('click',function(){say(String(out.texto))});d.appendChild(sp)}
+    sources(d,out);
+    if(out.error&&out.motivo!=='brainspark_offline')d.appendChild(el('div','hint',out.error));
+    TUTOR.hist.push({rol:'profesor',texto:String(out.texto||'')});$('tutor-log').scrollTop=1e9;
+    if(out.veredicto){PROG=PROG||{};tutorStatus()}}
+  var AUD=null;
+  function say(text){if(AUD){AUD.pause();AUD=null}if(window.speechSynthesis)speechSynthesis.cancel();var lang=(window.bobI18n&&window.bobI18n.lang)||'es';
+    fetch('/api/profesor/voz',{method:'POST',headers:{'Content-Type':'application/json','X-Bobmoulds-Token':token},body:JSON.stringify({texto:text,idioma:lang})})
+      .then(function(r){if(!r.ok)throw new Error('voz');return r.blob()}).then(function(b){var u=URL.createObjectURL(b);AUD=new Audio(u);AUD.onended=function(){URL.revokeObjectURL(u)};AUD.play()})
+      .catch(function(){if(!window.speechSynthesis)return;var u=new SpeechSynthesisUtterance(text.replace(/\s*\[F\d{1,2}\]/g,''));u.lang=({es:'es-ES',en:'en-GB',fr:'fr-FR',zh:'zh-CN',ko:'ko-KR',ja:'ja-JP'})[lang]||'es-ES';speechSynthesis.speak(u)})}
+  function listen(){if(!token||!navigator.mediaDevices||!window.MediaRecorder){bubble('pr warn','El micrófono no está disponible aquí.');return}
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){var rec=new MediaRecorder(stream),chunks=[],b=$('tutor-mic');b.textContent='● 5 s';b.disabled=true;
+      rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+      rec.onstop=function(){stream.getTracks().forEach(function(t){t.stop()});b.textContent='…';var blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});
+        fetch('/api/profesor/escucha',{method:'POST',headers:{'Content-Type':(blob.type||'audio/webm').split(';')[0],'X-Bobmoulds-Token':token,'X-Idioma':(window.bobI18n&&window.bobI18n.lang)||'es'},body:blob})
+          .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Error');return j})})
+          .then(function(j){var q=(j.texto||'').trim();if(!q){bubble('pr warn','No te he entendido. Prueba otra vez.');return}$('tutor-q').value=q;$('tutor-form').requestSubmit()})
+          .catch(function(e){bubble('pr warn',e.message)}).then(function(){b.textContent='🎙';b.disabled=false})};
+      rec.start();setTimeout(function(){if(rec.state!=='inactive')rec.stop()},5000)}).catch(function(){bubble('pr warn','Sin permiso para usar el micrófono.')})}
+  function tutorAsk(modo,extra){if(TUTOR.busy||!COURSE)return;if(!token){bubble('pr warn','Abre la Escuela desde el catálogo local para hablar con el profesor.');return}
+    TUTOR.busy=true;var wait=bubble('pr','Pensando con tus fuentes…');
+    var body=Object.assign({modo:modo,leccion:lessonRef(),curso:COURSE.id,historial:TUTOR.hist.slice(-6),idioma:(window.bobI18n&&window.bobI18n.lang)||'es'},extra||{});
+    post('/api/profesor',body).then(function(out){wait.remove();render(out)}).catch(function(e){wait.remove();bubble('pr warn',e.message)}).then(function(){TUTOR.busy=false})}
+  function answer(text){var ex=TUTOR.exam;TUTOR.exam=null;$('tutor-send').textContent='Preguntar';bubble('al',text);TUTOR.hist.push({rol:'alumno',texto:text});
+    tutorAsk('corregir',{respuesta_alumno:text,examen:{pregunta:ex.pregunta,respuesta_correcta:ex.respuesta_correcta,fuentes_ref:ex.fuentes_ref||[]}})}
+  $('tutor-explain').addEventListener('click',function(){bubble('al','Explícame esta lección');tutorAsk('explicar',{pregunta:''})});
+  $('tutor-quiz').addEventListener('click',function(){bubble('al','Pregúntame');tutorAsk('preguntar',{pregunta:''})});
+  $('tutor-clear').addEventListener('click',tutorReset);
+  $('tutor-mic').addEventListener('click',listen);
+  $('tutor-form').addEventListener('submit',function(ev){ev.preventDefault();var q=$('tutor-q').value.trim();if(!q)return;$('tutor-q').value='';
+    if(TUTOR.exam&&!(TUTOR.exam.opciones&&TUTOR.exam.opciones.length)){answer(q);return}
+    bubble('al',q);TUTOR.hist.push({rol:'alumno',texto:q});tutorAsk('libre',{pregunta:q})});
+  $('tutor-q').addEventListener('keydown',function(ev){if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();$('tutor-form').requestSubmit()}});
+  tutorStatus();
+
+  $('back-courses').addEventListener('click',function(){COURSE=null;$('course-view').hidden=true;$('course-list').hidden=false});
+
+  // editor de cursos
+  function refOptions(){var t=$('al-type').value,s=$('al-ref');s.textContent='';$('al-ref-wrap').hidden=(t==='texto'||t==='maridaje');$('al-text').hidden=t!=='texto';
+    var add=function(v,txt){var o=el('option',null,txt);o.value=v;s.appendChild(o)};
+    if(t==='tecnica')S.referencias.tecnicas.forEach(function(x){add(x,x)});
+    if(t==='ficha'||t==='obrador'||t==='taller')S.referencias.fichas.forEach(function(f){add(f.id,f.id+' · '+f.nombre)});
+    if(t==='material'){S.referencias.categorias_material.forEach(function(c){add(c.id,c.nombre)});S.referencias.fichas.forEach(function(f){add(f.id,'Material de '+f.id+' · '+f.nombre)})}}
+  $('al-type').addEventListener('change',refOptions);
+  function paintEditorLessons(){var ul=$('ce-lessons');ul.textContent='';EDIT.lecciones.forEach(function(l,i){var li=el('li');li.appendChild(el('span','pill gold',TYPE[l.tipo]));
+      li.appendChild(el('span',null,l.titulo||l.ref||''));
+      [['↑',-1],['↓',1]].forEach(function(p){var b=el('button','btn ghost small',p[0]);b.type='button';b.setAttribute('aria-label',p[1]<0?'Subir':'Bajar');b.disabled=(i+p[1]<0||i+p[1]>=EDIT.lecciones.length);
+        b.addEventListener('click',function(){var x=EDIT.lecciones.splice(i,1)[0];EDIT.lecciones.splice(i+p[1],0,x);paintEditorLessons()});li.appendChild(b)});
+      var del=el('button','btn ghost small','×');del.type='button';del.setAttribute('aria-label','Quitar lección');del.addEventListener('click',function(){EDIT.lecciones.splice(i,1);paintEditorLessons()});li.appendChild(del);ul.appendChild(li)})}
+  function openEditor(course){EDIT=course?JSON.parse(JSON.stringify({id:course.id,titulo:course.titulo,nivel:course.nivel,horas:course.horas,descripcion:course.descripcion,lecciones:course.editable})):{id:'',titulo:'',nivel:'Intermedio',horas:0,descripcion:'',lecciones:[]};
+    $('course-list').hidden=true;$('course-view').hidden=true;$('course-editor').hidden=false;$('ce-heading').textContent=course?'Editar curso':'Nuevo curso';
+    var lv=$('ce-level');lv.textContent='';S.niveles.forEach(function(n){var o=el('option',null,n);o.value=n;lv.appendChild(o)});
+    $('ce-title').value=EDIT.titulo;lv.value=EDIT.nivel;$('ce-hours').value=EDIT.horas||'';$('ce-desc').value=EDIT.descripcion||'';$('ce-delete').hidden=!course;refOptions();paintEditorLessons();say('ce-msg','')}
+  $('new-course').addEventListener('click',function(){openEditor(null)});
+  $('edit-course').addEventListener('click',function(){openEditor(COURSE)});
+  $('ce-cancel').addEventListener('click',function(){$('course-editor').hidden=true;if(COURSE)openCourse(COURSE.id,IDX);else $('course-list').hidden=false});
+  $('al-add').addEventListener('click',function(){var t=$('al-type').value,l={tipo:t,titulo:$('al-title').value.trim()};
+    if(t==='texto'){if(!l.titulo){say('ce-msg','La lección de texto necesita un título.','err');return}l.contenido=$('al-body').value;l.puntos=$('al-points').value.split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+    else if(t!=='maridaje')l.ref=$('al-ref').value;
+    if(!l.titulo&&t!=='texto'&&t!=='maridaje')l.titulo=$('al-ref').selectedOptions[0]?$('al-ref').selectedOptions[0].textContent:'';
+    EDIT.lecciones.push(l);$('al-title').value='';$('al-body').value='';$('al-points').value='';paintEditorLessons();say('ce-msg','Lección añadida. Guarda el curso para conservarla.','ok')});
+  $('ce-save').addEventListener('click',function(){EDIT.titulo=$('ce-title').value;EDIT.nivel=$('ce-level').value;EDIT.horas=Number($('ce-hours').value||0);EDIT.descripcion=$('ce-desc').value;say('ce-msg','Guardando…');
+    post('/api/escuela',EDIT).then(function(r){COURSE={id:r.id};IDX=0;return load()}).then(function(){say('ce-msg','Curso guardado.','ok')}).catch(function(e){say('ce-msg',e.message,'err')})});
+  $('ce-delete').addEventListener('click',function(){if(!EDIT.id)return;if(!confirm('¿Borrar el curso «'+EDIT.titulo+'»?'))return;
+    post('/api/escuela',{borrar:EDIT.id}).then(function(){COURSE=null;$('course-editor').hidden=true;$('course-list').hidden=false;return load()}).catch(function(e){say('ce-msg',e.message,'err')})});
+
+  // ---------------- consultoría
+  var C=null,PROJ=null;
+  function loadProjects(){return fetch('/api/consultoria',{headers:{'X-Bobmoulds-Token':token}}).then(function(r){if(!r.ok)throw new Error('Sin acceso');return r.json()}).then(function(d){C=d;paintProjects();if(PROJ){var p=C.proyectos.find(function(x){return x.id===PROJ});if(p)editProject(p)}})}
+  function paintProjects(){var tb=$('projects');tb.textContent='';
+    if(!C.proyectos.length){var tr=el('tr'),td=el('td','hint','Todavía no hay proyectos. Crea el primero con «+ Nuevo proyecto».');td.colSpan=6;tr.appendChild(td);tb.appendChild(tr)}
+    C.proyectos.slice().reverse().forEach(function(p){var tr=el('tr','pick');[p.id,p.cliente,p.tipo,p.estado].forEach(function(t){tr.appendChild(el('td',null,t))});
+      tr.appendChild(el('td','num',eur(p.presupuesto.total)));tr.appendChild(el('td','num',p.presupuesto.margen_pct==null?'—':num(p.presupuesto.margen_pct,0)+' %'));
+      tr.addEventListener('click',function(){editProject(p)});tb.appendChild(tr)});
+    document.querySelectorAll('[data-t]').forEach(function(i){i.value=C.tarifas[i.dataset.t]})}
+  $('rates-save').addEventListener('click',function(){var t={};document.querySelectorAll('[data-t]').forEach(function(i){t[i.dataset.t]=Number(i.value)});
+    post('/api/consultoria',{tarifas:t}).then(loadProjects).then(function(){say('rates-msg','Tarifas guardadas.','ok')}).catch(function(e){say('rates-msg',e.message,'err')})});
+  function field(row,label,type,value,attrs){var l=el('label','f',label),i;if(type==='select'){i=el('select');(attrs.options||[]).forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];if(String(o[0])===String(value))op.selected=true;i.appendChild(op)})}
+    else{i=el('input');i.type=type;if(value!=null)i.value=value;if(type==='number'){i.min='0';i.step=attrs&&attrs.step||'any'}}i.dataset.k=attrs.k;l.appendChild(i);row.appendChild(l);return i}
+  function rowBox(container,builder,data){var r=el('div','r');builder(r,data||{});var x=el('button','btn ghost small','×');x.type='button';x.setAttribute('aria-label','Quitar');x.addEventListener('click',function(){r.remove()});r.appendChild(x);container.appendChild(r)}
+  function existingRow(r,d){field(r,'Molde','select',d.carpeta,{k:'carpeta',options:C.moldes.map(function(m){return[m,m]})});field(r,'Unidades','number',d.unidades||1,{k:'unidades',step:'1'})}
+  function newRow(r,d){var n=field(r,'Nombre','text',d.nombre||'',{k:'nombre'});n.style.minWidth='180px';field(r,'Unidades','number',d.unidades||1,{k:'unidades',step:'1'});field(r,'Filamento (g)','number',d.gramos,{k:'gramos'});field(r,'Horas impresión','number',d.horas,{k:'horas'});field(r,'Silicona (g)','number',d.silicona_g,{k:'silicona_g'});field(r,'Horas de diseño','number',d.horas_diseno,{k:'horas_diseno'})}
+  function workshopRow(r,d){var n=field(r,'Título','text',d.titulo||'',{k:'titulo'});n.style.minWidth='180px';field(r,'Fecha','date',d.fecha||'',{k:'fecha'});field(r,'Horas','number',d.horas||4,{k:'horas'});field(r,'Alumnos','number',d.alumnos||8,{k:'alumnos',step:'1'});
+    field(r,'Curso','select',d.curso||'',{k:'curso',options:[['','—']].concat(C.cursos.map(function(c){return[c.id,c.titulo]}))})}
+  function deliverRow(r,d){var l=el('label','row'),c=el('input');c.type='checkbox';c.checked=!!d.hecho;c.dataset.k='hecho';l.appendChild(c);var t=el('input');t.type='text';t.value=d.texto||'';t.dataset.k='texto';t.style.minWidth='260px';t.setAttribute('aria-label','Entregable');l.appendChild(t);r.appendChild(l)}
+  function collect(container){return[].map.call(container.children,function(r){var o={};r.querySelectorAll('[data-k]').forEach(function(i){o[i.dataset.k]=i.type==='checkbox'?i.checked:(i.type==='number'?(i.value===''?null:Number(i.value)):i.value)});return o})}
+  function editProject(p){PROJ=p?p.id:null;p=p||{tipo:C.tipos[0],estado:'propuesta',fecha:new Date().toISOString().slice(0,10),entregables:[{texto:'Planos y renders del molde',hecho:false},{texto:'Moldes de silicona entregados',hecho:false},{texto:'Ficha técnica de uso',hecho:false}]};
+    $('project-edit').hidden=false;$('pe-heading').textContent=p.id?'Proyecto '+p.id:'Nuevo proyecto';
+    $('pe-client').value=p.cliente||'';$('pe-contact').value=p.contacto||'';$('pe-date').value=p.fecha||'';$('pe-desc').value=p.descripcion||'';$('pe-notes').value=p.notas||'';
+    $('pe-hours').value=p.horas_consultoria||'';$('pe-km').value=p.desplazamiento_km||'';
+    var ty=$('pe-type');ty.textContent='';C.tipos.forEach(function(t){var o=el('option',null,t);o.value=t;ty.appendChild(o)});ty.value=p.tipo;
+    var st=$('pe-state');st.textContent='';C.estados.forEach(function(t){var o=el('option',null,t);o.value=t;st.appendChild(o)});st.value=p.estado;
+    [['pe-existing',existingRow,p.moldes_existentes],['pe-new',newRow,p.moldes_nuevos],['pe-workshops',workshopRow,p.talleres],['pe-deliver',deliverRow,p.entregables]].forEach(function(x){$(x[0]).textContent='';(x[2]||[]).forEach(function(d){rowBox($(x[0]),x[1],d)})});
+    $('pe-delete').hidden=!p.id;paintQuote(p);say('pe-msg','');$('project-edit').scrollIntoView({behavior:'smooth'})}
+  $('add-existing').addEventListener('click',function(){rowBox($('pe-existing'),existingRow)});
+  $('add-new').addEventListener('click',function(){rowBox($('pe-new'),newRow)});
+  $('add-workshop').addEventListener('click',function(){rowBox($('pe-workshops'),workshopRow)});
+  $('add-deliver').addEventListener('click',function(){rowBox($('pe-deliver'),deliverRow)});
+  $('new-project').addEventListener('click',function(){editProject(null)});
+  $('pe-save').addEventListener('click',function(){var p={id:PROJ||'',cliente:$('pe-client').value,contacto:$('pe-contact').value,fecha:$('pe-date').value,tipo:$('pe-type').value,estado:$('pe-state').value,
+      descripcion:$('pe-desc').value,notas:$('pe-notes').value,horas_consultoria:Number($('pe-hours').value||0),desplazamiento_km:Number($('pe-km').value||0),
+      moldes_existentes:collect($('pe-existing')),moldes_nuevos:collect($('pe-new')),talleres:collect($('pe-workshops')),entregables:collect($('pe-deliver'))};
+    say('pe-msg','Guardando…');post('/api/consultoria',{proyecto:p}).then(function(r){PROJ=r.id;return loadProjects()}).then(function(){say('pe-msg','Proyecto guardado y presupuesto calculado.','ok')}).catch(function(e){say('pe-msg',e.message,'err')})});
+  $('pe-delete').addEventListener('click',function(){if(!PROJ||!confirm('¿Borrar el proyecto '+PROJ+'?'))return;post('/api/consultoria',{borrar:PROJ}).then(function(){PROJ=null;$('project-edit').hidden=true;return loadProjects()}).catch(function(e){say('pe-msg',e.message,'err')})});
+  function paintQuote(p){var q=$('quote');q.textContent='';var pr=p.presupuesto;
+    var head=el('div','row');head.style.justifyContent='space-between';var left=el('div');left.appendChild(el('span','kicker','Bobmoulds · Pastelería 2.0'));left.appendChild(el('h2',null,'Presupuesto'+(p.id?' '+p.id:'')));head.appendChild(left);
+    var right=el('div','muted');right.textContent=(p.fecha||'')+(p.cliente?' · '+p.cliente:'');head.appendChild(right);q.appendChild(head);
+    if(p.contacto)q.appendChild(el('p','muted',p.contacto));if(p.descripcion)q.appendChild(el('p',null,p.descripcion));
+    if(!pr){q.appendChild(el('p','muted','Guarda el proyecto para calcular el presupuesto.'));$('internal').textContent='';return}
+    var t=el('table'),th=el('thead'),hr=el('tr');['Concepto','Cantidad','Precio','Importe'].forEach(function(h,i){hr.appendChild(el('th',i?'num':null,h))});th.appendChild(hr);t.appendChild(th);var tb=el('tbody');
+    pr.lineas.forEach(function(l){var tr=el('tr');tr.appendChild(el('td',null,l.concepto));tr.appendChild(el('td','num',num(l.cantidad)+' '+l.unidad));tr.appendChild(el('td','num',eur(l.precio_unitario)));tr.appendChild(el('td','num',eur(l.importe)));tb.appendChild(tr)});
+    [['Base imponible',pr.subtotal],['IGIC '+num(pr.igic_pct)+' %',pr.igic],['Total',pr.total]].forEach(function(x,i){var tr=el('tr',i===2?'tot':null);var a=el('td',null,x[0]);a.colSpan=3;tr.appendChild(a);tr.appendChild(el('td','num',eur(x[1])));tb.appendChild(tr)});
+    t.appendChild(tb);q.appendChild(t);
+    q.appendChild(el('p','muted','Validez del presupuesto: '+num(C.tarifas.validez_dias,0)+' días. Los moldes son de silicona alimentaria certificada; plazos según disponibilidad de impresión.'));
+    if(p.notas)q.appendChild(el('p',null,p.notas));
+    if(p.entregables&&p.entregables.length){q.appendChild(el('h3',null,'Entregables'));var ul=el('ul');p.entregables.forEach(function(e){ul.appendChild(el('li',null,(e.hecho?'✓ ':'')+e.texto))});q.appendChild(ul)}
+    $('internal').textContent='Solo para ti (no se imprime): coste estimado '+eur(pr.coste)+' · margen '+(pr.margen_pct==null?'—':num(pr.margen_pct,0)+' %')+'.'}
+  $('print').addEventListener('click',function(){window.print()});
+
+  if(local){fetch('/api/consultoria',{headers:{'X-Bobmoulds-Token':token}}).then(function(r){if(r.ok)$('tab-consultoria').hidden=false}).catch(function(){})}
+  var q=new URLSearchParams(location.search);
+  load().then(function(){if(q.get('curso'))openCourse(q.get('curso'),0);if(q.get('vista')==='consultoria'&&local){show('consultoria');loadProjects()}});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4116 @@
+{
+  "version": "0.1-ensayo",
+  "fecha": "2026-09-20",
+  "rendimiento_unidades": 8,
+  "fuentes": [
+    {
+      "nombre": "Dinara Kasko — Geometry #7 y The cake Dulcey",
+      "url": "https://dinarakasko.com/category/video/",
+      "uso": "Referencia de arquitectura: bizcocho, confit, cremoso, mousse y acabado en molde geométrico."
+    },
+    {
+      "nombre": "Callebaut — mousse de chocolate negro a partir de ganache",
+      "url": "https://www.callebaut.com/en-GB/recipes/dark-chocolate-mousse-ganache-based/1248",
+      "uso": "Referencia técnica de emulsión y plegado de nata semimontada."
+    },
+    {
+      "nombre": "Callebaut — Entremets Pabana",
+      "url": "https://www.callebaut.com/en/recipes/Entremets-Pabana/4226",
+      "uso": "Referencia técnica de inserto frutal, mousse y glaseado."
+    },
+    {
+      "nombre": "Valrhona — Roulade Strawberry Entremets",
+      "url": "https://dam.valrhona.com/m/67b8966e3bdeb749/original/us-valrhona-com-PRALINE2019-updateDigital.pdf",
+      "uso": "Referencia de combinación fresa/pistacho y construcción por componentes."
+    },
+    {
+      "nombre": "AESAN — etiquetado general y alérgenos",
+      "url": "https://aesan.gob.es/seguridad-alimentaria/informacion-alimentaria/etiquetado-general",
+      "uso": "Control de información de alérgenos antes de comercializar."
+    }
+  ],
+  "recetas": [
+    {
+      "id": "P20-01",
+      "nombre": "Miel y vainilla",
+      "subtitulo": "Dacquoise de almendra · cremoso de miel · mousse de vainilla",
+      "color": "#d5964a",
+      "foto": [
+        52,
+        288,
+        268,
+        279
+      ],
+      "gramos_por_unidad": 114,
+      "perfil": "dulce floral, vainilla cálida, base de almendra",
+      "alergenos": "huevo, leche, almendra, trigo/gluten; revisar trazas del chocolate",
+      "acabado": "Glaseado de miel; relieve hexagonal sólo si el molde alimentario desmolda sin romper.",
+      "capas": [
+        {
+          "nombre": "Glaseado de miel",
+          "g": 18,
+          "color": "#d89643"
+        },
+        {
+          "nombre": "Mousse de vainilla",
+          "g": 55,
+          "color": "#f4dfb4"
+        },
+        {
+          "nombre": "Cremoso de miel",
+          "g": 25,
+          "color": "#c88035"
+        },
+        {
+          "nombre": "Dacquoise de almendra",
+          "g": 16,
+          "color": "#a07146"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Dacquoise de almendra",
+          "uso_g": 128,
+          "ingredientes": [
+            [
+              "Clara pasteurizada",
+              90
+            ],
+            [
+              "Azúcar",
+              45
+            ],
+            [
+              "Harina de almendra",
+              75
+            ],
+            [
+              "Azúcar glas",
+              70
+            ],
+            [
+              "Harina floja",
+              15
+            ],
+            [
+              "Sal",
+              1
+            ]
+          ],
+          "proceso": "Montar claras con el azúcar a pico medio. Incorporar secos tamizados. Extender 8 mm; hornear a 170 °C durante 12–15 min. Enfriar y cortar discos. Pesar 16 g por unidad."
+        },
+        {
+          "nombre": "Cremoso de miel",
+          "uso_g": 200,
+          "ingredientes": [
+            [
+              "Leche entera",
+              130
+            ],
+            [
+              "Yema pasteurizada",
+              45
+            ],
+            [
+              "Miel",
+              45
+            ],
+            [
+              "Chocolate blanco",
+              90
+            ],
+            [
+              "Gelatina en polvo 200 Bloom",
+              3
+            ],
+            [
+              "Agua de hidratación",
+              18
+            ],
+            [
+              "Vainilla",
+              2
+            ]
+          ],
+          "proceso": "Hidratar gelatina. Cocer leche, yema y miel a 82–84 °C removiendo. Verter sobre chocolate; emulsionar con gelatina y vainilla. Dosificar 25 g por inserto y congelar."
+        },
+        {
+          "nombre": "Mousse de vainilla",
+          "uso_g": 440,
+          "ingredientes": [
+            [
+              "Leche entera",
+              130
+            ],
+            [
+              "Chocolate blanco",
+              160
+            ],
+            [
+              "Nata 35 % MG",
+              320
+            ],
+            [
+              "Gelatina en polvo 200 Bloom",
+              6
+            ],
+            [
+              "Agua de hidratación",
+              36
+            ],
+            [
+              "Vainilla",
+              3
+            ]
+          ],
+          "proceso": "Hidratar gelatina. Calentar leche, disolver gelatina y emulsionar con chocolate y vainilla. A 32–35 °C incorporar nata semimontada. Dosificar 55 g por molde."
+        },
+        {
+          "nombre": "Glaseado de miel",
+          "uso_g": 144,
+          "ingredientes": [
+            [
+              "Chocolate blanco",
+              120
+            ],
+            [
+              "Glucosa",
+              60
+            ],
+            [
+              "Agua",
+              50
+            ],
+            [
+              "Miel",
+              35
+            ],
+            [
+              "Leche condensada",
+              70
+            ],
+            [
+              "Gelatina en polvo 200 Bloom",
+              6
+            ],
+            [
+              "Agua de hidratación",
+              36
+            ]
+          ],
+          "proceso": "Hidratar gelatina. Calentar agua, glucosa y miel hasta disolver; incorporar gelatina. Verter sobre chocolate y leche condensada, emulsionar sin aire. Reposar 12 h en frío; aplicar a 30–32 °C sobre pieza congelada."
+        }
+      ],
+      "montaje": "Montaje inverso: glaseado sólo al final. Llenar moldes con parte de mousse, insertar cremoso congelado, completar mousse y cerrar con dacquoise. Congelar hasta núcleo firme; desmoldar, glasear y descongelar en refrigeración.",
+      "control": "Corte limpio con centro de miel continuo; mousse sin burbujas; ninguna pieza del relieve atrapada en el molde."
+    },
+    {
+      "id": "P20-02",
+      "nombre": "Lima y pistacho",
+      "subtitulo": "Financier de pistacho · gel de lima y manzana · mousse de pistacho",
+      "color": "#9bbf54",
+      "foto": [
+        388,
+        319,
+        251,
+        249
+      ],
+      "gramos_por_unidad": 113,
+      "perfil": "pistacho tostado y acidez limpia de lima",
+      "alergenos": "huevo, leche, pistacho, almendra, trigo/gluten; revisar trazas del chocolate",
+      "acabado": "Glaseado verde pálido con ralladura fina de lima al servicio.",
+      "capas": [
+        {
+          "nombre": "Glaseado cítrico",
+          "g": 18,
+          "color": "#80a747"
+        },
+        {
+          "nombre": "Mousse de pistacho",
+          "g": 55,
+          "color": "#bdd484"
+        },
+        {
+          "nombre": "Gel de lima y manzana",
+          "g": 22,
+          "color": "#dcebb1"
+        },
+        {
+          "nombre": "Financier de pistacho",
+          "g": 18,
+          "color": "#8b9a4b"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Financier de pistacho",
+          "uso_g": 144,
+          "ingredientes": [
+            [
+              "Harina de almendra",
+              40
+            ],
+            [
+              "Harina de pistacho",
+              50
+            ],
+            [
+              "Harina floja",
+              40
+            ],
+            [
+              "Azúcar glas",
+              80
+            ],
+            [
+              "Clara pasteurizada",
+              100
+            ],
+            [
+              "Mantequilla",
+              100
+            ],
+            [
+              "Ralladura de lima",
+              3
+            ]
+          ],
+          "proceso": "Avellanar mantequilla y enfriar a 45 °C. Mezclar secos, claras y ralladura; incorporar mantequilla. Extender 8 mm; hornear a 170 °C durante 14–17 min. Enfriar y cortar 18 g por unidad."
+        },
+        {
+          "nombre": "Gel de lima y manzana",
+          "uso_g": 176,
+          "ingredientes": [
+            [
+              "Puré de manzana",
+              140
+            ],
+            [
+              "Zumo de lima",
+              65
+            ],
+            [
+              "Azúcar",
+              55
+            ],
+            [
+              "Pectina NH",
+              5
+            ]
+          ],
+          "proceso": "Mezclar azúcar y pectina. Calentar puré a 40 °C, incorporar mezcla y hervir 1 min; retirar y añadir lima. Dosificar 22 g por inserto. Congelar."
+        },
+        {
+          "nombre": "Mousse de pistacho",
+          "uso_g": 440,
+          "ingredientes": [
+            [
+              "Leche entera",
+              130
+            ],
+            [
+              "Chocolate blanco",
+              150
+            ],
+            [
+              "Pasta de pistacho 100 %",
+              100
+            ],
+            [
+              "Nata 35 % MG",
+              300
+            ],
+            [
+              "Gelatina en polvo 200 Bloom",
+              6
+            ],
+            [
+              "Agua de hidratación",
+              36
+            ]
+          ],
+          "proceso": "Hidratar gelatina. Calentar leche y disolver gelatina; emulsionar con chocolate y pasta de pistacho. A 32–35 °C plegar nata semimontada. Dosificar 55 g por pieza."
+        },
+        {
+          "nombre": "Glaseado cítrico",
+          "uso_g": 144,
+          "ingredientes": [
+            [
+              "Chocolate blanco",
+              110
+            ],
+            [
+              "Agua",
+              50
+            ],
+            [
+              "Glucosa",
+              65
+            ],
+            [
+              "Azúcar",
+              65
+            ],
+            [
+              "Leche condensada",
+              70
+            ],
+            [
+              "Gelatina en polvo 200 Bloom",
+              6
+            ],
+            [
+              "Agua de hidratación",
+              36
+            ],
+            [
+              "Ralladura de lima",
+              2
+            ]
+          ],
+          "proceso": "Hidratar gelatina. Hervir agua, glucosa y azúcar; incorporar gelatina y verter sobre chocolate y leche condensada. Emulsionar. Reposar 12 h; usar a 30–32 °C. Ralladura fresca al servicio, no dentro del glaseado almacenado."
+        }
+      ],
+      "montaje": "Montaje inverso: mousse, inserto de lima congelado, más mousse y financier. Congelar, desmoldar y glasear. Evitar que el gel toque la pared exterior.",
+      "control": "Acidez visible en el centro; pistacho no amargo; color verde sin colorante no se promete idéntico al cartel."
+    },
+    {
+      "id": "P20-03",
+      "nombre": "Frambuesa y chocolate",
+      "subtitulo": "Bizcocho cacao · confit de frambuesa · mousse negro",
+      "color": "#d65b72",
+      "foto": [
+        723,
+        286,
+        269,
+        284
+      ],
+      "gramos_por_unidad": 116,
+      "perfil": "fruta roja ácida y cacao intenso",
+      "alergenos": "huevo, leche, trigo/gluten; revisar soja y trazas declaradas por cobertura",
+      "acabado": "Glaseado rojo; decorar con una frambuesa fresca sólo tras el descongelado.",
+      "capas": [
+        {
+          "nombre": "Glaseado frambuesa",
+          "g": 18,
+          "color": "#c73e5a"
+        },
+        {
+          "nombre": "Mousse chocolate negro",
+          "g": 55,
+          "color": "#59302e"
+        },
+        {
+          "nombre": "Confit frambuesa",
+          "g": 25,
+          "color": "#d75269"
+        },
+        {
+          "nombre": "Bizcocho cacao",
+          "g": 18,
+          "color": "#7a3f35"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Bizcocho cacao",
+          "uso_g": 144,
+          "ingredientes": [
+            [
+              "Huevo pasteurizado",
+              120
+            ],
+            [
+              "Azúcar",
+              80
+            ],
+            [
+              "Harina floja",
+              55
+            ],
+            [
+              "Cacao en polvo",
+              25
+            ],
+            [
+              "Mantequilla",
+              30
+            ]
+          ],
+          "proceso": "Montar huevo y azúcar; plegar harina y cacao tamizados y mantequilla fundida. Extender 8 mm; hornear a 175 °C durante 10–12 min. Enfriar y cortar 18 g."
+        },
+        {
+          "nombre": "Confit frambuesa",
+          "uso_g": 200,
+          "ingredientes": [
+            [
+              "Puré de frambuesa",
+              230
+            ],
+            [
+              "Azúcar",
+              50
+            ],
+            [
+              "Pectina NH",
+              5
+            ],
+            [
+              "Zumo de limón",
+              8
+            ]
+          ],
+          "proceso": "Mezclar azúcar y pectina. Calentar puré a 40 °C, añadir mezcla y hervir 1 min. Agregar limón fuera de fuego. Dosificar 25 g por inserto y congelar."
+        },
+        {
+          "nombre": "Mousse chocolate negro",
+          "uso_g": 440,
+          "ingredientes": [
+            [
+              "Leche entera",
+              180
+            ],
+            [
+              "Chocolate negro 60–70 %",
+              200
+            ],
+            [
+              "Nata 35 % MG",
+              330
+            ],
+            [
+              "Gelatina en polvo 200 Bloom",
+              5
+            ],
+            [
+              "Agua de hidratación",
+              30
+            ]
+          ],
+          "proceso": "Hidratar gelatina. Calentar leche y disolver gelatina; emulsionar sobre chocolate. A 35–38 °C incorporar nata semimontada. Dosificar 55 g por pieza."
+        },
+        {
+          "nombre": "Glaseado frambuesa",
+          "uso_g": 144,
+          "ingredientes": [
+            [
+              "Puré de frambuesa",
+              100
+            ],
+            [
+              "Azúcar",
+              70
+            ],
+            [
+              "Glucosa",
+              70
+            ],
+            [
+              "Chocolate blanco",
+              150
+            ],
+            [
+              "Leche condensada",
+              80
+            ],
+            [
+              "Gelatina en polvo 200 Bloom",
+              6
+            ],
+            [
+              "Agua de hidratación",
+              36
+            ]
+          ],
+          "proceso": "Hidratar gelatina. Hervir puré, azúcar y glucosa; añadir gelatina y verter sobre chocolate y leche condensada. Emulsionar sin aire; reposar 12 h. Aplicar a 30–32 °C."
+        }
+      ],
+      "montaje": "Montaje inverso: mousse, inserto de confit congelado, más mousse y bizcocho. Congelar a núcleo firme; desmoldar, glasear, descongelar refrigerado y decorar.",
+      "control": "Confit centrado; mousse estable; sabor de fruta reconocible frente al cacao."
+    },
+    {
+      "id": "P20-04",
+      "nombre": "Fresa y chocolate blanco",
+      "subtitulo": "Biscuit de almendra · compota de fresa · mousse de chocolate blanco",
+      "color": "#e39aa3",
+      "foto": [
+        65,
+        751,
+        237,
+        250
+      ],
+      "gramos_por_unidad": 116,
+      "perfil": "fresa fresca y crema láctea",
+      "alergenos": "huevo, leche, almendra, trigo/gluten; revisar trazas del chocolate",
+      "acabado": "Glaseado rosa pálido; la decoración de rosas del cartel requiere pieza comestible independiente y validación de tiempo de montaje.",
+      "capas": [
+        {
+          "nombre": "Glaseado de fresa",
+          "g": 18,
+          "color": "#e4a5ad"
+        },
+        {
+          "nombre": "Mousse chocolate blanco",
+          "g": 55,
+          "color": "#f8e8dc"
+        },
+        {
+          "nombre": "Compota de fresa",
+          "g": 25,
+          "color": "#d85868"
+        },
+        {
+          "nombre": "Biscuit de almendra",
+          "g": 18,
+          "color": "#cfae92"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Biscuit de almendra",
+          "uso_g": 144,
+          "ingredientes": [
+            [
+              "Huevo pasteurizado",
+              120
+            ],
+            [
+              "Azúcar",
+              70
+            ],
+            [
+              "Harina de almendra",
+              80
+            ],
+            [
+              "Harina floja",
+              40
+            ],
+            [
+              "Mantequilla",
+              45
+            ]
+          ],
+          "proceso": "Montar huevo y azúcar; incorporar harinas y mantequilla fundida. Extender 8 mm; hornear a 170 °C durante 12–15 min. Cortar discos de 18 g."
+        },
+        {
+          "nombre": "Compota de fresa",
+          "uso_g": 200,
+          "ingredientes": [
+            [
+              "Puré de fresa",
+              230
+            ],
+            [
+              "Azúcar",
+              45
+            ],
+            [
+              "Pectina NH",
+              5
+            ],
+            [
+              "Zumo de limón",
+              10
+            ]
+          ],
+          "proceso": "Mezclar azúcar y pectina. Calentar puré a 40 °C; incorporar y hervir 1 min. Agregar limón. Dosificar 25 g por inserto y congelar."
+        },
+        {
+          "nombre": "Mousse chocolate blanco",
+          "uso_g": 440,
+          "ingredientes": [
+            [
+              "Leche entera",
+              120
+            ],
+            [
+              "Chocolate blanco",
+              180
+            ],
+            [
+              "Nata 35 % MG",
+              330
+            ],
+            [
+              "Gelatina en polvo 200 Bloom",
+              7
+            ],
+            [
+              "Agua de hidratación",
+              42
+            ],
+            [
+              "Vainilla",
+              2
+            ]
+          ],
+          "proceso": "Hidratar gelatina. Calentar leche y vainilla; disolver gelatina, emulsionar con chocolate. A 30–33 °C incorporar nata semimontada. Dosificar 55 g."
+        },
+        {
+          "nombre": "Glaseado de fresa",
+          "uso_g": 144,
+          "ingredientes": [
+            [
+              "Puré de fresa",
+              100
+            ],
+            [
+              "Chocolate blanco",
+              150
+            ],
+            [
+              "Azúcar",
+              60
+            ],
+            [
+              "Glucosa",
+              60
+            ],
+            [
+              "Leche condensada",
+              70
+            ],
+            [
+              "Gelatina en polvo 200 Bloom",
+              6
+            ],
+            [
+              "Agua de hidratación",
+              36
+            ]
+          ],
+          "proceso": "Hidratar gelatina. Hervir puré, azúcar y glucosa; incorporar gelatina y emulsionar sobre chocolate y leche condensada. Reposar 12 h. Aplicar a 30–32 °C."
+        }
+      ],
+      "montaje": "Mousse en molde, compota congelada, mousse restante y biscuit. Congelar; desmoldar y glasear. Decoración floral sólo con material comestible identificado.",
+      "control": "Fresa nítida y no acuosa; cobertura blanca sin exceso de dulzor; ornamentación no retrasa el servicio."
+    },
+    {
+      "id": "P20-05",
+      "nombre": "Mango y maracuyá",
+      "subtitulo": "Dacquoise de coco · inserto tropical · mousse de yogur",
+      "color": "#efa74a",
+      "foto": [
+        398,
+        753,
+        237,
+        254
+      ],
+      "gramos_por_unidad": 114,
+      "perfil": "mango maduro, acidez de maracuyá y final lácteo",
+      "alergenos": "huevo, leche, trigo/gluten; coco según ficha de proveedor y trazas declaradas",
+      "acabado": "Glaseado de mango; relieve multicolor del cartel es conceptual y no forma parte de la receta.",
+      "capas": [
+        {
+          "nombre": "Glaseado de mango",
+          "g": 18,
+          "color": "#eaa33e"
+        },
+        {
+          "nombre": "Mousse de yogur",
+          "g": 55,
+          "color": "#f4e8ce"
+        },
+        {
+          "nombre": "Inserto mango-maracuyá",
+          "g": 25,
+          "color": "#e57b29"
+        },
+        {
+          "nombre": "Dacquoise de coco",
+          "g": 16,
+          "color": "#c4ad85"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Dacquoise de coco",
+          "uso_g": 128,
+          "ingredientes": [
+            [
+              "Clara pasteurizada",
+              90
+            ],
+            [
+              "Azúcar",
+              50
+            ],
+            [
+              "Coco rallado",
+              70
+            ],
+            [
+              "Azúcar glas",
+              65
+            ],
+            [
+              "Harina floja",
+              20
+            ]
+          ],
+          "proceso": "Montar claras con azúcar; plegar coco, azúcar glas y harina. Extender 8 mm; hornear a 170 °C durante 12–15 min. Cortar 16 g por pieza."
+        },
+        {
+          "nombre": "Inserto mango-maracuyá",
+          "uso_g": 200,
+          "ingredientes": [
+            [
+              "Puré de mango",
+              160
+            ],
+            [
+              "Puré de maracuyá",
+              90
+            ],
+            [
+              "Azúcar",
+              45
+            ],
+            [
+              "Pectina NH",
+              5
+            ]
+          ],
+          "proceso": "Mezclar azúcar y pectina. Calentar purés a 40 °C, incorporar mezcla y hervir 1 min. Dosificar 25 g y congelar."
+        },
+        {
+          "nombre": "Mousse de yogur",
+          "uso_g": 440,
+          "ingredientes": [
+            [
+              "Yogur natural",
+              150
+            ],
+            [
+              "Chocolate blanco",
+              160
+            ],
+            [
+              "Nata 35 % MG",
+              300
+            ],
+            [
+              "Gelatina en polvo 200 Bloom",
+              7
+            ],
+            [
+              "Agua de hidratación",
+              42
+            ]
+          ],
+          "proceso": "Hidratar gelatina. Fundir chocolate; incorporar gelatina disuelta en una parte del yogur calentada suavemente. Mezclar con yogur restante. A 30–32 °C plegar nata semimontada. Dosificar 55 g."
+        },
+        {
+          "nombre": "Glaseado de mango",
+          "uso_g": 144,
+          "ingredientes": [
+            [
+              "Puré de mango",
+              100
+            ],
+            [
+              "Chocolate blanco",
+              140
+            ],
+            [
+              "Azúcar",
+              60
+            ],
+            [
+              "Glucosa",
+              60
+            ],
+            [
+              "Leche condensada",
+              70
+            ],
+            [
+              "Gelatina en polvo 200 Bloom",
+              6
+            ],
+            [
+              "Agua de hidratación",
+              36
+            ]
+          ],
+          "proceso": "Hidratar gelatina. Hervir puré, azúcar y glucosa; incorporar gelatina y emulsionar con chocolate y leche condensada. Reposar 12 h. Aplicar a 30–32 °C."
+        }
+      ],
+      "montaje": "Mousse, inserto tropical congelado, mousse y dacquoise. Congelar, desmoldar, glasear y descongelar en refrigeración.",
+      "control": "Acidez perceptible de maracuyá; sin sinéresis del yogur; base crujiente tras descongelado."
+    },
+    {
+      "id": "P20-06",
+      "nombre": "Avellana y cacao",
+      "subtitulo": "Dacquoise · crujiente praliné · cremoso cacao · mousse negro",
+      "color": "#9b5a43",
+      "foto": [
+        744,
+        752,
+        236,
+        265
+      ],
+      "gramos_por_unidad": 120,
+      "perfil": "fruto seco tostado y cacao persistente",
+      "alergenos": "huevo, leche, avellana, trigo/gluten; revisar soja y trazas de chocolate/feuilletine",
+      "acabado": "Glaseado oscuro y una avellana tostada identificada; oquedades del cartel son conceptuales.",
+      "capas": [
+        {
+          "nombre": "Glaseado cacao",
+          "g": 18,
+          "color": "#52302a"
+        },
+        {
+          "nombre": "Mousse chocolate negro",
+          "g": 50,
+          "color": "#6c3e35"
+        },
+        {
+          "nombre": "Cremoso de cacao",
+          "g": 22,
+          "color": "#8d4e38"
+        },
+        {
+          "nombre": "Crujiente avellana",
+          "g": 12,
+          "color": "#a7794b"
+        },
+        {
+          "nombre": "Dacquoise avellana",
+          "g": 18,
+          "color": "#b58d61"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Dacquoise de avellana",
+          "uso_g": 144,
+          "ingredientes": [
+            [
+              "Clara pasteurizada",
+              90
+            ],
+            [
+              "Azúcar",
+              45
+            ],
+            [
+              "Harina de avellana",
+              100
+            ],
+            [
+              "Azúcar glas",
+              80
+            ],
+            [
+              "Harina floja",
+              20
+            ]
+          ],
+          "proceso": "Montar claras con azúcar; plegar secos. Extender 8 mm; hornear a 170 °C durante 12–15 min. Cortar discos de 18 g."
+        },
+        {
+          "nombre": "Crujiente praliné",
+          "uso_g": 96,
+          "ingredientes": [
+            [
+              "Chocolate con leche",
+              100
+            ],
+            [
+              "Pasta de avellana 100 %",
+              80
+            ],
+            [
+              "Feuilletine",
+              80
+            ],
+            [
+              "Manteca de cacao",
+              15
+            ]
+          ],
+          "proceso": "Fundir chocolate y manteca; añadir pasta de avellana y feuilletine. Extender fino sobre discos de dacquoise ya fríos. Pesar 12 g por unidad y cristalizar."
+        },
+        {
+          "nombre": "Cremoso de cacao",
+          "uso_g": 176,
+          "ingredientes": [
+            [
+              "Leche entera",
+              120
+            ],
+            [
+              "Nata 35 % MG",
+              120
+            ],
+            [
+              "Yema pasteurizada",
+              50
+            ],
+            [
+              "Azúcar",
+              25
+            ],
+            [
+              "Chocolate negro 60–70 %",
+              120
+            ],
+            [
+              "Gelatina en polvo 200 Bloom",
+              2
+            ],
+            [
+              "Agua de hidratación",
+              12
+            ]
+          ],
+          "proceso": "Hidratar gelatina. Cocer leche, nata, yema y azúcar a 82–84 °C. Verter sobre chocolate, añadir gelatina y emulsionar. Dosificar 22 g por inserto y congelar."
+        },
+        {
+          "nombre": "Mousse chocolate negro",
+          "uso_g": 400,
+          "ingredientes": [
+            [
+              "Leche entera",
+              180
+            ],
+            [
+              "Chocolate negro 60–70 %",
+              210
+            ],
+            [
+              "Nata 35 % MG",
+              330
+            ],
+            [
+              "Gelatina en polvo 200 Bloom",
+              5
+            ],
+            [
+              "Agua de hidratación",
+              30
+            ]
+          ],
+          "proceso": "Hidratar gelatina. Calentar leche y disolver gelatina; emulsionar sobre chocolate. A 35–38 °C plegar nata semimontada. Dosificar 50 g por pieza."
+        },
+        {
+          "nombre": "Glaseado cacao",
+          "uso_g": 144,
+          "ingredientes": [
+            [
+              "Cacao en polvo",
+              35
+            ],
+            [
+              "Agua",
+              100
+            ],
+            [
+              "Azúcar",
+              120
+            ],
+            [
+              "Glucosa",
+              100
+            ],
+            [
+              "Nata 35 % MG",
+              100
+            ],
+            [
+              "Gelatina en polvo 200 Bloom",
+              7
+            ],
+            [
+              "Agua de hidratación",
+              42
+            ]
+          ],
+          "proceso": "Hidratar gelatina. Hervir agua, azúcar, glucosa, nata y cacao, removiendo; disolver gelatina fuera de fuego. Colar, reposar 12 h y aplicar a 32–34 °C."
+        }
+      ],
+      "montaje": "Mousse en molde; insertar cremoso congelado; cerrar con base de dacquoise, cara crujiente hacia la mousse. Congelar, desmoldar y glasear.",
+      "control": "Crujiente perceptible tras descongelación; avellana tostada sin rancidez; mousse sin granos de chocolate."
+    },
+    {
+      "id": "P20-07",
+      "nombre": "vainilla, pera, limón y almendra",
+      "subtitulo": "Glaseado marfil de vainilla · Mousse ligera de vainilla y limón · Confit de pera y limón · Crujiente de almendra y barquillo · Bizcocho tierno de almendra",
+      "color": "#e8d1ba",
+      "gramos_por_unidad": 193,
+      "rendimiento_unidades": 8,
+      "perfil": "Entremet original y provisional de vainilla, pera, limón y almendra, inspirado únicamente en las formas marfil, florales y helicoidales de la referencia. Perfil cremoso, fresco y moderadamente dulce, con contraste crujiente.",
+      "alergenos": "Previstos: leche y derivados, huevo, almendra y gluten de trigo. El chocolate, la gelatina, la pectina, el praliné y el barquillo deben revisarse según sus fichas técnicas por posibles trazas de soja, otros frutos de cáscara, cacahuete, sésamo u otros alérgenos. Existe riesgo de contaminación cruzada en obrador y moldes compartidos.",
+      "acabado": "Por validar en obrador. Molde declarado: ",
+      "capas": [
+        {
+          "nombre": "Glaseado marfil de vainilla",
+          "g": 35,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Mousse ligera de vainilla y limón",
+          "g": 85,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Confit de pera y limón",
+          "g": 25,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Crujiente de almendra y barquillo",
+          "g": 20,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Bizcocho tierno de almendra",
+          "g": 28,
+          "color": "#e8d1ba"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Glaseado marfil de vainilla",
+          "uso_g": 280,
+          "ingredientes": [
+            [
+              "Chocolate blanco",
+              90
+            ],
+            [
+              "Leche entera",
+              65
+            ],
+            [
+              "Glucosa",
+              55
+            ],
+            [
+              "Azúcar",
+              35
+            ],
+            [
+              "Agua",
+              30
+            ],
+            [
+              "Gelatina 200 Bloom",
+              5
+            ],
+            [
+              "Agua para hidratar la gelatina",
+              20
+            ]
+          ],
+          "proceso": "Hidratar la gelatina en sus 20 g de agua durante 10 minutos. Cocer azúcar, glucosa y 30 g de agua a 103 °C. Verter sobre leche, gelatina hidratada y chocolate blanco. Emulsionar sin incorporar aire. Reposar tapado en contacto 8-12 horas a 4 °C. Usar a 30-32 °C sobre el entremet congelado a aproximadamente -18 °C."
+        },
+        {
+          "nombre": "Mousse ligera de vainilla y limón",
+          "uso_g": 680,
+          "ingredientes": [
+            [
+              "Leche entera",
+              190
+            ],
+            [
+              "Chocolate blanco",
+              210
+            ],
+            [
+              "Nata 35 % MG, semimontada",
+              270
+            ],
+            [
+              "Gelatina 200 Bloom",
+              8
+            ],
+            [
+              "Agua para hidratar la gelatina",
+              40
+            ],
+            [
+              "Ralladura fina de limón",
+              2
+            ]
+          ],
+          "proceso": "Hidratar la gelatina en el agua durante 10 minutos. Calentar la leche con la ralladura a 75-80 °C y dejar infusionar 10 minutos; colar. Incorporar la gelatina y verter sobre el chocolate blanco. Emulsionar y enfriar a 30-32 °C. Añadir la nata semimontada en dos o tres adiciones. Utilizar inmediatamente; congelar el montaje al menos 8 horas a -18 °C."
+        },
+        {
+          "nombre": "Confit de pera y limón",
+          "uso_g": 200,
+          "ingredientes": [
+            [
+              "Puré de pera",
+              130
+            ],
+            [
+              "Pera en dados pequeños",
+              45
+            ],
+            [
+              "Azúcar",
+              20
+            ],
+            [
+              "Zumo de limón",
+              12
+            ],
+            [
+              "Pectina NH",
+              4
+            ],
+            [
+              "Ralladura fina de limón",
+              1
+            ],
+            [
+              "Agua",
+              4
+            ]
+          ],
+          "proceso": "Mezclar azúcar y pectina. Calentar puré, dados de pera, zumo y agua a 40 °C; añadir la mezcla en lluvia. Hervir 1 minuto, retirar del fuego e incorporar la ralladura. Dosificar en insertos y congelar al menos 3 horas a -18 °C."
+        },
+        {
+          "nombre": "Crujiente de almendra y barquillo",
+          "uso_g": 160,
+          "ingredientes": [
+            [
+              "Praliné de almendra",
+              75
+            ],
+            [
+              "Chocolate blanco",
+              45
+            ],
+            [
+              "Barquillo crujiente troceado",
+              40
+            ],
+            [
+              "Almendra tostada picada",
+              12
+            ],
+            [
+              "Sal fina",
+              1
+            ],
+            [
+              "Vainilla en pasta",
+              3
+            ]
+          ],
+          "proceso": "Fundir el chocolate a 40-45 °C. Mezclar con el praliné, la sal y la vainilla; incorporar barquillo y almendra sin triturarlos. Extender a 2-3 mm, cortar ocho bases adecuadas al molde y reservar 20 minutos a 4 °C."
+        },
+        {
+          "nombre": "Bizcocho tierno de almendra",
+          "uso_g": 224,
+          "ingredientes": [
+            [
+              "Huevo entero",
+              70
+            ],
+            [
+              "Azúcar glas",
+              48
+            ],
+            [
+              "Harina de almendra",
+              52
+            ],
+            [
+              "Harina de trigo",
+              24
+            ],
+            [
+              "Mantequilla fundida",
+              30
+            ],
+            [
+              "Clara de huevo",
+              15
+            ],
+            [
+              "Azúcar",
+              4
+            ],
+            [
+              "Sal fina",
+              1
+            ]
+          ],
+          "proceso": "Batir huevo, azúcar glas y harina de almendra durante 4-5 minutos. Añadir la harina tamizada y la mantequilla a 40 °C. Montar ligeramente la clara con el azúcar y la sal; incorporar con movimientos envolventes. Extender a 8-10 mm y hornear a 170 °C durante 10-13 minutos. Enfriar, cortar ocho discos o piezas y conservar protegidos."
+        }
+      ],
+      "montaje": "Para 8 unidades. Preparar y congelar primero los insertos de confit. Colocar mousse hasta aproximadamente un tercio del molde y hacerla subir por las paredes. Introducir el confit congelado, cubrir con más mousse, añadir el crujiente y cerrar con el bizcocho, dejando la base nivelada. Congelar un mínimo de 8 horas a -18 °C. Desmoldar, glasear a 30-32 °C y escurrir. Para evocar la referencia, terminar con espirales originales de chocolate blanco templado o decoraciones de chocolate moldeado aptas para uso alimentario. Descongelar de forma controlada durante 5-7 horas a 4 °C antes del ensayo de servicio.",
+      "control": "Ficha de ensayo no validada. Pesar el molde vacío y lleno de agua potable para determinar su capacidad antes de producir. Confirmar que cada cavidad admite aproximadamente 193 g más la tolerancia necesaria para el montaje. Verificar emulsiones lisas, mousse a 30-32 °C antes de incorporar la nata, ebullición completa del confit y congelación del núcleo antes del montaje. El glaseado debe cubrir sin deslizar ni formar una capa excesiva. Registrar rendimiento real, mermas, temperaturas, tiempo de descongelación y estabilidad al corte. Mantener refrigerado a 0-4 °C tras descongelar y no recongelar. Definir vida útil solamente mediante evaluación documentada de inocuidad, estabilidad y calidad; esta propuesta no establece ni valida una duración de conservación.",
+      "imagenes": [
+        {
+          "ruta": "imagenes/4e2f69bfa09551cdb1471c4c87cb02dca2afc8ac498d5c3ec22c719ace9c7c95.png",
+          "descripcion": "barabara7469_idea_eureka_genius_spark_rounded_cake_moldfracta_3e8af61b-7092-44d2-bee3-db2affb29eca_1.png",
+          "tipo": "Referencia visual"
+        }
+      ],
+      "estado": "ENSAYO_NO_LIBERADO",
+      "origen_hash": "02eb8baf68b0e7f77719f5ecb248b40aa263afec3a040e164959b71ac91c688f",
+      "editor": {
+        "schema": "bobmoulds-ficha-v1",
+        "mold": "",
+        "storage": "",
+        "notes": "",
+        "component_flavors": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "P20-08",
+      "nombre": "Frambuesa, Cereza y Vainilla",
+      "subtitulo": "1. Glaseado rojo aterciopelado de chocolate blanco — exterior/superficie · 2. Mousse ligera de vainilla — capa principal · 3. Confitado de frambuesa y cereza — inserto · 4. Bizcocho húmedo de almendra — capa inferior · 5. Crujiente de almendra y barquillo — base",
+      "color": "#e8d1ba",
+      "gramos_por_unidad": 125,
+      "rendimiento_unidades": 8,
+      "perfil": "Entremet provisional de ensayo inspirado únicamente en la geometría espiral y el contraste rojo-marfil de la referencia visual. Perfil propuesto: fruta roja ácida, vainilla cremosa, almendra tostada y chocolate blanco. Lote previsto: 8 unidades.",
+      "alergenos": "Previstos: leche y derivados, huevo, almendra y gluten de trigo. El chocolate, la gelatina, los purés, el colorante, el praliné y el barquillo pueden incorporar o contener trazas adicionales según proveedor, especialmente soja, otros frutos de cáscara, cacahuete y gluten. Confirmar siempre fichas técnicas, etiquetado y contaminación cruzada antes de producir o declarar alérgenos.",
+      "acabado": "Por validar en obrador. Molde declarado: ",
+      "capas": [
+        {
+          "nombre": "1. Glaseado rojo aterciopelado de chocolate blanco — exterior/superficie",
+          "g": 12,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "2. Mousse ligera de vainilla — capa principal",
+          "g": 58,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "3. Confitado de frambuesa y cereza — inserto",
+          "g": 25,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "4. Bizcocho húmedo de almendra — capa inferior",
+          "g": 18,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "5. Crujiente de almendra y barquillo — base",
+          "g": 12,
+          "color": "#e8d1ba"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "1. Glaseado rojo aterciopelado de chocolate blanco — exterior/superficie",
+          "uso_g": 96,
+          "ingredientes": [
+            [
+              "Chocolate blanco de cobertura",
+              40
+            ],
+            [
+              "Manteca de cacao",
+              25
+            ],
+            [
+              "Leche condensada",
+              20
+            ],
+            [
+              "Jarabe de glucosa",
+              10
+            ],
+            [
+              "Agua",
+              10
+            ],
+            [
+              "Gelatina 200 Bloom",
+              2
+            ],
+            [
+              "Colorante rojo liposoluble apto para alimentos",
+              0.3
+            ]
+          ],
+          "proceso": "Rendimiento teórico: 107,3 g frente a 96 g necesarios; margen aproximado de proceso: 11,3 g. Hidratar la gelatina con parte del agua durante 10 minutos. Calentar el agua restante, la glucosa y la leche condensada a 75–80 °C. Retirar del calor, disolver la gelatina y verter sobre el chocolate blanco y la manteca de cacao. Emulsionar sin incorporar aire y añadir el colorante gradualmente. Reposar tapado en contacto 8–12 horas a 4 °C. Recalentar suavemente y aplicar a 30–32 °C sobre piezas completamente congeladas, ajustando la fluidez tras una prueba."
+        },
+        {
+          "nombre": "2. Mousse ligera de vainilla — capa principal",
+          "uso_g": 464,
+          "ingredientes": [
+            [
+              "Nata 35 % MG, total",
+              280
+            ],
+            [
+              "Leche entera",
+              100
+            ],
+            [
+              "Chocolate blanco de cobertura",
+              45
+            ],
+            [
+              "Yema pasteurizada",
+              30
+            ],
+            [
+              "Azúcar",
+              10
+            ],
+            [
+              "Gelatina 200 Bloom",
+              6
+            ],
+            [
+              "Agua para hidratar la gelatina",
+              30
+            ],
+            [
+              "Pasta o extracto de vainilla",
+              2
+            ]
+          ],
+          "proceso": "Rendimiento teórico: 503 g frente a 464 g necesarios; margen aproximado: 39 g. Hidratar la gelatina en los 30 g de agua durante 10 minutos. Calentar la leche con 80 g de nata y la vainilla hasta 75 °C. Mezclar yema y azúcar; verter el líquido caliente, volver al fuego y cocer removiendo hasta 82–84 °C. Retirar, incorporar la gelatina y verter sobre el chocolate blanco; emulsionar. Enfriar la base a 28–30 °C. Semimontar los 200 g de nata restantes, fría, hasta picos blandos e incorporarla en dos o tres adiciones. Utilizar inmediatamente."
+        },
+        {
+          "nombre": "3. Confitado de frambuesa y cereza — inserto",
+          "uso_g": 200,
+          "ingredientes": [
+            [
+              "Puré de frambuesa sin semillas",
+              120
+            ],
+            [
+              "Puré de cereza ácida",
+              55
+            ],
+            [
+              "Azúcar",
+              22
+            ],
+            [
+              "Pectina NH",
+              3
+            ],
+            [
+              "Zumo de limón",
+              10
+            ],
+            [
+              "Agua",
+              10
+            ]
+          ],
+          "proceso": "Rendimiento teórico: 220 g frente a 200 g necesarios; margen aproximado: 20 g. Mezclar el azúcar con la pectina. Calentar los purés y el agua a 40 °C; añadir la mezcla en lluvia mientras se bate. Llevar a ebullición y mantener 45–60 segundos. Retirar, agregar el zumo de limón y enfriar brevemente. Dosificar 25 g por inserto y congelar al menos 4 horas a −18 °C. La firmeza final deberá corregirse tras el primer ensayo según la acidez y sólidos de los purés."
+        },
+        {
+          "nombre": "4. Bizcocho húmedo de almendra — capa inferior",
+          "uso_g": 144,
+          "ingredientes": [
+            [
+              "Huevo pasteurizado",
+              40
+            ],
+            [
+              "Azúcar",
+              40
+            ],
+            [
+              "Harina de almendra",
+              30
+            ],
+            [
+              "Harina de trigo floja",
+              45
+            ],
+            [
+              "Mantequilla fundida",
+              20
+            ]
+          ],
+          "proceso": "Rendimiento de masa cruda: 175 g frente a 144 g requeridos en producto montado; el margen de 31 g está destinado principalmente a evaporación y recortes. Batir huevo y azúcar 3–4 minutos sin buscar un montado excesivo. Incorporar las harinas tamizadas y después la mantequilla a 40–45 °C. Extender a 6–8 mm. Hornear orientativamente a 170 °C durante 10–13 minutos, hasta cocción uniforme y ligera coloración. Enfriar, cortar ocho bases y comprobar que cada pieza aporte al menos 18 g; ajustar espesor o fórmula si la merma real no lo permite."
+        },
+        {
+          "nombre": "5. Crujiente de almendra y barquillo — base",
+          "uso_g": 96,
+          "ingredientes": [
+            [
+              "Chocolate blanco de cobertura",
+              45
+            ],
+            [
+              "Barquillo crujiente tipo feuilletine",
+              35
+            ],
+            [
+              "Praliné de almendra",
+              25
+            ],
+            [
+              "Manteca de cacao",
+              5
+            ]
+          ],
+          "proceso": "Rendimiento teórico: 110 g frente a 96 g necesarios; margen aproximado: 14 g. Fundir el chocolate y la manteca de cacao a 40–45 °C. Incorporar el praliné y luego el barquillo sin triturarlo en exceso. Extender entre hojas a 2–3 mm, enfriar 15–20 minutos a 4 °C y cortar ocho bases de al menos 12 g. Conservar seco y cubierto hasta el montaje."
+        }
+      ],
+      "montaje": "Preparar y congelar primero los insertos de fruta. Colocar los moldes individuales sobre una bandeja rígida; la capacidad real no está declarada, por lo que debe hacerse una prueba volumétrica segura antes de producir. Dosificar parte de la mousse y hacerla subir por las paredes. Introducir el confitado congelado, cubrir con más mousse dejando espacio para la base, añadir el disco de bizcocho y cerrar con el crujiente hacia el exterior. Nivelar y congelar al menos 8 horas a −18 °C, hasta congelación completa. Desmoldar, glasear a 30–32 °C y descongelar bajo refrigeración a 2–4 °C durante aproximadamente 4–6 horas. La masa objetivo orientativa es 125 g por unidad antes de considerar variaciones de cobertura, recortes y capacidad del molde.",
+      "control": "Ficha original y provisional para ensayo; ni la receta ni su vida útil están validadas. Registrar temperaturas, masas dosificadas, rendimiento y mermas reales. Verificar que huevo y derivados lácteos sean pasteurizados y mantener la cadena de frío. Confirmar cocción del bizcocho, hidratación completa de la gelatina, ebullición del confitado y congelación total antes del desmolde. Evaluar en prueba la estabilidad de la mousse, sinéresis del inserto, espesor del glaseado, conservación del crujiente y corte tras 24 horas. Descongelar únicamente a 2–4 °C y no recongelar el producto descongelado. Validar mediante el plan APPCC del obrador los límites de tiempo y temperatura, limpieza, trazabilidad, contaminación cruzada y vida útil. El colorante debe estar autorizado para el mercado y dosificarse según su ficha técnica.",
+      "imagenes": [
+        {
+          "ruta": "imagenes/3d4ea76790507b7ae065ed16140e3c1ba3589e8d79521eaf52ea9a5a97101c90.png",
+          "descripcion": "barabara7469_fibonacci__different_shapes_geometric_cake_mould_d_fcd7a90b-a1a0-458a-a246-0f9cf2f933dc.png",
+          "tipo": "Referencia visual"
+        }
+      ],
+      "estado": "ENSAYO_NO_LIBERADO",
+      "origen_hash": "f038247448b857dee802663937db3eade12bd2a2064806abbe6536559a086b5e",
+      "editor": {
+        "schema": "bobmoulds-ficha-v1",
+        "mold": "",
+        "storage": "",
+        "notes": "",
+        "component_flavors": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "P20-09",
+      "nombre": "Naranja sanguina y lima",
+      "subtitulo": "Glaseado espejo coral y verde, aplicado en espiral · Mousse ligera de vainilla y lima · Inserto de naranja sanguina y lima · Crujiente de pistacho y lima · Biscuit tierno de almendra y pistacho",
+      "color": "#e8d1ba",
+      "gramos_por_unidad": 180,
+      "rendimiento_unidades": 8,
+      "perfil": "Naranja sanguina y lima, mousse de vainilla, pistacho tostado y chocolate blanco. Perfil fresco, cremoso y ligeramente ácido, inspirado únicamente en la geometría orgánica y el contraste coral–verde de la referencia visual.",
+      "alergenos": "Previstos: leche y derivados, huevo, frutos de cáscara (almendra y pistacho), gluten/trigo y posible soja por la lecitina del chocolate. El feuilletine, los chocolates, colorantes, purés y demás productos comerciales pueden contener otros alérgenos o trazas; revisar fichas técnicas, etiquetado y contaminación cruzada de cada proveedor.",
+      "acabado": "Por validar en obrador. Molde declarado: ",
+      "capas": [
+        {
+          "nombre": "Glaseado espejo coral y verde, aplicado en espiral",
+          "g": 22,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Mousse ligera de vainilla y lima",
+          "g": 85,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Inserto de naranja sanguina y lima",
+          "g": 28,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Crujiente de pistacho y lima",
+          "g": 18,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Biscuit tierno de almendra y pistacho",
+          "g": 27,
+          "color": "#e8d1ba"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Glaseado espejo coral y verde, aplicado en espiral",
+          "uso_g": 176,
+          "ingredientes": [
+            [
+              "Chocolate blanco",
+              65
+            ],
+            [
+              "Manteca de cacao",
+              35
+            ],
+            [
+              "Leche condensada",
+              35
+            ],
+            [
+              "Jarabe de glucosa",
+              25
+            ],
+            [
+              "Agua",
+              20
+            ],
+            [
+              "Gelatina en polvo 200 Bloom",
+              2.5
+            ],
+            [
+              "Agua para hidratar la gelatina",
+              12.5
+            ]
+          ],
+          "proceso": "Hidratar la gelatina 10 minutos. Calentar agua, glucosa y leche condensada a 85 °C. Verter sobre el chocolate blanco y la manteca de cacao; incorporar la gelatina y emulsionar sin introducir aire. Dividir y colorear por separado en coral y verde agua con colorantes liposolubles o hidrosolubles compatibles con la emulsión. Reposar tapado 8–12 horas a 4 °C. Recalentar suavemente y aplicar a 30–32 °C sobre piezas congeladas a aproximadamente −18 °C, formando el dibujo con vertido simultáneo o líneas concéntricas."
+        },
+        {
+          "nombre": "Mousse ligera de vainilla y lima",
+          "uso_g": 680,
+          "ingredientes": [
+            [
+              "Nata 35 % MG, para semimontar",
+              360
+            ],
+            [
+              "Leche entera",
+              120
+            ],
+            [
+              "Chocolate blanco",
+              120
+            ],
+            [
+              "Yemas pasteurizadas",
+              55
+            ],
+            [
+              "Azúcar",
+              35
+            ],
+            [
+              "Gelatina en polvo 200 Bloom",
+              8
+            ],
+            [
+              "Agua para hidratar la gelatina",
+              40
+            ],
+            [
+              "Pasta o extracto de vainilla",
+              2
+            ],
+            [
+              "Ralladura fina de lima",
+              2
+            ]
+          ],
+          "proceso": "Hidratar la gelatina 10 minutos. Calentar la leche con vainilla y ralladura hasta 80 °C. Mezclar yemas y azúcar; cocinar una crema inglesa removiendo hasta 82–84 °C. Retirar, añadir la gelatina y verter sobre el chocolate blanco. Emulsionar y enfriar a 30–32 °C. Incorporar la nata semimontada en dos o tres adiciones. Utilizar inmediatamente para el montaje; evitar batir en exceso."
+        },
+        {
+          "nombre": "Inserto de naranja sanguina y lima",
+          "uso_g": 224,
+          "ingredientes": [
+            [
+              "Puré de naranja sanguina",
+              150
+            ],
+            [
+              "Zumo de lima",
+              25
+            ],
+            [
+              "Azúcar",
+              35
+            ],
+            [
+              "Pectina NH",
+              4
+            ],
+            [
+              "Jarabe de glucosa",
+              20
+            ],
+            [
+              "Mantequilla",
+              16
+            ]
+          ],
+          "proceso": "Mezclar la pectina con el azúcar. Calentar el puré, el zumo y la glucosa a 40 °C; añadir la mezcla de azúcar en lluvia. Hervir 60–90 segundos, removiendo. Enfriar a 45 °C, incorporar la mantequilla y emulsionar. Dosificar aproximadamente 28 g por inserto y congelar al menos 4 horas a −18 °C."
+        },
+        {
+          "nombre": "Crujiente de pistacho y lima",
+          "uso_g": 144,
+          "ingredientes": [
+            [
+              "Pasta pura de pistacho",
+              55
+            ],
+            [
+              "Feuilletine o barquillo triturado",
+              50
+            ],
+            [
+              "Chocolate blanco",
+              40
+            ],
+            [
+              "Manteca de cacao",
+              10
+            ],
+            [
+              "Ralladura fina de lima",
+              3
+            ],
+            [
+              "Sal fina",
+              2
+            ]
+          ],
+          "proceso": "Fundir el chocolate blanco y la manteca de cacao a 40–45 °C. Mezclar con la pasta de pistacho, la ralladura y la sal. Incorporar el feuilletine al final. Extender entre hojas a 2–3 mm, enfriar 20 minutos a 4 °C y cortar discos adaptados al molde. Mantener secos y protegidos de humedad."
+        },
+        {
+          "nombre": "Biscuit tierno de almendra y pistacho",
+          "uso_g": 216,
+          "ingredientes": [
+            [
+              "Harina de almendra",
+              45
+            ],
+            [
+              "Harina o pistacho finamente molido",
+              30
+            ],
+            [
+              "Azúcar glas",
+              45
+            ],
+            [
+              "Huevo entero pasteurizado",
+              60
+            ],
+            [
+              "Claras pasteurizadas",
+              25
+            ],
+            [
+              "Azúcar",
+              10
+            ],
+            [
+              "Harina de trigo floja",
+              12
+            ],
+            [
+              "Mantequilla fundida",
+              13
+            ]
+          ],
+          "proceso": "Mezclar almendra, pistacho, azúcar glas y huevo hasta homogeneizar. Montar las claras con el azúcar a pico medio e incorporar con movimientos envolventes. Añadir la harina tamizada y después la mantequilla a 35–40 °C. Extender a 5–6 mm y hornear a 175 °C durante 9–12 minutos, hasta cocción completa y bordes apenas dorados. Enfriar, cortar y conservar cubierto."
+        }
+      ],
+      "montaje": "Ensayo previsto para 8 unidades, sujeto a la capacidad real del molde. Congelar previamente los insertos. Dosificar mousse hasta aproximadamente un tercio del molde, insertar el confit congelado y cubrir con más mousse. Colocar el crujiente y cerrar con el biscuit, procurando que la base quede nivelada. Congelar al menos 8–12 horas a −18 °C. Desmoldar solo después de verificar que el material es apto para contacto alimentario y congelación. Glasear las piezas congeladas, escurrir, trasladar a sus bases y descongelar de forma controlada 6–8 horas a 4 °C. Peso nominal orientativo por unidad: 180 g antes de pérdidas y ajustes.",
+      "control": "Ficha original y provisional, no validada. Verificar pesadas, temperatura de la crema inglesa (82–84 °C), emulsión sin burbujas, temperatura de incorporación de la nata (30–32 °C), ebullición efectiva del confit, cocción completa del biscuit, congelación uniforme del núcleo y glaseado a 30–32 °C. Registrar rendimiento real, sobrantes y peso final de las 8 piezas. Mantener cadena de frío y aplicar procedimientos locales de higiene, pasteurización y trazabilidad. Evaluar actividad de agua, estabilidad, migración de humedad, descongelación y seguridad microbiológica antes de fijar conservación o servicio. La receta y la vida útil no están validadas.",
+      "imagenes": [
+        {
+          "ruta": "imagenes/ad2c1cd0584bfb3aa2982ee298dc76256442714b10ae549a2eab547fecfa27f1.png",
+          "descripcion": "barabara7469_top_view_torus_lateral_cilindric_shape_dessert_plu_6576812a-f09c-4a02-853a-7a1f8b709894.png",
+          "tipo": "Referencia visual"
+        }
+      ],
+      "estado": "ENSAYO_NO_LIBERADO",
+      "origen_hash": "26ed2a31dba61f4d86300447a54e0439a20d11a85829f044fac3a27e8a781ce6",
+      "editor": {
+        "schema": "bobmoulds-ficha-v1",
+        "mold": "",
+        "storage": "",
+        "notes": "",
+        "component_flavors": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "P20-10",
+      "nombre": "chocolate negro, naranja y avellana",
+      "subtitulo": "Superficie: glaseado espejo negro cacao · Mousse de chocolate negro y naranja · Inserto espiral de naranja, caramelo y maracuyá · Bizcocho húmedo de cacao y avellana · Base crujiente de praliné, avellana y cacao",
+      "color": "#e8d1ba",
+      "gramos_por_unidad": 193,
+      "rendimiento_unidades": 8,
+      "perfil": "Chocolate negro intenso y cacao, naranja fresca y ligeramente amarga, praliné de avellana tostada y un toque de sal. Diseño original inspirado visualmente en el contraste mineral negro-naranja y en la espiral de la referencia; receta provisional para ensayo de 8 unidades.",
+      "alergenos": "Previstos: leche y derivados, huevo, avellana y trigo/gluten. El chocolate, cacao, gelatina, glucosa, purés, praliné, feuilletine, colorantes y demás ingredientes comerciales pueden contener o advertir trazas de soja, otros frutos de cáscara, cacahuete, sésamo, leche, huevo o gluten según proveedor. Revisar fichas técnicas, etiquetado y contaminación cruzada de cada lote; no emitir una declaración definitiva de alérgenos con esta formulación provisional.",
+      "acabado": "Por validar en obrador. Molde declarado: ",
+      "capas": [
+        {
+          "nombre": "Superficie: glaseado espejo negro cacao",
+          "g": 18,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Mousse de chocolate negro y naranja",
+          "g": 90,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Inserto espiral de naranja, caramelo y maracuyá",
+          "g": 35,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Bizcocho húmedo de cacao y avellana",
+          "g": 28,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Base crujiente de praliné, avellana y cacao",
+          "g": 22,
+          "color": "#e8d1ba"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Superficie: glaseado espejo negro cacao",
+          "uso_g": 144,
+          "ingredientes": [
+            [
+              "Agua",
+              36
+            ],
+            [
+              "Azúcar",
+              54
+            ],
+            [
+              "Glucosa",
+              35
+            ],
+            [
+              "Nata 35 % MG",
+              24
+            ],
+            [
+              "Cacao negro en polvo",
+              10
+            ],
+            [
+              "Gelatina 200 Bloom",
+              3
+            ],
+            [
+              "Agua fría para hidratar la gelatina",
+              18
+            ]
+          ],
+          "proceso": "Hidratar la gelatina 10 minutos. Hervir agua, azúcar y glucosa hasta 103 °C. Retirar, incorporar nata y cacao tamizado; mezclar sin introducir aire. Añadir la gelatina hidratada, emulsionar y colar. Reposar tapado en contacto 8-12 horas a 4 °C. Aplicar a 30-32 °C sobre piezas congeladas a -18 °C. Rendimiento teórico: 180 g para una necesidad nominal de 144 g; el excedente cubre recipiente, colado y vertido."
+        },
+        {
+          "nombre": "Mousse de chocolate negro y naranja",
+          "uso_g": 720,
+          "ingredientes": [
+            [
+              "Leche entera",
+              160
+            ],
+            [
+              "Yemas pasteurizadas",
+              64
+            ],
+            [
+              "Azúcar",
+              34
+            ],
+            [
+              "Chocolate negro 64-70 %",
+              210
+            ],
+            [
+              "Gelatina 200 Bloom",
+              5
+            ],
+            [
+              "Agua fría para hidratar la gelatina",
+              30
+            ],
+            [
+              "Ralladura fina de naranja lavada",
+              4
+            ],
+            [
+              "Nata 35 % MG semimontada",
+              313
+            ]
+          ],
+          "proceso": "Hidratar la gelatina 10 minutos. Calentar leche y ralladura a 70 °C, tapar e infusionar 10 minutos; colar y restituir cualquier pérdida con leche. Mezclar yemas y azúcar, verter la leche y cocer a 82-84 °C. Incorporar la gelatina y verter sobre el chocolate; emulsionar. Cuando la base alcance 35-38 °C, integrar la nata semimontada en dos o tres adiciones. Utilizar de inmediato. Fórmula total: 820 g para una necesidad nominal de 720 g; margen destinado a bol, manga y dosificación."
+        },
+        {
+          "nombre": "Inserto espiral de naranja, caramelo y maracuyá",
+          "uso_g": 280,
+          "ingredientes": [
+            [
+              "Zumo de naranja colado",
+              122
+            ],
+            [
+              "Puré de maracuyá sin semillas",
+              55
+            ],
+            [
+              "Azúcar",
+              58
+            ],
+            [
+              "Glucosa",
+              22
+            ],
+            [
+              "Yemas pasteurizadas",
+              28
+            ],
+            [
+              "Mantequilla sin sal",
+              31
+            ],
+            [
+              "Gelatina 200 Bloom",
+              3
+            ],
+            [
+              "Agua fría para hidratar la gelatina",
+              18
+            ]
+          ],
+          "proceso": "Hidratar la gelatina 10 minutos. Hacer un caramelo seco con el azúcar hasta color ámbar claro, aproximadamente 175 °C. Desglasar cuidadosamente con el zumo y el puré previamente calentados junto con la glucosa. Agregar las yemas y cocer removiendo hasta 82-84 °C. Incorporar la gelatina; enfriar a 40 °C y emulsionar con la mantequilla. Dosificar en insertos o trazar una espiral en molde auxiliar y congelar al menos 4 horas a -18 °C. Fórmula total: 337 g para una necesidad nominal de 280 g; margen para cocción, colado y manga."
+        },
+        {
+          "nombre": "Bizcocho húmedo de cacao y avellana",
+          "uso_g": 224,
+          "ingredientes": [
+            [
+              "Huevo pasteurizado",
+              75
+            ],
+            [
+              "Azúcar",
+              48
+            ],
+            [
+              "Harina de avellana",
+              48
+            ],
+            [
+              "Harina de trigo",
+              29
+            ],
+            [
+              "Cacao en polvo",
+              17
+            ],
+            [
+              "Mantequilla fundida",
+              24
+            ],
+            [
+              "Claras pasteurizadas",
+              48
+            ],
+            [
+              "Azúcar para el merengue",
+              24
+            ]
+          ],
+          "proceso": "Batir huevo y 48 g de azúcar durante 4-5 minutos. Incorporar harina de avellana, harina de trigo y cacao tamizados; añadir la mantequilla a 40-45 °C. Montar las claras con 24 g de azúcar hasta pico medio e integrar suavemente. Extender a 6-8 mm y hornear a 175 °C durante 10-13 minutos, hasta que el centro recupere al tacto. Enfriar y cortar bases. Fórmula cruda total: 313 g para una necesidad nominal servida de 224 g; el margen contempla evaporación y recortes."
+        },
+        {
+          "nombre": "Base crujiente de praliné, avellana y cacao",
+          "uso_g": 176,
+          "ingredientes": [
+            [
+              "Praliné de avellana",
+              78
+            ],
+            [
+              "Chocolate con leche",
+              42
+            ],
+            [
+              "Feuilletine o barquillo crujiente triturado",
+              52
+            ],
+            [
+              "Avellana tostada picada",
+              25
+            ],
+            [
+              "Cacao en polvo",
+              5
+            ],
+            [
+              "Sal fina",
+              1
+            ]
+          ],
+          "proceso": "Fundir el chocolate a 40-45 °C y mezclar con el praliné. Incorporar feuilletine, avellana, cacao y sal sin triturar en exceso. Extender a 3-4 mm, cortar antes de que cristalice por completo y refrigerar 20-30 minutos. Fórmula total: 203 g para una necesidad nominal de 176 g; el excedente cubre adherencias y recortes."
+        }
+      ],
+      "montaje": "Para 8 unidades, preparar insertos congelados y bases cortadas según el molde disponible. En moldes individuales aptos para alimentos, colocar mousse hasta aproximadamente un tercio de la cavidad y remontarla por las paredes. Introducir el inserto de naranja congelado, cubrir con más mousse, colocar el bizcocho y terminar con el crujiente, que formará la base. Alisar y congelar al menos 8-12 horas a -18 °C, verificando congelación completa antes de desmoldar. Glasear las piezas congeladas con el glaseado a 30-32 °C. Para evocar la espiral sin copiar literalmente la referencia, decorar con una línea curva de gel de naranja elaborado dentro de un ensayo separado o reservar una pequeña parte del inserto, siempre recalculando el rendimiento. Descongelar de forma controlada 6-8 horas a 4 °C antes del servicio.",
+      "control": "Ensayo no validado. Confirmar que todos los utensilios y moldes sean de uso alimentario, estén íntegros y sean compatibles con congelación. Pesar el contenido real de una cavidad con agua antes de producir y recalcular cada dosis. Controlar la crema inglesa a 82-84 °C, el glaseado a 103 °C durante la cocción y a 30-32 °C durante la aplicación. Usar huevo y yema pasteurizados; mantener materias sensibles refrigeradas y minimizar el tiempo en la zona de peligro. Verificar hidratación y Bloom de la gelatina, emulsiones sin separación, inserto completamente congelado, bizcocho cocido y base crujiente no excesivamente gruesa. Registrar pesos reales, mermas, temperaturas, tiempos de enfriamiento y rendimiento por componente. Conservar el producto terminado protegido a 0-4 °C tras descongelar. No recongelar. La vida útil, estabilidad microbiológica, comportamiento en transporte y ventana óptima de servicio requieren validación profesional antes de venta o consumo por terceros.",
+      "imagenes": [
+        {
+          "ruta": "imagenes/674668e6d895d95c6a00362d2feed6b56657a75bd93303a67cdcc7feb1d3e7b0.png",
+          "descripcion": "barabara7469_volcanic_artistic_cake_mould_icosahedron_octopus_00c4c995-01c7-4250-8c1b-544fc625fed4_3 (1).png",
+          "tipo": "Referencia visual"
+        }
+      ],
+      "estado": "ENSAYO_NO_LIBERADO",
+      "origen_hash": "8262cdbef09c1a00dc1f3f59c70f1ed44669ca4b4731d474eb0ab5f6dbd39290",
+      "editor": {
+        "schema": "bobmoulds-ficha-v1",
+        "mold": "",
+        "storage": "",
+        "notes": "",
+        "component_flavors": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "P20-11",
+      "nombre": "naranja sanguina, frambuesa, almendra tostada y chocolate blanco;",
+      "subtitulo": "Acabado aterciopelado bicolor de chocolate blanco · Mousse de naranja sanguina y chocolate blanco · Inserto de frambuesa · Financier fino de almendra y naranja · Crujiente de praliné de almendra",
+      "color": "#e8d1ba",
+      "gramos_por_unidad": 171,
+      "rendimiento_unidades": 8,
+      "perfil": "Propuesta automática inspirada únicamente en la paleta y el movimiento visual: naranja sanguina, frambuesa, almendra tostada y chocolate blanco; perfil cítrico, ácido y cremoso, con base crujiente. Ficha original y provisional para ensayo de 8 unidades; receta y vida útil no validadas.",
+      "alergenos": "Previstos: leche y derivados, almendra y otros posibles frutos de cáscara por contaminación cruzada, huevo, trigo/gluten y soja si el chocolate contiene lecitina. El feuilletine puede contener gluten, leche, soja y huevo según proveedor. Revisar fichas técnicas, etiquetado de cada materia prima y condiciones reales del obrador antes de producir o declarar alérgenos.",
+      "acabado": "Por validar en obrador. Molde declarado: ",
+      "capas": [
+        {
+          "nombre": "Acabado aterciopelado bicolor de chocolate blanco",
+          "g": 18,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Mousse de naranja sanguina y chocolate blanco",
+          "g": 85,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Inserto de frambuesa",
+          "g": 28,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Financier fino de almendra y naranja",
+          "g": 24,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Crujiente de praliné de almendra",
+          "g": 16,
+          "color": "#e8d1ba"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Acabado aterciopelado bicolor de chocolate blanco",
+          "uso_g": 144,
+          "ingredientes": [
+            [
+              "Chocolate blanco",
+              72
+            ],
+            [
+              "Manteca de cacao",
+              55
+            ],
+            [
+              "Aceite neutro refinado",
+              18
+            ],
+            [
+              "Frambuesa liofilizada en polvo",
+              5
+            ],
+            [
+              "Colorantes liposolubles alimentarios rojo, naranja y azul, cantidad total orientativa",
+              3
+            ]
+          ],
+          "proceso": "Fundir por separado o en mezclas de color el chocolate blanco y la manteca de cacao a 40-45 °C. Añadir aceite, polvo de frambuesa tamizado y colorantes; homogeneizar sin incorporar aire y colar. Pulverizar a 40-45 °C sobre los entremets completamente congelados, idealmente a -18 °C o menos, desde 20-30 cm. Aplicar capas finas durante 1-2 minutos para evitar exceso de cobertura. Usar únicamente equipo y pigmentos homologados para contacto alimentario."
+        },
+        {
+          "nombre": "Mousse de naranja sanguina y chocolate blanco",
+          "uso_g": 680,
+          "ingredientes": [
+            [
+              "Puré de naranja sanguina colado",
+              260
+            ],
+            [
+              "Chocolate blanco",
+              180
+            ],
+            [
+              "Nata 35 % MG, semimontada y fría",
+              226
+            ],
+            [
+              "Gelatina en polvo 200 Bloom",
+              12
+            ],
+            [
+              "Agua fría para hidratar la gelatina",
+              72
+            ]
+          ],
+          "proceso": "Hidratar la gelatina con el agua durante 10-15 minutos. Calentar el puré a 55-60 °C, incorporar la masa de gelatina y verter en tres adiciones sobre el chocolate blanco parcialmente fundido. Emulsionar. Enfriar la base a 30-32 °C e integrar la nata semimontada en dos o tres adiciones. Dosificar inmediatamente y congelar el montaje al menos 8 horas a -18 °C, sujeto a la potencia real del equipo."
+        },
+        {
+          "nombre": "Inserto de frambuesa",
+          "uso_g": 224,
+          "ingredientes": [
+            [
+              "Puré de frambuesa",
+              190
+            ],
+            [
+              "Azúcar",
+              35
+            ],
+            [
+              "Jarabe de glucosa",
+              15
+            ],
+            [
+              "Pectina NH",
+              4
+            ],
+            [
+              "Zumo de limón",
+              6
+            ]
+          ],
+          "proceso": "Mezclar la pectina con el azúcar. Calentar el puré y la glucosa a 40 °C; incorporar la mezcla en lluvia batiendo. Llevar a ebullición y mantener 30-45 segundos. Retirar, añadir el zumo de limón y dosificar unos 28 g por inserto. Enfriar y congelar 3-4 horas a -18 °C antes del montaje."
+        },
+        {
+          "nombre": "Financier fino de almendra y naranja",
+          "uso_g": 192,
+          "ingredientes": [
+            [
+              "Mantequilla",
+              55
+            ],
+            [
+              "Clara de huevo",
+              65
+            ],
+            [
+              "Azúcar glas",
+              45
+            ],
+            [
+              "Harina de almendra",
+              30
+            ],
+            [
+              "Harina de trigo",
+              16
+            ],
+            [
+              "Ralladura fina de naranja",
+              2
+            ],
+            [
+              "Sal fina",
+              1
+            ],
+            [
+              "Impulsor químico",
+              1
+            ]
+          ],
+          "proceso": "Preparar mantequilla avellanada a unos 145-155 °C y colar; dejar bajar a 45-50 °C. Mezclar azúcar glas, harina de almendra, harina, impulsor y sal. Añadir las claras sin montar, la ralladura y finalmente la mantequilla. Reposar 20 minutos en frío. Extender a 6-8 mm y hornear a 170 °C durante 10-14 minutos, hasta dorado uniforme. Enfriar, cortar discos y reservar protegidos de la desecación."
+        },
+        {
+          "nombre": "Crujiente de praliné de almendra",
+          "uso_g": 128,
+          "ingredientes": [
+            [
+              "Praliné de almendra",
+              55
+            ],
+            [
+              "Chocolate blanco",
+              35
+            ],
+            [
+              "Feuilletine o barquillo crujiente desmenuzado",
+              40
+            ],
+            [
+              "Manteca de cacao",
+              10
+            ],
+            [
+              "Sal fina",
+              1
+            ],
+            [
+              "Frambuesa liofilizada troceada",
+              4
+            ]
+          ],
+          "proceso": "Fundir el chocolate y la manteca de cacao a 40-45 °C. Incorporar el praliné y la sal; añadir el feuilletine y la frambuesa al final. Extender entre hojas a 2-3 mm, enfriar 15-20 minutos y cortar antes de que endurezca por completo. Conservar seco y protegido hasta el montaje."
+        }
+      ],
+      "montaje": "Lote previsto: 8 unidades. Preparar y congelar primero los insertos. Colocar mousse en el molde hasta aproximadamente un tercio, remontándola por las paredes para evitar huecos. Introducir el inserto congelado centrado, cubrir con más mousse y cerrar con el financier, cuya cara interior llevará adherido el crujiente; dejar el crujiente como base exterior. Nivelar, congelar al menos 8 horas a -18 °C y desmoldar totalmente congelado. Pulverizar el acabado aterciopelado y descongelar en refrigeración a 2-5 °C durante unas 4-6 horas. Peso teórico servido: 171 g por unidad antes de considerar pérdidas, variaciones de dosificación o decoración adicional.",
+      "control": "Verificar pesos reales de dosificación y registrar rendimiento de cada componente. La suma formulada de cada componente supera la necesidad teórica de 8 unidades para aportar margen de proceso: acabado 153 g frente a 144 g; mousse 750 g frente a 680 g; inserto 250 g frente a 224 g; financier 215 g frente a 192 g; crujiente 145 g frente a 128 g. Controlar emulsión lisa, mousse a 30-32 °C antes de incorporar la nata, ebullición efectiva del inserto, cocción completa del financier y congelación sólida antes de desmoldar. Mantener cadena de frío, higiene estricta y trazabilidad. Evaluar estabilidad, sinéresis, migración de humedad, textura tras descongelación y comportamiento del pulverizado mediante un lote piloto. No se consideran validadas la fórmula, la inocuidad, el rendimiento ni la vida útil.",
+      "imagenes": [
+        {
+          "ruta": "imagenes/fecbd35ca1790243780702ec1c81ed171cb105ebfa3c1ceb199f0c9c0266cd8a.png",
+          "descripcion": "barabara7469_vulcan_cakerteflon_shaped_silicone_mold_in_the_sty_38a6995d-b14e-4d2a-acae-d52eebddee32.png",
+          "tipo": "Referencia visual"
+        }
+      ],
+      "estado": "ENSAYO_NO_LIBERADO",
+      "origen_hash": "56c5ba847afa672d7f3794cb3be5afd5978dca8e5a80d0273c252ade44210bcc",
+      "editor": {
+        "schema": "bobmoulds-ficha-v1",
+        "mold": "",
+        "storage": "",
+        "notes": "",
+        "component_flavors": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "P20-12",
+      "nombre": "pistacho tostado, pera y yuzu",
+      "subtitulo": "Cobertura aterciopelada verde y decoración cobriza · Mousse ligera de pistacho y matcha · Inserto de pera y yuzu · Crujiente de pistacho y barquillo · Bizcocho tierno de almendra",
+      "color": "#e8d1ba",
+      "gramos_por_unidad": 232,
+      "rendimiento_unidades": 8,
+      "perfil": "Entremet provisional de pistacho tostado, pera y yuzu, con notas lácteas de chocolate blanco, acidez fresca y contraste crujiente. Diseño original inspirado únicamente en las formas orgánicas, el verde marino y los relieves cobrizos de la referencia visual.",
+      "alergenos": "Previstos: leche y derivados, huevo, gluten de trigo, almendra y pistacho. Puede contener soja si el chocolate incorpora lecitina y trazas de otros frutos de cáscara, cacahuete u otros alérgenos según proveedores y contaminación cruzada. Confirmar fichas técnicas, etiquetado y condiciones reales del obrador.",
+      "acabado": "Por validar en obrador. Molde declarado: ",
+      "capas": [
+        {
+          "nombre": "Cobertura aterciopelada verde y decoración cobriza",
+          "g": 40,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Mousse ligera de pistacho y matcha",
+          "g": 95,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Inserto de pera y yuzu",
+          "g": 45,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Crujiente de pistacho y barquillo",
+          "g": 24,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Bizcocho tierno de almendra",
+          "g": 28,
+          "color": "#e8d1ba"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Cobertura aterciopelada verde y decoración cobriza",
+          "uso_g": 320,
+          "ingredientes": [
+            [
+              "Chocolate blanco de cobertura",
+              140
+            ],
+            [
+              "Manteca de cacao",
+              140
+            ],
+            [
+              "Aceite neutro",
+              35
+            ],
+            [
+              "Pasta pura de pistacho",
+              25
+            ],
+            [
+              "Colorante liposoluble verde, dosificación según fabricante",
+              1
+            ],
+            [
+              "Colorante liposoluble cobrizo, dosificación según fabricante",
+              1
+            ],
+            [
+              "Sal fina",
+              1
+            ]
+          ],
+          "proceso": "Fundir chocolate blanco y manteca de cacao a 40–45 °C. Incorporar aceite, pistacho y sal; homogeneizar sin aire. Separar aproximadamente 15 % y teñirlo de cobrizo; colorear el resto de verde. Pulverizar la mezcla verde a 40–45 °C sobre los entremets congelados a aproximadamente −18 °C, usando equipo y protección adecuados. Formar aparte relieves, espinas o perlas en moldes auxiliares aptos para alimentos; cristalizar a 16–18 °C durante 20–30 minutos y aplicar después del desmoldeo. La cantidad incluye margen de pulverización y pérdidas."
+        },
+        {
+          "nombre": "Mousse ligera de pistacho y matcha",
+          "uso_g": 760,
+          "ingredientes": [
+            [
+              "Leche entera",
+              220
+            ],
+            [
+              "Nata 35 % MG",
+              360
+            ],
+            [
+              "Chocolate blanco",
+              140
+            ],
+            [
+              "Pasta pura de pistacho",
+              55
+            ],
+            [
+              "Gelatina 200 Bloom",
+              10
+            ],
+            [
+              "Agua fría para hidratar la gelatina",
+              50
+            ],
+            [
+              "Matcha culinario",
+              8
+            ],
+            [
+              "Sal fina",
+              2
+            ]
+          ],
+          "proceso": "Hidratar la gelatina en el agua durante 10 minutos. Calentar leche, matcha y sal a 75–80 °C. Verter sobre chocolate y pasta de pistacho; emulsionar. Añadir la gelatina hidratada y enfriar la base a 28–30 °C. Semimontar la nata fría hasta picos suaves e incorporarla en dos o tres adiciones. Dosificar inmediatamente. Fórmula con margen orientativo para adherencias y pérdidas de manga."
+        },
+        {
+          "nombre": "Inserto de pera y yuzu",
+          "uso_g": 360,
+          "ingredientes": [
+            [
+              "Puré de pera",
+              250
+            ],
+            [
+              "Zumo o puré de yuzu",
+              50
+            ],
+            [
+              "Azúcar",
+              45
+            ],
+            [
+              "Pectina NH",
+              5
+            ],
+            [
+              "Gelatina 200 Bloom",
+              5
+            ],
+            [
+              "Agua fría para hidratar la gelatina",
+              25
+            ]
+          ],
+          "proceso": "Hidratar la gelatina durante 10 minutos. Mezclar azúcar y pectina. Calentar los purés a 40 °C, incorporar la mezcla en lluvia y hervir 60 segundos, removiendo. Retirar del fuego, enfriar a 70 °C y añadir la gelatina hidratada. Dosificar en ocho insertos y congelar al menos 4 horas a −18 °C. Ajustar la acidez solo después de una prueba, pues el yuzu varía por proveedor."
+        },
+        {
+          "nombre": "Crujiente de pistacho y barquillo",
+          "uso_g": 192,
+          "ingredientes": [
+            [
+              "Barquillo crujiente tipo feuilletine",
+              90
+            ],
+            [
+              "Pasta pura de pistacho",
+              50
+            ],
+            [
+              "Chocolate blanco",
+              65
+            ],
+            [
+              "Manteca de cacao",
+              15
+            ],
+            [
+              "Sal fina",
+              2
+            ]
+          ],
+          "proceso": "Fundir chocolate y manteca de cacao a 40–45 °C. Mezclar con la pasta de pistacho y la sal; incorporar el barquillo sin triturarlo en exceso. Extender entre hojas a 2–3 mm, enfriar 20 minutos y cortar ocho discos o piezas adaptados al molde. Mantener seco y protegido hasta el montaje."
+        },
+        {
+          "nombre": "Bizcocho tierno de almendra",
+          "uso_g": 224,
+          "ingredientes": [
+            [
+              "Huevo entero",
+              90
+            ],
+            [
+              "Azúcar",
+              55
+            ],
+            [
+              "Harina de trigo",
+              45
+            ],
+            [
+              "Harina de almendra",
+              40
+            ],
+            [
+              "Mantequilla fundida",
+              35
+            ],
+            [
+              "Leche entera",
+              20
+            ],
+            [
+              "Impulsor químico",
+              2
+            ],
+            [
+              "Sal fina",
+              1
+            ]
+          ],
+          "proceso": "Batir huevo y azúcar 3–4 minutos sin buscar un montado máximo. Tamizar harina e impulsor, añadir harina de almendra y sal e incorporar suavemente. Agregar leche y mantequilla a 40–45 °C. Extender a 6–8 mm y hornear a 170 °C durante 10–14 minutos, hasta alcanzar cocción uniforme y ligera elasticidad. Enfriar, cortar ocho bases y reservar protegidas. La fórmula contempla recortes y merma de horno."
+        }
+      ],
+      "montaje": "Para 8 unidades: preparar y congelar los insertos. Colocar mousse en el molde hasta aproximadamente un tercio de su altura, subirla por las paredes para evitar burbujas e introducir el inserto congelado. Cubrir con más mousse, añadir el crujiente y cerrar con el bizcocho, dejando la base nivelada. Congelar un mínimo orientativo de 8 horas a −18 °C. Desmoldar completamente congelado, pulverizar la cobertura verde y fijar los relieves cobrizos y las perlas. Descongelar en refrigeración a 2–4 °C durante aproximadamente 5–7 horas antes del ensayo de servicio. La capacidad desconocida del molde obliga a validar pesos y cotas con una unidad piloto.",
+      "control": "Ficha original y provisional para ensayo; receta, proceso y vida útil no están validados. Verificar que el molde y cualquier pieza empleada para crear relieves sean aptos para contacto alimentario y uso a las temperaturas previstas. Pesar una cavidad con agua para conocer su volumen real y recalcular depósitos. Controlar cadena de frío, higiene, trazabilidad y dosificación legal de colorantes. Confirmar que el inserto hierva 60 segundos, que la emulsión sea lisa, que la nata esté semimontada y que el conjunto alcance congelación completa antes del desmoldeo. Evaluar en prueba real estabilidad, sinéresis, adherencia del aterciopelado, resistencia del crujiente, descongelación, temperatura de servicio y rendimiento. No recongelar tras la descongelación. Definir conservación y vida útil únicamente mediante validación microbiológica, sensorial y de proceso conforme a la normativa aplicable.",
+      "imagenes": [
+        {
+          "ruta": "imagenes/2eec8448556bbd79d59c1a424f2abcdb3da1f74c8bf2ceb83949679316eb0162.png",
+          "descripcion": "barabara7469_urchintop_view_half_semisphere_ceramic_algaecolo_23d9fc34-d681-4573-8189-c16b8d95d6f6_0.png",
+          "tipo": "Referencia visual"
+        }
+      ],
+      "estado": "ENSAYO_NO_LIBERADO",
+      "origen_hash": "91b856e24655fe94ce14bc33a78cfcfac7304a6f05dce686dad9a92b61b0a06b",
+      "editor": {
+        "schema": "bobmoulds-ficha-v1",
+        "mold": "",
+        "storage": "",
+        "notes": "La capacidad y geometría interna del molde no han sido declaradas; los gramos por unidad son una hipótesis de ensayo y deben ajustarse tras medir el volumen real.\nNo se conoce la inocuidad ni la aptitud alimentaria y térmica del molde o de los útiles empleados para generar relieves.\nEl rendimiento real puede variar por aireación, recortes, adherencias, pulverización, evaporación y pérdidas de trasvase; los márgenes incluidos son orientativos.\nLos alérgenos y posibles trazas dependen de las marcas, fichas técnicas, colorantes, chocolate, barquillo y prácticas del obrador.\nLa receta, la estabilidad estructural, la descongelación y la vida útil no están validadas; requieren ensayos documentados y, cuando corresponda, evaluación microbiológica.\nLa fuerza de la gelatina, la acidez del yuzu, el contenido de agua de la pera y la composición de la pasta de pistacho pueden exigir ajustes.\nLa cantidad y autorización de los colorantes deben verificarse según concentración del producto, indicaciones del fabricante y normativa local.",
+        "component_flavors": [
+          "Chocolate blanco y pistacho, con acabado de manteca de cacao casi neutro.",
+          "Pistacho tostado, chocolate blanco y una nota vegetal tenue de matcha.",
+          "Pera madura con acidez floral de yuzu.",
+          "Pistacho tostado, chocolate blanco y sal.",
+          "Almendra, mantequilla y tostado suave."
+        ]
+      }
+    },
+    {
+      "id": "P20-13",
+      "nombre": "Espiral Cobre de Cacao, Café y Naranja",
+      "subtitulo": "Glaseado espejo cobre de cacao · Mousse de chocolate negro y café · Inserto de naranja y caramelo · Biscuit crujiente de avellana y cacao",
+      "color": "#e8d1ba",
+      "gramos_por_unidad": 130,
+      "rendimiento_unidades": 8,
+      "perfil": "Perfil propuesto: chocolate negro intenso, café tostado y naranja fresca, con dulzor moderado, amargor elegante y contraste crujiente. Diseño original y provisional inspirado únicamente en la geometría espiral y los tonos cobrizos de la referencia.",
+      "alergenos": "Previstos: leche, huevo, gluten de trigo y frutos de cáscara (avellana). El chocolate, cacao, gelatina, colorantes, impulsor y demás productos comerciales pueden contener soja, otros frutos de cáscara, gluten u otros alérgenos por formulación o trazas; revisar todas las fichas técnicas y el etiquetado de proveedores. Existe riesgo de contaminación cruzada en el obrador.",
+      "acabado": "Por validar en obrador. Molde declarado: ",
+      "volumen_ml": 0.0,
+      "capas": [
+        {
+          "nombre": "Glaseado espejo cobre de cacao",
+          "g": 12,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Mousse de chocolate negro y café",
+          "g": 70,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Inserto de naranja y caramelo",
+          "g": 28,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Biscuit crujiente de avellana y cacao",
+          "g": 20,
+          "color": "#e8d1ba"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Glaseado espejo cobre de cacao",
+          "uso_g": 96,
+          "ingredientes": [
+            [
+              "Agua",
+              22
+            ],
+            [
+              "Azúcar",
+              30
+            ],
+            [
+              "Jarabe de glucosa",
+              25
+            ],
+            [
+              "Leche condensada azucarada",
+              14
+            ],
+            [
+              "Chocolate blanco",
+              12
+            ],
+            [
+              "Masa de gelatina hidratada al 20 %",
+              5
+            ],
+            [
+              "Cacao en polvo",
+              1
+            ],
+            [
+              "Colorante alimentario liposoluble cobre/naranja",
+              1
+            ]
+          ],
+          "proceso": "Hidratar previamente la gelatina según su especificación. Hervir agua, azúcar y glucosa hasta 103 °C. Verter sobre leche condensada, chocolate blanco, cacao, gelatina y colorante. Emulsionar sin incorporar aire, colar y refrigerar cubierto 8-12 h a 3-5 °C. Recalentar suavemente y aplicar a 30-33 °C sobre el entremet congelado. Rendimiento teórico: 110 g para una necesidad neta de 96 g; margen previsto para recipiente, colado y vertido."
+        },
+        {
+          "nombre": "Mousse de chocolate negro y café",
+          "uso_g": 560,
+          "ingredientes": [
+            [
+              "Leche entera",
+              130
+            ],
+            [
+              "Café espresso concentrado",
+              35
+            ],
+            [
+              "Yemas pasteurizadas",
+              50
+            ],
+            [
+              "Azúcar",
+              25
+            ],
+            [
+              "Chocolate negro 66-70 %",
+              180
+            ],
+            [
+              "Masa de gelatina hidratada al 20 %",
+              20
+            ],
+            [
+              "Nata 35 % MG semimontada",
+              160
+            ]
+          ],
+          "proceso": "Calentar leche y café a 75-80 °C. Mezclar yemas con azúcar, añadir el líquido y cocer removiendo hasta 82-84 °C. Incorporar la gelatina y verter sobre el chocolate; emulsionar. Enfriar la base a 34-36 °C e integrar la nata semimontada en dos o tres adiciones. Utilizar inmediatamente. Rendimiento teórico: 600 g para una necesidad neta de 560 g; margen previsto para bol, manga y dosificación."
+        },
+        {
+          "nombre": "Inserto de naranja y caramelo",
+          "uso_g": 224,
+          "ingredientes": [
+            [
+              "Zumo de naranja colado",
+              110
+            ],
+            [
+              "Puré de naranja",
+              45
+            ],
+            [
+              "Azúcar para caramelo",
+              42
+            ],
+            [
+              "Yemas pasteurizadas",
+              20
+            ],
+            [
+              "Mantequilla sin sal",
+              18
+            ],
+            [
+              "Masa de gelatina hidratada al 20 %",
+              8
+            ],
+            [
+              "Ralladura fina de naranja",
+              2
+            ]
+          ],
+          "proceso": "Preparar un caramelo seco con el azúcar hasta tono ámbar, aproximadamente 170-175 °C. Desglasar con el zumo y el puré previamente calentados, usando protección frente al vapor. Añadir las yemas y cocer removiendo hasta 82-84 °C. Incorporar gelatina, enfriar a 40 °C y emulsionar con mantequilla y ralladura. Dosificar en insertos y congelar al menos 4 h a -18 °C. Rendimiento teórico: 245 g para una necesidad neta de 224 g; margen previsto para cocción, colado y dosificación."
+        },
+        {
+          "nombre": "Biscuit crujiente de avellana y cacao",
+          "uso_g": 160,
+          "ingredientes": [
+            [
+              "Harina de trigo",
+              28
+            ],
+            [
+              "Harina de avellana",
+              30
+            ],
+            [
+              "Cacao en polvo",
+              12
+            ],
+            [
+              "Azúcar",
+              32
+            ],
+            [
+              "Huevo pasteurizado",
+              42
+            ],
+            [
+              "Mantequilla fundida",
+              20
+            ],
+            [
+              "Chocolate negro",
+              10
+            ],
+            [
+              "Avellana tostada picada",
+              5
+            ],
+            [
+              "Impulsor químico",
+              1
+            ],
+            [
+              "Sal fina",
+              1
+            ]
+          ],
+          "proceso": "Mezclar huevo y azúcar sin montar en exceso. Incorporar harina, harina de avellana, cacao, impulsor y sal tamizados; añadir la mantequilla a 40-45 °C. Extender a 6-8 mm y hornear a 170 °C durante 10-13 min, ajustando al horno. Enfriar, cortar las bases y pincelar con el chocolate fundido; añadir la avellana picada antes de que cristalice. Rendimiento teórico: 181 g antes de cocción para una necesidad neta de 160 g terminados; el margen deberá confirmarse porque existe pérdida de humedad y recortes."
+        }
+      ],
+      "montaje": "Lote de ensayo: 8 unidades. Preparar y congelar los insertos. Cortar ocho bases de biscuit adaptadas al molde. Dosificar mousse hasta aproximadamente un tercio del volumen, insertar el núcleo congelado, cubrir con más mousse dejando espacio para la base y cerrar con el biscuit, con la cara crujiente hacia el interior. Alisar y congelar al menos 8 h a -18 °C. Desmoldar completamente congelado, glasear y, si se desea reproducir el movimiento visual sin copiar la pieza, terminar con fragmentos originales de chocolate atemperado dispuestos en espiral. Descongelar de forma controlada a 3-5 °C durante unas 6-8 h antes del servicio. Peso neto objetivo provisional sin decoración adicional: 130 g por unidad.",
+      "control": "Ficha de ensayo no validada. Comprobar pesadas, temperatura de la crema inglesa, emulsión sin burbujas, correcta hidratación de gelatina, mousse a 34-36 °C antes de incorporar la nata, congelación completa antes del desmoldeo, glaseado a 30-33 °C, estabilidad tras descongelación y peso real de cada unidad. Mantener cadena de frío y aplicar buenas prácticas de higiene, trazabilidad y prevención de contaminación cruzada. Verificar que huevo y lácteos sean pasteurizados cuando corresponda. No establecer comercialización, conservación ni vida útil hasta realizar evaluación de inocuidad, pruebas de estabilidad y validación del proceso.",
+      "imagenes": [
+        {
+          "ruta": "imagenes/698851d1e85d45b4cbb91fbec3e26138fb2ffe9aaba77ab8c8506673dce7ea69.png",
+          "descripcion": "barabara7469_volcanic_artistic_cake_mouldfibonacci_style_3d_r_11ff1947-4c0f-4076-921c-9ed8c8d96ccf_1.png",
+          "tipo": "Referencia visual"
+        }
+      ],
+      "estado": "ENSAYO_NO_LIBERADO",
+      "origen_hash": "7c0e84ca2f9e3393e231a87c1e036bd3336eef7710d36481f3640a51f5709080",
+      "editor": {
+        "schema": "bobmoulds-ficha-v1",
+        "mold": "",
+        "volume": 0.0,
+        "finish": "",
+        "storage": "",
+        "notes": "La capacidad y geometría reales del molde son desconocidas; los 130 g netos por unidad son una hipótesis de ensayo y deben ajustarse mediante una prueba de llenado por peso o volumen.\nNo se ha confirmado que el molde sea apto para contacto alimentario, congelación, desmoldeo ni las temperaturas previstas; verificar material, integridad y documentación del fabricante.\nLos rendimientos son teóricos: cocción, evaporación, adherencias, recortes, aireación y técnica de dosificación pueden modificar la cantidad obtenida y el número final de unidades.\nEl perfil completo de alérgenos y trazas es incierto hasta revisar ingredientes concretos, fichas de proveedores, utensilios y condiciones reales del obrador.\nLa receta, estabilidad estructural, inocuidad y vida útil no están validadas; requieren ensayos documentados, controles microbiológicos cuando procedan y evaluación profesional conforme a la normativa aplicable.\nLos tiempos de congelación y descongelación dependen del tamaño real, potencia del equipo, carga, circulación de aire y temperatura efectiva del centro del producto.\nLa dosis y el comportamiento del colorante y de la gelatina dependen de la marca y concentración; deben verificarse sus instrucciones, límites de uso y adecuación legal.",
+        "component_flavors": [
+          "Cacao suave y naranja",
+          "Chocolate negro con café tostado",
+          "Naranja ácida, caramelo y leve amargor cítrico",
+          "Avellana tostada, cacao y sal"
+        ]
+      }
+    },
+    {
+      "id": "P20-14",
+      "nombre": "Estrato Carmesí",
+      "subtitulo": "Glaseado aterciopelado carmesí de chocolate blanco e hibisco · Mousse de chocolate negro y vainilla · Inserto de frambuesa e hibisco · Crujiente de avellana, cacao y barquillo · Bizcocho húmedo de cacao y avellana",
+      "color": "#e8d1ba",
+      "gramos_por_unidad": 165,
+      "rendimiento_unidades": 8,
+      "perfil": "Entremet provisional de chocolate negro, frambuesa, hibisco y avellana, inspirado únicamente en las formas estratificadas, el relieve espinoso y los tonos coral-oscuros de la referencia visual. Perfil intenso, ácido, floral y tostado; fórmula de ensayo no validada.",
+      "alergenos": "Previstos: leche y derivados, huevo, gluten/trigo y avellana. El chocolate, cacao, praliné, barquillo, gelatina, colorante y demás productos comerciales pueden contener o declarar trazas de soja, otros frutos de cáscara, cacahuete, sésamo u otros alérgenos según fabricante. Verificar todas las fichas técnicas, contaminación cruzada y normativa local antes de elaborar o etiquetar.",
+      "acabado": "Por validar en obrador. Molde declarado: ",
+      "volumen_ml": 0.0,
+      "capas": [
+        {
+          "nombre": "Glaseado aterciopelado carmesí de chocolate blanco e hibisco",
+          "g": 10,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Mousse de chocolate negro y vainilla",
+          "g": 80,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Inserto de frambuesa e hibisco",
+          "g": 30,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Crujiente de avellana, cacao y barquillo",
+          "g": 20,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Bizcocho húmedo de cacao y avellana",
+          "g": 25,
+          "color": "#e8d1ba"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Glaseado aterciopelado carmesí de chocolate blanco e hibisco",
+          "uso_g": 80,
+          "ingredientes": [
+            [
+              "Chocolate blanco",
+              38
+            ],
+            [
+              "Manteca de cacao",
+              38
+            ],
+            [
+              "Aceite de girasol alto oleico",
+              8
+            ],
+            [
+              "Hibisco en polvo tamizado",
+              3
+            ],
+            [
+              "Colorante liposoluble rojo autorizado, dosificación orientativa",
+              1
+            ],
+            [
+              "Total teórico del lote, incluido margen de proceso",
+              88
+            ]
+          ],
+          "proceso": "Fundir por separado el chocolate blanco y la manteca de cacao a 40–45 °C. Mezclar con el aceite, el hibisco y el colorante; emulsionar sin incorporar aire y colar. Usar a 38–42 °C sobre los entremets completamente congelados, pulverizando una capa fina. Reservar 10–15 minutos en congelación antes de manipular. Fórmula calculada para aplicar 80 g netos en 8 unidades, con 8 g de margen por pérdidas de pistola y recipiente."
+        },
+        {
+          "nombre": "Mousse de chocolate negro y vainilla",
+          "uso_g": 640,
+          "ingredientes": [
+            [
+              "Leche entera",
+              170
+            ],
+            [
+              "Yemas pasteurizadas",
+              65
+            ],
+            [
+              "Azúcar",
+              30
+            ],
+            [
+              "Gelatina 200 Bloom",
+              8
+            ],
+            [
+              "Agua fría para hidratar la gelatina",
+              40
+            ],
+            [
+              "Chocolate negro 66–70 %",
+              205
+            ],
+            [
+              "Nata 35 % MG, semimontada",
+              190
+            ],
+            [
+              "Pasta o extracto natural de vainilla",
+              4
+            ],
+            [
+              "Sal fina",
+              1
+            ],
+            [
+              "Total teórico del lote, incluido margen de proceso",
+              713
+            ]
+          ],
+          "proceso": "Hidratar la gelatina en el agua durante 10 minutos. Calentar leche y vainilla a 70–75 °C. Mezclar yemas con azúcar, verter la leche y cocer removiendo hasta 82–84 °C. Retirar, incorporar la gelatina hidratada y verter sobre el chocolate. Emulsionar; cuando la base alcance 34–36 °C, integrar la nata semimontada en dos o tres adiciones. Utilizar inmediatamente. Fórmula calculada para 640 g netos, con 73 g de margen por adherencias, evaporación y trasvase."
+        },
+        {
+          "nombre": "Inserto de frambuesa e hibisco",
+          "uso_g": 240,
+          "ingredientes": [
+            [
+              "Puré de frambuesa sin semillas",
+              215
+            ],
+            [
+              "Azúcar",
+              29
+            ],
+            [
+              "Pectina NH",
+              5
+            ],
+            [
+              "Infusión concentrada de hibisco",
+              18
+            ],
+            [
+              "Zumo de limón",
+              8
+            ],
+            [
+              "Total teórico del lote, incluido margen de proceso",
+              275
+            ]
+          ],
+          "proceso": "Mezclar en seco azúcar y pectina. Calentar el puré con la infusión a 40 °C, añadir la mezcla en lluvia y hervir durante 45–60 segundos, removiendo. Retirar, incorporar el zumo de limón y enfriar brevemente. Dosificar 30 g por cavidad de inserto y congelar a −18 °C durante al menos 4 horas. Fórmula calculada para 240 g netos, con 35 g de margen por evaporación y pérdidas."
+        },
+        {
+          "nombre": "Crujiente de avellana, cacao y barquillo",
+          "uso_g": 160,
+          "ingredientes": [
+            [
+              "Praliné de avellana",
+              75
+            ],
+            [
+              "Chocolate con leche",
+              42
+            ],
+            [
+              "Barquillo crujiente troceado",
+              48
+            ],
+            [
+              "Avellana tostada picada",
+              18
+            ],
+            [
+              "Cacao en polvo",
+              5
+            ],
+            [
+              "Sal fina",
+              1
+            ],
+            [
+              "Total teórico del lote, incluido margen de proceso",
+              189
+            ]
+          ],
+          "proceso": "Fundir el chocolate a 40–45 °C y mezclar con el praliné. Incorporar cacao, sal, barquillo y avellana. Extender entre hojas a 2–3 mm y enfriar 15–20 minutos a 4 °C. Cortar discos o formas adaptadas al molde; reservar secos y refrigerados. Fórmula calculada para 160 g netos, con 29 g de margen por recortes y adherencias."
+        },
+        {
+          "nombre": "Bizcocho húmedo de cacao y avellana",
+          "uso_g": 200,
+          "ingredientes": [
+            [
+              "Huevo entero pasteurizado",
+              76
+            ],
+            [
+              "Azúcar",
+              48
+            ],
+            [
+              "Harina de trigo",
+              30
+            ],
+            [
+              "Harina de avellana",
+              35
+            ],
+            [
+              "Mantequilla fundida",
+              25
+            ],
+            [
+              "Cacao en polvo",
+              12
+            ],
+            [
+              "Leche entera",
+              18
+            ],
+            [
+              "Impulsor químico",
+              2
+            ],
+            [
+              "Sal fina",
+              1
+            ],
+            [
+              "Total teórico del lote, incluido margen de proceso",
+              247
+            ]
+          ],
+          "proceso": "Batir huevo y azúcar 3–4 minutos hasta obtener una espuma ligera. Tamizar harina, cacao, impulsor y sal; integrar con la harina de avellana. Añadir leche y mantequilla a 40–45 °C. Extender a 7–9 mm y hornear orientativamente a 170 °C durante 10–13 minutos, hasta que el centro alcance aproximadamente 94–96 °C. Enfriar, cortar 8 bases y conservar protegidas. Fórmula calculada para 200 g netos, con 47 g de margen por evaporación, bordes y recortes."
+        }
+      ],
+      "montaje": "Para 8 unidades. Preparar y congelar previamente los insertos. Colocar la mousse en una manga y llenar aproximadamente la mitad de cada molde; hacerla subir por las paredes para evitar huecos. Introducir el inserto congelado centrado, cubrir con más mousse y cerrar con el crujiente unido al bizcocho, dejando el bizcocho como base exterior. Alisar y congelar a −18 °C durante un mínimo orientativo de 8 horas, idealmente 12 horas. Desmoldar solo cuando esté completamente rígido. Pulverizar el glaseado aterciopelado a 38–42 °C, aplicar relieves decorativos únicamente si el molde es apto para alimentos y trasladar a refrigeración. Descongelar orientativamente 5–7 horas a 2–4 °C antes del servicio. Peso nominal previsto: 165 g por unidad, sujeto a la capacidad real del molde.",
+      "control": "Ficha original y provisional para ensayo; receta, proceso y vida útil no validados. Verificar pesadas y que cada componente alcance su rendimiento neto antes del montaje. Controlar la crema inglesa a 82–84 °C, la base de mousse a 34–36 °C al incorporar la nata, el hervor del inserto durante 45–60 segundos y el centro del bizcocho alrededor de 94–96 °C. Mantener ingredientes perecederos refrigerados a 0–4 °C y minimizar el tiempo en zona templada. Congelar el producto montado a −18 °C o menos y descongelar en refrigeración, nunca a temperatura ambiente. Comprobar ausencia de huecos, inserto centrado, base adherida, acabado uniforme y corte estable tras descongelación. Confirmar que colorantes, materiales de pulverización y molde sean de uso alimentario. Realizar ensayo de capacidad con agua, ajuste de dosis, análisis de peligros y validación microbiológica antes de producción o venta. No asignar vida útil hasta validarla en las condiciones reales de elaboración, conservación y servicio.",
+      "imagenes": [
+        {
+          "ruta": "imagenes/5968c197547cccacf94cbe1a6a8acda216797e57a36bd7ede856b0be502266fb.png",
+          "descripcion": "trufa.png",
+          "tipo": "Referencia visual"
+        }
+      ],
+      "estado": "ENSAYO_NO_LIBERADO",
+      "origen_hash": "8bae52bbc6561d990e91f6adb8dd3604cfef05d7f62e4951ea0fc76cc2ed01ed",
+      "editor": {
+        "schema": "bobmoulds-ficha-v1",
+        "mold": "",
+        "volume": 0.0,
+        "finish": "",
+        "storage": "",
+        "notes": "La capacidad y geometría útiles del molde son desconocidas; los 165 g previstos por unidad deben contrastarse mediante una prueba de volumen y pueden requerir escalado.\nNo se ha confirmado que el molde ni cualquier material usado para crear relieves o púas sea apto para contacto alimentario y para congelación; debe verificarse antes del ensayo.\nEl rendimiento real variará por evaporación, aireación, pérdidas en recipientes, recortes, pulverización y habilidad del operario; los márgenes incluidos son estimaciones y deben medirse en una prueba piloto.\nLa dosificación y el comportamiento del colorante y del hibisco dependen de su concentración y ficha técnica; comprobar límites legales, estabilidad y posibles interacciones.\nLos alérgenos y trazas definitivos dependen de las marcas, fichas técnicas, instalaciones y controles de contaminación cruzada; la declaración indicada es provisional.\nLa seguridad microbiológica, el enfriamiento, la congelación, la descongelación y la vida útil no están validados; requieren un plan de inocuidad y ensayos en las condiciones reales.\nTiempos y temperaturas son orientativos y deben ajustarse al horno, congelador, tamaño real de las piezas, potencia de batido y equipamiento disponible.\nLa estabilidad del crujiente y del acabado durante la descongelación y el servicio no ha sido comprobada; debe evaluarse la migración de humedad y la condensación.",
+        "component_flavors": [
+          "Dulce moderado, floral y ligeramente ácido",
+          "Cacao profundo con vainilla suave",
+          "Frutal ácido, fresco y floral",
+          "Avellana tostada, cacao y punto salino",
+          "Cacao tostado y avellana"
+        ]
+      }
+    },
+    {
+      "id": "P20-16",
+      "nombre": "Espiral Coral de frambuesa, vainilla y almendra",
+      "subtitulo": "Glaseado espejo coral de frambuesa · Mousse ligera de vainilla y chocolate blanco · Confitado ácido de frambuesa y maracuyá · Crujiente de praliné de almendra · Bizcocho tierno de almendra",
+      "color": "#e8d1ba",
+      "gramos_por_unidad": 183,
+      "rendimiento_unidades": 8,
+      "perfil": "Entremet provisional inspirado en el relieve orgánico y el degradado coral de la referencia. La frambuesa es el sabor protagonista; maracuyá y limón aportan acidez para equilibrar la grasa y el dulzor del chocolate blanco. La vainilla enlaza la fruta con la mousse láctea, mientras la almendra crea un puente clásico con los frutos rojos. El crujiente de praliné y feuilletine contrasta con la mousse aireada, el confitado jugoso y el bizcocho tierno.",
+      "alergenos": "Previstos: leche y derivados, huevo, almendra y otros frutos de cáscara por posible contaminación cruzada, trigo/gluten en harina y feuilletine, y posible soja por la lecitina del chocolate. Confirmar etiquetas de chocolate, praliné, gelatina, purés, colorantes y barquillo. Adaptar producción y etiquetado al obrador y a sus trazas reales.",
+      "acabado": "Por validar en obrador. Molde declarado: ",
+      "volumen_ml": 0.0,
+      "capas": [
+        {
+          "nombre": "Glaseado espejo coral de frambuesa",
+          "g": 18,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Mousse ligera de vainilla y chocolate blanco",
+          "g": 90,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Confitado ácido de frambuesa y maracuyá",
+          "g": 25,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Crujiente de praliné de almendra",
+          "g": 22,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Bizcocho tierno de almendra",
+          "g": 28,
+          "color": "#e8d1ba"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Glaseado espejo coral de frambuesa",
+          "uso_g": 144,
+          "ingredientes": [
+            [
+              "Chocolate blanco",
+              60
+            ],
+            [
+              "Nata 35 % MG",
+              35
+            ],
+            [
+              "Jarabe de glucosa",
+              25
+            ],
+            [
+              "Agua",
+              20
+            ],
+            [
+              "Masa de gelatina 1:5",
+              10
+            ],
+            [
+              "Puré de frambuesa colado",
+              15
+            ]
+          ],
+          "proceso": "Lote: 165 g para una necesidad teórica de 144 g, con margen para pérdidas. Calentar nata, agua, glucosa y puré a 80–85 °C. Verter sobre el chocolate, añadir la masa de gelatina y emulsionar sin incorporar aire. Separar aproximadamente 20 % y dejarlo marfil; teñir el resto con colorante liposoluble o hidrosoluble compatible, si se desea. Reposar tapado 8–12 h a 4 °C. Usar a 30–33 °C sobre piezas congeladas a aproximadamente −18 °C."
+        },
+        {
+          "nombre": "Mousse ligera de vainilla y chocolate blanco",
+          "uso_g": 720,
+          "ingredientes": [
+            [
+              "Nata 35 % MG, semimontada",
+              420
+            ],
+            [
+              "Chocolate blanco",
+              180
+            ],
+            [
+              "Leche entera",
+              120
+            ],
+            [
+              "Yema pasteurizada",
+              45
+            ],
+            [
+              "Masa de gelatina 1:5",
+              24
+            ],
+            [
+              "Pasta o extracto de vainilla",
+              1
+            ]
+          ],
+          "proceso": "Lote: 790 g para una necesidad teórica de 720 g, con margen de manga y recipiente. Calentar leche y vainilla. Mezclar con la yema y cocer removiendo hasta 82–84 °C. Añadir la gelatina y verter sobre el chocolate; emulsionar. Enfriar la base a 30–32 °C e incorporar la nata semimontada en dos o tres adiciones. Utilizar inmediatamente para el montaje."
+        },
+        {
+          "nombre": "Confitado ácido de frambuesa y maracuyá",
+          "uso_g": 200,
+          "ingredientes": [
+            [
+              "Puré de frambuesa",
+              160
+            ],
+            [
+              "Puré de maracuyá",
+              35
+            ],
+            [
+              "Azúcar",
+              24
+            ],
+            [
+              "Pectina NH",
+              4
+            ],
+            [
+              "Zumo de limón",
+              7
+            ]
+          ],
+          "proceso": "Lote: 230 g para una necesidad teórica de 200 g, con margen de cocción y dosificado. Mezclar azúcar y pectina. Calentar los purés a 40 °C, incorporar la mezcla en lluvia y llevar a ebullición durante 45–60 segundos. Retirar, añadir el zumo y enfriar. Dosificar unos 25 g por inserto y congelar al menos 4 h a −18 °C."
+        },
+        {
+          "nombre": "Crujiente de praliné de almendra",
+          "uso_g": 176,
+          "ingredientes": [
+            [
+              "Praliné de almendra",
+              80
+            ],
+            [
+              "Chocolate blanco",
+              45
+            ],
+            [
+              "Feuilletine o barquillo crujiente triturado",
+              55
+            ],
+            [
+              "Almendra tostada picada",
+              20
+            ],
+            [
+              "Manteca de cacao",
+              3
+            ],
+            [
+              "Sal fina",
+              2
+            ]
+          ],
+          "proceso": "Lote: 205 g para una necesidad teórica de 176 g, con margen de extendido. Fundir chocolate y manteca de cacao a 40–45 °C. Mezclar con el praliné y la sal; incorporar feuilletine y almendra al final. Extender entre hojas a 2–3 mm, enfriar 20–30 min a 4 °C y cortar discos algo menores que el molde. Mantener secos y refrigerados."
+        },
+        {
+          "nombre": "Bizcocho tierno de almendra",
+          "uso_g": 224,
+          "ingredientes": [
+            [
+              "Clara de huevo pasteurizada",
+              90
+            ],
+            [
+              "Harina de almendra",
+              60
+            ],
+            [
+              "Azúcar glas",
+              60
+            ],
+            [
+              "Azúcar",
+              25
+            ],
+            [
+              "Harina de trigo",
+              10
+            ],
+            [
+              "Mantequilla fundida",
+              10
+            ]
+          ],
+          "proceso": "Lote: 255 g para una necesidad teórica de 224 g, con margen de horneado y recorte. Tamizar harina de almendra, azúcar glas y harina. Montar las claras, añadiendo gradualmente el azúcar, hasta pico medio. Incorporar los secos y después la mantequilla a 35–40 °C. Extender a 7–9 mm y hornear a 170 °C durante 10–13 min, orientativamente. Enfriar y cortar ocho discos ajustados a la base."
+        }
+      ],
+      "montaje": "Montaje invertido para 8 unidades: verificar primero el volumen útil del molde. Aplicar, si se busca el efecto degradado, pequeñas zonas de glaseado marfil y coral sobre la pieza ya desmoldada; el relieve no debe rellenarse en exceso. En cada cavidad colocar mousse hasta aproximadamente un tercio, subirla por las paredes para evitar bolsas, insertar el confitado congelado, cubrir con más mousse, añadir el disco crujiente y cerrar con el bizcocho de almendra. Alisar, congelar un mínimo orientativo de 8–12 h a −18 °C, desmoldar y glasear. Descongelar protegido durante unas 4–6 h a 4 °C antes del ensayo de servicio. Ajustar pesos y alturas tras medir la capacidad real.",
+      "control": "Ficha original y provisional, no validada. Pesar una cavidad llena de agua para determinar su volumen antes de producir. Confirmar que el molde sea de uso alimentario, apto para congelación y compatible con grasas, ácidos y colorantes. Controlar crema inglesa a 82–84 °C, base de mousse a 30–32 °C antes de añadir la nata, hervor efectivo del confitado y glaseado a 30–33 °C. Usar huevo y purés pasteurizados, mantener higiene y cadena de frío, enfriar rápidamente y conservar a 0–4 °C tras la descongelación. Verificar ausencia de aire, espesor uniforme del crujiente, corte limpio, estabilidad durante la descongelación y balance ácido-dulce. Realizar un ensayo de una unidad antes del lote completo. No recongelar una pieza descongelada. La inocuidad, conservación y vida útil requieren validación profesional mediante el proceso real y la normativa aplicable.",
+      "imagenes": [
+        {
+          "ruta": "imagenes/d2225843b99531569fff9206fb0da0a28b0ea4c6adfe1014995d80c315301568.png",
+          "descripcion": "barabara7469_fibonacci__different_shapes_geometric_cake_mould_4758afc8-0474-453f-a349-36cb4ef53a17_2.png",
+          "tipo": "Referencia visual"
+        }
+      ],
+      "estado": "ENSAYO_NO_LIBERADO",
+      "origen_hash": "e22d22259e36a5726aa154eac3b62ee1f4434356e9668e16ef40ce2154ad6ac5",
+      "editor": {
+        "schema": "bobmoulds-ficha-v1",
+        "mold": "",
+        "volume": 0.0,
+        "finish": "",
+        "storage": "",
+        "notes": "La capacidad y geometría útil del molde son desconocidas; los gramos por unidad y la distribución entre capas deberán recalibrarse tras medir una cavidad.\nNo se conoce el material, estado ni certificación del molde; debe comprobarse su inocuidad y aptitud para contacto alimentario y congelación.\nEl rendimiento real variará por evaporación, aireación, restos en recipientes, espesor del glaseado, recortes y pérdidas de dosificado.\nLos alérgenos y trazas dependen de las marcas, fichas técnicas, utensilios y condiciones reales del obrador; la lista prevista no sustituye su verificación.\nLa receta, la seguridad microbiológica, la estabilidad tras descongelación y la vida útil no están validadas; deben determinarse mediante ensayos y controles profesionales.\nLos tiempos y temperaturas son orientativos y requieren adaptación al tamaño real, potencia del equipo, congelador, horno y comportamiento de los gelificantes.",
+        "component_flavors": [
+          "Frambuesa, chocolate blanco y vainilla suave",
+          "Vainilla láctea, dulzor moderado y fondo de cacao",
+          "Frambuesa intensa con acidez tropical y final cítrico",
+          "Almendra tostada, caramelo suave y punto salino",
+          "Almendra tostada y mantequilla"
+        ]
+      }
+    },
+    {
+      "id": "P20-17",
+      "nombre": "Órbita Cítrica de Mango, Maracuyá y Coco",
+      "subtitulo": "Glaseado espejo en degradado · Mousse ligera de mango y coco · Compota ácida de maracuyá y mango · Cremoso de coco y vainilla · Disco crujiente de coco, almendra y lima",
+      "color": "#e8d1ba",
+      "gramos_por_unidad": 195,
+      "rendimiento_unidades": 8,
+      "perfil": "Entremet provisional inspirado en el movimiento helicoidal y la paleta cálida-turquesa de la referencia. El mango es el sabor protagonista; el maracuyá aporta una acidez nítida que equilibra la grasa y el dulzor de la mousse. Coco, vainilla y lima funcionan como puentes aromáticos tropicales entre las capas. El cremoso ofrece untuosidad, la compota aporta frescura jugosa y la base de coco y almendra introduce el contraste crujiente.",
+      "alergenos": "Previstos: leche y derivados, huevo, almendra y gluten si el barquillo contiene trigo. Posibles soja u otros frutos de cáscara según las fichas técnicas del chocolate, la pasta de almendra y el barquillo. El coco puede requerir declaración específica según la normativa aplicable. Revisar etiquetas, trazas y contaminación cruzada de todos los proveedores antes del ensayo.",
+      "acabado": "Por validar en obrador. Molde declarado: ",
+      "volumen_ml": 0.0,
+      "capas": [
+        {
+          "nombre": "Glaseado espejo en degradado",
+          "g": 18,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Mousse ligera de mango y coco",
+          "g": 95,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Compota ácida de maracuyá y mango",
+          "g": 28,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Cremoso de coco y vainilla",
+          "g": 30,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Disco crujiente de coco, almendra y lima",
+          "g": 24,
+          "color": "#e8d1ba"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Glaseado espejo en degradado",
+          "uso_g": 144,
+          "ingredientes": [
+            [
+              "Azúcar",
+              60
+            ],
+            [
+              "Jarabe de glucosa",
+              60
+            ],
+            [
+              "Agua",
+              34
+            ],
+            [
+              "Leche condensada azucarada",
+              40
+            ],
+            [
+              "Chocolate blanco",
+              62
+            ],
+            [
+              "Gelatina 200 Bloom",
+              5
+            ],
+            [
+              "Agua para hidratar la gelatina",
+              25
+            ],
+            [
+              "Ralladura fina de lima",
+              1
+            ],
+            [
+              "Vainilla",
+              1
+            ],
+            [
+              "Colorantes alimentarios liposolubles o hidrosolubles compatibles, naranja, amarillo y turquesa",
+              1.2
+            ]
+          ],
+          "proceso": "Hidratar la gelatina con sus 25 g de agua durante 10 minutos. Cocer azúcar, glucosa y 34 g de agua hasta 103 °C. Verter sobre la leche condensada, el chocolate blanco y la gelatina; añadir vainilla y ralladura. Emulsionar sin incorporar aire. Dividir y colorear. Reposar cubierto 8-12 horas a 4 °C. Usar a 30-32 °C sobre piezas congeladas a aproximadamente -18 °C. La fórmula deja un margen amplio por pérdidas en jarra y escurrido; desechar el glaseado que haya entrado en contacto con producto o superficies no controladas."
+        },
+        {
+          "nombre": "Mousse ligera de mango y coco",
+          "uso_g": 760,
+          "ingredientes": [
+            [
+              "Puré de mango sin azúcar",
+              320
+            ],
+            [
+              "Crema de coco",
+              120
+            ],
+            [
+              "Chocolate blanco",
+              150
+            ],
+            [
+              "Gelatina 200 Bloom",
+              9
+            ],
+            [
+              "Agua para hidratar la gelatina",
+              45
+            ],
+            [
+              "Nata 35 % MG, fría",
+              310
+            ],
+            [
+              "Zumo de lima",
+              24
+            ],
+            [
+              "Ralladura fina de lima",
+              2
+            ],
+            [
+              "Sal fina",
+              1
+            ]
+          ],
+          "proceso": "Hidratar la gelatina durante 10 minutos. Calentar el puré y la crema de coco a 70-75 °C; disolver la gelatina y verter sobre el chocolate blanco. Emulsionar y añadir zumo, ralladura y sal cuando la mezcla baje de 45 °C. Semimontar la nata fría hasta picos suaves. Incorporarla en dos o tres adiciones cuando la base esté a 30-32 °C. Dosificar de inmediato. Mantener los ingredientes fríos fuera de la zona de riesgo el menor tiempo posible."
+        },
+        {
+          "nombre": "Compota ácida de maracuyá y mango",
+          "uso_g": 224,
+          "ingredientes": [
+            [
+              "Puré de maracuyá sin azúcar",
+              105
+            ],
+            [
+              "Puré de mango sin azúcar",
+              75
+            ],
+            [
+              "Mango fresco en dados de 4-5 mm",
+              65
+            ],
+            [
+              "Azúcar",
+              28
+            ],
+            [
+              "Pectina NH",
+              4
+            ],
+            [
+              "Zumo de lima",
+              10
+            ]
+          ],
+          "proceso": "Mezclar azúcar y pectina. Calentar los purés a 40 °C, incorporar la mezcla en lluvia y llevar a ebullición durante 45-60 segundos. Añadir los dados de mango y cocer 30 segundos más. Retirar, incorporar el zumo de lima y enfriar rápidamente. Dosificar unos 28 g por inserto y congelar al menos 4 horas a -18 °C. Ajustar azúcar o acidez únicamente tras una prueba sensorial del puré real."
+        },
+        {
+          "nombre": "Cremoso de coco y vainilla",
+          "uso_g": 240,
+          "ingredientes": [
+            [
+              "Leche de coco",
+              110
+            ],
+            [
+              "Nata 35 % MG",
+              70
+            ],
+            [
+              "Yema de huevo pasteurizada",
+              45
+            ],
+            [
+              "Azúcar",
+              22
+            ],
+            [
+              "Chocolate blanco",
+              50
+            ],
+            [
+              "Gelatina 200 Bloom",
+              2.5
+            ],
+            [
+              "Agua para hidratar la gelatina",
+              12.5
+            ],
+            [
+              "Pasta o extracto de vainilla",
+              2
+            ],
+            [
+              "Sal fina",
+              0.5
+            ]
+          ],
+          "proceso": "Hidratar la gelatina 10 minutos. Calentar leche de coco y nata. Mezclar yema y azúcar sin airear; cocer todo a la inglesa hasta 82-84 °C, removiendo. Retirar, añadir gelatina y verter sobre el chocolate blanco, la vainilla y la sal. Emulsionar. Dosificar unos 30 g sobre cada compota ya congelada y volver a congelar un mínimo de 4 horas a -18 °C."
+        },
+        {
+          "nombre": "Disco crujiente de coco, almendra y lima",
+          "uso_g": 192,
+          "ingredientes": [
+            [
+              "Chocolate blanco",
+              70
+            ],
+            [
+              "Pasta pura de almendra",
+              42
+            ],
+            [
+              "Barquillo crujiente tipo feuilletine",
+              62
+            ],
+            [
+              "Coco rallado tostado",
+              28
+            ],
+            [
+              "Almendra tostada picada",
+              28
+            ],
+            [
+              "Manteca de cacao",
+              14
+            ],
+            [
+              "Ralladura fina de lima",
+              2
+            ],
+            [
+              "Sal fina",
+              1
+            ]
+          ],
+          "proceso": "Tostar el coco y la almendra, si fuera necesario, a 150 °C durante 6-10 minutos y enfriar por completo. Fundir chocolate y manteca de cacao a 40-45 °C; mezclar con la pasta de almendra y después con los ingredientes secos, ralladura y sal. Extender a 4-5 mm entre hojas, enfriar 15-20 minutos y cortar ocho discos adaptados al molde. Conservar secos y cerrados hasta el montaje."
+        }
+      ],
+      "montaje": "Lote previsto: 8 unidades. Preparar ocho insertos congelando primero 28 g de compota y después 30 g de cremoso. En moldes individuales aptos para alimentos, dosificar parte de la mousse, remontarla por las paredes e introducir el inserto congelado con la compota orientada hacia la futura superficie. Completar hasta unos 95 g de mousse por unidad y cerrar con un disco crujiente de 24 g, dejándolo al ras. Congelar al menos 8-12 horas a -18 °C. Desmoldar completamente congelado, aplicar aproximadamente 18 g de glaseado por pieza y dejar escurrir. Descongelar protegido a 4 °C durante unas 4-6 horas antes del ensayo de servicio. El relieve espiral de la imagen requeriría un molde específico o un acabado decorativo alternativo; no se presupone que el molde disponible lo reproduzca.",
+      "control": "Ficha original y provisional para ensayo; receta, proceso y vida útil no están validados. Verificar que el molde sea apto para contacto alimentario, congelación y desmoldeo. Pesar el molde vacío y lleno de agua para establecer su capacidad real antes de producir; recalcular todas las dosificaciones si difiere del peso teórico de aproximadamente 195 g por unidad antes de pérdidas y decoración. Controlar con termómetro calibrado: jarabe de glaseado a 103 °C, crema inglesa a 82-84 °C, mousse a 30-32 °C al incorporar nata, congelación completa a aproximadamente -18 °C y conservación/descongelación a 4 °C o menos. Registrar lotes, temperaturas y tiempos. Emplear huevo pasteurizado, purés seguros y buenas prácticas de higiene; evitar contaminación cruzada. Comprobar emulsión, ausencia de burbujas, gelificación, estabilidad al desmoldeo, grosor del glaseado, corte limpio, persistencia del crujiente y equilibrio dulce-ácido. No recongelar tras la descongelación. Definir vida útil únicamente mediante evaluación de inocuidad, estabilidad y ensayo sensorial en las condiciones reales de producción.",
+      "imagenes": [
+        {
+          "ruta": "imagenes/207c2a88a0454d19010b98f8451c2388b6ffc0006a832cbcfd465e74dbd7a1e1.jpg",
+          "descripcion": "WhatsApp Image 2026-09-17 at 18.21.31.jpeg",
+          "tipo": "Referencia visual"
+        }
+      ],
+      "estado": "ENSAYO_NO_LIBERADO",
+      "origen_hash": "9eaecbdfcdf755cc3942aa2ded37da954ff5c50a1664745cd70b19df61974cf8",
+      "editor": {
+        "schema": "bobmoulds-ficha-v1",
+        "mold": "",
+        "volume": 0.0,
+        "finish": "",
+        "storage": "",
+        "notes": "La capacidad y geometría reales del molde son desconocidas; los gramos por unidad y el número efectivo de piezas deben confirmarse mediante medición con agua y una prueba de llenado.\nNo se ha confirmado que el molde sea de material apto para contacto alimentario, congelación, colorantes o mezclas grasas; debe verificarse su documentación y estado físico.\nLos rendimientos son teóricos e incluyen margen de proceso, pero variarán por evaporación, retención en recipientes, batido, escurrido del glaseado, recortes y habilidad operativa.\nLa potencia gelificante de la pectina, la gelatina y las características de purés, chocolate, crema de coco y nata pueden variar entre marcas; textura, dulzor y acidez requieren pruebas y posibles ajustes.\nLos alérgenos y trazas no pueden cerrarse sin revisar fichas técnicas, etiquetado de cada materia prima y condiciones reales del obrador.\nLa inocuidad microbiológica no está validada; deben comprobarse proveedores, higiene, enfriamiento, cadena de frío, temperaturas y normativa local.\nLa vida útil, la estabilidad tras descongelación y la conservación del crujiente no están validadas; deben establecerse mediante ensayos documentados antes de venta o servicio.\nLos colores intensos y el acabado helicoidal son propuestas visuales; su compatibilidad, dosificación legal y comportamiento en el glaseado dependen de los colorantes y del molde utilizados.",
+        "component_flavors": [
+          "Vainilla y lima; acabado principalmente naranja, amarillo y turquesa",
+          "Mango maduro protagonista, coco y lima",
+          "Maracuyá vivo con fondo de mango",
+          "Coco suave y vainilla, enlace entre fruta y base tostada",
+          "Coco y almendra tostados con perfume de lima"
+        ]
+      }
+    },
+    {
+      "id": "P20-18",
+      "nombre": "Turrón de guirlache",
+      "subtitulo": "Guirlache de almendra tostada · cobertura de chocolate negro",
+      "color": "#c6882f",
+      "gramos_por_unidad": 46,
+      "rendimiento_unidades": 6,
+      "perfil": "Perfil propuesto: caramelo tostado y almendra crujiente, con el amargor justo de un chocolate negro. Formulación original inspirada en el turrón de guirlache (tipo genérico del mercado español, sin marca asociada).",
+      "alergenos": "Previstos: frutos de cáscara (almendra). El chocolate negro y la manteca de cacao pueden contener trazas de leche y soja según el fabricante; revisar siempre la ficha técnica del proveedor. Existe riesgo de contaminación cruzada en el obrador.",
+      "acabado": "Cobertura de chocolate negro atemperado en la cara de apoyo. Formato en barrita (molde «barrita» del configurador, extremos redondeados); el relieve de pintadera es opcional, marcado en la cara superior del molde antes de colar el guirlache.",
+      "volumen_ml": 4.6,
+      "capas": [
+        {
+          "nombre": "Guirlache de almendra",
+          "g": 34,
+          "color": "#c6882f"
+        },
+        {
+          "nombre": "Cobertura de chocolate negro",
+          "g": 12,
+          "color": "#2e1c14"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Guirlache de almendra",
+          "uso_g": 204,
+          "ingredientes": [
+            [
+              "Almendra tostada en láminas",
+              120
+            ],
+            [
+              "Azúcar",
+              95
+            ],
+            [
+              "Glucosa",
+              20
+            ],
+            [
+              "Mantequilla",
+              10
+            ]
+          ],
+          "proceso": "Tostar la almendra laminada 8–10 min a 150 °C y mantenerla caliente. Fundir el azúcar con la glucosa a fuego medio hasta caramelo ámbar (165–170 °C); retirar, incorporar la almendra caliente y la mantequilla y remover fuera del fuego. Verter de inmediato en el molde de silicona (resiste la temperatura) o extender entre hojas de papel de horno y cortar en caliente a la medida de la barrita. Dejar cristalizar a temperatura ambiente, sin frío, para evitar condensación."
+        },
+        {
+          "nombre": "Cobertura de chocolate negro",
+          "uso_g": 72,
+          "ingredientes": [
+            [
+              "Chocolate negro 70 %",
+              75
+            ],
+            [
+              "Manteca de cacao",
+              12
+            ]
+          ],
+          "proceso": "Atemperar el chocolate (fundir a 45–50 °C, enfriar a 27–28 °C, subir a 31–32 °C). Con el guirlache ya cristalizado y frío, pincelar o bañar la cara de apoyo con el chocolate atemperado. Dejar cristalizar en frío breve (5–8 min a 12–15 °C) antes de desmoldar."
+        }
+      ],
+      "montaje": "Colar el guirlache caliente directamente en el molde «barrita» (silicona apta para altas temperaturas) o cortarlo a medida nada más templar. Dejar cristalizar completamente a temperatura ambiente. Bañar la cara de apoyo con el chocolate atemperado y dejar cristalizar en frío antes de desmoldar. Lote de ensayo: 6 unidades.",
+      "control": "Caramelo ámbar, sin notas quemadas ni cristalización granulada; almendra crujiente, sin rancidez; cobertura de chocolate brillante y sin motas grises (señal de atemperado correcto); pieza entera al desmoldar, sin fracturas en los extremos redondeados.",
+      "imagenes": [
+        {
+          "ruta": "imagenes/8b7dca54d94462310ad6c14e5777de712931bf1c7404d26072fcd2febc47b277.png",
+          "descripcion": "Render conceptual propio: barrita de guirlache de almendra con cobertura de chocolate negro",
+          "tipo": "Referencia visual"
+        }
+      ],
+      "estado": "ENSAYO_NO_LIBERADO",
+      "editor": {
+        "schema": "bobmoulds-ficha-v1",
+        "mold": "barrita",
+        "volume": 4.6,
+        "finish": "negro",
+        "storage": "Lugar seco y fresco, protegido de la humedad; esta ficha no asigna caducidad comercial.",
+        "notes": "Formulación original de BrainSpark inspirada en el turrón de guirlache genérico del mercado español (tipo regulado por el RD 1787/1982, sin marca asociada); no reproduce ninguna receta de fabricante.\nLa capacidad y geometría reales del molde «barrita» deben confirmarse mediante una prueba de llenado por peso o volumen antes de tomarlas como definitivas.\nNo se ha confirmado que el molde sea apto para la temperatura del caramelo (165–170 °C); verificar la ficha técnica de la silicona antes de colar en caliente.\nLos rendimientos son teóricos: cristalización, recortes y técnica de dosificación pueden modificar la cantidad final de unidades.\nEl perfil completo de alérgenos y trazas es incierto hasta revisar ingredientes concretos, fichas de proveedores y condiciones reales del obrador.\nLa receta, estabilidad estructural, inocuidad y vida útil no están validadas; requieren ensayos documentados y evaluación profesional conforme a la normativa aplicable.",
+        "component_flavors": [
+          "Caramelo de almendra tostada",
+          "Chocolate negro"
+        ]
+      }
+    },
+    {
+      "id": "P20-19",
+      "nombre": "Turrón de yema tostada",
+      "subtitulo": "Pasta de almendra y yema · glaseado de yema flambeado con soplete",
+      "color": "#e9dcb9",
+      "gramos_por_unidad": 46,
+      "rendimiento_unidades": 6,
+      "perfil": "Perfil propuesto: almendra dulce y yema tostada, con el toque floral del agua de azahar y el amargor justo del azúcar quemado. Formulación original inspirada en el turrón de yema tostada (tipo genérico del mercado español, sin marca asociada).",
+      "alergenos": "Previstos: frutos de cáscara (almendra), huevo. Revisar trazas de gluten y leche según obrador.",
+      "acabado": "Glaseado de yema quemado con soplete, como una crema catalana; forma en barrita.",
+      "volumen_ml": 4.6,
+      "capas": [
+        {
+          "nombre": "Pasta de yema y almendra",
+          "g": 38,
+          "color": "#e9dcb9"
+        },
+        {
+          "nombre": "Glaseado de yema flambeado",
+          "g": 8,
+          "color": "#b0782e"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Pasta de yema y almendra",
+          "uso_g": 228,
+          "ingredientes": [
+            [
+              "Almendra molida",
+              100
+            ],
+            [
+              "Azúcar glas",
+              90
+            ],
+            [
+              "Yema pasteurizada",
+              45
+            ],
+            [
+              "Agua de azahar",
+              6
+            ]
+          ],
+          "proceso": "Mezclar la almendra molida con el azúcar glas; añadir la yema pasteurizada y el agua de azahar hasta formar una pasta homogénea y maleable. Prensar en el molde «barrita» forrado, dejando espacio para el glaseado. Reposar en frío."
+        },
+        {
+          "nombre": "Glaseado de yema flambeado",
+          "uso_g": 48,
+          "ingredientes": [
+            [
+              "Yema pasteurizada",
+              25
+            ],
+            [
+              "Azúcar",
+              25
+            ]
+          ],
+          "proceso": "Batir la yema con el azúcar al baño maría hasta espesar, sin que llegue a cuajar. Extender una capa fina sobre la pasta de yema ya firme y quemar con soplete hasta dorar, igual que una crema catalana."
+        }
+      ],
+      "montaje": "Prensar la pasta de yema en el molde «barrita» forrado con papel; enfriar hasta firme. Desmoldar, extender el glaseado de yema y quemar con soplete justo antes de envasar en frío o de servir. Lote de ensayo: 6 unidades.",
+      "control": "Pasta firme pero maleable, sin gránulos de azúcar; glaseado dorado uniforme, sin puntos quemados amargos; aroma de azahar perceptible sin dominar.",
+      "imagenes": [
+        {
+          "ruta": "imagenes/c7258e927ab00b22b2bf0392be6c58b5a5c008e50a71e0dfbaae35d493b1053b.png",
+          "descripcion": "Render conceptual propio: barrita de pasta de yema y almendra con glaseado flambeado",
+          "tipo": "Referencia visual"
+        }
+      ],
+      "estado": "ENSAYO_NO_LIBERADO",
+      "editor": {
+        "schema": "bobmoulds-ficha-v1",
+        "mold": "barrita",
+        "volume": 4.6,
+        "finish": "leche",
+        "storage": "Lugar seco y fresco, protegido de la humedad; el glaseado flambeado se oxida si se guarda varios días. Esta ficha no asigna caducidad comercial.",
+        "notes": "Formulación original de BrainSpark inspirada en el turrón de yema tostada genérico del mercado español (tipo «diversos» del RD 1787/1982, con yema de huevo), sin marca asociada.\nLa capacidad y geometría reales del molde «barrita» deben confirmarse mediante una prueba de llenado por peso o volumen antes de tomarlas como definitivas.\nLos rendimientos son teóricos: cristalización, recortes y técnica de dosificación pueden modificar la cantidad final de unidades.\nEl perfil completo de alérgenos y trazas es incierto hasta revisar ingredientes concretos, fichas de proveedores y condiciones reales del obrador.\nLa receta, estabilidad estructural, inocuidad y vida útil no están validadas; requieren ensayos documentados y evaluación profesional conforme a la normativa aplicable.",
+        "component_flavors": [
+          "Almendra y azahar",
+          "Yema quemada tipo crema catalana"
+        ]
+      }
+    },
+    {
+      "id": "P20-20",
+      "nombre": "Turrón de pistacho",
+      "subtitulo": "Turrón blando de pistacho y miel · costra de pistacho troceado",
+      "color": "#8fb356",
+      "gramos_por_unidad": 46,
+      "rendimiento_unidades": 6,
+      "perfil": "Perfil propuesto: pistacho verde intenso, dulzor floral de la miel y textura tierna de turrón blando. Formulación original inspirada en el turrón de pistacho (tipo genérico del mercado español, sin marca asociada).",
+      "alergenos": "Previstos: frutos de cáscara (pistacho), huevo (clara). Revisar trazas de leche y otros frutos de cáscara.",
+      "acabado": "Costra de pistacho troceado presionada en la cara superior; forma en barrita.",
+      "volumen_ml": 4.6,
+      "capas": [
+        {
+          "nombre": "Turrón blando de pistacho y miel",
+          "g": 36,
+          "color": "#8fb356"
+        },
+        {
+          "nombre": "Costra de pistacho troceado",
+          "g": 10,
+          "color": "#6f9640"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Turrón blando de pistacho y miel",
+          "uso_g": 216,
+          "ingredientes": [
+            [
+              "Pistacho pelado",
+              120
+            ],
+            [
+              "Miel",
+              55
+            ],
+            [
+              "Azúcar invertido",
+              25
+            ],
+            [
+              "Clara pasteurizada",
+              20
+            ]
+          ],
+          "proceso": "Montar la clara a punto de nieve. Calentar la miel y el azúcar invertido a 121 °C; verter en hilo fino sobre la clara montada sin dejar de batir, como en un turrón blando tradicional. Incorporar el pistacho pelado, picado grueso y templado. Trabajar fuera del fuego hasta que espese."
+        },
+        {
+          "nombre": "Costra de pistacho troceado",
+          "uso_g": 60,
+          "ingredientes": [
+            [
+              "Pistacho pelado troceado",
+              65
+            ]
+          ],
+          "proceso": "Picar el pistacho en trozos irregulares y tostarlo ligeramente. Repartirlo sobre la pasta aún tibia, presionando para que se adhiera, antes de moldear en la barrita."
+        }
+      ],
+      "montaje": "Verter la pasta de pistacho y miel, todavía tibia, en el molde «barrita»; cubrir la cara superior con el pistacho troceado y presionar. Dejar atemperar y cristalizar antes de desmoldar. Lote de ensayo: 6 unidades.",
+      "control": "Pasta tierna, sin cristalizar en exceso; pistacho de color verde intenso, sin tostado que apague el color; dulzor equilibrado por la miel.",
+      "imagenes": [
+        {
+          "ruta": "imagenes/3b3085145b2636ceeb25527ddc0924d9e9bd6f00fb639217a37992823f1d09c2.png",
+          "descripcion": "Render conceptual propio: barrita de turrón blando de pistacho con costra de pistacho troceado",
+          "tipo": "Referencia visual"
+        }
+      ],
+      "estado": "ENSAYO_NO_LIBERADO",
+      "editor": {
+        "schema": "bobmoulds-ficha-v1",
+        "mold": "barrita",
+        "volume": 4.6,
+        "finish": "",
+        "storage": "Lugar seco y fresco, protegido de la humedad y la luz (el pistacho pierde color). Esta ficha no asigna caducidad comercial.",
+        "notes": "Formulación original de BrainSpark inspirada en el turrón de pistacho genérico del mercado español, sin marca asociada.\nLa capacidad y geometría reales del molde «barrita» deben confirmarse mediante una prueba de llenado por peso o volumen antes de tomarlas como definitivas.\nLos rendimientos son teóricos: cristalización, recortes y técnica de dosificación pueden modificar la cantidad final de unidades.\nEl perfil completo de alérgenos y trazas es incierto hasta revisar ingredientes concretos, fichas de proveedores y condiciones reales del obrador.\nLa receta, estabilidad estructural, inocuidad y vida útil no están validadas; requieren ensayos documentados y evaluación profesional conforme a la normativa aplicable.",
+        "component_flavors": [
+          "Pistacho verde y miel",
+          "Pistacho tostado en costra"
+        ]
+      }
+    },
+    {
+      "id": "P20-21",
+      "nombre": "Turrón de coco",
+      "subtitulo": "Turrón de coco y leche condensada · cobertura de chocolate con leche",
+      "color": "#f4eedb",
+      "gramos_por_unidad": 46,
+      "rendimiento_unidades": 6,
+      "perfil": "Perfil propuesto: coco tierno y lácteo, suavizado por el dulzor de la leche condensada y el chocolate con leche. Formulación original inspirada en el turrón de coco o «de nieve» (tipo genérico del mercado español, sin marca asociada).",
+      "alergenos": "Previstos: leche. El coco y el chocolate con leche pueden llevar trazas de frutos de cáscara y soja según el fabricante.",
+      "acabado": "Cobertura de chocolate con leche en la cara de apoyo; forma en barrita.",
+      "volumen_ml": 4.6,
+      "capas": [
+        {
+          "nombre": "Turrón de coco",
+          "g": 36,
+          "color": "#f4eedb"
+        },
+        {
+          "nombre": "Cobertura de chocolate con leche",
+          "g": 10,
+          "color": "#7a4e2a"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Turrón de coco",
+          "uso_g": 216,
+          "ingredientes": [
+            [
+              "Coco rallado",
+              115
+            ],
+            [
+              "Leche condensada",
+              70
+            ],
+            [
+              "Clara pasteurizada",
+              15
+            ],
+            [
+              "Azúcar",
+              20
+            ]
+          ],
+          "proceso": "Mezclar el coco rallado con la leche condensada hasta formar una pasta homogénea. Montar la clara con el azúcar a punto de nieve firme e incorporarla con movimientos envolventes. Prensar la mezcla en el molde «barrita» forrado y enfriar hasta firme."
+        },
+        {
+          "nombre": "Cobertura de chocolate con leche",
+          "uso_g": 60,
+          "ingredientes": [
+            [
+              "Chocolate con leche",
+              55
+            ],
+            [
+              "Manteca de cacao",
+              8
+            ]
+          ],
+          "proceso": "Atemperar el chocolate con leche. Con la pasta de coco ya firme y fría, bañar la cara de apoyo. Dejar cristalizar en frío breve antes de desmoldar."
+        }
+      ],
+      "montaje": "Prensar la pasta de coco en el molde «barrita» forrado; refrigerar hasta firme. Desmoldar, bañar con el chocolate con leche atemperado y dejar cristalizar antes de envasar. Lote de ensayo: 6 unidades.",
+      "control": "Textura húmeda pero firme, sin desmigarse; coco perceptible sin resecarse; cobertura de chocolate brillante y fina.",
+      "imagenes": [
+        {
+          "ruta": "imagenes/6d17e4d35eee22223d5bb4878e3d6b1f7e4b75dd7f8eb67f9ac0bd299772bb1b.png",
+          "descripcion": "Render conceptual propio: barrita de turrón de coco con cobertura de chocolate con leche",
+          "tipo": "Referencia visual"
+        }
+      ],
+      "estado": "ENSAYO_NO_LIBERADO",
+      "editor": {
+        "schema": "bobmoulds-ficha-v1",
+        "mold": "barrita",
+        "volume": 4.6,
+        "finish": "leche",
+        "storage": "Refrigerado (la leche condensada y la clara requieren cadena de frío); esta ficha no asigna caducidad comercial.",
+        "notes": "Formulación original de BrainSpark inspirada en el turrón de coco genérico del mercado español, sin marca asociada.\nLa capacidad y geometría reales del molde «barrita» deben confirmarse mediante una prueba de llenado por peso o volumen antes de tomarlas como definitivas.\nLos rendimientos son teóricos: cristalización, recortes y técnica de dosificación pueden modificar la cantidad final de unidades.\nEl perfil completo de alérgenos y trazas es incierto hasta revisar ingredientes concretos, fichas de proveedores y condiciones reales del obrador.\nLa receta, estabilidad estructural, inocuidad y vida útil no están validadas; requieren ensayos documentados y evaluación profesional conforme a la normativa aplicable.",
+        "component_flavors": [
+          "Coco y leche condensada",
+          "Chocolate con leche"
+        ]
+      }
+    },
+    {
+      "id": "P20-22",
+      "nombre": "Turrón de avellana tostada y café",
+      "subtitulo": "Praliné de avellana tostada · crujiente de chocolate con leche y café — ensayo de neurogastronomía",
+      "color": "#b0783f",
+      "gramos_por_unidad": 46,
+      "rendimiento_unidades": 6,
+      "perfil": "Perfil propuesto, combinación guiada por la hipótesis del food pairing (Ahn et al., 2011): la avellana y el café tostados comparten compuestos de aroma generados por el tueste, entre ellos la 2-acetil-1-pirrolina (la misma molécula «a tostado» del pan recién horneado y las palomitas), identificada como compuesto nuevo tras el tostado de la avellana (Burdack-Freitag & Schieberle). El olfato retronasal (Shepherd, neurogastronomía) procesa ambos aromas como un único «tostado» más intenso, en vez de como dos sabores superpuestos. No es un turrón de gama clásica: es un ensayo para probar si esa lectura conjunta se nota también al comerlo, no solo al olerlo por separado.",
+      "alergenos": "Previstos: frutos de cáscara (avellana), leche. Revisar trazas de gluten (feuilletine) y soja (chocolate).",
+      "acabado": "Capa crujiente de café sobre el praliné de avellana; forma en barrita.",
+      "volumen_ml": 4.6,
+      "capas": [
+        {
+          "nombre": "Praliné de avellana tostada",
+          "g": 30,
+          "color": "#b0783f"
+        },
+        {
+          "nombre": "Crujiente de café",
+          "g": 16,
+          "color": "#4a2c1a"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Praliné de avellana tostada",
+          "uso_g": 180,
+          "ingredientes": [
+            [
+              "Avellana tostada",
+              110
+            ],
+            [
+              "Azúcar",
+              70
+            ],
+            [
+              "Manteca de cacao",
+              15
+            ]
+          ],
+          "proceso": "Tostar la avellana a 160 °C hasta notas marcadamente tostadas (el tueste intenso es clave: genera los compuestos de pirazina y pirrolina responsables del aroma a tostado). Caramelizar el azúcar, mezclar con la avellana caliente y triturar en caliente hasta obtener un praliné untuoso con la manteca de cacao."
+        },
+        {
+          "nombre": "Crujiente de café",
+          "uso_g": 96,
+          "ingredientes": [
+            [
+              "Chocolate con leche",
+              60
+            ],
+            [
+              "Café molido de tueste natural",
+              10
+            ],
+            [
+              "Feuilletine",
+              26
+            ]
+          ],
+          "proceso": "Fundir el chocolate con leche e incorporar el café recién molido y la feuilletine. Extender fino sobre el praliné de avellana ya frío; dejar cristalizar antes de moldear en la barrita."
+        }
+      ],
+      "montaje": "Verter el praliné de avellana en el molde «barrita»; cuando esté firme, extender el crujiente de café encima y presionar ligeramente. Enfriar hasta cristalizar por completo. Lote de ensayo: 6 unidades.",
+      "control": "Praliné untuoso, sin granos de azúcar perceptibles; crujiente de café con textura, sin amargor excesivo; en cata, comprobar si el aroma a tostado de la avellana y el del café se leen como un único conjunto (el efecto que se busca) o como dos elementos separados — si es lo segundo, la hipótesis no se confirma en esta formulación y hay que revisar el grado de tueste de ambos.",
+      "imagenes": [
+        {
+          "ruta": "imagenes/b5ae04e577e4e477fe7c424c465da20f8bfb246f2738e0d9820a024b05323ebe.png",
+          "descripcion": "Render conceptual propio: barrita de praliné de avellana tostada con crujiente de café",
+          "tipo": "Referencia visual"
+        }
+      ],
+      "estado": "ENSAYO_NO_LIBERADO",
+      "editor": {
+        "schema": "bobmoulds-ficha-v1",
+        "mold": "barrita",
+        "volume": 4.6,
+        "finish": "leche",
+        "storage": "Lugar seco y fresco, protegido de la humedad (la feuilletine pierde crujiente); esta ficha no asigna caducidad comercial.",
+        "notes": "Combinación de neurogastronomía/food pairing, no un turrón de gama clásica: se formula para comprobar en obrador si la lectura conjunta de los aromas de tueste se sostiene en boca, no solo en el papel.\nFuentes: Ahn Y-Y, Ahnert SE, Bagrow JP, Barabási A-L (2011), «Flavor network and the principles of food pairing», Scientific Reports 1:196 — hipótesis de que ingredientes con compuestos de aroma compartidos combinan bien, confirmada estadísticamente en la cocina norteamericana y de Europa occidental (el mismo estudio señala que la cocina del sur de Europa, donde se enmarca este turrón, tiende más bien a EVITAR los pares con compuestos compartidos: por eso esta ficha se trata como ensayo experimental, no como extensión directa de la tradición turronera). Burdack-Freitag A, Schieberle P, «Changes in the key odorants of Italian hazelnuts (Corylus avellana) induced by roasting» — identifica la 2-acetil-1-pirrolina y la 2-propionil-1-pirrolina como compuestos nuevos tras el tostado de la avellana; ambos pertenecen a la misma familia de «pirrolinas/pirazinas de tueste» descrita en el café, el pan y las palomitas por el grupo de P. Schieberle (TUM). Shepherd GM (2012), «Neurogastronomy», y Small DM (2012), Flavour 1:21 — el olfato retronasal es la vía principal por la que el cerebro construye el sabor, lo que sustenta que dos aromas de tueste compartidos se perciban como una sola nota más intensa.\nLa capacidad y geometría reales del molde «barrita» deben confirmarse mediante una prueba de llenado por peso o volumen antes de tomarlas como definitivas.\nLos rendimientos son teóricos: cristalización, recortes y técnica de dosificación pueden modificar la cantidad final de unidades.\nEl perfil completo de alérgenos y trazas es incierto hasta revisar ingredientes concretos, fichas de proveedores y condiciones reales del obrador.\nLa receta, estabilidad estructural, inocuidad y vida útil no están validadas; requieren ensayos documentados y evaluación profesional conforme a la normativa aplicable.",
+        "component_flavors": [
+          "Avellana tostada (praliné)",
+          "Café y chocolate con leche (crujiente)"
+        ]
+      }
+    },
+    {
+      "id": "P20-23",
+      "nombre": "Turrón de chocolate negro y queso azul",
+      "subtitulo": "Ganache de chocolate negro con inserto de queso azul — ensayo de neurogastronomía, pieza gourmet",
+      "color": "#4a2c1e",
+      "gramos_por_unidad": 46,
+      "rendimiento_unidades": 6,
+      "perfil": "Perfil propuesto: combinación experimental guiada por la hipótesis del food pairing. El chocolate negro y el queso azul figuran entre los pares de ingredientes más citados por Ahn et al. (2011) por el número de compuestos de aroma que comparten (el estudio cifra en torno a 73 compuestos comunes entre chocolate y queso azul, el par con más solapamiento de los que analiza). No es un turrón de gama general: es una pieza de ensayo gourmet, pensada para una cata reducida, no para el catálogo clásico de Navidad.",
+      "alergenos": "Previstos: leche. El chocolate negro puede llevar trazas de frutos de cáscara y soja.",
+      "acabado": "Inserto de crema de queso azul dentro de la ganache de chocolate negro; forma en barrita.",
+      "volumen_ml": 4.6,
+      "capas": [
+        {
+          "nombre": "Ganache de chocolate negro",
+          "g": 30,
+          "color": "#4a2c1e"
+        },
+        {
+          "nombre": "Crema de queso azul",
+          "g": 16,
+          "color": "#8fa0a8"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Ganache de chocolate negro",
+          "uso_g": 180,
+          "ingredientes": [
+            [
+              "Chocolate negro 70 %",
+              105
+            ],
+            [
+              "Nata 35 % MG",
+              72
+            ],
+            [
+              "Glucosa",
+              10
+            ]
+          ],
+          "proceso": "Calentar la nata con la glucosa a 80 °C; verter sobre el chocolate troceado y emulsionar hasta obtener una ganache lisa y brillante. Dejar atemperar antes de dosificar."
+        },
+        {
+          "nombre": "Crema de queso azul",
+          "uso_g": 96,
+          "ingredientes": [
+            [
+              "Queso azul (tipo Cabrales o similar)",
+              70
+            ],
+            [
+              "Nata 35 % MG",
+              30
+            ]
+          ],
+          "proceso": "Triturar el queso azul con la nata hasta obtener una crema fina y untuosa, sin grumos. Mantener en frío hasta su uso y dosificar fría."
+        }
+      ],
+      "montaje": "Dosificar la ganache de chocolate negro en el molde «barrita» y dejar cristalizar parcialmente. Añadir la crema de queso azul fría como inserto central y cerrar con el resto de la ganache. Enfriar hasta firme antes de desmoldar. Lote de ensayo: 6 unidades.",
+      "control": "Ganache brillante y firme, sin separarse; crema de queso azul perceptible pero no dominante; en cata, valorar si el conjunto se lee como una combinación con cuerpo (el efecto que busca la hipótesis) o como dos elaboraciones superpuestas sin relación entre sí — la cadena de frío del queso es crítica por tratarse de un producto sin pasteurizar en muchos casos.",
+      "imagenes": [
+        {
+          "ruta": "imagenes/4c46dcaecf1cc596f3b5015628770ec2a9784e1d581a7aabbbe9708693f87cff.png",
+          "descripcion": "Render conceptual propio: barrita de ganache de chocolate negro con vetas de queso azul",
+          "tipo": "Referencia visual"
+        }
+      ],
+      "estado": "ENSAYO_NO_LIBERADO",
+      "editor": {
+        "schema": "bobmoulds-ficha-v1",
+        "mold": "barrita",
+        "volume": 4.6,
+        "finish": "negro",
+        "storage": "Refrigerado en todo momento por el queso azul; verificar si el queso usado está elaborado con leche pasteurizada antes de ofrecerlo a público vulnerable (embarazadas, inmunodeprimidos). Esta ficha no asigna caducidad comercial.",
+        "notes": "Pieza de ensayo gourmet, deliberadamente fuera de la gama clásica de turrón; no sustituye una validación sensorial en obrador antes de ofrecerla a clientes.\nFuente: Ahn Y-Y, Ahnert SE, Bagrow JP, Barabási A-L (2011), «Flavor network and the principles of food pairing», Scientific Reports 1:196 — cita el par chocolate/queso azul como ejemplo del número de compuestos de aroma compartidos («al menos 73»), y confirma estadísticamente que la cocina norteamericana y de Europa occidental tiende a preferir pares con compuestos compartidos, mientras que el sur de Europa —donde se enmarca la tradición del turrón— tiende más bien a evitarlos; por eso esta ficha se trata como pieza experimental y no como extensión directa de la tradición turronera. Shepherd GM (2012), «Neurogastronomy» — el olfato retronasal es la vía principal por la que el cerebro construye el sabor, lo que da sustento teórico (no sensorial, pendiente de cata) a que un alto solapamiento de compuestos se perciba como una combinación coherente.\nLa capacidad y geometría reales del molde «barrita» deben confirmarse mediante una prueba de llenado por peso o volumen antes de tomarlas como definitivas.\nLos rendimientos son teóricos: cristalización, recortes y técnica de dosificación pueden modificar la cantidad final de unidades.\nEl perfil completo de alérgenos y trazas es incierto hasta revisar ingredientes concretos, fichas de proveedores y condiciones reales del obrador.\nLa receta, estabilidad estructural, inocuidad y vida útil no están validadas; requieren ensayos documentados y evaluación profesional conforme a la normativa aplicable.",
+        "component_flavors": [
+          "Chocolate negro (ganache)",
+          "Queso azul (inserto)"
+        ]
+      }
+    },
+    {
+      "id": "P20-15",
+      "nombre": "Órbita de Mandarina, Vainilla y Avellana",
+      "subtitulo": "Glaseado espejo de mandarina · Mousse ligera de vainilla y yogur · Inserto de mandarina y maracuyá · Base crujiente de avellana y feuilletine",
+      "color": "#e8d1ba",
+      "gramos_por_unidad": 170,
+      "rendimiento_unidades": 8,
+      "perfil": "Entremet original y provisional inspirado únicamente en la geometría concéntrica y la gama naranja-marfil de la referencia. La mandarina es el sabor protagonista; su acidez equilibra la grasa y el dulzor de la mousse de vainilla. La avellana tostada funciona como combinación clásica y puente aromático entre los tonos cítricos, lácteos y caramelizados. El confitado aporta vivacidad, la mousse cremosidad y la base de praliné-feuilletine un contraste crujiente claro.",
+      "alergenos": "Previstos: leche y derivados, huevo, avellana y gluten/trigo en el feuilletine. Posibles trazas de soja por chocolates, praliné o feuilletine, y de otros frutos de cáscara según proveedores. Confirmar siempre fichas técnicas, etiquetado y contaminación cruzada de cada ingrediente.",
+      "acabado": "Por validar en obrador. Molde declarado: ",
+      "volumen_ml": 0.0,
+      "capas": [
+        {
+          "nombre": "Glaseado espejo de mandarina",
+          "g": 25,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Mousse ligera de vainilla y yogur",
+          "g": 80,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Inserto de mandarina y maracuyá",
+          "g": 35,
+          "color": "#e8d1ba"
+        },
+        {
+          "nombre": "Base crujiente de avellana y feuilletine",
+          "g": 30,
+          "color": "#e8d1ba"
+        }
+      ],
+      "componentes": [
+        {
+          "nombre": "Glaseado espejo de mandarina",
+          "uso_g": 200,
+          "ingredientes": [
+            [
+              "Chocolate blanco",
+              72
+            ],
+            [
+              "Leche condensada azucarada",
+              46
+            ],
+            [
+              "Azúcar",
+              40
+            ],
+            [
+              "Agua",
+              32
+            ],
+            [
+              "Glucosa",
+              28
+            ],
+            [
+              "Gelatina 200 Bloom",
+              4
+            ],
+            [
+              "Agua para hidratar la gelatina",
+              24
+            ],
+            [
+              "Zumo de mandarina colado",
+              18
+            ],
+            [
+              "Colorante alimentario naranja liposoluble o hidrosoluble compatible",
+              0.3
+            ]
+          ],
+          "proceso": "Hidratar la gelatina con sus 24 g de agua durante 10 minutos. Cocer azúcar, glucosa y 32 g de agua hasta 103 °C. Verter sobre la leche condensada y el chocolate blanco; reposar 1 minuto y emulsionar sin incorporar aire. Añadir la gelatina hidratada y el zumo de mandarina. Colorear de forma gradual. Emulsionar, colar, cubrir a contacto y madurar 8-12 horas a 4 °C. Recalentar suavemente y aplicar a 30-32 °C sobre el entremet congelado. Lote formulado con margen sobre los 200 g requeridos."
+        },
+        {
+          "nombre": "Mousse ligera de vainilla y yogur",
+          "uso_g": 640,
+          "ingredientes": [
+            [
+              "Leche entera",
+              145
+            ],
+            [
+              "Yemas pasteurizadas",
+              48
+            ],
+            [
+              "Azúcar",
+              38
+            ],
+            [
+              "Vaina de vainilla",
+              3
+            ],
+            [
+              "Gelatina 200 Bloom",
+              8
+            ],
+            [
+              "Agua para hidratar la gelatina",
+              48
+            ],
+            [
+              "Yogur griego natural pasteurizado",
+              155
+            ],
+            [
+              "Nata 35 % MG, fría",
+              285
+            ],
+            [
+              "Ralladura fina de mandarina",
+              3
+            ]
+          ],
+          "proceso": "Hidratar la gelatina con el agua durante 10 minutos. Infusionar leche, vainilla y ralladura 15 minutos; recalentar. Mezclar yemas y azúcar, añadir la leche y cocer a 82-84 °C, removiendo. Retirar del calor e incorporar la gelatina. Enfriar la crema inglesa a 30-32 °C y agregar el yogur. Semimontar la nata fría hasta picos blandos e incorporarla en dos o tres adiciones. Dosificar de inmediato. Lote formulado con margen sobre los 640 g requeridos."
+        },
+        {
+          "nombre": "Inserto de mandarina y maracuyá",
+          "uso_g": 280,
+          "ingredientes": [
+            [
+              "Puré de mandarina",
+              210
+            ],
+            [
+              "Puré de maracuyá",
+              48
+            ],
+            [
+              "Azúcar",
+              43
+            ],
+            [
+              "Pectina NH",
+              5
+            ],
+            [
+              "Zumo de limón",
+              12
+            ],
+            [
+              "Gelatina 200 Bloom",
+              2
+            ],
+            [
+              "Agua para hidratar la gelatina",
+              12
+            ]
+          ],
+          "proceso": "Hidratar la gelatina durante 10 minutos. Mezclar azúcar y pectina. Calentar los purés a 40 °C, incorporar la mezcla en lluvia y llevar a ebullición. Cocer 1 minuto, retirar del calor y añadir zumo de limón y gelatina. Dosificar en insertos a 32-38 °C. Congelar al menos 4 horas a -18 °C antes del montaje. Lote formulado con margen sobre los 280 g requeridos."
+        },
+        {
+          "nombre": "Base crujiente de avellana y feuilletine",
+          "uso_g": 240,
+          "ingredientes": [
+            [
+              "Praliné de avellana",
+              100
+            ],
+            [
+              "Chocolate blanco",
+              55
+            ],
+            [
+              "Feuilletine",
+              75
+            ],
+            [
+              "Avellana tostada picada",
+              30
+            ],
+            [
+              "Manteca de cacao",
+              8
+            ],
+            [
+              "Sal fina",
+              1
+            ]
+          ],
+          "proceso": "Fundir chocolate blanco y manteca de cacao a 40-45 °C. Mezclar con el praliné y la sal; incorporar feuilletine y avellana sin triturar en exceso. Extender inmediatamente entre hojas a 3-4 mm, cortar bases según el molde y reservar a 4 °C durante 20-30 minutos. Evitar congelaciones prolongadas sin protección contra humedad. Lote formulado con margen sobre los 240 g requeridos."
+        }
+      ],
+      "montaje": "Para 8 unidades. Preparar y congelar primero los insertos. Colocar mousse en el molde hasta aproximadamente la mitad y hacerla subir por las paredes para evitar bolsas de aire. Introducir un inserto congelado, cubrir con más mousse y cerrar con la base crujiente, dejando su cara plana al nivel del molde. Congelar un mínimo orientativo de 8 horas a -18 °C, sujeto a la potencia real del equipo. Desmoldar completamente congelado, glasear a 30-32 °C y dejar escurrir. Descongelar bajo refrigeración a 4 °C durante unas 4-6 horas antes del servicio. Ajustar todas las dosificaciones tras medir la capacidad efectiva del molde.",
+      "control": "Ficha de ensayo no validada. Pesar una cavidad con agua para determinar su volumen antes de producir; verificar que el molde sea apto para contacto alimentario, congelación y desmoldeo. Usar purés, huevos y lácteos pasteurizados. Controlar la crema inglesa a 82-84 °C, enfriarla con rapidez y mantener la cadena de frío. Comprobar hidratación y fuerza real de gelatina y pectina, ausencia de aire en mousse y glaseado, congelación completa del núcleo, espesor del crujiente y peso final por unidad. Registrar mermas, rendimiento, temperaturas y tiempo de descongelación. No se establece vida útil: requiere validación microbiológica, sensorial y de estabilidad en las condiciones reales de producción y servicio.",
+      "imagenes": [
+        {
+          "ruta": "imagenes/85804d06cc6eb6eaafd3362aaaad14935e9211ef0ef08ec94c573af601ec66b9.png",
+          "descripcion": "barabara7469_top_view_torus_lateral_cilindric_shape_dessert_plu_a441ca1d-8065-4523-b9c9-f5661cbc9954.png",
+          "tipo": "Referencia visual"
+        }
+      ],
+      "estado": "ENSAYO_NO_LIBERADO",
+      "origen_hash": "e9761f4056f774c43c5494939a0130e9696be024fe7a54b25bf0c29a20d598bd",
+      "editor": {
+        "schema": "bobmoulds-ficha-v1",
+        "mold": "",
+        "volume": 0.0,
+        "finish": "",
+        "storage": "",
+        "notes": "La capacidad y el volumen útil del molde son desconocidos; los gramos por unidad son objetivos provisionales y deberán recalcularse tras una prueba volumétrica.\nNo se ha confirmado que el molde sea inocuo ni apto para contacto alimentario, congelación, productos ácidos y repetidos ciclos térmicos.\nEl rendimiento real puede variar por aireación de la mousse, retención en recipientes, espesor de glaseado, evaporación, recortes y geometría del molde.\nLos márgenes de proceso incluidos son orientativos y deben ajustarse después del primer lote documentado.\nLos alérgenos y posibles trazas dependen de las marcas, fichas técnicas y prácticas del obrador; la lista prevista no sustituye su verificación.\nLa formulación, el proceso, la estabilidad de las capas y el comportamiento durante congelación y descongelación no están validados.\nLa inocuidad y la vida útil no están establecidas; deben validarse mediante controles de proceso, evaluación sensorial y, cuando corresponda, análisis microbiológicos.\nLos tiempos de congelación y descongelación dependen del tamaño real, equipo, carga, circulación de aire y temperatura efectiva del núcleo.",
+        "component_flavors": [
+          "Dulce, cítrico y ligeramente lácteo",
+          "Lácteo, vainilla limpia y acidez suave",
+          "Mandarina protagonista con acidez floral de maracuyá",
+          "Avellana tostada, cereal caramelizado y chocolate blanco"
+        ]
+      }
+    }
+  ]
+}

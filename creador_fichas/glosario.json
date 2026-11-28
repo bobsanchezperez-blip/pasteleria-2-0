@@ -1,0 +1,1986 @@
+{
+  "version": 1,
+  "terminos": [
+    {
+      "termino": "Bizcocho",
+      "alias": [
+        "biscuit",
+        "cake base"
+      ],
+      "categoria": "Bases y masas",
+      "definicion": "Base horneada cuya estructura procede de huevo, harina, grasa o frutos secos. En un entremet aporta soporte, absorción y una masticación distinta de las cremas.",
+      "funcion": "Sostener el montaje y regular humedad, densidad y contraste.",
+      "control": "Espesor uniforme, cocción completa sin resecar y peso final antes de montar.",
+      "fichas": [
+        "P20-03",
+        "P20-04",
+        "P20-07",
+        "P20-08",
+        "P20-09",
+        "P20-10",
+        "P20-11",
+        "P20-12"
+      ],
+      "fuentes": [
+        "Modern French Pastry, pp. 9-68",
+        "Oriol Balaguer, pp. 2-107"
+      ]
+    },
+    {
+      "termino": "Génoise",
+      "alias": [
+        "bizcocho genovés"
+      ],
+      "categoria": "Bases y masas",
+      "definicion": "Bizcocho aireado con huevos montados; su volumen depende del batido y de conservar el aire al incorporar secos y grasa.",
+      "funcion": "Crear una base ligera que admite almíbar sin perder el corte.",
+      "control": "Temperatura del batido, punto de cinta y plegado breve para evitar pérdida de volumen.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 45-68 y 192"
+      ]
+    },
+    {
+      "termino": "Joconde",
+      "alias": [
+        "biscuit joconde"
+      ],
+      "categoria": "Bases y masas",
+      "definicion": "Bizcocho fino de almendra, flexible y de miga cerrada, adecuado para discos, bandas laterales y montajes con capas definidas.",
+      "funcion": "Aportar elasticidad, sabor de almendra y una sección limpia.",
+      "control": "No sobremezclar el merengue; hornear fino y retirar antes de que pierda flexibilidad.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 34-38, 249 y 320"
+      ]
+    },
+    {
+      "termino": "Dacquoise",
+      "alias": [
+        "dacquoise de frutos secos"
+      ],
+      "categoria": "Bases y masas",
+      "definicion": "Base de merengue y fruto seco molido, tierna en el interior y ligeramente crujiente en superficie.",
+      "funcion": "Añadir sabor tostado y una base ligera sin depender de una masa con mucha harina.",
+      "control": "Merengue estable, plegado sin pérdida de aire y secado suficiente para que no se deshaga al cortar.",
+      "fichas": [
+        "P20-01",
+        "P20-05",
+        "P20-06"
+      ],
+      "fuentes": [
+        "Modern French Pastry, pp. 279 y 294"
+      ]
+    },
+    {
+      "termino": "Financier",
+      "alias": [
+        "bizcocho financier",
+        "teja de financier"
+      ],
+      "categoria": "Bases y masas",
+      "definicion": "Elaboración de almendra y clara con mantequilla, normalmente avellanada, de miga húmeda y sabor tostado.",
+      "funcion": "Proporcionar una base jugosa y estable, o una pieza fina y crujiente según espesor y cocción.",
+      "control": "Controlar la mantequilla avellanada, reposo de masa y cocción conforme al espesor.",
+      "fichas": [
+        "P20-02",
+        "P20-11"
+      ],
+      "fuentes": [
+        "Paco Torreblanca 2, pp. 36-40"
+      ]
+    },
+    {
+      "termino": "Pâte sucrée",
+      "alias": [
+        "masa sablé",
+        "masa dulce de tarta"
+      ],
+      "categoria": "Bases y masas",
+      "definicion": "Masa dulce friable para fondos y aros de tarta, trabajada para limitar el desarrollo de gluten.",
+      "funcion": "Crear una envolvente seca, crujiente y precisa.",
+      "control": "Reposo en frío, laminado uniforme, fonzado sin tensión y cocción completa.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 69-145"
+      ]
+    },
+    {
+      "termino": "Pâte à choux",
+      "alias": [
+        "pasta choux",
+        "masa escaldada"
+      ],
+      "categoria": "Bases y masas",
+      "definicion": "Masa escaldada que expande por vapor y forma una cavidad apta para relleno.",
+      "funcion": "Crear piezas ligeras como profiteroles y éclairs.",
+      "control": "Secado correcto del panade, incorporación gradual del huevo y cocción sin abrir prematuramente.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 234-235 y 362-364"
+      ]
+    },
+    {
+      "termino": "Craquelin",
+      "alias": [
+        "costra de choux"
+      ],
+      "categoria": "Bases y masas",
+      "definicion": "Disco fino de mantequilla, azúcar y harina colocado sobre choux para regular expansión y aportar una corteza craquelada.",
+      "funcion": "Uniformar el volumen y sumar textura crujiente.",
+      "control": "Espesor constante, pieza congelada y diámetro proporcionado al choux.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 233 y 360-361"
+      ]
+    },
+    {
+      "termino": "Streusel",
+      "alias": [
+        "crumble"
+      ],
+      "categoria": "Bases y masas",
+      "definicion": "Miga horneada de grasa, azúcar, harina y, a menudo, frutos secos o especias.",
+      "funcion": "Añadir un crujiente irregular y notas tostadas.",
+      "control": "Mantener frío antes de hornear y protegerlo de la humedad durante el montaje.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 22, 165 y 295"
+      ]
+    },
+    {
+      "termino": "Crujiente de praliné",
+      "alias": [
+        "hazelnut crunch",
+        "feuilletine"
+      ],
+      "categoria": "Bases y masas",
+      "definicion": "Capa fina que combina praliné o chocolate con inclusiones secas como barquillo, fruto seco o cacao.",
+      "funcion": "Introducir fractura y persistencia tostada entre componentes blandos.",
+      "control": "Aplicar fino, evitar agua libre y cortar a temperatura que no fracture el conjunto.",
+      "fichas": [
+        "P20-06",
+        "P20-07",
+        "P20-08",
+        "P20-09",
+        "P20-10",
+        "P20-11",
+        "P20-12"
+      ],
+      "fuentes": [
+        "Modern French Pastry, pp. 280 y 333-336",
+        "Paco Torreblanca 2, pp. 59-68"
+      ]
+    },
+    {
+      "termino": "Mousse",
+      "alias": [
+        "espuma estabilizada"
+      ],
+      "categoria": "Cremas y aireados",
+      "definicion": "Preparación aireada en la que una base de sabor se aligera con nata montada, merengue u otro sistema de incorporación de aire y se estabiliza según necesidad.",
+      "funcion": "Dar volumen, ligereza y continuidad al cuerpo principal del entremet.",
+      "control": "Igualar temperaturas antes de mezclar, plegar sin perder aire y verificar textura tras descongelación.",
+      "fichas": [
+        "P20-01",
+        "P20-02",
+        "P20-03",
+        "P20-04",
+        "P20-05",
+        "P20-06",
+        "P20-07",
+        "P20-08",
+        "P20-09",
+        "P20-10",
+        "P20-11",
+        "P20-12"
+      ],
+      "fuentes": [
+        "Modern French Pastry, pp. 205-339",
+        "Oriol Balaguer, pp. 2-107"
+      ]
+    },
+    {
+      "termino": "Bavaroise",
+      "alias": [
+        "crema bávara"
+      ],
+      "categoria": "Cremas y aireados",
+      "definicion": "Crema inglesa aromatizada, estabilizada y aligerada con nata montada.",
+      "funcion": "Formar un cuerpo cremoso y aireado con corte estable.",
+      "control": "Cocer la crema inglesa sin coagular, hidratar el gelificante y añadir la nata a temperatura compatible.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, p. 253"
+      ]
+    },
+    {
+      "termino": "Crème légère",
+      "alias": [
+        "crema ligera"
+      ],
+      "categoria": "Cremas y aireados",
+      "definicion": "Crema pastelera aligerada con nata montada; mantiene sabor lácteo y gana una textura más liviana.",
+      "funcion": "Rellenar o acompañar sin la densidad de una pastelera pura.",
+      "control": "Enfriar la base con higiene, alisar antes de mezclar y plegar la nata sin colapsarla.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 16, 152 y 236"
+      ]
+    },
+    {
+      "termino": "Crème chiboust",
+      "alias": [
+        "chiboust"
+      ],
+      "categoria": "Cremas y aireados",
+      "definicion": "Crema pastelera estabilizada y aligerada con merengue, de textura aireada y estructura delicada.",
+      "funcion": "Combinar cuerpo de crema y ligereza de merengue.",
+      "control": "Coordinar temperaturas, asegurar cocción de la base y usar o enfriar sin demora.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, p. 107"
+      ]
+    },
+    {
+      "termino": "Crema pastelera",
+      "alias": [
+        "crème pâtissière",
+        "pastry cream"
+      ],
+      "categoria": "Cremas y aireados",
+      "definicion": "Crema cocida de leche, yema o huevo, azúcar y almidón, usada como relleno o base de otras cremas.",
+      "funcion": "Aportar cuerpo, sabor y capacidad de relleno.",
+      "control": "Dispersar el almidón, alcanzar cocción segura, enfriar rápido y evitar contaminación posterior.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 60, 79, 95, 104 y 411",
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 1, recetas básicas"
+      ]
+    },
+    {
+      "termino": "Crème brûlée",
+      "alias": [
+        "crema quemada"
+      ],
+      "categoria": "Cremas y aireados",
+      "definicion": "Crema cuajada suavemente, habitualmente con yema y nata, que puede terminarse con azúcar caramelizado.",
+      "funcion": "Crear un inserto untuoso o un postre de cuchara con contraste de caramelo.",
+      "control": "Cocción baja y homogénea, ausencia de burbujas y cuajado sin sobrecocción.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 131-133, 142 y 377"
+      ]
+    },
+    {
+      "termino": "Cremoso",
+      "alias": [
+        "crémeux"
+      ],
+      "categoria": "Cremas y aireados",
+      "definicion": "Preparación emulsionada de textura densa y lisa, situada entre una crema inglesa enriquecida y una ganache según su formulación.",
+      "funcion": "Concentrar sabor en un inserto de corte limpio y sensación fundente.",
+      "control": "Controlar cocción, emulsión y cristalización; confirmar estabilidad tras congelación.",
+      "fichas": [
+        "P20-01",
+        "P20-06"
+      ],
+      "fuentes": [
+        "Modern French Pastry, pp. 24, 49, 94 y 263"
+      ]
+    },
+    {
+      "termino": "Ganache",
+      "alias": [
+        "ganache montada"
+      ],
+      "categoria": "Cremas y aireados",
+      "definicion": "Emulsión de chocolate y fase acuosa o láctea; puede cristalizar densa o montarse para ganar aire.",
+      "funcion": "Rellenar, glasear o aportar una crema de chocolate estable.",
+      "control": "Crear una emulsión brillante, respetar temperatura y reposo, y no sobremontar la versión aireada.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 87, 151, 242, 371 y 391"
+      ]
+    },
+    {
+      "termino": "Chantilly",
+      "alias": [
+        "nata montada aromatizada"
+      ],
+      "categoria": "Cremas y aireados",
+      "definicion": "Nata montada endulzada y, en ocasiones, aromatizada, de estructura basada en grasa fría y aire.",
+      "funcion": "Aportar ligereza, acabado o acompañamiento.",
+      "control": "Nata y útiles fríos, punto de montado controlado y conservación refrigerada.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, p. 196"
+      ]
+    },
+    {
+      "termino": "Sabayon",
+      "alias": [
+        "zabaglione"
+      ],
+      "categoria": "Cremas y aireados",
+      "definicion": "Espuma cocida de yema, azúcar y un líquido aromático, montada mediante calor controlado.",
+      "funcion": "Crear una crema ligera de sabor concentrado, servida sola o integrada en otra elaboración.",
+      "control": "Calor gradual, batido continuo y control de coagulación.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, p. 187"
+      ]
+    },
+    {
+      "termino": "Merengue francés",
+      "alias": [
+        "French meringue"
+      ],
+      "categoria": "Cremas y aireados",
+      "definicion": "Claras montadas con azúcar incorporada progresivamente; es el merengue más simple y menos estable de los tres sistemas clásicos.",
+      "funcion": "Airear bizcochos, dacquoises y piezas secas.",
+      "control": "Recipiente sin grasa, azúcar gradual y punto final adaptado al uso.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 397-405",
+        "Paco Torreblanca 2, pp. 44-50"
+      ]
+    },
+    {
+      "termino": "Merengue italiano",
+      "alias": [
+        "Italian meringue"
+      ],
+      "categoria": "Cremas y aireados",
+      "definicion": "Claras montadas estabilizadas con almíbar caliente, de estructura firme y duradera.",
+      "funcion": "Aligerar mousses, cubrir tartas o servir de base para cremas de mantequilla.",
+      "control": "Temperatura del almíbar, vertido seguro en hilo y batido hasta enfriar.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 51 y 397-405"
+      ]
+    },
+    {
+      "termino": "Confit de fruta",
+      "alias": [
+        "confitado",
+        "fruit confit"
+      ],
+      "categoria": "Frutas, geles y almíbares",
+      "definicion": "Preparación concentrada de fruta con azúcar y un sistema de gelificación o reducción que conserva intensidad y corta como inserto.",
+      "funcion": "Introducir acidez, color y sabor de fruta en una capa fina.",
+      "control": "Medir sólidos o textura final, equilibrar azúcar y acidez y evitar sinéresis tras congelar.",
+      "fichas": [
+        "P20-03",
+        "P20-07",
+        "P20-08"
+      ],
+      "fuentes": [
+        "Modern French Pastry, pp. 39, 78, 113, 212 y 262",
+        "Oriol Balaguer, pp. 2-107"
+      ]
+    },
+    {
+      "termino": "Compota",
+      "alias": [
+        "fruta cocida"
+      ],
+      "categoria": "Frutas, geles y almíbares",
+      "definicion": "Fruta cocida en trozos o triturada parcialmente, con textura reconocible y menor concentración que un confit.",
+      "funcion": "Aportar fruta, humedad y una masticación natural.",
+      "control": "Uniformidad del corte, evaporación, acidez y agua libre en el montaje.",
+      "fichas": [
+        "P20-04"
+      ],
+      "fuentes": [
+        "Oriol Balaguer, pp. 2-107"
+      ]
+    },
+    {
+      "termino": "Coulis",
+      "alias": [
+        "salsa de fruta"
+      ],
+      "categoria": "Frutas, geles y almíbares",
+      "definicion": "Salsa fluida, normalmente de fruta triturada y colada, que puede servirse libre o estabilizarse.",
+      "funcion": "Añadir sabor, humedad y contraste visual.",
+      "control": "Equilibrar dulzor y acidez, colar cuando proceda y definir si debe fluir o cortar.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 39, 78, 113 y 212"
+      ]
+    },
+    {
+      "termino": "Gelée",
+      "alias": [
+        "gel",
+        "gelificado"
+      ],
+      "categoria": "Frutas, geles y almíbares",
+      "definicion": "Líquido aromático estructurado con gelificante hasta obtener una capa cortable o un gel dosificable.",
+      "funcion": "Fijar un sabor limpio en un inserto preciso.",
+      "control": "Elegir gelificante según acidez, sólidos, congelación y temperatura de servicio.",
+      "fichas": [
+        "P20-02",
+        "P20-09"
+      ],
+      "fuentes": [
+        "Modern French Pastry, pp. 77 y 262"
+      ]
+    },
+    {
+      "termino": "Curd",
+      "alias": [
+        "crema de cítricos"
+      ],
+      "categoria": "Frutas, geles y almíbares",
+      "definicion": "Crema ácida de zumo, huevo, azúcar y grasa, cocida y emulsionada.",
+      "funcion": "Concentrar cítrico en una capa untuosa.",
+      "control": "Evitar coagulación, emulsionar la grasa a temperatura adecuada y enfriar rápidamente.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, p. 263"
+      ]
+    },
+    {
+      "termino": "Almíbar de calado",
+      "alias": [
+        "soaking syrup",
+        "jarabe de calado"
+      ],
+      "categoria": "Frutas, geles y almíbares",
+      "definicion": "Jarabe ligero, neutro o aromatizado, aplicado al bizcocho para ajustar humedad y sabor.",
+      "funcion": "Evitar sequedad y conectar la base con el perfil aromático del postre.",
+      "control": "Dosificar por peso, distribuir uniformemente y evitar saturación o migración excesiva.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 15, 42, 50, 59, 130, 163, 332 y 420"
+      ]
+    },
+    {
+      "termino": "Glaseado espejo",
+      "alias": [
+        "mirror glaze",
+        "glaseado brillante"
+      ],
+      "categoria": "Coberturas y acabados",
+      "definicion": "Cobertura fluida que se aplica sobre una pieza fría para formar una película lisa, brillante y coloreada.",
+      "funcion": "Proteger la superficie y dar acabado visual uniforme.",
+      "control": "Temperatura y viscosidad de aplicación, pieza congelada, ausencia de burbujas y escurrido completo.",
+      "fichas": [
+        "P20-01",
+        "P20-02",
+        "P20-03",
+        "P20-04",
+        "P20-05",
+        "P20-06",
+        "P20-09",
+        "P20-10"
+      ],
+      "fuentes": [
+        "Modern French Pastry, pp. 23, 43, 215, 225, 254, 286, 298 y 415"
+      ]
+    },
+    {
+      "termino": "Efecto terciopelo",
+      "alias": [
+        "velvet spray",
+        "pulverizado de chocolate"
+      ],
+      "categoria": "Coberturas y acabados",
+      "definicion": "Capa pulverizada de chocolate y grasa de cacao que cristaliza al contacto con una pieza congelada y genera textura mate.",
+      "funcion": "Crear un acabado seco, fino y visualmente aterciopelado.",
+      "control": "Pieza totalmente congelada, mezcla y equipo a temperatura correcta, capa fina y protección respiratoria adecuada.",
+      "fichas": [
+        "P20-08",
+        "P20-11",
+        "P20-12"
+      ],
+      "fuentes": [
+        "Modern French Pastry, pp. 245 y 418-420"
+      ]
+    },
+    {
+      "termino": "Praliné",
+      "alias": [
+        "pasta de fruto seco caramelizado"
+      ],
+      "categoria": "Coberturas y acabados",
+      "definicion": "Pasta obtenida al triturar frutos secos caramelizados hasta liberar su grasa y formar una masa aromática.",
+      "funcion": "Aportar sabor tostado a cremas, crujientes y rellenos.",
+      "control": "Caramelo sin amargor, fruto seco bien tostado y trituración sin sobrecalentar.",
+      "fichas": [
+        "P20-10",
+        "P20-11"
+      ],
+      "fuentes": [
+        "Modern French Pastry, pp. 333-335",
+        "Paco Torreblanca 2, pp. 69-83"
+      ]
+    },
+    {
+      "termino": "Nougatine",
+      "alias": [
+        "caramelo de frutos secos"
+      ],
+      "categoria": "Coberturas y acabados",
+      "definicion": "Lámina o pieza de caramelo con frutos secos, moldeada mientras permanece caliente y maleable.",
+      "funcion": "Añadir decoración, altura y crujiente intenso.",
+      "control": "Color del caramelo, humedad ambiental y manipulación segura por alta temperatura.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 88 y 393-396"
+      ]
+    },
+    {
+      "termino": "Templado de chocolate",
+      "alias": [
+        "precristalización"
+      ],
+      "categoria": "Coberturas y acabados",
+      "definicion": "Control térmico de la cristalización de la manteca de cacao para lograr brillo, contracción y rotura limpia.",
+      "funcion": "Producir placas, curvas, esferas y decoraciones estables.",
+      "control": "Curva térmica según chocolate, ausencia de agua y comprobación de cristalización antes de usar.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 416-419",
+        "Oriol Balaguer, pp. 118-128"
+      ]
+    },
+    {
+      "termino": "Isomalt",
+      "alias": [
+        "azúcar técnico"
+      ],
+      "categoria": "Coberturas y acabados",
+      "definicion": "Poliol usado para piezas transparentes y decoraciones de azúcar con menor captación de humedad que la sacarosa cocida.",
+      "funcion": "Crear cristales, velos y estructuras decorativas.",
+      "control": "Temperatura alta, riesgo de quemadura, humedad ambiental y protección de la pieza terminada.",
+      "fichas": [],
+      "fuentes": [
+        "Paco Torreblanca 2, pp. 3-25"
+      ]
+    },
+    {
+      "termino": "Teja",
+      "alias": [
+        "tuile"
+      ],
+      "categoria": "Coberturas y acabados",
+      "definicion": "Lámina fina horneada o deshidratada que se moldea en caliente y queda crujiente al enfriar.",
+      "funcion": "Aportar altura, gesto visual y un crujiente ligero.",
+      "control": "Espesor homogéneo, moldeado inmediato y almacenamiento seco.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 316-319",
+        "Paco Torreblanca 2, pp. 36-43"
+      ]
+    },
+    {
+      "termino": "Chip de fruta o verdura",
+      "alias": [
+        "lámina deshidratada"
+      ],
+      "categoria": "Coberturas y acabados",
+      "definicion": "Corte fino secado o cocido hasta concentrar sabor y adquirir textura crujiente o flexible.",
+      "funcion": "Decorar con un elemento reconocible y aportar textura.",
+      "control": "Corte constante, control de oxidación y secado completo sin quemar azúcares.",
+      "fichas": [],
+      "fuentes": [
+        "Paco Torreblanca 2, pp. 54-58"
+      ]
+    },
+    {
+      "termino": "Papel de fruta",
+      "alias": [
+        "fruit leather",
+        "pañuelo de fruta"
+      ],
+      "categoria": "Coberturas y acabados",
+      "definicion": "Purée de fruta extendida y deshidratada hasta formar una lámina flexible o quebradiza.",
+      "funcion": "Crear velos, cintas y elementos decorativos con sabor real de fruta.",
+      "control": "Espesor uniforme, actividad de agua y conservación protegida de humedad.",
+      "fichas": [],
+      "fuentes": [
+        "Paco Torreblanca 2, pp. 89-93"
+      ]
+    },
+    {
+      "termino": "Cristal de azúcar",
+      "alias": [
+        "sugar glass"
+      ],
+      "categoria": "Coberturas y acabados",
+      "definicion": "Pieza fina y translúcida obtenida por cocción y enfriado de azúcares, a veces con inclusiones aromáticas o visuales.",
+      "funcion": "Añadir transparencia, verticalidad y fractura.",
+      "control": "Cocción exacta, manipulación segura y protección estricta frente a humedad.",
+      "fichas": [],
+      "fuentes": [
+        "Paco Torreblanca 2, pp. 3-25"
+      ]
+    },
+    {
+      "termino": "Macaron",
+      "alias": [
+        "coque de macaron"
+      ],
+      "categoria": "Petits fours",
+      "definicion": "Dos conchas de merengue y almendra unidas por un relleno; su estructura depende del macaronage, reposo o método y cocción.",
+      "funcion": "Servir como petit four o componente decorativo y textural.",
+      "control": "Merengue firme, punto de macaronage, escudillado regular y maduración controlada con el relleno.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 342-356",
+        "Paco Torreblanca 2, pp. 94-100"
+      ]
+    },
+    {
+      "termino": "Pasta de fruta",
+      "alias": [
+        "pâte de fruit",
+        "gelatina de fruta"
+      ],
+      "categoria": "Petits fours",
+      "definicion": "Confitura gelificada y concentrada, cortable y normalmente acabada con azúcar.",
+      "funcion": "Convertir un puré en un bocado estable de sabor intenso.",
+      "control": "Pectina compatible, equilibrio de azúcar y ácido, sólidos finales y reposo antes de cortar.",
+      "fichas": [],
+      "fuentes": [
+        "Paco Torreblanca 2, pp. 76-83"
+      ]
+    },
+    {
+      "termino": "Montaje inverso",
+      "alias": [
+        "reverse assembly"
+      ],
+      "categoria": "Proceso y control",
+      "definicion": "Construcción de un entremet desde el acabado exterior hacia la base dentro de un molde, para desmoldarlo después en su orientación final.",
+      "funcion": "Obtener superficies limpias y centrar insertos con precisión.",
+      "control": "Congelar cada elemento cuando corresponda, evitar bolsas de aire y verificar orientación de todas las capas.",
+      "fichas": [
+        "P20-01",
+        "P20-02",
+        "P20-03",
+        "P20-04",
+        "P20-05",
+        "P20-06",
+        "P20-07",
+        "P20-08",
+        "P20-09",
+        "P20-10",
+        "P20-11",
+        "P20-12"
+      ],
+      "fuentes": [
+        "Modern French Pastry, pp. 205-339",
+        "Oriol Balaguer, pp. 2-107"
+      ]
+    },
+    {
+      "termino": "Mise en place",
+      "alias": [
+        "puesta a punto"
+      ],
+      "categoria": "Proceso y control",
+      "definicion": "Preparación previa de ingredientes pesados, equipos, moldes y secuencia de trabajo antes de iniciar una elaboración.",
+      "funcion": "Reducir errores, esperas y variaciones durante procesos sensibles.",
+      "control": "Receta leída completa, pesos verificados, temperaturas previstas y recipientes etiquetados.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 7-8 y 397"
+      ]
+    },
+    {
+      "termino": "Emulsión",
+      "alias": [
+        "emulsionado"
+      ],
+      "categoria": "Proceso y control",
+      "definicion": "Dispersión estable de dos fases que normalmente no se mezclan, fundamental en ganaches, cremosos y algunas coberturas.",
+      "funcion": "Obtener textura lisa, brillo y liberación uniforme del sabor.",
+      "control": "Orden de incorporación, temperatura, cizalla adecuada y ausencia de separación grasa.",
+      "fichas": [],
+      "fuentes": [
+        "Modern French Pastry, pp. 409 y 416"
+      ]
+    },
+    {
+      "termino": "Gelatina hidratada",
+      "alias": [
+        "masa de gelatina",
+        "bloomed gelatin"
+      ],
+      "categoria": "Proceso y control",
+      "definicion": "Gelatina previamente hidratada en agua fría antes de fundirse e incorporarse a una preparación.",
+      "funcion": "Estabilizar mousses, geles, cremas y glaseados.",
+      "control": "Proporción de hidratación, disolución completa sin hervir y dosificación según fuerza Bloom.",
+      "fichas": [
+        "P20-01",
+        "P20-02",
+        "P20-03",
+        "P20-04",
+        "P20-05",
+        "P20-06",
+        "P20-07",
+        "P20-08",
+        "P20-09",
+        "P20-10",
+        "P20-11",
+        "P20-12"
+      ],
+      "fuentes": [
+        "Modern French Pastry, pp. 397-401"
+      ]
+    },
+    {
+      "termino": "Abatimiento y congelación",
+      "alias": [
+        "congelación de montaje"
+      ],
+      "categoria": "Proceso y control",
+      "definicion": "Descenso rápido y controlado de temperatura usado para estabilizar insertos, facilitar el desmoldeo y limitar el tiempo en zonas térmicas de riesgo.",
+      "funcion": "Fijar geometría y organizar la producción por etapas.",
+      "control": "Registrar tiempo y temperatura, proteger de desecación y validar comportamiento tras descongelar.",
+      "fichas": [
+        "P20-01",
+        "P20-02",
+        "P20-03",
+        "P20-04",
+        "P20-05",
+        "P20-06",
+        "P20-07",
+        "P20-08",
+        "P20-09",
+        "P20-10",
+        "P20-11",
+        "P20-12"
+      ],
+      "fuentes": [
+        "Modern French Pastry, pp. 414-415",
+        "Oriol Balaguer, pp. 2-107"
+      ]
+    },
+    {
+      "termino": "Afinidad de sabores",
+      "alias": [
+        "maridaje",
+        "flavor pairing"
+      ],
+      "categoria": "Diseño sensorial",
+      "definicion": "Relación deliberada entre sabores principales, acentos y notas de enlace, evaluada junto con intensidad, dulzor, acidez, amargor y persistencia.",
+      "funcion": "Construir un perfil coherente y evitar que una capa domine o desaparezca.",
+      "control": "Probar cada componente y el conjunto; documentar ajustes en vez de asumir que una combinación funciona.",
+      "fichas": [
+        "P20-01",
+        "P20-02",
+        "P20-03",
+        "P20-04",
+        "P20-05",
+        "P20-06",
+        "P20-07",
+        "P20-08",
+        "P20-09",
+        "P20-10",
+        "P20-11",
+        "P20-12"
+      ],
+      "fuentes": [
+        "Oriol Balaguer, pp. 108-110",
+        "Modern French Pastry, pp. 5-8"
+      ]
+    },
+    {
+      "termino": "Contraste de texturas",
+      "alias": [
+        "arquitectura de capas"
+      ],
+      "categoria": "Diseño sensorial",
+      "definicion": "Combinación intencional de cremoso, aireado, húmedo, crujiente y firme para que cada bocado tenga evolución y lectura clara.",
+      "funcion": "Dar profundidad y ritmo a un postre multicapa.",
+      "control": "Evaluar el corte y la degustación tras el tiempo real de descongelación y servicio.",
+      "fichas": [
+        "P20-01",
+        "P20-02",
+        "P20-03",
+        "P20-04",
+        "P20-05",
+        "P20-06",
+        "P20-07",
+        "P20-08",
+        "P20-09",
+        "P20-10",
+        "P20-11",
+        "P20-12"
+      ],
+      "fuentes": [
+        "Modern French Pastry, pp. 5-6 y 205-339",
+        "Oriol Balaguer, pp. 2-107"
+      ]
+    },
+    {
+      "termino": "Masa bomba",
+      "alias": [],
+      "categoria": "Bases y masas",
+      "definicion": "Pieza basada en masa escaldada que se expande por vapor.",
+      "funcion": "Formar una cavidad seca y regular apta para relleno.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Masa de hojaldre",
+      "alias": [],
+      "categoria": "Bases y masas",
+      "definicion": "Masa que requiere control de hidratación, desarrollo y reposo antes de formar.",
+      "funcion": "Obtener una base regular con textura y contracción controladas.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 1, recetas básicas"
+      ]
+    },
+    {
+      "termino": "Masa quebrada",
+      "alias": [],
+      "categoria": "Bases y masas",
+      "definicion": "Masa que requiere control de hidratación, desarrollo y reposo antes de formar.",
+      "funcion": "Obtener una base regular con textura y contracción controladas.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 1, recetas básicas"
+      ]
+    },
+    {
+      "termino": "Brownie",
+      "alias": [],
+      "categoria": "Bizcochos y pasteles",
+      "definicion": "Batido horneado de formato individual o familiar.",
+      "funcion": "Crear una miga regular, húmeda y estable para corte o consumo directo.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 3, pasteles fáciles"
+      ]
+    },
+    {
+      "termino": "Clafoutis",
+      "alias": [],
+      "categoria": "Bizcochos y pasteles",
+      "definicion": "Postre ligado por cocción suave de huevo, almidón o lácteo.",
+      "funcion": "Conseguir una textura uniforme sin corte ni sobrecocción.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 3, pasteles fáciles"
+      ]
+    },
+    {
+      "termino": "Coulants de chocolate",
+      "alias": [],
+      "categoria": "Bizcochos y pasteles",
+      "definicion": "Batido horneado de formato individual o familiar.",
+      "funcion": "Crear una miga regular, húmeda y estable para corte o consumo directo.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 3, pasteles fáciles"
+      ]
+    },
+    {
+      "termino": "Crumble de manzanas",
+      "alias": [],
+      "categoria": "Bizcochos y pasteles",
+      "definicion": "Postre de fruta cubierto con una masa arenosa horneada.",
+      "funcion": "Combinar fruta jugosa y cobertura crujiente sin exceso de líquido.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 3, pasteles fáciles"
+      ]
+    },
+    {
+      "termino": "Como un cuatro cuartos",
+      "alias": [],
+      "categoria": "Bizcochos y pasteles",
+      "definicion": "Batido horneado de formato individual o familiar.",
+      "funcion": "Crear una miga regular, húmeda y estable para corte o consumo directo.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 3, pasteles fáciles"
+      ]
+    },
+    {
+      "termino": "Pan de jengibre",
+      "alias": [],
+      "categoria": "Bizcochos y pasteles",
+      "definicion": "Batido horneado de formato individual o familiar.",
+      "funcion": "Crear una miga regular, húmeda y estable para corte o consumo directo.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 3, pasteles fáciles"
+      ]
+    },
+    {
+      "termino": "Pan de maíz",
+      "alias": [],
+      "categoria": "Bizcochos y pasteles",
+      "definicion": "Batido horneado de formato individual o familiar.",
+      "funcion": "Crear una miga regular, húmeda y estable para corte o consumo directo.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 3, pasteles fáciles"
+      ]
+    },
+    {
+      "termino": "Pan de plátano",
+      "alias": [],
+      "categoria": "Bizcochos y pasteles",
+      "definicion": "Batido horneado de formato individual o familiar.",
+      "funcion": "Crear una miga regular, húmeda y estable para corte o consumo directo.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 3, pasteles fáciles"
+      ]
+    },
+    {
+      "termino": "Pastel de chocolate",
+      "alias": [],
+      "categoria": "Bizcochos y pasteles",
+      "definicion": "Batido horneado de formato individual o familiar.",
+      "funcion": "Crear una miga regular, húmeda y estable para corte o consumo directo.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 3, pasteles fáciles"
+      ]
+    },
+    {
+      "termino": "Pastel de chocolate trufado",
+      "alias": [],
+      "categoria": "Bizcochos y pasteles",
+      "definicion": "Postre compuesto por varias preparaciones ensambladas en un orden definido.",
+      "funcion": "Equilibrar estructura, humedad y sabor en el corte final.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 3, pasteles fáciles"
+      ]
+    },
+    {
+      "termino": "Pastel de yogur",
+      "alias": [],
+      "categoria": "Bizcochos y pasteles",
+      "definicion": "Batido horneado de formato individual o familiar.",
+      "funcion": "Crear una miga regular, húmeda y estable para corte o consumo directo.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 3, pasteles fáciles"
+      ]
+    },
+    {
+      "termino": "Pastel de zanahoria",
+      "alias": [],
+      "categoria": "Bizcochos y pasteles",
+      "definicion": "Batido horneado de formato individual o familiar.",
+      "funcion": "Crear una miga regular, húmeda y estable para corte o consumo directo.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 3, pasteles fáciles"
+      ]
+    },
+    {
+      "termino": "Pastel marmolado",
+      "alias": [],
+      "categoria": "Bizcochos y pasteles",
+      "definicion": "Batido horneado de formato individual o familiar.",
+      "funcion": "Crear una miga regular, húmeda y estable para corte o consumo directo.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 3, pasteles fáciles"
+      ]
+    },
+    {
+      "termino": "Compota de frutos rojos",
+      "alias": [],
+      "categoria": "Cremas y rellenos",
+      "definicion": "Preparación de fruta cocida o concentrada con textura controlada.",
+      "funcion": "Aportar acidez, humedad y una capa frutal estable.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 1, recetas básicas"
+      ]
+    },
+    {
+      "termino": "Crema de almendras",
+      "alias": [],
+      "categoria": "Cremas y rellenos",
+      "definicion": "Crema de pastelería destinada a relleno, cobertura o acompañamiento.",
+      "funcion": "Aportar sabor, humedad y textura sin desestabilizar el montaje.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 1, recetas básicas"
+      ]
+    },
+    {
+      "termino": "Crema de limón",
+      "alias": [],
+      "categoria": "Cremas y rellenos",
+      "definicion": "Crema de pastelería destinada a relleno, cobertura o acompañamiento.",
+      "funcion": "Aportar sabor, humedad y textura sin desestabilizar el montaje.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 1, recetas básicas"
+      ]
+    },
+    {
+      "termino": "Crema de mantequilla",
+      "alias": [],
+      "categoria": "Cremas y rellenos",
+      "definicion": "Crema de pastelería destinada a relleno, cobertura o acompañamiento.",
+      "funcion": "Aportar sabor, humedad y textura sin desestabilizar el montaje.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 1, recetas básicas"
+      ]
+    },
+    {
+      "termino": "Crema inglesa",
+      "alias": [],
+      "categoria": "Cremas y rellenos",
+      "definicion": "Crema de pastelería destinada a relleno, cobertura o acompañamiento.",
+      "funcion": "Aportar sabor, humedad y textura sin desestabilizar el montaje.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 1, recetas básicas"
+      ]
+    },
+    {
+      "termino": "Ganache de chocolate",
+      "alias": [],
+      "categoria": "Cremas y rellenos",
+      "definicion": "Crema de pastelería destinada a relleno, cobertura o acompañamiento.",
+      "funcion": "Aportar sabor, humedad y textura sin desestabilizar el montaje.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 1, recetas básicas"
+      ]
+    },
+    {
+      "termino": "Mousse de chocolate",
+      "alias": [],
+      "categoria": "Cremas y rellenos",
+      "definicion": "Preparación aireada cuya estructura depende de una emulsión y un montado controlados.",
+      "funcion": "Aportar volumen y ligereza con estabilidad suficiente para el servicio.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 2, cremas, torrijas y crepes"
+      ]
+    },
+    {
+      "termino": "Nata chantillí",
+      "alias": [],
+      "categoria": "Cremas y rellenos",
+      "definicion": "Crema de pastelería destinada a relleno, cobertura o acompañamiento.",
+      "funcion": "Aportar sabor, humedad y textura sin desestabilizar el montaje.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 1, recetas básicas"
+      ]
+    },
+    {
+      "termino": "Crepes",
+      "alias": [],
+      "categoria": "Pastelería de sartén",
+      "definicion": "Elaboración cocida por contacto directo en sartén o plancha.",
+      "funcion": "Obtener cocción uniforme, color controlado y centro tierno.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 2, cremas, torrijas y crepes"
+      ]
+    },
+    {
+      "termino": "Torrijas",
+      "alias": [],
+      "categoria": "Pastelería de sartén",
+      "definicion": "Elaboración cocida por contacto directo en sartén o plancha.",
+      "funcion": "Obtener cocción uniforme, color controlado y centro tierno.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 2, cremas, torrijas y crepes"
+      ]
+    },
+    {
+      "termino": "Tortitas con arándanos",
+      "alias": [],
+      "categoria": "Pastelería de sartén",
+      "definicion": "Elaboración cocida por contacto directo en sartén o plancha.",
+      "funcion": "Obtener cocción uniforme, color controlado y centro tierno.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 2, cremas, torrijas y crepes"
+      ]
+    },
+    {
+      "termino": "Bollos ingleses",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Masa que requiere control de hidratación, desarrollo y reposo antes de formar.",
+      "funcion": "Obtener una base regular con textura y contracción controladas.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Cannelés",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Postre ligado por cocción suave de huevo, almidón o lácteo.",
+      "funcion": "Conseguir una textura uniforme sin corte ni sobrecocción.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Cookies blandos",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Masa porcionada y horneada con humedad baja o centro deliberadamente tierno.",
+      "funcion": "Lograr tamaño, color y textura repetibles.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Cookies de chocolate",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Masa porcionada y horneada con humedad baja o centro deliberadamente tierno.",
+      "funcion": "Lograr tamaño, color y textura repetibles.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Cupcakes black & white",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Batido horneado de formato individual o familiar.",
+      "funcion": "Crear una miga regular, húmeda y estable para corte o consumo directo.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Cupcakes de chocolate",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Batido horneado de formato individual o familiar.",
+      "funcion": "Crear una miga regular, húmeda y estable para corte o consumo directo.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Cupcakes rosa",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Batido horneado de formato individual o familiar.",
+      "funcion": "Crear una miga regular, húmeda y estable para corte o consumo directo.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Donuts",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Masa fermentada o impulsada cocida por inmersión en grasa.",
+      "funcion": "Obtener expansión uniforme sin absorción excesiva de aceite.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Financiers de té matcha",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Batido horneado de formato individual o familiar.",
+      "funcion": "Crear una miga regular, húmeda y estable para corte o consumo directo.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Galletas bretonas",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Masa porcionada y horneada con humedad baja o centro deliberadamente tierno.",
+      "funcion": "Lograr tamaño, color y textura repetibles.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Galletas especiadas",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Masa porcionada y horneada con humedad baja o centro deliberadamente tierno.",
+      "funcion": "Lograr tamaño, color y textura repetibles.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Casi unas Oreo",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Masa porcionada y horneada con humedad baja o centro deliberadamente tierno.",
+      "funcion": "Lograr tamaño, color y textura repetibles.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Macarons de caramelo",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Pastelito de dos conchas de almendra y merengue con relleno.",
+      "funcion": "Conseguir conchas lisas, pie regular y maduración equilibrada.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Macarons de chocolate",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Pastelito de dos conchas de almendra y merengue con relleno.",
+      "funcion": "Conseguir conchas lisas, pie regular y maduración equilibrada.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Macarons de fresa",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Pastelito de dos conchas de almendra y merengue con relleno.",
+      "funcion": "Conseguir conchas lisas, pie regular y maduración equilibrada.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Macarons de vainilla",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Pastelito de dos conchas de almendra y merengue con relleno.",
+      "funcion": "Conseguir conchas lisas, pie regular y maduración equilibrada.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Magdalenas",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Batido horneado de formato individual o familiar.",
+      "funcion": "Crear una miga regular, húmeda y estable para corte o consumo directo.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Mini merengues de colores",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Preparación aireada de claras y azúcar, secada o cocida según el formato.",
+      "funcion": "Fijar una espuma estable con exterior seco y textura prevista.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Muffins con arándanos",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Batido horneado de formato individual o familiar.",
+      "funcion": "Crear una miga regular, húmeda y estable para corte o consumo directo.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Muffins de plátano",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Batido horneado de formato individual o familiar.",
+      "funcion": "Crear una miga regular, húmeda y estable para corte o consumo directo.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Pavlova",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Preparación aireada de claras y azúcar, secada o cocida según el formato.",
+      "funcion": "Fijar una espuma estable con exterior seco y textura prevista.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Sablés de nueces",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Masa porcionada y horneada con humedad baja o centro deliberadamente tierno.",
+      "funcion": "Lograr tamaño, color y textura repetibles.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Torre de merengues",
+      "alias": [],
+      "categoria": "Pastelitos y galletas",
+      "definicion": "Preparación aireada de claras y azúcar, secada o cocida según el formato.",
+      "funcion": "Fijar una espuma estable con exterior seco y textura prevista.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Lionesas",
+      "alias": [],
+      "categoria": "Piezas rellenas",
+      "definicion": "Pieza basada en masa escaldada que se expande por vapor.",
+      "funcion": "Formar una cavidad seca y regular apta para relleno.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Lionesas cubiertas de chocolate",
+      "alias": [],
+      "categoria": "Piezas rellenas",
+      "definicion": "Pieza basada en masa escaldada que se expande por vapor.",
+      "funcion": "Formar una cavidad seca y regular apta para relleno.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Lionesas de chantillí",
+      "alias": [],
+      "categoria": "Piezas rellenas",
+      "definicion": "Pieza basada en masa escaldada que se expande por vapor.",
+      "funcion": "Formar una cavidad seca y regular apta para relleno.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Lionesas de praliné",
+      "alias": [],
+      "categoria": "Piezas rellenas",
+      "definicion": "Pieza basada en masa escaldada que se expande por vapor.",
+      "funcion": "Formar una cavidad seca y regular apta para relleno.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Petisús de caramelo",
+      "alias": [],
+      "categoria": "Piezas rellenas",
+      "definicion": "Pieza basada en masa escaldada que se expande por vapor.",
+      "funcion": "Formar una cavidad seca y regular apta para relleno.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Petisús de chocolate",
+      "alias": [],
+      "categoria": "Piezas rellenas",
+      "definicion": "Pieza basada en masa escaldada que se expande por vapor.",
+      "funcion": "Formar una cavidad seca y regular apta para relleno.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Profiteroles",
+      "alias": [],
+      "categoria": "Piezas rellenas",
+      "definicion": "Pieza basada en masa escaldada que se expande por vapor.",
+      "funcion": "Formar una cavidad seca y regular apta para relleno.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Arroz con leche",
+      "alias": [],
+      "categoria": "Postres de cuchara",
+      "definicion": "Postre ligado por cocción suave de huevo, almidón o lácteo.",
+      "funcion": "Conseguir una textura uniforme sin corte ni sobrecocción.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 2, cremas, torrijas y crepes"
+      ]
+    },
+    {
+      "termino": "Crema quemada",
+      "alias": [],
+      "categoria": "Postres de cuchara",
+      "definicion": "Postre ligado por cocción suave de huevo, almidón o lácteo.",
+      "funcion": "Conseguir una textura uniforme sin corte ni sobrecocción.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 2, cremas, torrijas y crepes"
+      ]
+    },
+    {
+      "termino": "Flan",
+      "alias": [],
+      "categoria": "Postres de cuchara",
+      "definicion": "Postre ligado por cocción suave de huevo, almidón o lácteo.",
+      "funcion": "Conseguir una textura uniforme sin corte ni sobrecocción.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 2, cremas, torrijas y crepes"
+      ]
+    },
+    {
+      "termino": "Isla flotante",
+      "alias": [],
+      "categoria": "Postres de cuchara",
+      "definicion": "Postre compuesto por varias preparaciones ensambladas en un orden definido.",
+      "funcion": "Equilibrar estructura, humedad y sabor en el corte final.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 2, cremas, torrijas y crepes"
+      ]
+    },
+    {
+      "termino": "Panna cotta",
+      "alias": [],
+      "categoria": "Postres de cuchara",
+      "definicion": "Postre estabilizado mediante gelificación y enfriado.",
+      "funcion": "Lograr una textura limpia que conserve forma y cremosidad.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 2, cremas, torrijas y crepes"
+      ]
+    },
+    {
+      "termino": "Caramelo",
+      "alias": [],
+      "categoria": "Salsas, baños y acabados",
+      "definicion": "Preparación fluida o semilíquida para acompañar, rellenar o terminar.",
+      "funcion": "Concentrar sabor y aportar contraste manteniendo una viscosidad repetible.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 1, recetas básicas"
+      ]
+    },
+    {
+      "termino": "Caramelo salado",
+      "alias": [],
+      "categoria": "Salsas, baños y acabados",
+      "definicion": "Preparación fluida o semilíquida para acompañar, rellenar o terminar.",
+      "funcion": "Concentrar sabor y aportar contraste manteniendo una viscosidad repetible.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 1, recetas básicas"
+      ]
+    },
+    {
+      "termino": "Coulis de frutos rojos",
+      "alias": [],
+      "categoria": "Salsas, baños y acabados",
+      "definicion": "Preparación fluida o semilíquida para acompañar, rellenar o terminar.",
+      "funcion": "Concentrar sabor y aportar contraste manteniendo una viscosidad repetible.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 1, recetas básicas"
+      ]
+    },
+    {
+      "termino": "Glaseado",
+      "alias": [],
+      "categoria": "Salsas, baños y acabados",
+      "definicion": "Acabado aplicado en capa fina sobre una pieza fría o templada.",
+      "funcion": "Proteger, dar brillo y completar sabor y apariencia.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 1, recetas básicas"
+      ]
+    },
+    {
+      "termino": "Glaseado de chocolate",
+      "alias": [],
+      "categoria": "Salsas, baños y acabados",
+      "definicion": "Acabado aplicado en capa fina sobre una pieza fría o templada.",
+      "funcion": "Proteger, dar brillo y completar sabor y apariencia.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 1, recetas básicas"
+      ]
+    },
+    {
+      "termino": "Glaseado de queso crema",
+      "alias": [],
+      "categoria": "Salsas, baños y acabados",
+      "definicion": "Acabado aplicado en capa fina sobre una pieza fría o templada.",
+      "funcion": "Proteger, dar brillo y completar sabor y apariencia.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 3, pasteles fáciles"
+      ]
+    },
+    {
+      "termino": "Glaseado de sirope de arce",
+      "alias": [],
+      "categoria": "Salsas, baños y acabados",
+      "definicion": "Acabado aplicado en capa fina sobre una pieza fría o templada.",
+      "funcion": "Proteger, dar brillo y completar sabor y apariencia.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 5, pastelitos y galletas"
+      ]
+    },
+    {
+      "termino": "Salsa de chocolate",
+      "alias": [],
+      "categoria": "Salsas, baños y acabados",
+      "definicion": "Preparación fluida o semilíquida para acompañar, rellenar o terminar.",
+      "funcion": "Concentrar sabor y aportar contraste manteniendo una viscosidad repetible.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 1, recetas básicas"
+      ]
+    },
+    {
+      "termino": "Tarta de chocolate",
+      "alias": [],
+      "categoria": "Tartas horneadas",
+      "definicion": "Tarta construida sobre una base y uno o más rellenos horneados o montados.",
+      "funcion": "Conseguir base cocida, relleno estable y corte definido.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 6, tartas"
+      ]
+    },
+    {
+      "termino": "Tarta de flan",
+      "alias": [],
+      "categoria": "Tartas horneadas",
+      "definicion": "Tarta construida sobre una base y uno o más rellenos horneados o montados.",
+      "funcion": "Conseguir base cocida, relleno estable y corte definido.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 6, tartas"
+      ]
+    },
+    {
+      "termino": "Tarta de limón merengada",
+      "alias": [],
+      "categoria": "Tartas horneadas",
+      "definicion": "Tarta construida sobre una base y uno o más rellenos horneados o montados.",
+      "funcion": "Conseguir base cocida, relleno estable y corte definido.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 6, tartas"
+      ]
+    },
+    {
+      "termino": "Tarta de pecanas",
+      "alias": [],
+      "categoria": "Tartas horneadas",
+      "definicion": "Tarta construida sobre una base y uno o más rellenos horneados o montados.",
+      "funcion": "Conseguir base cocida, relleno estable y corte definido.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 6, tartas"
+      ]
+    },
+    {
+      "termino": "Tarta de ruibarbo",
+      "alias": [],
+      "categoria": "Tartas horneadas",
+      "definicion": "Tarta construida sobre una base y uno o más rellenos horneados o montados.",
+      "funcion": "Conseguir base cocida, relleno estable y corte definido.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 6, tartas"
+      ]
+    },
+    {
+      "termino": "Tarta de vainilla",
+      "alias": [],
+      "categoria": "Tartas horneadas",
+      "definicion": "Tarta construida sobre una base y uno o más rellenos horneados o montados.",
+      "funcion": "Conseguir base cocida, relleno estable y corte definido.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 6, tartas"
+      ]
+    },
+    {
+      "termino": "Tarta fina de manzanas",
+      "alias": [],
+      "categoria": "Tartas horneadas",
+      "definicion": "Tarta construida sobre una base y uno o más rellenos horneados o montados.",
+      "funcion": "Conseguir base cocida, relleno estable y corte definido.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 6, tartas"
+      ]
+    },
+    {
+      "termino": "Tarta Tatin",
+      "alias": [],
+      "categoria": "Tartas horneadas",
+      "definicion": "Tarta construida sobre una base y uno o más rellenos horneados o montados.",
+      "funcion": "Conseguir base cocida, relleno estable y corte definido.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 6, tartas"
+      ]
+    },
+    {
+      "termino": "Tartaletas de fresa",
+      "alias": [],
+      "categoria": "Tartas horneadas",
+      "definicion": "Tarta construida sobre una base y uno o más rellenos horneados o montados.",
+      "funcion": "Conseguir base cocida, relleno estable y corte definido.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 6, tartas"
+      ]
+    },
+    {
+      "termino": "Tartaletas de kiwi y mascarpone",
+      "alias": [],
+      "categoria": "Tartas horneadas",
+      "definicion": "Tarta construida sobre una base y uno o más rellenos horneados o montados.",
+      "funcion": "Conseguir base cocida, relleno estable y corte definido.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 6, tartas"
+      ]
+    },
+    {
+      "termino": "Brazo de gitano",
+      "alias": [],
+      "categoria": "Tartas montadas",
+      "definicion": "Bizcocho fino enrollado con un relleno estable.",
+      "funcion": "Conseguir una espiral continua sin roturas ni expulsión del relleno.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Charlotte de chocolate",
+      "alias": [],
+      "categoria": "Tartas montadas",
+      "definicion": "Postre compuesto por varias preparaciones ensambladas en un orden definido.",
+      "funcion": "Equilibrar estructura, humedad y sabor en el corte final.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Fiadone",
+      "alias": [],
+      "categoria": "Tartas montadas",
+      "definicion": "Postre ligado por cocción suave de huevo, almidón o lácteo.",
+      "funcion": "Conseguir una textura uniforme sin corte ni sobrecocción.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Milhojas",
+      "alias": [],
+      "categoria": "Tartas montadas",
+      "definicion": "Montaje basado en láminas de masa hojaldrada y rellenos.",
+      "funcion": "Conservar capas crujientes y un corte limpio.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Mont-Blanc",
+      "alias": [],
+      "categoria": "Tartas montadas",
+      "definicion": "Postre compuesto por varias preparaciones ensambladas en un orden definido.",
+      "funcion": "Equilibrar estructura, humedad y sabor en el corte final.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Paris-Brest",
+      "alias": [],
+      "categoria": "Tartas montadas",
+      "definicion": "Pieza basada en masa escaldada que se expande por vapor.",
+      "funcion": "Formar una cavidad seca y regular apta para relleno.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Pastel de galletas",
+      "alias": [],
+      "categoria": "Tartas montadas",
+      "definicion": "Postre compuesto por varias preparaciones ensambladas en un orden definido.",
+      "funcion": "Equilibrar estructura, humedad y sabor en el corte final.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Pastel de semillas de amapola",
+      "alias": [],
+      "categoria": "Tartas montadas",
+      "definicion": "Batido horneado de formato individual o familiar.",
+      "funcion": "Crear una miga regular, húmeda y estable para corte o consumo directo.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Saint-Honoré rosa",
+      "alias": [],
+      "categoria": "Tartas montadas",
+      "definicion": "Postre compuesto por varias preparaciones ensambladas en un orden definido.",
+      "funcion": "Equilibrar estructura, humedad y sabor en el corte final.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Selva negra",
+      "alias": [],
+      "categoria": "Tartas montadas",
+      "definicion": "Postre compuesto por varias preparaciones ensambladas en un orden definido.",
+      "funcion": "Equilibrar estructura, humedad y sabor en el corte final.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Tarta de mascarpone",
+      "alias": [],
+      "categoria": "Tartas montadas",
+      "definicion": "Postre compuesto por varias preparaciones ensambladas en un orden definido.",
+      "funcion": "Equilibrar estructura, humedad y sabor en el corte final.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Tarta de queso clásica",
+      "alias": [],
+      "categoria": "Tartas montadas",
+      "definicion": "Postre ligado por cocción suave de huevo, almidón o lácteo.",
+      "funcion": "Conseguir una textura uniforme sin corte ni sobrecocción.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Tarta de Reyes",
+      "alias": [],
+      "categoria": "Tartas montadas",
+      "definicion": "Montaje basado en láminas de masa hojaldrada y rellenos.",
+      "funcion": "Conservar capas crujientes y un corte limpio.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Tarta Ópera casera",
+      "alias": [],
+      "categoria": "Tartas montadas",
+      "definicion": "Postre compuesto por varias preparaciones ensambladas en un orden definido.",
+      "funcion": "Equilibrar estructura, humedad y sabor en el corte final.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Tiramisú",
+      "alias": [],
+      "categoria": "Tartas montadas",
+      "definicion": "Postre compuesto por varias preparaciones ensambladas en un orden definido.",
+      "funcion": "Equilibrar estructura, humedad y sabor en el corte final.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Tronco de café",
+      "alias": [],
+      "categoria": "Tartas montadas",
+      "definicion": "Bizcocho fino enrollado con un relleno estable.",
+      "funcion": "Conseguir una espiral continua sin roturas ni expulsión del relleno.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    },
+    {
+      "termino": "Vacherin",
+      "alias": [],
+      "categoria": "Tartas montadas",
+      "definicion": "Postre montado que depende de congelación o semicongelación para su estructura.",
+      "funcion": "Mantener volumen, corte y contraste tras el atemperado.",
+      "control": "Validar fórmula, peso, temperatura, tiempo, rendimiento, alérgenos y vida útil en obrador antes de vender.",
+      "fichas": [],
+      "fuentes": [
+        "Marianne Magnier, Pastelería: 100 recetas ilustradas paso a paso (Grijalbo), cap. 4, rellenos y montados"
+      ]
+    }
+  ]
+}

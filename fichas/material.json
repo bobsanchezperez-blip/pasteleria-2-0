@@ -1,0 +1,1076 @@
+{
+ "version": 1,
+ "fuentes": {
+  "lcb": {
+   "nombre": "Le Cordon Bleu",
+   "titulo": "Kit de panadería y pastelería del alumno",
+   "url": "https://www.cordonbleu.edu/Files/TBNAEN48949.pdf?version=20230203010907272"
+  },
+  "lcb_madrid": {
+   "nombre": "Le Cordon Bleu Madrid",
+   "titulo": "Kit y uniformes del alumno",
+   "url": "https://www.cordonbleu.edu/madrid/students-kit/en"
+  },
+  "cia": {
+   "nombre": "The Culinary Institute of America",
+   "titulo": "Baking & Pastry Tool Kit",
+   "url": "https://www2.ciachef.edu/purl/bakingpastrytoolkit.html"
+  },
+  "escoffier": {
+   "nombre": "Auguste Escoffier School",
+   "titulo": "Pastry Toolkit",
+   "url": "https://shop.escoffier.edu/product/pastry-toolkit/"
+  },
+  "ice": {
+   "nombre": "Institute of Culinary Education",
+   "titulo": "Recomendaciones de sus chefs instructores",
+   "url": "https://www.ice.edu/blog/baking-gift-guide-for-bakers"
+  },
+  "calemi": {
+   "nombre": "Calemi",
+   "titulo": "10 utensilios indispensables en pastelería profesional",
+   "url": "https://www.calemi.com/blog/es/10-utensilios-indispensables-pasteleria-profesional/"
+  },
+  "chefs": {
+   "nombre": "Pasteleros profesionales",
+   "titulo": "Jacques Torres, Dominique Ansel, Kelly Fields y otros (recopilación)",
+   "url": "https://www.abigailabesamis.com/blog/2019/5/17/these-are-the-baking-tools-that-pastry-chefs-really-use"
+  },
+  "obrador": {
+   "nombre": "Práctica de obrador",
+   "titulo": "Necesario para las técnicas de las fichas de Pastelería 2.0",
+   "url": null
+  },
+  "bobmoulds": {
+   "nombre": "Proceso Bobmoulds",
+   "titulo": "Fabricación de moldes propios de silicona",
+   "url": null
+  }
+ },
+ "categorias": [
+  {
+   "id": "medir",
+   "nombre": "Medir y pesar"
+  },
+  {
+   "id": "mezclar",
+   "nombre": "Mezclar, batir y emulsionar"
+  },
+  {
+   "id": "tamizar",
+   "nombre": "Tamizar y colar"
+  },
+  {
+   "id": "cortar",
+   "nombre": "Cortar y rallar"
+  },
+  {
+   "id": "extender",
+   "nombre": "Extender y hornear en plano"
+  },
+  {
+   "id": "moldes",
+   "nombre": "Moldes y montaje"
+  },
+  {
+   "id": "decorar",
+   "nombre": "Manga, alisado y decoración"
+  },
+  {
+   "id": "chocolate",
+   "nombre": "Chocolate y azúcar"
+  },
+  {
+   "id": "coccion",
+   "nombre": "Cocción"
+  },
+  {
+   "id": "frio",
+   "nombre": "Frío y conservación"
+  },
+  {
+   "id": "higiene",
+   "nombre": "Higiene, seguridad y uniforme"
+  },
+  {
+   "id": "moldeo",
+   "nombre": "Fabricar moldes propios"
+  }
+ ],
+ "niveles": {
+  "imprescindible": "Imprescindible",
+  "profesional": "Profesional",
+  "especializado": "Especializado",
+  "basico": "Básico de apoyo"
+ },
+ "material": [
+  {
+   "id": "bascula",
+   "nombre": "Báscula de precisión",
+   "categoria": "medir",
+   "nivel": "imprescindible",
+   "descripcion": "Báscula digital que pesa al gramo; mejor si tiene una segunda de 0,1 g para gelificantes y aditivos.",
+   "uso": "Todas las fórmulas de las fichas van en gramos: pesar sustituye a medir por volumen y hace el resultado repetible.",
+   "comprar": "Precisión de 1 g hasta 5 kg y otra de 0,1 g hasta 500 g; tara y plato lavable.",
+   "fuentes": [
+    "escoffier",
+    "ice",
+    "calemi",
+    "chefs"
+   ],
+   "cita": "Dominique Ansel: «todo debe medirse, con precisión»",
+   "detectar": "."
+  },
+  {
+   "id": "termometro",
+   "nombre": "Termómetro de sonda digital",
+   "categoria": "medir",
+   "nivel": "imprescindible",
+   "descripcion": "Termómetro de pincho con lectura rápida.",
+   "uso": "Controla el glaseado espejo (30–32 °C de aplicación), los almíbares, las cremas anglesas y el templado.",
+   "comprar": "Rango de −50 a 250 °C, lectura en 3–5 s y sonda de acero lavable.",
+   "fuentes": [
+    "lcb",
+    "cia",
+    "escoffier",
+    "calemi"
+   ],
+   "cita": "",
+   "detectar": "°\\s?c"
+  },
+  {
+   "id": "termometro_ir",
+   "nombre": "Termómetro de infrarrojos",
+   "categoria": "medir",
+   "nivel": "profesional",
+   "descripcion": "Mide la temperatura de una superficie sin tocarla.",
+   "uso": "Comprueba al instante la temperatura del chocolate, del glaseado o de la pieza congelada antes de glasear.",
+   "comprar": "Emisividad ajustable; complementa, no sustituye, a la sonda.",
+   "fuentes": [
+    "chefs"
+   ],
+   "cita": "Jacques Torres lo usa para templar chocolate",
+   "detectar": "templ|glasea"
+  },
+  {
+   "id": "refractometro",
+   "nombre": "Refractómetro (°Brix)",
+   "categoria": "medir",
+   "nivel": "especializado",
+   "descripcion": "Mide la concentración de azúcar de un líquido.",
+   "uso": "Ajusta almíbares de emborrachar, confituras y sorbetes sin depender de la receta.",
+   "comprar": "Escala 0–90 °Brix o dos aparatos: 0–32 y 28–62.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "almibar|confit|jarabe"
+  },
+  {
+   "id": "temporizador",
+   "nombre": "Temporizador",
+   "categoria": "medir",
+   "nivel": "imprescindible",
+   "descripcion": "Reloj de cuenta atrás, mejor con varios tiempos.",
+   "uso": "Hidrataciones, reposos y horneados; el modo cocina de las fichas también trae temporizadores.",
+   "comprar": "Varios canales y alarma fuerte.",
+   "fuentes": [
+    "lcb"
+   ],
+   "cita": "",
+   "detectar": "minut"
+  },
+  {
+   "id": "regla",
+   "nombre": "Regla graduada de acero",
+   "categoria": "medir",
+   "nivel": "imprescindible",
+   "descripcion": "Regla metálica larga.",
+   "uso": "Corta bandas de bizcocho, mide grosores y marca porciones iguales.",
+   "comprar": "Acero inoxidable de 50 cm.",
+   "fuentes": [
+    "lcb",
+    "cia"
+   ],
+   "cita": "",
+   "detectar": "cortar|bandas"
+  },
+  {
+   "id": "cucharas_medidoras",
+   "nombre": "Cucharas y tazas medidoras",
+   "categoria": "medir",
+   "nivel": "basico",
+   "descripcion": "Medidas de volumen.",
+   "uso": "Sirven para recetas en volumen; en pastelería profesional se prefiere pesar.",
+   "comprar": "Acero inoxidable.",
+   "fuentes": [
+    "cia",
+    "escoffier"
+   ],
+   "cita": "",
+   "detectar": "$^"
+  },
+  {
+   "id": "planetaria",
+   "nombre": "Batidora planetaria",
+   "categoria": "mezclar",
+   "nivel": "imprescindible",
+   "descripcion": "Batidora de pie con varilla, pala y gancho.",
+   "uso": "Monta merengues, semimonta nata para mousses, emulsiona financier y amasa sablés.",
+   "comprar": "Bol de 5 L o más, motor potente y varilla de acero.",
+   "fuentes": [
+    "ice",
+    "calemi"
+   ],
+   "cita": "Ravindra Verma (ICE): «lo esencial para un aspirante a pastelero»",
+   "detectar": "montar|semimont|montad|merengue|batir|blanquear|cremar"
+  },
+  {
+   "id": "turmix",
+   "nombre": "Batidora de mano (túrmix)",
+   "categoria": "mezclar",
+   "nivel": "imprescindible",
+   "descripcion": "Batidora de inmersión.",
+   "uso": "Emulsiona ganaches y glaseados espejo sin meter aire y tritura purés.",
+   "comprar": "Pie largo de acero y velocidad variable.",
+   "fuentes": [
+    "chefs"
+   ],
+   "cita": "Jacques Torres la usa en el trabajo de chocolate",
+   "detectar": "emulsion|turmix|triturar"
+  },
+  {
+   "id": "varilla",
+   "nombre": "Varilla de globo",
+   "categoria": "mezclar",
+   "nivel": "imprescindible",
+   "descripcion": "Batidor manual de varillas.",
+   "uso": "Mezcla cremas, incorpora aire a mano y deshace grumos.",
+   "comprar": "Varillas finas y mango sellado; 25–30 cm.",
+   "fuentes": [
+    "cia",
+    "escoffier"
+   ],
+   "cita": "",
+   "detectar": "varilla|mezclar|batir"
+  },
+  {
+   "id": "lengua",
+   "nombre": "Espátula de silicona (lengua)",
+   "categoria": "mezclar",
+   "nivel": "imprescindible",
+   "descripcion": "Espátula flexible resistente al calor.",
+   "uso": "Integra la nata semimontada en la mousse con movimientos envolventes y rebaña los bols.",
+   "comprar": "Silicona de una pieza que aguante 250 °C.",
+   "fuentes": [
+    "lcb",
+    "cia",
+    "escoffier",
+    "ice",
+    "calemi"
+   ],
+   "cita": "Keiry Palma (ICE): plegar, rebañar y extender",
+   "detectar": "envolv|incorpor|integr"
+  },
+  {
+   "id": "rasqueta_bol",
+   "nombre": "Rasqueta de bol flexible",
+   "categoria": "mezclar",
+   "nivel": "imprescindible",
+   "descripcion": "Rasqueta de plástico curva.",
+   "uso": "Rebaña masas y cremas del bol y alisa capas finas.",
+   "comprar": "Plástico flexible apto para alimentos.",
+   "fuentes": [
+    "escoffier",
+    "ice",
+    "chefs"
+   ],
+   "cita": "Chelsea Burgess (ICE): «absolutamente esencial»",
+   "detectar": "."
+  },
+  {
+   "id": "rasqueta_banco",
+   "nombre": "Rasqueta de banco (acero)",
+   "categoria": "mezclar",
+   "nivel": "imprescindible",
+   "descripcion": "Rasqueta rígida con mango.",
+   "uso": "Corta masas, limpia la mesa, trabaja el chocolate en el mármol y alisa los laterales de una tarta.",
+   "comprar": "Hoja de acero con borde recto.",
+   "fuentes": [
+    "lcb",
+    "cia",
+    "escoffier",
+    "chefs"
+   ],
+   "cita": "Kelly Fields: «útil en casi cualquier tarea»",
+   "detectar": "templ|masa"
+  },
+  {
+   "id": "robot_calor",
+   "nombre": "Robot de cocina con calor",
+   "categoria": "mezclar",
+   "nivel": "especializado",
+   "descripcion": "Robot que tritura, mezcla y calienta a la vez.",
+   "uso": "Cremas pasteleras, curds y praliné con control de temperatura.",
+   "comprar": "Control de temperatura al grado y vaso de acero.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "curd|pralin"
+  },
+  {
+   "id": "tamiz",
+   "nombre": "Tamiz de tambor",
+   "categoria": "tamizar",
+   "nivel": "imprescindible",
+   "descripcion": "Cedazo plano de malla fina.",
+   "uso": "Tamiza harina, polvo de almendra y azúcar glas para dacquoise, financier y macarons.",
+   "comprar": "Malla de acero de unos 25 cm.",
+   "fuentes": [
+    "calemi",
+    "chefs"
+   ],
+   "cita": "Candace Nelson: tamizar azúcar glas rápido",
+   "detectar": "tamiz"
+  },
+  {
+   "id": "colador",
+   "nombre": "Colador chino fino",
+   "categoria": "tamizar",
+   "nivel": "imprescindible",
+   "descripcion": "Colador cónico de malla fina.",
+   "uso": "Cuela anglesas, cremosos y glaseados para quitar grumos y burbujas.",
+   "comprar": "Malla fina reforzada.",
+   "fuentes": [
+    "ice"
+   ],
+   "cita": "Kathryn Gordon (ICE): tamizar, colar semillas y cuajos",
+   "detectar": "colar|cuela"
+  },
+  {
+   "id": "cuchillo_sierra",
+   "nombre": "Cuchillo de sierra largo",
+   "categoria": "cortar",
+   "nivel": "imprescindible",
+   "descripcion": "Cuchillo de hoja larga con dientes.",
+   "uso": "Corta bizcochos en capas y nivela bases.",
+   "comprar": "Hoja de 30–35 cm.",
+   "fuentes": [
+    "cia",
+    "escoffier",
+    "calemi"
+   ],
+   "cita": "",
+   "detectar": "bizcocho|biscuit|nivel"
+  },
+  {
+   "id": "cuchillo_entremet",
+   "nombre": "Cuchillo de entremets",
+   "categoria": "cortar",
+   "nivel": "profesional",
+   "descripcion": "Cuchillo largo y fino de hoja lisa.",
+   "uso": "Porciona entremets y tartas con un corte limpio (calentado en agua).",
+   "comprar": "Hoja de 28 cm.",
+   "fuentes": [
+    "lcb"
+   ],
+   "cita": "",
+   "detectar": "porcion|cortar"
+  },
+  {
+   "id": "cuchillo_cocinero",
+   "nombre": "Cuchillo de cocinero",
+   "categoria": "cortar",
+   "nivel": "imprescindible",
+   "descripcion": "Cuchillo de uso general.",
+   "uso": "Pica chocolate, frutos secos y fruta.",
+   "comprar": "Hoja de 20–25 cm.",
+   "fuentes": [
+    "lcb",
+    "cia",
+    "escoffier"
+   ],
+   "cita": "",
+   "detectar": "picar|trocear"
+  },
+  {
+   "id": "puntilla",
+   "nombre": "Puntilla",
+   "categoria": "cortar",
+   "nivel": "imprescindible",
+   "descripcion": "Cuchillo pequeño.",
+   "uso": "Pela y corta fruta, abre vainas de vainilla.",
+   "comprar": "Hoja de 9–10 cm.",
+   "fuentes": [
+    "lcb",
+    "cia",
+    "escoffier"
+   ],
+   "cita": "",
+   "detectar": "vainilla|fruta"
+  },
+  {
+   "id": "microplane",
+   "nombre": "Rallador fino (tipo Microplane)",
+   "categoria": "cortar",
+   "nivel": "imprescindible",
+   "descripcion": "Rallador de cuchillas finas.",
+   "uso": "Saca la ralladura de cítricos sin la parte blanca y ralla chocolate o especias.",
+   "comprar": "Hoja de acero afilada y mango cómodo.",
+   "fuentes": [
+    "escoffier",
+    "chefs"
+   ],
+   "cita": "Kristen Tomlan: ralladura, virutas de chocolate y canela",
+   "detectar": "rallad"
+  },
+  {
+   "id": "cortapastas",
+   "nombre": "Cortapastas redondos (lisos y rizados)",
+   "categoria": "cortar",
+   "nivel": "imprescindible",
+   "descripcion": "Juego de aros cortantes de varios diámetros.",
+   "uso": "Corta bases de bizcocho y sablé a la medida del molde y del inserto.",
+   "comprar": "Acero inoxidable en caja, de 2 a 12 cm.",
+   "fuentes": [
+    "cia",
+    "ice"
+   ],
+   "cita": "Luisa DeGirolamo (ICE): galletas, tartas, chocolate",
+   "detectar": "cortar|base|disco"
+  },
+  {
+   "id": "tijeras",
+   "nombre": "Tijeras de cocina",
+   "categoria": "cortar",
+   "nivel": "basico",
+   "descripcion": "Tijeras de acero.",
+   "uso": "Recortan acetato, papel sulfurizado y mangas.",
+   "comprar": "Desmontables para lavar.",
+   "fuentes": [
+    "lcb",
+    "cia"
+   ],
+   "cita": "",
+   "detectar": "$^"
+  },
+  {
+   "id": "rueda",
+   "nombre": "Rueda cortapizzas",
+   "categoria": "cortar",
+   "nivel": "basico",
+   "descripcion": "Cortador de rueda.",
+   "uso": "Corta masas laminadas y bandas de bizcocho.",
+   "comprar": "Rueda de acero.",
+   "fuentes": [
+    "cia",
+    "escoffier"
+   ],
+   "cita": "",
+   "detectar": "$^"
+  },
+  {
+   "id": "pelador",
+   "nombre": "Pelador",
+   "categoria": "cortar",
+   "nivel": "basico",
+   "descripcion": "Pelador de hoja móvil.",
+   "uso": "Pela fruta para compotas y confits.",
+   "comprar": "Hoja de acero en Y.",
+   "fuentes": [
+    "cia",
+    "escoffier"
+   ],
+   "cita": "",
+   "detectar": "pelar"
+  },
+  {
+   "id": "sacabolas",
+   "nombre": "Sacabolas",
+   "categoria": "cortar",
+   "nivel": "basico",
+   "descripcion": "Cuchara semiesférica.",
+   "uso": "Bolas de fruta y quenelles pequeñas para decorar.",
+   "comprar": "Doble, de acero.",
+   "fuentes": [
+    "cia",
+    "escoffier"
+   ],
+   "cita": "",
+   "detectar": "$^"
+  },
+  {
+   "id": "rodillo",
+   "nombre": "Rodillo",
+   "categoria": "extender",
+   "nivel": "imprescindible",
+   "descripcion": "Rodillo de madera o de acero.",
+   "uso": "Estira sablés y masas para fondos y crujientes.",
+   "comprar": "Sin asas y de 40–50 cm.",
+   "fuentes": [
+    "lcb"
+   ],
+   "cita": "",
+   "detectar": "estirar|sable|masa"
+  },
+  {
+   "id": "reglas_grosor",
+   "nombre": "Reglas de grosor",
+   "categoria": "extender",
+   "nivel": "profesional",
+   "descripcion": "Pares de listones de 2 a 10 mm.",
+   "uso": "Estiran masas al mismo grosor y extienden placas regulares de crujiente.",
+   "comprar": "Juego de acero o aluminio.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "crujiente|estirar"
+  },
+  {
+   "id": "tapete",
+   "nombre": "Tapete de silicona y tapete microperforado",
+   "categoria": "extender",
+   "nivel": "imprescindible",
+   "descripcion": "Láminas antiadherentes para hornear.",
+   "uso": "Hornea dacquoise, bizcochos finos y tejas; el microperforado deja sablés y fondos planos y crujientes.",
+   "comprar": "Medida de tus bandejas (40 × 60 cm en profesional).",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "hornear|dacquoise|teja|sable"
+  },
+  {
+   "id": "bandejas",
+   "nombre": "Bandejas y bandejas perforadas",
+   "categoria": "extender",
+   "nivel": "imprescindible",
+   "descripcion": "Placas de horno.",
+   "uso": "Soporte para hornear y para congelar piezas montadas.",
+   "comprar": "Aluminio de 40 × 60 cm, perforadas para sablés.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "hornear|congel"
+  },
+  {
+   "id": "rejilla",
+   "nombre": "Rejilla de glaseado",
+   "categoria": "extender",
+   "nivel": "imprescindible",
+   "descripcion": "Rejilla sobre bandeja.",
+   "uso": "Las piezas se glasean sobre ella para que escurra el sobrante, que se recupera.",
+   "comprar": "Acero inoxidable, que encaje en una bandeja.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "glasea"
+  },
+  {
+   "id": "molde_silicona",
+   "nombre": "Moldes de silicona alimentaria",
+   "categoria": "moldes",
+   "nivel": "imprescindible",
+   "descripcion": "Moldes flexibles para entremets e insertos.",
+   "uso": "Dan la forma de la pieza: se dosifica la mousse, se mete el inserto congelado y se cierra con la base. Los de Bobmoulds se fabrican a medida.",
+   "comprar": "Silicona apta para contacto alimentario y para −40/+230 °C.",
+   "fuentes": [
+    "calemi",
+    "bobmoulds"
+   ],
+   "cita": "",
+   "detectar": "molde"
+  },
+  {
+   "id": "molde_inserto",
+   "nombre": "Moldes de inserto",
+   "categoria": "moldes",
+   "nivel": "imprescindible",
+   "descripcion": "Moldes más pequeños para el corazón del entremet.",
+   "uso": "Congelan confits, cremosos y geles que van dentro de la mousse.",
+   "comprar": "Diámetro 2–4 cm menor que el molde exterior.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "inserto|confit|cremoso"
+  },
+  {
+   "id": "aros",
+   "nombre": "Aros de acero y aros de tarta perforados",
+   "categoria": "moldes",
+   "nivel": "imprescindible",
+   "descripcion": "Aros sin fondo.",
+   "uso": "Montan entremets con acetato y hornean fondos de tarta planos (los perforados).",
+   "comprar": "Acero inoxidable, alto 3,5–4,5 cm; varios diámetros.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "aro|tarta"
+  },
+  {
+   "id": "acetato",
+   "nombre": "Acetato o rodhoid",
+   "categoria": "moldes",
+   "nivel": "imprescindible",
+   "descripcion": "Banda y hojas de plástico transparente.",
+   "uso": "Forra aros para laterales lisos y sirve de base para decoraciones de chocolate.",
+   "comprar": "Rollo de 4–6 cm de alto y hojas guitarra.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "acetato"
+  },
+  {
+   "id": "marco",
+   "nombre": "Marco pastelero",
+   "categoria": "moldes",
+   "nivel": "profesional",
+   "descripcion": "Cuadro de acero sin fondo.",
+   "uso": "Monta placas de entremet para cortar en porciones y hornea bizcochos rectangulares.",
+   "comprar": "Ajustable o de 40 × 60 cm.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "marco|placa"
+  },
+  {
+   "id": "papel",
+   "nombre": "Papel sulfurizado",
+   "categoria": "moldes",
+   "nivel": "imprescindible",
+   "descripcion": "Papel antiadherente para horno.",
+   "uso": "Forra bandejas y hace cucuruchos de decoración.",
+   "comprar": "En hojas del tamaño de la bandeja.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "hornear"
+  },
+  {
+   "id": "manga",
+   "nombre": "Mangas pasteleras",
+   "categoria": "decorar",
+   "nivel": "imprescindible",
+   "descripcion": "Mangas desechables o reutilizables.",
+   "uso": "Dosifica mousses y cremosos en los moldes con precisión y escudilla dacquoise y macarons.",
+   "comprar": "Desechables de 50–55 cm y una de poliuretano.",
+   "fuentes": [
+    "escoffier",
+    "calemi"
+   ],
+   "cita": "",
+   "detectar": "dosific|manga|escudill"
+  },
+  {
+   "id": "boquillas",
+   "nombre": "Boquillas",
+   "categoria": "decorar",
+   "nivel": "imprescindible",
+   "descripcion": "Juego de boquillas lisas y rizadas.",
+   "uso": "Decoración y escudillado regular.",
+   "comprar": "Acero inoxidable, juego surtido.",
+   "fuentes": [
+    "lcb",
+    "cia",
+    "escoffier"
+   ],
+   "cita": "",
+   "detectar": "boquilla|escudill"
+  },
+  {
+   "id": "espatula_codo",
+   "nombre": "Espátula de codo (pequeña y grande)",
+   "categoria": "decorar",
+   "nivel": "imprescindible",
+   "descripcion": "Espátula metálica acodada.",
+   "uso": "Alisa la base del entremet, extiende cremosos en placa y retira el glaseado sobrante.",
+   "comprar": "Una de 10 cm y otra de 25 cm.",
+   "fuentes": [
+    "cia",
+    "escoffier",
+    "ice",
+    "chefs"
+   ],
+   "cita": "Toba Garrett (ICE): imprescindible para cubrir tartas",
+   "detectar": "alisar|extender|nivelar"
+  },
+  {
+   "id": "espatula_recta",
+   "nombre": "Espátula recta",
+   "categoria": "decorar",
+   "nivel": "imprescindible",
+   "descripcion": "Espátula metálica plana.",
+   "uso": "Cubre tartas y alisa superficies grandes.",
+   "comprar": "Hoja de 23–25 cm.",
+   "fuentes": [
+    "lcb",
+    "cia"
+   ],
+   "cita": "",
+   "detectar": "alisar|cubrir"
+  },
+  {
+   "id": "peine",
+   "nombre": "Peine de decoración",
+   "categoria": "decorar",
+   "nivel": "profesional",
+   "descripcion": "Rasqueta con dientes.",
+   "uso": "Dibuja estrías en cremas y en chocolate.",
+   "comprar": "Acero o plástico, de varios perfiles.",
+   "fuentes": [
+    "cia",
+    "escoffier"
+   ],
+   "cita": "",
+   "detectar": "estria|peine"
+  },
+  {
+   "id": "giratorio",
+   "nombre": "Plato giratorio",
+   "categoria": "decorar",
+   "nivel": "profesional",
+   "descripcion": "Base giratoria pesada.",
+   "uso": "Cubre y decora tartas redondas de forma regular.",
+   "comprar": "Base de hierro fundido o aluminio.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "$^"
+  },
+  {
+   "id": "pincel",
+   "nombre": "Pincel de repostería",
+   "categoria": "decorar",
+   "nivel": "imprescindible",
+   "descripcion": "Pincel de silicona o de cerda.",
+   "uso": "Emborracha bizcochos, pinta con huevo y aplica brillo.",
+   "comprar": "Silicona para higiene; 4–5 cm.",
+   "fuentes": [
+    "lcb",
+    "cia",
+    "escoffier"
+   ],
+   "cita": "",
+   "detectar": "pincel|emborrach|almibar"
+  },
+  {
+   "id": "soplete",
+   "nombre": "Soplete de cocina",
+   "categoria": "decorar",
+   "nivel": "profesional",
+   "descripcion": "Soplete de gas.",
+   "uso": "Calienta el lateral del molde o el aro para desmoldar, carameliza y quita burbujas del glaseado.",
+   "comprar": "Encendido piezoeléctrico y llama regulable.",
+   "fuentes": [
+    "chefs"
+   ],
+   "cita": "Jacques Torres lo usa en el trabajo de chocolate",
+   "detectar": "desmold|caramel"
+  },
+  {
+   "id": "pistola_calor",
+   "nombre": "Pistola de calor",
+   "categoria": "decorar",
+   "nivel": "profesional",
+   "descripcion": "Decapador alimentario de aire caliente.",
+   "uso": "Ajusta la temperatura del chocolate y suaviza superficies.",
+   "comprar": "Dos temperaturas y boquilla estrecha.",
+   "fuentes": [
+    "chefs"
+   ],
+   "cita": "Jacques Torres",
+   "detectar": "templ"
+  },
+  {
+   "id": "pistola_pulverizar",
+   "nombre": "Pistola de pulverizar o aerógrafo",
+   "categoria": "decorar",
+   "nivel": "especializado",
+   "descripcion": "Pulverizador eléctrico de mezclas de chocolate y manteca de cacao.",
+   "uso": "Crea el efecto terciopelo sobre piezas congeladas y el color con aerógrafo.",
+   "comprar": "Depósito de 0,8–1 L y boquilla regulable.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "terciopelo|aterciopel|pulveriz"
+  },
+  {
+   "id": "quenelle",
+   "nombre": "Cuchara de quenelle",
+   "categoria": "decorar",
+   "nivel": "profesional",
+   "descripcion": "Cuchara de borde fino.",
+   "uso": "Forma quenelles de helado, crema o ganache para el emplatado.",
+   "comprar": "Acero con borde afilado.",
+   "fuentes": [
+    "chefs"
+   ],
+   "cita": "Joy Williams",
+   "detectar": "quenelle"
+  },
+  {
+   "id": "pulverizador",
+   "nombre": "Pulverizador de agua",
+   "categoria": "decorar",
+   "nivel": "basico",
+   "descripcion": "Botella con atomizador.",
+   "uso": "Humedece masas y aplica capas finas.",
+   "comprar": "Atomizador fino.",
+   "fuentes": [
+    "chefs"
+   ],
+   "cita": "Camille Cogswell",
+   "detectar": "$^"
+  },
+  {
+   "id": "marmol",
+   "nombre": "Mármol o superficie fría",
+   "categoria": "chocolate",
+   "nivel": "profesional",
+   "descripcion": "Placa de mármol o granito.",
+   "uso": "Templa chocolate por tableado y trabaja azúcar y caramelo.",
+   "comprar": "Mármol pulido de al menos 40 × 60 cm.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "templ|tablea"
+  },
+  {
+   "id": "templadora",
+   "nombre": "Templadora o fundidor de chocolate",
+   "categoria": "chocolate",
+   "nivel": "especializado",
+   "descripcion": "Cuba con control de temperatura.",
+   "uso": "Mantiene el chocolate templado o fundido durante la producción.",
+   "comprar": "Control al grado; de 3 a 6 kg.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "templ|cobertura"
+  },
+  {
+   "id": "moldes_policarbonato",
+   "nombre": "Moldes de policarbonato",
+   "categoria": "chocolate",
+   "nivel": "especializado",
+   "descripcion": "Moldes rígidos para bombones y tabletas.",
+   "uso": "Dan brillo a bombones y piezas de chocolate.",
+   "comprar": "Policarbonato alimentario.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "bombon"
+  },
+  {
+   "id": "cazo_azucar",
+   "nombre": "Cazo de fondo grueso",
+   "categoria": "coccion",
+   "nivel": "imprescindible",
+   "descripcion": "Cazo de acero o cobre de fondo grueso.",
+   "uso": "Cuece almíbares, caramelo, cremas anglesas y confits sin quemar.",
+   "comprar": "Fondo difusor; 1–3 L.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "calentar|hervir|ebullic|cocer|caramel|reducir"
+  },
+  {
+   "id": "horno",
+   "nombre": "Horno de convección",
+   "categoria": "coccion",
+   "nivel": "imprescindible",
+   "descripcion": "Horno con ventilador.",
+   "uso": "Cuece bizcochos, dacquoise y sablés de forma uniforme.",
+   "comprar": "Control de temperatura y de humedad; capacidad para bandejas de 40 × 60.",
+   "fuentes": [
+    "calemi"
+   ],
+   "cita": "",
+   "detectar": "hornear|horno"
+  },
+  {
+   "id": "induccion",
+   "nombre": "Placa de inducción",
+   "categoria": "coccion",
+   "nivel": "imprescindible",
+   "descripcion": "Fuego eléctrico de inducción.",
+   "uso": "Calienta con precisión y es fácil de limpiar.",
+   "comprar": "Con control de temperatura.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "calentar|hervir"
+  },
+  {
+   "id": "abatidor",
+   "nombre": "Abatidor de temperatura",
+   "categoria": "frio",
+   "nivel": "profesional",
+   "descripcion": "Equipo que enfría y congela muy rápido.",
+   "uso": "Congela insertos y entremets sin cristales grandes y cumple la seguridad alimentaria al enfriar cremas.",
+   "comprar": "Ciclo de congelación a −18 °C en el núcleo y sonda pinchada.",
+   "fuentes": [
+    "calemi"
+   ],
+   "cita": "",
+   "detectar": "congel|abat|enfriar"
+  },
+  {
+   "id": "congelador",
+   "nombre": "Congelador (−18 °C o menos)",
+   "categoria": "frio",
+   "nivel": "imprescindible",
+   "descripcion": "Arcón o armario congelador.",
+   "uso": "Insertos y piezas montadas se congelan hasta el núcleo antes de desmoldar y glasear.",
+   "comprar": "Que llegue a −20 °C; con bandejas.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "congel|−18|-18"
+  },
+  {
+   "id": "nevera",
+   "nombre": "Nevera o cámara de 0–4 °C",
+   "categoria": "frio",
+   "nivel": "imprescindible",
+   "descripcion": "Frío positivo.",
+   "uso": "Reposos de glaseados y cremas y descongelación controlada de las piezas.",
+   "comprar": "Termómetro visible y estantes de acero.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "4\\s?°|refriger|reposar|nevera"
+  },
+  {
+   "id": "envases",
+   "nombre": "Envases herméticos y etiquetas",
+   "categoria": "frio",
+   "nivel": "imprescindible",
+   "descripcion": "Recipientes con tapa y etiquetas de fecha.",
+   "uso": "Conservan preparaciones y anotan lote, fecha y responsable (trazabilidad).",
+   "comprar": "Apilables y aptos para congelar.",
+   "fuentes": [
+    "obrador"
+   ],
+   "cita": "",
+   "detectar": "tapado|cubierto|lote"
+  },
+  {
+   "id": "uniforme",
+   "nombre": "Chaquetilla, delantal y gorro",
+   "categoria": "higiene",
+   "nivel": "imprescindible",
+   "descripcion": "Uniforme de cocina.",
+   "uso": "Higiene y protección frente a quemaduras.",
+   "comprar": "Tejido de algodón resistente.",
+   "fuentes": [
+    "lcb_madrid"
+   ],
+   "cita": "",
+   "detectar": "$^"
+  },
+  {
+   "id": "tiras_cloro",
+   "nombre": "Tiras de control de desinfectante",
+   "categoria": "higiene",
+   "nivel": "profesional",
+   "descripcion": "Tiras de papel reactivo.",
+   "uso": "Comprueban que la solución de limpieza tiene la concentración correcta.",
+   "comprar": "Escala de ppm de cloro.",
+   "fuentes": [
+    "escoffier"
+   ],
+   "cita": "",
+   "detectar": "$^"
+  },
+  {
+   "id": "funda_cuchillos",
+   "nombre": "Funda o maletín de cuchillos",
+   "categoria": "higiene",
+   "nivel": "basico",
+   "descripcion": "Estuche para transportar herramientas.",
+   "uso": "Protege el filo y evita cortes.",
+   "comprar": "Con fundas individuales.",
+   "fuentes": [
+    "cia",
+    "escoffier"
+   ],
+   "cita": "",
+   "detectar": "$^"
+  },
+  {
+   "id": "impresora3d",
+   "nombre": "Impresora 3D",
+   "categoria": "moldeo",
+   "nivel": "especializado",
+   "descripcion": "Impresora de filamento.",
+   "uso": "Imprime el encofrado del molde (MoldBoxer) y la pieza original.",
+   "comprar": "Cama de al menos 22 × 22 cm.",
+   "fuentes": [
+    "bobmoulds"
+   ],
+   "cita": "",
+   "detectar": "$^"
+  },
+  {
+   "id": "silicona_alimentaria",
+   "nombre": "Silicona alimentaria de colada",
+   "categoria": "moldeo",
+   "nivel": "especializado",
+   "descripcion": "Silicona líquida de dos componentes apta para alimentos.",
+   "uso": "Se cuela sobre el original para fabricar el molde (Oh! Mold, curado en 24 h, dureza Shore 20).",
+   "comprar": "Certificado de contacto alimentario (CE) y ficha técnica.",
+   "fuentes": [
+    "bobmoulds"
+   ],
+   "cita": "",
+   "detectar": "$^"
+  },
+  {
+   "id": "vaso_mezcla",
+   "nombre": "Vasos de mezcla y báscula para silicona",
+   "categoria": "moldeo",
+   "nivel": "especializado",
+   "descripcion": "Recipientes graduados y báscula dedicada.",
+   "uso": "Mezclan los dos componentes en la proporción exacta.",
+   "comprar": "Vasos desechables o de silicona.",
+   "fuentes": [
+    "bobmoulds"
+   ],
+   "cita": "",
+   "detectar": "$^"
+  },
+  {
+   "id": "camara_vacio",
+   "nombre": "Cámara de vacío",
+   "categoria": "moldeo",
+   "nivel": "especializado",
+   "descripcion": "Campana con bomba de vacío.",
+   "uso": "Quita las burbujas de la silicona antes de colar para un molde liso.",
+   "comprar": "Compatible con el tamaño de tus vasos.",
+   "fuentes": [
+    "bobmoulds"
+   ],
+   "cita": "",
+   "detectar": "$^"
+  }
+ ]
+}

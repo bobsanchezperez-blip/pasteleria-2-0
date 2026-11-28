@@ -1,0 +1,1505 @@
+{
+ "version": 1,
+ "nota": "Compuestos orientativos y simplificados para uso creativo; confirmar en FlavorDB2 o bibliografía antes de afirmarlos en documentación comercial.",
+ "familias": [
+  {
+   "id": "frutal",
+   "nombre": "Frutal",
+   "color": "#C9475E",
+   "ejemplos": "Frutos rojos, de hueso, pera, manzana"
+  },
+  {
+   "id": "citrico",
+   "nombre": "Cítrico",
+   "color": "#E2B13C",
+   "ejemplos": "Limón, lima, naranja, yuzu, pomelo"
+  },
+  {
+   "id": "tropical",
+   "nombre": "Tropical",
+   "color": "#E98A2E",
+   "ejemplos": "Mango, maracuyá, piña, coco, plátano"
+  },
+  {
+   "id": "floral",
+   "nombre": "Floral",
+   "color": "#B676B1",
+   "ejemplos": "Rosa, lavanda, azahar, violeta, lichi"
+  },
+  {
+   "id": "herbal",
+   "nombre": "Herbal y verde",
+   "color": "#6E9F4E",
+   "ejemplos": "Albahaca, menta, té verde, hierbas"
+  },
+  {
+   "id": "especiado",
+   "nombre": "Especiado",
+   "color": "#A4552C",
+   "ejemplos": "Canela, clavo, anís, jengibre, haba tonka"
+  },
+  {
+   "id": "lacteo",
+   "nombre": "Lácteo y cremoso",
+   "color": "#D9C6A0",
+   "ejemplos": "Nata, mantequilla, vainilla, chocolate blanco"
+  },
+  {
+   "id": "tostado",
+   "nombre": "Tostado y caramelo",
+   "color": "#9C6A35",
+   "ejemplos": "Caramelo, miel, gofio, praliné"
+  },
+  {
+   "id": "cacao",
+   "nombre": "Cacao y café",
+   "color": "#5A3626",
+   "ejemplos": "Chocolate negro, cacao, café"
+  },
+  {
+   "id": "seco",
+   "nombre": "Frutos secos",
+   "color": "#B88A52",
+   "ejemplos": "Almendra, avellana, pistacho, nuez, sésamo"
+  }
+ ],
+ "compuestos": {
+  "furaneol": "dulce, acaramelado, a fresa madura",
+  "cinamato de metilo": "afrutado, balsámico, ligeramente especiado",
+  "linalol": "floral, cítrico, fresco",
+  "geraniol": "rosa, floral",
+  "cetona de frambuesa": "a frambuesa",
+  "β-ionona": "violeta, afrutado",
+  "benzaldehído": "almendra amarga, cereza",
+  "γ-decalactona": "melocotón, cremoso",
+  "lactonas": "cremoso, coco, melocotón",
+  "ésteres frutales": "afrutado, dulce",
+  "decadienoato de etilo": "pera madura",
+  "acetato de isoamilo": "plátano",
+  "hexanal": "verde, hierba cortada",
+  "limoneno": "piel de cítrico",
+  "citral": "limón, hierba limón",
+  "nootkatona": "pomelo",
+  "acetato de linalilo": "bergamota, lavanda",
+  "óxido de rosa": "rosa, lichi",
+  "mentol": "frescor mentolado",
+  "1,8-cineol": "eucalipto, fresco",
+  "timol": "tomillo",
+  "eugenol": "clavo",
+  "cinamaldehído": "canela",
+  "anetol": "anís, hinojo",
+  "cumarina": "haba tonka, heno, vainilla",
+  "vainillina": "vainilla",
+  "pirazinas": "tostado, cacao, frutos secos, pan",
+  "guayacol": "ahumado, café",
+  "maltol": "caramelo, algodón de azúcar",
+  "diacetilo": "mantequilla",
+  "fenilacetaldehído": "miel, floral",
+  "filbertona": "avellana",
+  "terpenos": "resinoso, verde, cítrico"
+ },
+ "ingredientes": [
+  {
+   "id": "fresa",
+   "nombre": "Fresa",
+   "claves": [
+    "fresa",
+    "fresones"
+   ],
+   "familias": [
+    "frutal"
+   ],
+   "compuestos": [
+    "furaneol",
+    "cinamato de metilo",
+    "linalol"
+   ],
+   "gustos": [
+    "dulce",
+    "acido"
+   ]
+  },
+  {
+   "id": "frambuesa",
+   "nombre": "Frambuesa",
+   "claves": [
+    "frambuesa"
+   ],
+   "familias": [
+    "frutal",
+    "floral"
+   ],
+   "compuestos": [
+    "cetona de frambuesa",
+    "β-ionona",
+    "linalol"
+   ],
+   "gustos": [
+    "acido"
+   ]
+  },
+  {
+   "id": "cereza",
+   "nombre": "Cereza",
+   "claves": [
+    "cereza",
+    "guinda",
+    "kirsch"
+   ],
+   "familias": [
+    "frutal"
+   ],
+   "compuestos": [
+    "benzaldehído",
+    "linalol"
+   ],
+   "gustos": [
+    "dulce",
+    "acido"
+   ]
+  },
+  {
+   "id": "arandano",
+   "nombre": "Arándano",
+   "claves": [
+    "arandano"
+   ],
+   "familias": [
+    "frutal"
+   ],
+   "compuestos": [
+    "linalol"
+   ],
+   "gustos": [
+    "acido"
+   ]
+  },
+  {
+   "id": "melocoton",
+   "nombre": "Melocotón y albaricoque",
+   "claves": [
+    "melocoton",
+    "albaricoque",
+    "durazno"
+   ],
+   "familias": [
+    "frutal"
+   ],
+   "compuestos": [
+    "γ-decalactona",
+    "linalol",
+    "lactonas"
+   ],
+   "gustos": [
+    "dulce",
+    "acido"
+   ]
+  },
+  {
+   "id": "pera",
+   "nombre": "Pera",
+   "claves": [
+    "pera"
+   ],
+   "familias": [
+    "frutal"
+   ],
+   "compuestos": [
+    "decadienoato de etilo",
+    "ésteres frutales"
+   ],
+   "gustos": [
+    "dulce"
+   ]
+  },
+  {
+   "id": "manzana",
+   "nombre": "Manzana",
+   "claves": [
+    "manzana"
+   ],
+   "familias": [
+    "frutal",
+    "herbal"
+   ],
+   "compuestos": [
+    "ésteres frutales",
+    "hexanal"
+   ],
+   "gustos": [
+    "dulce",
+    "acido"
+   ]
+  },
+  {
+   "id": "higo",
+   "nombre": "Higo",
+   "claves": [
+    "higo"
+   ],
+   "familias": [
+    "frutal"
+   ],
+   "compuestos": [
+    "ésteres frutales"
+   ],
+   "gustos": [
+    "dulce"
+   ]
+  },
+  {
+   "id": "hibisco",
+   "nombre": "Hibisco",
+   "claves": [
+    "hibisco",
+    "jamaica"
+   ],
+   "familias": [
+    "floral",
+    "frutal"
+   ],
+   "compuestos": [],
+   "gustos": [
+    "acido"
+   ]
+  },
+  {
+   "id": "limon",
+   "nombre": "Limón",
+   "claves": [
+    "limon"
+   ],
+   "familias": [
+    "citrico"
+   ],
+   "compuestos": [
+    "limoneno",
+    "citral",
+    "linalol"
+   ],
+   "gustos": [
+    "acido"
+   ]
+  },
+  {
+   "id": "lima",
+   "nombre": "Lima",
+   "claves": [
+    "lima"
+   ],
+   "familias": [
+    "citrico"
+   ],
+   "compuestos": [
+    "limoneno",
+    "citral"
+   ],
+   "gustos": [
+    "acido"
+   ]
+  },
+  {
+   "id": "naranja",
+   "nombre": "Naranja",
+   "claves": [
+    "naranja",
+    "sanguina",
+    "mandarina",
+    "cointreau",
+    "grand marnier"
+   ],
+   "familias": [
+    "citrico"
+   ],
+   "compuestos": [
+    "limoneno",
+    "linalol"
+   ],
+   "gustos": [
+    "dulce",
+    "acido"
+   ]
+  },
+  {
+   "id": "yuzu",
+   "nombre": "Yuzu",
+   "claves": [
+    "yuzu"
+   ],
+   "familias": [
+    "citrico"
+   ],
+   "compuestos": [
+    "limoneno",
+    "linalol"
+   ],
+   "gustos": [
+    "acido"
+   ]
+  },
+  {
+   "id": "pomelo",
+   "nombre": "Pomelo",
+   "claves": [
+    "pomelo"
+   ],
+   "familias": [
+    "citrico"
+   ],
+   "compuestos": [
+    "nootkatona",
+    "limoneno"
+   ],
+   "gustos": [
+    "acido",
+    "amargo"
+   ]
+  },
+  {
+   "id": "bergamota",
+   "nombre": "Bergamota",
+   "claves": [
+    "bergamota",
+    "earl grey"
+   ],
+   "familias": [
+    "citrico",
+    "floral"
+   ],
+   "compuestos": [
+    "linalol",
+    "acetato de linalilo",
+    "limoneno"
+   ],
+   "gustos": [
+    "acido"
+   ]
+  },
+  {
+   "id": "mango",
+   "nombre": "Mango",
+   "claves": [
+    "mango"
+   ],
+   "familias": [
+    "tropical"
+   ],
+   "compuestos": [
+    "terpenos",
+    "lactonas"
+   ],
+   "gustos": [
+    "dulce"
+   ]
+  },
+  {
+   "id": "maracuya",
+   "nombre": "Maracuyá",
+   "claves": [
+    "maracuya",
+    "fruta de la pasion",
+    "parchita"
+   ],
+   "familias": [
+    "tropical"
+   ],
+   "compuestos": [
+    "ésteres frutales"
+   ],
+   "gustos": [
+    "acido"
+   ]
+  },
+  {
+   "id": "pina",
+   "nombre": "Piña",
+   "claves": [
+    "pina",
+    "anana"
+   ],
+   "familias": [
+    "tropical"
+   ],
+   "compuestos": [
+    "furaneol",
+    "ésteres frutales"
+   ],
+   "gustos": [
+    "dulce",
+    "acido"
+   ]
+  },
+  {
+   "id": "coco",
+   "nombre": "Coco",
+   "claves": [
+    "coco"
+   ],
+   "familias": [
+    "tropical",
+    "lacteo"
+   ],
+   "compuestos": [
+    "lactonas"
+   ],
+   "gustos": [
+    "graso"
+   ]
+  },
+  {
+   "id": "platano",
+   "nombre": "Plátano",
+   "claves": [
+    "platano",
+    "banana"
+   ],
+   "familias": [
+    "tropical"
+   ],
+   "compuestos": [
+    "acetato de isoamilo"
+   ],
+   "gustos": [
+    "dulce"
+   ]
+  },
+  {
+   "id": "guayaba",
+   "nombre": "Guayaba",
+   "claves": [
+    "guayaba"
+   ],
+   "familias": [
+    "tropical"
+   ],
+   "compuestos": [
+    "ésteres frutales",
+    "terpenos"
+   ],
+   "gustos": [
+    "dulce",
+    "acido"
+   ]
+  },
+  {
+   "id": "lichi",
+   "nombre": "Lichi",
+   "claves": [
+    "lichi",
+    "litchi"
+   ],
+   "familias": [
+    "floral",
+    "tropical"
+   ],
+   "compuestos": [
+    "geraniol",
+    "óxido de rosa"
+   ],
+   "gustos": [
+    "dulce"
+   ]
+  },
+  {
+   "id": "rosa",
+   "nombre": "Rosa",
+   "claves": [
+    "rosa"
+   ],
+   "familias": [
+    "floral"
+   ],
+   "compuestos": [
+    "geraniol",
+    "óxido de rosa"
+   ],
+   "gustos": []
+  },
+  {
+   "id": "lavanda",
+   "nombre": "Lavanda",
+   "claves": [
+    "lavanda"
+   ],
+   "familias": [
+    "floral",
+    "herbal"
+   ],
+   "compuestos": [
+    "linalol",
+    "acetato de linalilo"
+   ],
+   "gustos": []
+  },
+  {
+   "id": "azahar",
+   "nombre": "Azahar",
+   "claves": [
+    "azahar",
+    "flor de naranjo"
+   ],
+   "familias": [
+    "floral"
+   ],
+   "compuestos": [
+    "linalol"
+   ],
+   "gustos": []
+  },
+  {
+   "id": "violeta",
+   "nombre": "Violeta",
+   "claves": [
+    "violeta"
+   ],
+   "familias": [
+    "floral"
+   ],
+   "compuestos": [
+    "β-ionona"
+   ],
+   "gustos": []
+  },
+  {
+   "id": "albahaca",
+   "nombre": "Albahaca",
+   "claves": [
+    "albahaca"
+   ],
+   "familias": [
+    "herbal"
+   ],
+   "compuestos": [
+    "linalol",
+    "cinamato de metilo",
+    "eugenol"
+   ],
+   "gustos": []
+  },
+  {
+   "id": "menta",
+   "nombre": "Menta",
+   "claves": [
+    "menta",
+    "hierbabuena"
+   ],
+   "familias": [
+    "herbal"
+   ],
+   "compuestos": [
+    "mentol"
+   ],
+   "gustos": [
+    "fresco"
+   ]
+  },
+  {
+   "id": "romero",
+   "nombre": "Romero",
+   "claves": [
+    "romero"
+   ],
+   "familias": [
+    "herbal"
+   ],
+   "compuestos": [
+    "1,8-cineol"
+   ],
+   "gustos": []
+  },
+  {
+   "id": "tomillo",
+   "nombre": "Tomillo",
+   "claves": [
+    "tomillo"
+   ],
+   "familias": [
+    "herbal"
+   ],
+   "compuestos": [
+    "timol"
+   ],
+   "gustos": []
+  },
+  {
+   "id": "te_verde",
+   "nombre": "Té verde y matcha",
+   "claves": [
+    "matcha",
+    "te verde"
+   ],
+   "familias": [
+    "herbal"
+   ],
+   "compuestos": [
+    "linalol"
+   ],
+   "gustos": [
+    "amargo"
+   ]
+  },
+  {
+   "id": "tomate",
+   "nombre": "Tomate",
+   "claves": [
+    "tomate"
+   ],
+   "familias": [
+    "herbal",
+    "frutal"
+   ],
+   "compuestos": [
+    "furaneol",
+    "hexanal"
+   ],
+   "gustos": [
+    "acido"
+   ]
+  },
+  {
+   "id": "aceite_oliva",
+   "nombre": "Aceite de oliva",
+   "claves": [
+    "aceite de oliva",
+    "aove"
+   ],
+   "familias": [
+    "herbal"
+   ],
+   "compuestos": [
+    "hexanal"
+   ],
+   "gustos": [
+    "graso",
+    "amargo"
+   ]
+  },
+  {
+   "id": "canela",
+   "nombre": "Canela",
+   "claves": [
+    "canela"
+   ],
+   "familias": [
+    "especiado"
+   ],
+   "compuestos": [
+    "cinamaldehído"
+   ],
+   "gustos": []
+  },
+  {
+   "id": "clavo",
+   "nombre": "Clavo",
+   "claves": [
+    "clavo"
+   ],
+   "familias": [
+    "especiado"
+   ],
+   "compuestos": [
+    "eugenol"
+   ],
+   "gustos": []
+  },
+  {
+   "id": "anis",
+   "nombre": "Anís",
+   "claves": [
+    "anis",
+    "hinojo"
+   ],
+   "familias": [
+    "especiado"
+   ],
+   "compuestos": [
+    "anetol"
+   ],
+   "gustos": []
+  },
+  {
+   "id": "jengibre",
+   "nombre": "Jengibre",
+   "claves": [
+    "jengibre"
+   ],
+   "familias": [
+    "especiado",
+    "citrico"
+   ],
+   "compuestos": [
+    "citral"
+   ],
+   "gustos": [
+    "picante"
+   ]
+  },
+  {
+   "id": "cardamomo",
+   "nombre": "Cardamomo",
+   "claves": [
+    "cardamomo"
+   ],
+   "familias": [
+    "especiado"
+   ],
+   "compuestos": [
+    "1,8-cineol"
+   ],
+   "gustos": []
+  },
+  {
+   "id": "haba_tonka",
+   "nombre": "Haba tonka",
+   "claves": [
+    "tonka"
+   ],
+   "familias": [
+    "especiado"
+   ],
+   "compuestos": [
+    "cumarina"
+   ],
+   "gustos": []
+  },
+  {
+   "id": "vainilla",
+   "nombre": "Vainilla",
+   "claves": [
+    "vainilla"
+   ],
+   "familias": [
+    "lacteo",
+    "especiado"
+   ],
+   "compuestos": [
+    "vainillina"
+   ],
+   "gustos": [
+    "dulce"
+   ]
+  },
+  {
+   "id": "chocolate_negro",
+   "nombre": "Chocolate negro y cacao",
+   "claves": [
+    "chocolate negro",
+    "cacao",
+    "cobertura negra",
+    "chocolate amargo"
+   ],
+   "familias": [
+    "cacao"
+   ],
+   "compuestos": [
+    "pirazinas",
+    "vainillina"
+   ],
+   "gustos": [
+    "amargo",
+    "graso"
+   ]
+  },
+  {
+   "id": "chocolate_leche",
+   "nombre": "Chocolate con leche",
+   "claves": [
+    "chocolate con leche",
+    "cobertura de leche"
+   ],
+   "familias": [
+    "cacao",
+    "lacteo"
+   ],
+   "compuestos": [
+    "pirazinas",
+    "diacetilo"
+   ],
+   "gustos": [
+    "dulce",
+    "graso"
+   ]
+  },
+  {
+   "id": "chocolate_blanco",
+   "nombre": "Chocolate blanco",
+   "claves": [
+    "chocolate blanco",
+    "cobertura blanca"
+   ],
+   "familias": [
+    "lacteo"
+   ],
+   "compuestos": [
+    "vainillina",
+    "lactonas"
+   ],
+   "gustos": [
+    "dulce",
+    "graso"
+   ]
+  },
+  {
+   "id": "cafe",
+   "nombre": "Café",
+   "claves": [
+    "cafe",
+    "espresso"
+   ],
+   "familias": [
+    "cacao",
+    "tostado"
+   ],
+   "compuestos": [
+    "pirazinas",
+    "guayacol",
+    "furaneol"
+   ],
+   "gustos": [
+    "amargo"
+   ]
+  },
+  {
+   "id": "caramelo",
+   "nombre": "Caramelo y dulce de leche",
+   "claves": [
+    "caramelo",
+    "dulce de leche",
+    "toffee",
+    "azucar moreno",
+    "panela"
+   ],
+   "familias": [
+    "tostado"
+   ],
+   "compuestos": [
+    "maltol",
+    "furaneol",
+    "diacetilo"
+   ],
+   "gustos": [
+    "dulce"
+   ]
+  },
+  {
+   "id": "miel",
+   "nombre": "Miel",
+   "claves": [
+    "miel"
+   ],
+   "familias": [
+    "tostado",
+    "floral"
+   ],
+   "compuestos": [
+    "fenilacetaldehído"
+   ],
+   "gustos": [
+    "dulce"
+   ]
+  },
+  {
+   "id": "gofio",
+   "nombre": "Gofio",
+   "claves": [
+    "gofio"
+   ],
+   "familias": [
+    "tostado"
+   ],
+   "compuestos": [
+    "pirazinas"
+   ],
+   "gustos": []
+  },
+  {
+   "id": "ron",
+   "nombre": "Ron",
+   "claves": [
+    "ron"
+   ],
+   "familias": [
+    "tostado",
+    "especiado"
+   ],
+   "compuestos": [
+    "ésteres frutales",
+    "vainillina"
+   ],
+   "gustos": []
+  },
+  {
+   "id": "mantequilla",
+   "nombre": "Mantequilla",
+   "claves": [
+    "mantequilla",
+    "beurre"
+   ],
+   "familias": [
+    "lacteo"
+   ],
+   "compuestos": [
+    "diacetilo",
+    "lactonas"
+   ],
+   "gustos": [
+    "graso"
+   ]
+  },
+  {
+   "id": "nata",
+   "nombre": "Nata y lácteos",
+   "claves": [
+    "nata",
+    "mascarpone",
+    "queso crema",
+    "leche",
+    "creme",
+    "crema fresca"
+   ],
+   "familias": [
+    "lacteo"
+   ],
+   "compuestos": [
+    "lactonas",
+    "diacetilo"
+   ],
+   "gustos": [
+    "graso"
+   ]
+  },
+  {
+   "id": "yogur",
+   "nombre": "Yogur",
+   "claves": [
+    "yogur",
+    "yogurt",
+    "kefir"
+   ],
+   "familias": [
+    "lacteo"
+   ],
+   "compuestos": [
+    "diacetilo"
+   ],
+   "gustos": [
+    "acido"
+   ]
+  },
+  {
+   "id": "almendra",
+   "nombre": "Almendra",
+   "claves": [
+    "almendra",
+    "mazapan",
+    "amaretto"
+   ],
+   "familias": [
+    "seco"
+   ],
+   "compuestos": [
+    "benzaldehído",
+    "pirazinas"
+   ],
+   "gustos": [
+    "graso"
+   ]
+  },
+  {
+   "id": "avellana",
+   "nombre": "Avellana",
+   "claves": [
+    "avellana",
+    "gianduja",
+    "gianduia"
+   ],
+   "familias": [
+    "seco",
+    "tostado"
+   ],
+   "compuestos": [
+    "filbertona",
+    "pirazinas"
+   ],
+   "gustos": [
+    "graso"
+   ]
+  },
+  {
+   "id": "pistacho",
+   "nombre": "Pistacho",
+   "claves": [
+    "pistacho"
+   ],
+   "familias": [
+    "seco",
+    "herbal"
+   ],
+   "compuestos": [
+    "terpenos",
+    "pirazinas"
+   ],
+   "gustos": [
+    "graso"
+   ]
+  },
+  {
+   "id": "nuez",
+   "nombre": "Nuez y pecana",
+   "claves": [
+    "nuez",
+    "nueces",
+    "pecana"
+   ],
+   "familias": [
+    "seco"
+   ],
+   "compuestos": [
+    "pirazinas"
+   ],
+   "gustos": [
+    "graso",
+    "amargo"
+   ]
+  },
+  {
+   "id": "cacahuete",
+   "nombre": "Cacahuete",
+   "claves": [
+    "cacahuete",
+    "mani"
+   ],
+   "familias": [
+    "seco",
+    "tostado"
+   ],
+   "compuestos": [
+    "pirazinas"
+   ],
+   "gustos": [
+    "graso",
+    "salado"
+   ]
+  },
+  {
+   "id": "sesamo",
+   "nombre": "Sésamo",
+   "claves": [
+    "sesamo",
+    "tahini"
+   ],
+   "familias": [
+    "seco",
+    "tostado"
+   ],
+   "compuestos": [
+    "pirazinas"
+   ],
+   "gustos": [
+    "graso"
+   ]
+  },
+  {
+   "id": "praline",
+   "nombre": "Praliné",
+   "claves": [
+    "praline"
+   ],
+   "familias": [
+    "seco",
+    "tostado"
+   ],
+   "compuestos": [
+    "pirazinas",
+    "maltol"
+   ],
+   "gustos": [
+    "dulce",
+    "graso"
+   ]
+  },
+  {
+   "id": "sal",
+   "nombre": "Sal en escamas",
+   "claves": [
+    "flor de sal",
+    "sal maldon",
+    "sal en escamas"
+   ],
+   "familias": [],
+   "compuestos": [],
+   "gustos": [
+    "salado"
+   ]
+  }
+ ],
+ "clasicos": [
+  {
+   "a": "chocolate_negro",
+   "b": "naranja",
+   "principio": "tradicion",
+   "texto": "Clásico europeo: el amargo del cacao se equilibra con el cítrico dulce."
+  },
+  {
+   "a": "chocolate_negro",
+   "b": "frambuesa",
+   "principio": "contraste",
+   "texto": "La acidez de la fruta corta la grasa del chocolate."
+  },
+  {
+   "a": "chocolate_negro",
+   "b": "cafe",
+   "principio": "similitud",
+   "texto": "Comparten pirazinas de tostado: refuerzan la misma nota."
+  },
+  {
+   "a": "chocolate_negro",
+   "b": "menta",
+   "principio": "contraste",
+   "texto": "Frescor mentolado frente a cacao intenso."
+  },
+  {
+   "a": "chocolate_negro",
+   "b": "haba_tonka",
+   "principio": "similitud",
+   "texto": "La cumarina alarga la nota de vainilla del chocolate."
+  },
+  {
+   "a": "chocolate_negro",
+   "b": "avellana",
+   "principio": "tradicion",
+   "texto": "Gianduja: tostado con tostado, cremoso."
+  },
+  {
+   "a": "chocolate_negro",
+   "b": "pera",
+   "principio": "tradicion",
+   "texto": "Pera Belle Hélène: fruta jugosa con cacao."
+  },
+  {
+   "a": "chocolate_leche",
+   "b": "maracuya",
+   "principio": "contraste",
+   "texto": "Acidez tropical sobre la dulzura láctea."
+  },
+  {
+   "a": "chocolate_leche",
+   "b": "caramelo",
+   "principio": "similitud",
+   "texto": "Notas lácteas y de caramelo que se suman."
+  },
+  {
+   "a": "chocolate_blanco",
+   "b": "maracuya",
+   "principio": "contraste",
+   "texto": "La acidez compensa el dulzor del chocolate blanco."
+  },
+  {
+   "a": "chocolate_blanco",
+   "b": "te_verde",
+   "principio": "contraste",
+   "texto": "El amargo vegetal del matcha equilibra el dulzor."
+  },
+  {
+   "a": "chocolate_blanco",
+   "b": "yuzu",
+   "principio": "contraste",
+   "texto": "Cítrico aromático frente a grasa láctea."
+  },
+  {
+   "a": "chocolate_blanco",
+   "b": "frambuesa",
+   "principio": "contraste",
+   "texto": "Fruta ácida para un chocolate muy dulce."
+  },
+  {
+   "a": "pistacho",
+   "b": "frambuesa",
+   "principio": "contraste",
+   "texto": "Verde graso y tostado frente a fruta roja ácida."
+  },
+  {
+   "a": "pistacho",
+   "b": "cereza",
+   "principio": "contraste",
+   "texto": "Fruto seco con fruta roja; contraste de color y acidez."
+  },
+  {
+   "a": "mango",
+   "b": "maracuya",
+   "principio": "similitud",
+   "texto": "Mismo mundo tropical: dulce y ácido a la vez."
+  },
+  {
+   "a": "mango",
+   "b": "coco",
+   "principio": "tradicion",
+   "texto": "Combinación tropical clásica: fruta y cremosidad."
+  },
+  {
+   "a": "coco",
+   "b": "lima",
+   "principio": "contraste",
+   "texto": "La lima aligera la grasa del coco."
+  },
+  {
+   "a": "fresa",
+   "b": "nata",
+   "principio": "tradicion",
+   "texto": "Fresas con nata: fruta ácida y lácteo graso."
+  },
+  {
+   "a": "fresa",
+   "b": "albahaca",
+   "principio": "aroma",
+   "texto": "Comparten cinamato de metilo y linalol."
+  },
+  {
+   "a": "fresa",
+   "b": "tomate",
+   "principio": "aroma",
+   "texto": "Comparten furaneol, de nota acaramelada."
+  },
+  {
+   "a": "limon",
+   "b": "nata",
+   "principio": "contraste",
+   "texto": "Tarta de limón: ácido intenso sobre base cremosa y dulce."
+  },
+  {
+   "a": "platano",
+   "b": "caramelo",
+   "principio": "tradicion",
+   "texto": "Banoffee: fruta madura y caramelo."
+  },
+  {
+   "a": "platano",
+   "b": "ron",
+   "principio": "tradicion",
+   "texto": "Plátano flambeado: el ron realza el éster afrutado."
+  },
+  {
+   "a": "platano",
+   "b": "gofio",
+   "principio": "tradicion",
+   "texto": "Combinación canaria: plátano con cereal tostado."
+  },
+  {
+   "a": "miel",
+   "b": "gofio",
+   "principio": "tradicion",
+   "texto": "Gofio amasado con miel, tradición canaria."
+  },
+  {
+   "a": "manzana",
+   "b": "canela",
+   "principio": "tradicion",
+   "texto": "Tarta de manzana: fruta ácida con especia cálida."
+  },
+  {
+   "a": "pera",
+   "b": "vainilla",
+   "principio": "similitud",
+   "texto": "Fruta delicada con vainilla: suave y redondo."
+  },
+  {
+   "a": "melocoton",
+   "b": "almendra",
+   "principio": "aroma",
+   "texto": "Frutas de hueso y almendra: el benzaldehído las une."
+  },
+  {
+   "a": "cereza",
+   "b": "almendra",
+   "principio": "aroma",
+   "texto": "Comparten benzaldehído, la nota de almendra amarga."
+  },
+  {
+   "a": "cafe",
+   "b": "cardamomo",
+   "principio": "tradicion",
+   "texto": "Café con cardamomo, tradición de Oriente Medio."
+  },
+  {
+   "a": "caramelo",
+   "b": "sal",
+   "principio": "modulacion",
+   "texto": "La sal reduce el dulzor percibido y realza el caramelo."
+  },
+  {
+   "a": "miel",
+   "b": "lavanda",
+   "principio": "similitud",
+   "texto": "Notas florales que se refuerzan."
+  },
+  {
+   "a": "naranja",
+   "b": "canela",
+   "principio": "tradicion",
+   "texto": "Cítrico y especia cálida, muy navideño."
+  },
+  {
+   "a": "avellana",
+   "b": "cafe",
+   "principio": "similitud",
+   "texto": "Tostado con tostado: comparten pirazinas."
+  },
+  {
+   "a": "frambuesa",
+   "b": "lichi",
+   "principio": "tradicion",
+   "texto": "Con rosa, el trío popularizado por Pierre Hermé."
+  },
+  {
+   "a": "frambuesa",
+   "b": "rosa",
+   "principio": "aroma",
+   "texto": "Notas florales compartidas (geraniol, linalol)."
+  },
+  {
+   "a": "hibisco",
+   "b": "frambuesa",
+   "principio": "similitud",
+   "texto": "Ácido y rojo: el hibisco intensifica la fruta."
+  },
+  {
+   "a": "albahaca",
+   "b": "melocoton",
+   "principio": "aroma",
+   "texto": "Linalol compartido: frescor floral."
+  },
+  {
+   "a": "menta",
+   "b": "arandano",
+   "principio": "contraste",
+   "texto": "Frescor sobre fruta ácida."
+  },
+  {
+   "a": "yuzu",
+   "b": "te_verde",
+   "principio": "tradicion",
+   "texto": "Combinación japonesa: cítrico aromático y amargo vegetal."
+  },
+  {
+   "a": "sesamo",
+   "b": "te_verde",
+   "principio": "tradicion",
+   "texto": "Combinación japonesa: tostado y vegetal."
+  },
+  {
+   "a": "chocolate_negro",
+   "b": "aceite_oliva",
+   "principio": "modulacion",
+   "texto": "El aceite aporta notas verdes y alarga la grasa en boca."
+  },
+  {
+   "a": "chocolate_negro",
+   "b": "sal",
+   "principio": "modulacion",
+   "texto": "La sal suaviza el amargor del cacao."
+  },
+  {
+   "a": "guayaba",
+   "b": "nata",
+   "principio": "tradicion",
+   "texto": "Guayaba con queso crema, tradición caribeña."
+  }
+ ],
+ "contrastes": [
+  {
+   "si": "graso",
+   "busca": "acido",
+   "texto": "Un punto ácido corta la grasa y limpia la boca."
+  },
+  {
+   "si": "dulce",
+   "busca": "acido",
+   "texto": "La acidez equilibra el dulzor y da frescura."
+  },
+  {
+   "si": "amargo",
+   "busca": "dulce",
+   "texto": "El dulzor redondea el amargor."
+  },
+  {
+   "si": "dulce",
+   "busca": "salado",
+   "texto": "Una pizca de sal realza el dulce y reduce su empalago."
+  },
+  {
+   "si": "amargo",
+   "busca": "graso",
+   "texto": "La grasa láctea suaviza el amargor."
+  },
+  {
+   "si": "acido",
+   "busca": "graso",
+   "texto": "Una base grasa y cremosa suaviza la acidez y la alarga en boca."
+  },
+  {
+   "si": "acido",
+   "busca": "dulce",
+   "texto": "El dulzor redondea una acidez intensa."
+  },
+  {
+   "si": "fresco",
+   "busca": "graso",
+   "texto": "El frescor aligera una base grasa."
+  },
+  {
+   "si": "salado",
+   "busca": "dulce",
+   "texto": "El dulce equilibra el punto salado."
+  }
+ ],
+ "principios": [
+  {
+   "id": "aroma",
+   "nombre": "Aroma compartido",
+   "texto": "Ingredientes con moléculas de aroma en común (fresa y albahaca). Es la idea original del foodpairing: útil para descubrir combinaciones, pero no garantiza que guste."
+  },
+  {
+   "id": "similitud",
+   "nombre": "Similitud",
+   "texto": "Reforzar una misma nota con dos ingredientes: tostado con tostado, tropical con tropical."
+  },
+  {
+   "id": "contraste",
+   "nombre": "Contraste y equilibrio",
+   "texto": "Oponer cualidades que se compensan: ácido frente a graso, amargo frente a dulce, crujiente frente a cremoso."
+  },
+  {
+   "id": "modulacion",
+   "nombre": "Modulación",
+   "texto": "Un ingrediente cambia cómo percibimos otro: la sal reduce el dulzor y suaviza el amargor."
+  },
+  {
+   "id": "tradicion",
+   "nombre": "Tradición y cultura",
+   "texto": "Combinaciones que reconocemos porque las hemos probado muchas veces. La familiaridad hace que gusten más."
+  },
+  {
+   "id": "emergencia",
+   "nombre": "Emergencia",
+   "texto": "Al combinarse aparece algo nuevo que no estaba en ninguno por separado."
+  }
+ ],
+ "fuentes": [
+  {
+   "titulo": "Flavor network and the principles of food pairing (Ahn y otros, Scientific Reports, 2011)",
+   "url": "https://pdodds.w3.uvm.edu/files/papers/others/2011/ahn2011a.pdf"
+  },
+  {
+   "titulo": "Food and beverage flavour pairing: a critical review of the literature (Spence)",
+   "url": "https://ora.ox.ac.uk/objects/uuid:d9e3a3ea-0ffb-4bf6-b355-5e7673d5d0bb"
+  },
+  {
+   "titulo": "FlavorDB2: base de datos de moléculas de sabor (IIIT Delhi)",
+   "url": "https://cosylab.iiitd.edu.in/flavordb2/"
+  },
+  {
+   "titulo": "Food pairing (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Food_pairing"
+  }
+ ]
+}

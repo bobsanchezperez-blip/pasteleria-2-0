@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es" data-ui="base kicker titulo lead pill card muted">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Macarons · Pastelería 2.0</title>
+  <style>
+    main{max-width:1280px;margin:0 auto;padding:clamp(18px,3vw,36px) clamp(16px,3.5vw,44px) 64px}
+    h2{font:400 1.5rem/1.1 var(--display);margin:30px 0 12px}
+    .bar{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px;align-items:center}
+    .bar button{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit}
+    .bar button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1A140F;font-weight:700}
+    input[type=search]{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--text);font:inherit;min-width:220px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+    .card h3{font:400 1.25rem/1.15 var(--display);margin:6px 0 8px}
+    .fam{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}.nodata{color:var(--warn);font-size:.85rem}
+    table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+    th{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+    td{padding:6px 8px;border-bottom:1px solid #2a2520}td.num,th.num{text-align:right}
+    .recipe{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:0 0 18px}
+    .recipe h2{margin:6px 0 4px}.sub{color:var(--muted);margin:0 0 12px}
+    .comp{margin:16px 0}.comp h3{font:600 .75rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+    .lbl{font:600 .7rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+    .pill.t{color:var(--warn);border-color:#5a3a2a}
+    .idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+    .tile{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;text-align:center;color:var(--text);font:inherit;display:flex;flex-direction:column;align-items:center;gap:6px}
+    .tile:hover{border-color:var(--gold);background:#211d19}
+    .tile svg{width:100%;max-width:200px;height:auto}
+    .tile h2{font:400 1.2rem/1.15 var(--display);margin:4px 0 0}
+    .hot{display:inline-block;margin-top:4px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:5px 14px;font-size:.82rem;font-weight:600}
+    .tile:hover .hot{background:var(--gold);color:#1A140F}
+    .back{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit}
+    .back:hover{border-color:var(--gold);color:var(--gold)}
+    .hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.hero svg{width:150px;height:auto}
+    .pill{border:1px solid #2f5240;color:var(--ok)}
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Pastelería 2.0 · Formación interna</div>
+  <h1>Macarons <em>completos</em></h1>
+  <p class="lead" id="aviso"></p>
+  <section id="indice" aria-label="Índice de macarons">
+    <div class="bar"><input type="search" id="q" placeholder="Buscar macaron o ingrediente" aria-label="Buscar"><span class="muted" id="count"></span></div>
+    <div class="idx" id="idx"></div>
+  </section>
+  <section id="detalle" hidden>
+    <div class="bar"><button type="button" class="back" id="back">← Índice de macarons</button><label class="muted" for="n">Macarons a producir</label><input type="number" id="n" min="4" max="400" step="1" value="20" style="width:90px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--text);font:inherit;text-align:right"></div>
+    <div id="rec"></div>
+    <div class="bar"><button type="button" class="back" id="back2">← Índice de macarons</button></div>
+  </section>
+  <p class="muted" id="refs"></p>
+</main>
+<script>
+(function(){
+  var data=null,cur=null,NS='http://www.w3.org/2000/svg';
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function sv(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+  function fmt(g){return g<10?(Math.round(g*10)/10).toString().replace('.',','):String(Math.round(g))}
+  function macaron(r){
+    var s=sv('svg',{viewBox:'0 0 200 140',role:'img','aria-label':'Ilustración de '+r.nombre});
+    s.appendChild(sv('ellipse',{cx:100,cy:128,rx:62,ry:5,fill:'#000',opacity:'.35'}));
+    s.appendChild(sv('path',{d:'M32 100 Q32 118 100 118 Q168 118 168 100 Z',fill:r.color_concha}));
+    s.appendChild(sv('path',{d:'M32 100 Q32 118 100 118 Q168 118 168 100 Z',fill:'#000',opacity:'.18'}));
+    s.appendChild(sv('rect',{x:30,y:80,width:140,height:22,rx:11,fill:r.color_relleno}));
+    s.appendChild(sv('path',{d:'M32 82 Q30 22 100 22 Q170 22 168 82 Q100 90 32 82 Z',fill:r.color_concha}));
+    s.appendChild(sv('path',{d:'M32 82 Q100 90 168 82 L166 74 Q100 82 34 74 Z',fill:'#fff',opacity:'.22'}));
+    s.appendChild(sv('ellipse',{cx:78,cy:42,rx:24,ry:9,fill:'#fff',opacity:'.2',transform:'rotate(-18 78 42)'}));
+    return s;
+  }
+  function renderIndex(){
+    var q=document.getElementById('q').value.trim().toLowerCase(),box=document.getElementById('idx');box.textContent='';var n=0;
+    data.recetas.forEach(function(r){
+      var hay=(r.nombre+' '+r.subtitulo+' '+r.componentes.map(function(c){return c.nombre+' '+c.ingredientes.map(function(i){return i[0]}).join(' ')}).join(' ')).toLowerCase();
+      if(q&&hay.indexOf(q)<0)return;n++;
+      var b=el('button','tile');b.type='button';
+      b.appendChild(macaron(r));b.appendChild(el('h2',null,r.nombre));b.appendChild(el('span','hot','Ver receta →'));
+      b.addEventListener('click',function(){open(r.id)});box.appendChild(b);
+    });
+    document.getElementById('count').textContent=n+' de '+data.total;
+  }
+  function renderRecipe(){
+    var r=cur,w=document.getElementById('rec');w.textContent='';if(!r)return;
+    var n=Math.max(4,Math.min(400,parseInt(document.getElementById('n').value,10)||20)),f=n/r.piezas,a=el('article','recipe');
+    var h=el('div','hero');h.appendChild(macaron(r));var t=el('div');
+    t.appendChild(el('div','fam',r.id+' · Método '+r.metodo.toLowerCase()));t.appendChild(el('h2',null,r.nombre));t.appendChild(el('p','sub',r.subtitulo));t.appendChild(el('span','pill t','Ensayo · no liberado'));
+    h.appendChild(t);a.appendChild(h);a.appendChild(el('p',null,r.perfil));
+    a.appendChild(el('div','lbl','Rendimiento'));a.appendChild(el('p',null,n+' macarons ('+n*2+' conchas)'));
+    r.componentes.forEach(function(c,k){
+      var d=el('div','comp');d.appendChild(el('h3',null,(k+1)+'. '+c.nombre));
+      var tb=el('table'),hd=el('tr');hd.appendChild(el('th',null,'Ingrediente'));hd.appendChild(el('th','num','g'));tb.appendChild(hd);var tot=0;
+      c.ingredientes.forEach(function(i){var tr=el('tr');tr.appendChild(el('td',null,i[0]));tr.appendChild(el('td','num',fmt(i[1]*f)));tb.appendChild(tr);tot+=i[1]*f});
+      var tf=el('tr');tf.appendChild(el('td',null,'Total'));tf.appendChild(el('td','num',fmt(tot)));tf.style.fontWeight='700';tb.appendChild(tf);
+      d.appendChild(tb);d.appendChild(el('div','lbl','Proceso'));d.appendChild(el('p',null,c.proceso));a.appendChild(d);
+    });
+    [['Montaje',r.montaje],['Control',r.control],['Alérgenos',r.alergenos],['Conservación',r.conservacion]].forEach(function(p){a.appendChild(el('div','lbl',p[0]));a.appendChild(el('p',null,p[1]))});
+    w.appendChild(a);
+  }
+  function open(id){
+    cur=data.recetas.filter(function(r){return r.id===id})[0]||null;
+    document.getElementById('indice').hidden=!!cur;document.getElementById('detalle').hidden=!cur;
+    if(cur){renderRecipe();window.scrollTo(0,0);document.getElementById('back').focus()}
+    else{renderIndex()}
+  }
+  function back(){open(null);window.scrollTo(0,0)}
+  fetch('/api/macarons').then(function(r){return r.json()}).then(function(d){
+    if(!d.recetas)throw 0;data=d;document.getElementById('aviso').textContent=d.aviso;
+    document.getElementById('refs').textContent='Referencias técnicas (consultadas, no copiadas): '+d.referencias.join(' ')+' Actualizado: '+d.actualizado+'.';
+    document.getElementById('q').addEventListener('input',renderIndex);document.getElementById('n').addEventListener('input',renderRecipe);
+    document.getElementById('back').addEventListener('click',back);document.getElementById('back2').addEventListener('click',back);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur)back()});
+    renderIndex();
+  }).catch(function(){document.getElementById('idx').textContent='No se pudo cargar el catálogo. Reinicia el servidor de Pastelería 2.0.'});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+ "nombre": "Pieza cupula 35 mm",
+ "carpeta": "pieza_cupula_35_mm",
+ "creado": "2026-11-08 21:45",
+ "tipo": "bandeja",
+ "matriz": {
+  "filas": 3,
+  "columnas": 4,
+  "separacion_mm": 4.0,
+  "cavidades": 12
+ },
+ "parametros": {
+  "forma": "cupula",
+  "diametro": 35,
+  "hueco": 30,
+  "altura": 21,
+  "patron": "ninguno",
+  "brazos": 5,
+  "torsion": 4,
+  "profundidad": 7.2,
+  "perfil": "suave",
+  "crecimiento": 0.6,
+  "desmoldeo": 3,
+  "margen": 8,
+  "base": 3,
+  "labio": 3,
+  "paso": 1.5,
+  "logo_modo": "relieve",
+  "logo_escala": 90,
+  "logo_x": 0,
+  "logo_y": 0,
+  "logo_rot": 0,
+  "logo_altura": 1,
+  "logo_invertir": false,
+  "paso_efectivo": 0.3181818181818182
+ },
+ "pieza_mm": [
+  35.41,
+  35.41,
+  21.98
+ ],
+ "paso_x_mm": 39.41,
+ "paso_y_mm": 39.41,
+ "bandeja_mm": [
+  153.65,
+  114.24,
+  21.98
+ ],
+ "volumen_pieza_ml": 13.58,
+ "volumen_total_ml": 162.91,
+ "triangulos": 470352,
+ "avisos": []
+}

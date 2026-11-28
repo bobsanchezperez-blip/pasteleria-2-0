@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es" data-ui="base pagina kicker titulo lead card">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="bobmoulds-token" content="__OBRADOR_TOKEN__">
+  <title>Maridaje · Pastelería 2.0</title>
+  <style>
+    /* Laboratorio de maridaje: explorar un ingrediente, comparar dos y ver la colección por aromas */
+    button,input,select{font:inherit;color:inherit}
+    main{max-width:1240px;display:flex;flex-direction:column;gap:40px}
+    h2{font:400 2rem/1.1 var(--display);margin:0 0 6px}
+    .section-lead{color:var(--muted);max-width:70ch;margin:0 0 18px}
+    .principles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:24px}
+    .principle{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+    .principle b{display:block;color:var(--gold);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+    .principle p{margin:0;color:var(--muted);font-size:.86rem}
+    .myth{margin-top:14px;padding:12px 16px;border-radius:12px;background:#F0A07A14;color:#F3D2BF;font-size:.88rem;max-width:90ch}
+    .tool{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+    .search{display:flex;gap:10px;align-items:center;background:var(--raised);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;max-width:460px}
+    .search input{flex:1;min-width:0;border:0;background:transparent;outline:0;padding:10px 0}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+    .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:0 12px;min-height:36px;font-size:.84rem;cursor:pointer}
+    .chip i{width:9px;height:9px;border-radius:50%;flex:none}
+    .chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1A140F}
+    .chip[hidden]{display:none}
+    .detail{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:22px}
+    .detail[hidden]{display:none}
+    .card{background:var(--raised);border-radius:14px;padding:16px}
+    .card h3{margin:0 0 4px;font:400 1.6rem/1.15 var(--display)}
+    .card h4{margin:0 0 10px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+    .meta{color:var(--muted);font-size:.86rem;margin:0 0 10px}
+    .compounds{margin:0;padding:0;list-style:none;font-size:.86rem;display:flex;flex-direction:column;gap:6px}
+    .compounds b{color:var(--text)}
+    .compounds span{color:var(--muted)}
+    .columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.86rem}
+    .list li{padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+    .list b{display:block}
+    .list span{color:var(--muted)}
+    .pill{display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:2px 8px;background:#3D2B1A;color:#F6C08A;margin-bottom:4px}
+    .empty{color:var(--muted);font-size:.86rem}
+    .in-collection{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+    .in-collection button{border:1px solid var(--gold-deep);background:transparent;color:var(--gold);border-radius:999px;padding:0 12px;min-height:34px;cursor:pointer;font-size:.82rem}
+    .compare{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;max-width:760px}
+    .compare label{display:flex;flex-direction:column;gap:6px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+    .compare select{min-height:44px;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:0 12px;text-transform:none;letter-spacing:0;font-weight:400;font-size:.95rem}
+    .plus{font:400 2rem/44px var(--display);color:var(--gold);text-align:center}
+    .verdict{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .verdict .card p{margin:0;color:var(--muted);font-size:.88rem}
+    .score{font:400 2.2rem/1 var(--display);color:var(--gold)}
+    .families{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+    .collection{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+    .sheet-card[hidden]{display:none}
+    .open-sheet{width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;transition:border-color .2s}
+    .open-sheet:hover{border-color:var(--gold-deep)}
+    .open-sheet .code{font-size:.7rem;letter-spacing:.16em;color:var(--gold);font-weight:600}
+    .open-sheet h3{margin:0;font:400 1.15rem/1.2 var(--display);text-wrap:balance;min-height:2.4em}
+    .open-sheet svg{max-width:100%;height:auto}
+    .dominant{font-size:.82rem;font-weight:600}
+    .mains{font-size:.78rem;color:var(--muted)}
+    .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+    .fdb-status{font-size:.86rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+    .fdb-status button,.fdb-go{border:1px solid var(--gold);background:var(--gold);color:#1A140F;border-radius:999px;min-height:44px;padding:0 20px;font-weight:600;cursor:pointer}
+    .fdb-status button[disabled]{opacity:.5;cursor:default}
+    .fdb-form{display:flex;gap:10px;flex-wrap:wrap;max-width:860px}
+    .fdb-form input{flex:1 1 320px;min-width:0;min-height:48px;background:var(--raised);border:1px solid var(--line);border-radius:999px;padding:0 20px}
+    .fdb-result{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+    .fdb-summary{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:center;background:var(--raised);border:1px solid var(--line);border-radius:16px;padding:18px}
+    .fdb-word{font:400 2.6rem/1 var(--display);grid-row:span 2}
+    .fdb-word.si{color:var(--ok)}.fdb-word.probable{color:#C8D98F}.fdb-word.posible{color:#E3B65E}.fdb-word.arriesgado{color:var(--warn)}
+    .fdb-found{display:flex;flex-wrap:wrap;gap:6px;font-size:.8rem;color:var(--muted)}
+    .fdb-found span{border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+    .fdb-found span.miss{border-style:dashed;color:var(--warn)}
+    .fdb-pair{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+    .fdb-pair h3{margin:0 0 4px;font:400 1.25rem/1.2 var(--display)}
+    .fdb-pair p{margin:0;color:var(--muted);font-size:.9rem}
+    .fdb-pill{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 9px;margin-right:8px;vertical-align:middle}
+    .fdb-pill.si{background:#1F3A2A;color:#9FDBB6}.fdb-pill.probable{background:#2F3A1F;color:#CFE39A}.fdb-pill.posible{background:#3D3218;color:#F0CD84}.fdb-pill.arriesgado{background:#46231A;color:#F2A98A}.fdb-pill.desconocido{background:var(--raised);color:var(--muted)}
+    .fdb-pair details{margin-top:8px;font-size:.84rem;color:var(--muted)}
+    .fdb-pair summary{cursor:pointer;color:var(--gold)}
+    .fdb-pair ul{margin:6px 0 0;padding-left:18px}
+    footer{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:16px}
+    footer a{color:var(--gold)}
+    footer ul{margin:6px 0 0;padding-left:18px}
+    @media(max-width:860px){.detail{grid-template-columns:1fr}.columns{grid-template-columns:1fr}.compare{grid-template-columns:1fr}.plus{line-height:1}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+    @media(pointer:coarse){.chip,.in-collection button{min-height:44px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="kicker">Bobmoulds · Pastelería 2.0 · Foodpairing</span>
+    <h1>Por qué <em>combinan</em> los sabores</h1>
+    <p class="lead">Explora con qué combina cada ingrediente, compara dos y mira el perfil de aroma de tus __COUNT__ creaciones. Las moléculas compartidas sirven para descubrir ideas; el contraste, la tradición y la cata deciden.</p>
+    <div class="principles" id="principles"></div>
+    <p class="myth"><b>Mito y método.</b> La idea original del foodpairing (Blumenthal: chocolate blanco y caviar) dice que combinan los ingredientes que comparten aromas. Los estudios lo confirman solo en parte: la cocina occidental tiende a juntar aromas parecidos y la del este de Asia hace lo contrario, y en catas las parejas con más moléculas en común no gustaron más. Úsalo como fuente de ideas, no como regla.</p>
+  </header>
+
+  <section class="tool" aria-labelledby="explore-title">
+    <h2 id="explore-title">Explorar un ingrediente</h2>
+    <p class="section-lead">Elige un ingrediente para ver con qué combina y por qué, y en qué fichas de tu colección aparece.</p>
+    <div class="search"><label for="ing-search" class="kicker" style="letter-spacing:.14em">Buscar</label><input id="ing-search" type="search" placeholder="Mango, pistacho, café…" autocomplete="off"></div>
+    <div class="chips" id="ing-chips" role="group" aria-label="Ingredientes"></div>
+    <div class="detail" id="detail" hidden>
+      <div class="card" id="detail-main"></div>
+      <div class="card"><div class="columns">
+        <div><h4>Clásicos</h4><ul class="list" id="col-classic"></ul></div>
+        <div><h4>Aroma compartido</h4><ul class="list" id="col-aroma"></ul></div>
+        <div><h4>Contraste</h4><ul class="list" id="col-contrast"></ul></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="tool" aria-labelledby="compare-title">
+    <h2 id="compare-title">Comparar dos ingredientes</h2>
+    <p class="section-lead">Para decidir una capa nueva: qué tienen en común, qué se aportan y qué principio explicaría que funcionen.</p>
+    <div class="compare">
+      <label for="cmp-a">Ingrediente A<select id="cmp-a"></select></label>
+      <span class="plus" aria-hidden="true">+</span>
+      <label for="cmp-b">Ingrediente B<select id="cmp-b"></select></label>
+    </div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+  </section>
+
+  <section class="tool" aria-labelledby="fdb-title">
+    <h2 id="fdb-title">¿Combinan? Comprobación con FlavorDB2</h2>
+    <p class="section-lead">Escribe los ingredientes a mano, en español o en inglés, separados por comas. Se cruzan con FlavorDB2 (IIIT Delhi, gratuita): moléculas de aroma compartidas, combinaciones clásicas y contrastes.</p>
+    <p class="fdb-status" id="fdb-status" role="status">Comprobando la copia local de FlavorDB2…</p>
+    <form class="fdb-form" id="fdb-form">
+      <label for="fdb-input" class="visually-hidden">Ingredientes</label>
+      <input id="fdb-input" list="fdb-list" type="text" autocomplete="off" placeholder="Ej.: fresa, albahaca, chocolate blanco">
+      <datalist id="fdb-list"></datalist>
+      <button type="submit" class="fdb-go">¿Combinan?</button>
+    </form>
+    <div class="fdb-result" id="fdb-result" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="collection-title">
+    <h2 id="collection-title">La colección por aromas</h2>
+    <p class="section-lead">Cada rueda muestra el peso de las diez familias de aroma en la ficha, calculado por gramos. Filtra por familia para ver qué piezas comparten carácter.</p>
+    <div class="families" id="families" role="group" aria-label="Filtrar por familia de aroma"></div>
+    <div class="collection" id="collection">__COLECCION__</div>
+  </section>
+
+  <footer id="sources"></footer>
+</main>
+<script type="application/json" id="pairing-data">__DATA__</script>
+<script>
+(function(){
+  'use strict';
+  var D=JSON.parse(document.getElementById('pairing-data').textContent);
+  var byId={},fam={},labels={aroma:'Aroma compartido',similitud:'Similitud',contraste:'Contraste',modulacion:'Modulación',tradicion:'Tradición',emergencia:'Emergencia'};
+  D.ingredientes.forEach(function(i){byId[i.id]=i});D.familias.forEach(function(f){fam[f.id]=f});
+  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+  function norm(v){return String(v).toLocaleLowerCase('es').normalize('NFD').replace(/[̀-ͯ]/g,'')}
+  function shared(a,b){return byId[a].compuestos.filter(function(c){return byId[b].compuestos.indexOf(c)>=0})}
+  function classic(a,b){return D.clasicos.filter(function(c){return (c.a===a&&c.b===b)||(c.a===b&&c.b===a)})[0]||null}
+  function contrast(a,b){var A=byId[a].gustos,B=byId[b].gustos;return D.contrastes.filter(function(r){return (A.indexOf(r.si)>=0&&B.indexOf(r.busca)>=0)||(B.indexOf(r.si)>=0&&A.indexOf(r.busca)>=0)})[0]||null}
+  function openSheet(id){if(window.parent!==window){window.parent.postMessage({type:'bobmoulds-open-sheet',id:id},location.origin);return}location.href='/fichas#'+encodeURIComponent(id)}
+
+  // Principios
+  var pr=document.getElementById('principles');
+  D.principios.forEach(function(p){var c=el('div','principle');c.appendChild(el('b',null,p.nombre));c.appendChild(el('p',null,p.texto));pr.appendChild(c)});
+
+  // Explorar
+  var chips=document.getElementById('ing-chips'),search=document.getElementById('ing-search'),current=null;
+  var sorted=D.ingredientes.slice().sort(function(a,b){return a.nombre.localeCompare(b.nombre,'es')});
+  sorted.forEach(function(i){var b=el('button','chip');b.type='button';b.setAttribute('aria-pressed','false');b.dataset.id=i.id;
+    var dot=el('i');dot.style.background=i.familias.length?fam[i.familias[0]].color:'#777';b.appendChild(dot);b.appendChild(document.createTextNode(i.nombre));
+    b.addEventListener('click',function(){show(i.id)});chips.appendChild(b)});
+  search.addEventListener('input',function(){var q=norm(search.value.trim());[].forEach.call(chips.children,function(c){c.hidden=q&&norm(c.textContent+' '+byId[c.dataset.id].claves.join(' ')).indexOf(q)<0})});
+  function item(title,body,pill){var li=el('li');if(pill)li.appendChild(el('span','pill',pill));li.appendChild(el('b',null,title));if(body)li.appendChild(el('span',null,body));return li}
+  function show(id){
+    current=id;var ing=byId[id];[].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',String(c.dataset.id===id))});
+    var main=document.getElementById('detail-main');main.textContent='';
+    main.appendChild(el('h4',null,ing.familias.map(function(f){return fam[f].nombre}).join(' · ')||'Sin familia de aroma'));
+    main.appendChild(el('h3',null,ing.nombre));
+    var tl={dulce:'dulce',acido:'ácido',amargo:'amargo',salado:'salado',graso:'graso',picante:'picante',fresco:'fresco'};
+    if(ing.gustos.length)main.appendChild(el('p','meta','Gusto: '+ing.gustos.map(function(g){return tl[g]||g}).join(', ')));
+    if(ing.compuestos.length){var ul=el('ul','compounds');ing.compuestos.forEach(function(c){var li=el('li');li.appendChild(el('b',null,c+' '));li.appendChild(el('span',null,D.compuestos[c]||''));ul.appendChild(li)});main.appendChild(el('h4',null,'Moléculas de aroma clave'));main.appendChild(ul)}
+    var inCol=D.fichas.filter(function(f){return f.ingredientes.indexOf(id)>=0});
+    main.appendChild(el('h4',null,'En tu colección'));
+    if(inCol.length){var box=el('div','in-collection');inCol.forEach(function(f){var b=el('button',null,f.id+' · '+f.nombre);b.type='button';b.addEventListener('click',function(){openSheet(f.id)});box.appendChild(b)});main.appendChild(box)}
+    else main.appendChild(el('p','empty','Todavía no aparece en ninguna ficha: una oportunidad para la próxima creación.'));
+    var cc=document.getElementById('col-classic'),ca=document.getElementById('col-aroma'),ct=document.getElementById('col-contrast');[cc,ca,ct].forEach(function(n){n.textContent=''});
+    var others=D.ingredientes.filter(function(o){return o.id!==id});
+    others.map(function(o){return [o,classic(id,o.id)]}).filter(function(x){return x[1]}).forEach(function(x){cc.appendChild(item(x[0].nombre,x[1].texto,labels[x[1].principio]))});
+    others.map(function(o){return [o,shared(id,o.id)]}).filter(function(x){return x[1].length}).sort(function(a,b){return b[1].length-a[1].length}).slice(0,10)
+      .forEach(function(x){ca.appendChild(item(x[0].nombre,'Comparten '+x[1].join(', ')))});
+    others.filter(function(o){return !classic(id,o.id)&&o.familias.length}).map(function(o){var r=contrast(id,o.id);return [o,r]}).filter(function(x){return x[1]&&x[1].si!==x[1].busca})
+      .filter(function(x){return byId[id].gustos.indexOf(x[1].si)>=0}).slice(0,10).forEach(function(x){ct.appendChild(item(x[0].nombre,x[1].texto))});
+    [cc,ca,ct].forEach(function(n){if(!n.children.length)n.appendChild(el('li','empty','Sin datos en la base para este principio.'))});
+    document.getElementById('detail').hidden=false;
+  }
+
+  // Comparar
+  var A=document.getElementById('cmp-a'),B=document.getElementById('cmp-b'),verdict=document.getElementById('verdict');
+  [A,B].forEach(function(s,k){sorted.forEach(function(i){var o=el('option',null,i.nombre);o.value=i.id;s.appendChild(o)});s.value=k?'albahaca':'fresa';s.addEventListener('change',compare)});
+  function block(title,body,big){var c=el('div','card');c.appendChild(el('h4',null,title));if(big!=null)c.appendChild(el('div','score',big));c.appendChild(el('p',null,body));return c}
+  function compare(){
+    var a=A.value,b=B.value;verdict.textContent='';if(a===b){verdict.appendChild(block('Mismo ingrediente','Elige dos ingredientes distintos.'));return}
+    var sh=shared(a,b),cl=classic(a,b),ct=contrast(a,b),fa=byId[a].familias.filter(function(f){return byId[b].familias.indexOf(f)>=0});
+    verdict.appendChild(block('Moléculas en común',sh.length?sh.map(function(c){return c+' ('+(D.compuestos[c]||'')+')'}).join(', '):'Ninguna registrada: si combinan, será por contraste o tradición.',String(sh.length)));
+    verdict.appendChild(block('Familias de aroma',fa.length?'Comparten la familia '+fa.map(function(f){return fam[f].nombre.toLowerCase()}).join(' y ')+': se refuerzan (similitud).':'Familias distintas: '+byId[a].familias.concat(byId[b].familias).map(function(f){return fam[f].nombre.toLowerCase()}).join(', ')+'. Más complejidad.'));
+    if(cl)verdict.appendChild(block(labels[cl.principio],cl.texto));
+    if(ct)verdict.appendChild(block('Contraste de gustos',ct.texto));
+    var principle=cl?labels[cl.principio]:sh.length>=2?'Aroma compartido':ct?'Contraste':fa.length?'Similitud':null;
+    verdict.appendChild(block('Conclusión',principle?'El principio que mejor lo explica es «'+principle+'». Confírmalo en una cata pequeña antes de fijar la fórmula.':'No hay razones registradas: es una combinación por explorar. Prueba primero en pequeño.'));
+  }
+  compare();
+
+  // Colección por familias
+  var fbox=document.getElementById('families'),cards=[].slice.call(document.querySelectorAll('.sheet-card'));
+  function famButton(id,label,color){var b=el('button','chip');b.type='button';b.setAttribute('aria-pressed',String(!id));if(color){var d=el('i');d.style.background=color;b.appendChild(d)}b.appendChild(document.createTextNode(label));
+    b.addEventListener('click',function(){[].forEach.call(fbox.children,function(c){c.setAttribute('aria-pressed',String(c===b))});cards.forEach(function(c){c.hidden=!!id&&(c.dataset.familias||'').split(' ').indexOf(id)<0})});fbox.appendChild(b)}
+  famButton('','Todas');D.familias.forEach(function(f){famButton(f.id,f.nombre,f.color)});
+  document.querySelectorAll('.open-sheet').forEach(function(b){b.addEventListener('click',function(){openSheet(b.dataset.id)})});
+
+  // Fuentes
+  var foot=document.getElementById('sources');foot.appendChild(el('p',null,D.nota));var ul=el('ul');
+  D.fuentes.forEach(function(f){var li=el('li'),a=el('a',null,f.titulo);a.href=f.url;a.target='_blank';a.rel='noopener noreferrer';li.appendChild(a);ul.appendChild(li)});foot.appendChild(ul);
+  show('maracuya');
+
+  // ¿Combinan? con FlavorDB2
+  var token=(document.querySelector('meta[name="bobmoulds-token"]')||{}).content||'';
+  var fstat=document.getElementById('fdb-status'),form=document.getElementById('fdb-form'),input=document.getElementById('fdb-input'),out=document.getElementById('fdb-result'),list=document.getElementById('fdb-list'),poll=null;
+  sorted.forEach(function(i){var o=el('option');o.value=i.nombre.split(' y ')[0];list.appendChild(o)});
+  function paintStatus(st){
+    fstat.textContent='';
+    var msg;
+    if(st.estado==='descargando')msg='Descargando FlavorDB2: '+st.hechos+' de unos '+st.total+' identificadores revisados, '+st.encontrados+' ingredientes guardados…';
+    else if(st.estado==='error')msg='La descarga se detuvo: '+st.error+(st.entidades?' Hay una copia parcial de '+st.entidades+' ingredientes.':'');
+    else if(st.copia)msg='Copia local de FlavorDB2: '+st.entidades+' ingredientes y '+st.moleculas+' moléculas, actualizada el '+st.actualizado+'.';
+    else msg='Aún no hay copia de FlavorDB2. Se descarga una vez (unos 5 minutos, con conexión a internet); mientras tanto responde la base propia.';
+    fstat.appendChild(el('span',null,msg));
+    if(st.estado!=='descargando'&&token&&token.indexOf('__')!==0){var b=el('button',null,st.copia?'Actualizar copia':'Descargar FlavorDB2');b.type='button';b.addEventListener('click',startSync);fstat.appendChild(b)}
+    if(st.estado==='descargando'){if(!poll)poll=setInterval(checkStatus,2500)}else if(poll){clearInterval(poll);poll=null}
+  }
+  function checkStatus(){fetch('/api/flavordb/estado').then(function(r){return r.json()}).then(paintStatus).catch(function(){fstat.textContent='No se pudo consultar el estado de FlavorDB2.'})}
+  function startSync(){fetch('/api/flavordb/sincronizar',{method:'POST',headers:{'Content-Type':'application/json','X-Bobmoulds-Token':token},body:'{}'}).then(function(r){return r.json()}).then(paintStatus).catch(function(e){fstat.textContent='No se pudo iniciar la descarga: '+e.message})}
+  checkStatus();
+  var words={si:'Sí',probable:'Probable',posible:'Posible',arriesgado:'Arriesgado',desconocido:'Sin datos'};
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();var names=input.value.split(/[,;\n]+/).map(function(s){return s.trim()}).filter(Boolean).slice(0,8);
+    out.textContent='';if(names.length<2){out.appendChild(el('p','empty','Escribe al menos dos ingredientes separados por comas.'));return}
+    out.appendChild(el('p','empty','Comprobando…'));
+    fetch('/api/maridaje/combinar?'+names.map(function(n){return 'i='+encodeURIComponent(n)}).join('&')).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Error');return j})}).then(function(r){
+      out.textContent='';
+      var sum=el('div','fdb-summary'),w=r.conjunto||'desconocido';sum.appendChild(el('div','fdb-word '+w,words[w]));
+      sum.appendChild(el('p',null,r.conjunto?(r.conjunto==='si'?'Estos ingredientes combinan bien en conjunto.':r.conjunto==='probable'?'Combinan con buena probabilidad.':r.conjunto==='posible'?'Pueden funcionar: ajusta proporciones en una prueba pequeña.':'Combinación arriesgada: cata pequeña antes de fijar la fórmula.')+(r.eslabon_debil?' Pareja más débil: '+r.eslabon_debil.a+' + '+r.eslabon_debil.b+'.':''):'Sin datos suficientes.'));
+      var found=el('div','fdb-found');r.ingredientes.forEach(function(f){found.appendChild(el('span',f.encontrado?null:'miss',f.escrito+' → '+(f.encontrado?f.nombre+' ('+f.moleculas+' moléculas)'+(f.aproximado?' ≈':''):(f.motivo==='sin_copia'?'sin copia de FlavorDB2':'no está en FlavorDB2'))))});sum.appendChild(found);out.appendChild(sum);
+      if(r.puentes&&r.puentes.length){var p=el('p','empty','Moléculas comunes a todos: '+r.puentes.map(function(m){return m.nombre+(m.notas.length?' ('+m.notas.join(', ')+')':'')}).join('; ')+'.');out.appendChild(p)}
+      r.parejas.forEach(function(pr){var c=el('div','fdb-pair'),h=el('h3');h.appendChild(el('span','fdb-pill '+pr.veredicto,words[pr.veredicto]||pr.veredicto));h.appendChild(document.createTextNode(pr.a+' + '+pr.b));c.appendChild(h);
+        c.appendChild(el('p',null,pr.veredicto_texto));
+        if(pr.compartidas!=null)c.appendChild(el('p',null,pr.nivel_texto+': '+pr.compartidas+(pr.compartidas===1?' molécula':' moléculas')+' en común'+(pr.notas_comunes&&pr.notas_comunes.length?' · notas: '+pr.notas_comunes.join(', '):'')+'.'));
+        if(pr.ejemplos&&pr.ejemplos.length){var d=el('details'),s=el('summary',null,'Ver moléculas compartidas'),ul=el('ul');d.appendChild(s);pr.ejemplos.forEach(function(m){ul.appendChild(el('li',null,m.nombre+(m.notas.length?' — '+m.notas.join(', '):'')))});d.appendChild(ul);c.appendChild(d)}
+        out.appendChild(c)});
+      out.appendChild(el('p','empty','Compartir moléculas ayuda a descubrir combinaciones, pero no garantiza que gusten: la cata decide. Datos de FlavorDB2, IIIT Delhi.'));
+    }).catch(function(e){out.textContent='';out.appendChild(el('p','empty','No se pudo comprobar: '+e.message))});
+  });
+})();
+</script>
+</body>
+</html>
