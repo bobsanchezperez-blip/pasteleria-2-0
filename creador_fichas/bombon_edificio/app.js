@@ -574,11 +574,12 @@ function pintarVolumenes() {
   box.hidden = esFachada() || !(P.volumenes || []).length;
   if (box.hidden) return;
   const t = document.createElement('table'); t.className = 'be-tabla be-compacta';
-  t.innerHTML = '<tr><th>Volumen</th><th>Vértices</th><th>Altura (m)</th><th>Cúpula (m)</th><th></th></tr>';
+  t.innerHTML = '<tr><th>Volumen</th><th>Vértices</th><th>Desde (m)</th><th>Altura (m)</th><th>Cúpula (m)</th><th></th></tr>';
   P.volumenes.forEach((v, i) => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${esc(v.nombre || 'Cuerpo ' + (i + 1))}</td><td>${v.planta.length}</td><td><input type="number" step="0.5" min="0.5" value="${v.h}"></td><td><input type="number" step="0.1" min="0" value="${v.cupula?.alto || 0}" title="Altura de la cúpula redondeada encima (0 = plano)"></td><td><button class="be-mini">✕</button></td>`;
-    const [inH, inC] = tr.querySelectorAll('input');
+    tr.innerHTML = `<td>${esc(v.nombre || 'Cuerpo ' + (i + 1))}</td><td>${v.planta.length}</td><td><input type="number" step="0.1" min="0" value="${v.z0 || 0}" title="Altura a la que empieza (0 = desde el suelo; sirve para vuelos, lamas y coronaciones)"></td><td><input type="number" step="0.5" min="0.5" value="${v.h}"></td><td><input type="number" step="0.1" min="0" value="${v.cupula?.alto || 0}" title="Altura de la cúpula redondeada encima (0 = plano)"></td><td><button class="be-mini">✕</button></td>`;
+    const [inZ, inH, inC] = tr.querySelectorAll('input');
+    inZ.onchange = (e) => { const z = Math.max(0, +e.target.value || 0); if (z > 0) v.z0 = z; else delete v.z0; regenerar(); };
     inH.onchange = (e) => { v.h = +e.target.value; regenerar(); };
     inC.onchange = (e) => { const c = Math.max(0, +e.target.value || 0); if (c > 0) v.cupula = { alto: c }; else delete v.cupula; regenerar(); };
     tr.querySelector('button').onclick = () => { P.volumenes.splice(i, 1); pintarVolumenes(); regenerar(); };

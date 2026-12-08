@@ -207,7 +207,9 @@ export function construir(wasm, P) {
   // ---------------- Volúmenes: cuerpos y torres a su propia altura (partes del edificio en OpenStreetMap) ----------------
   for (const v of P.volumenes || []) {
     if (!(v.planta?.length >= 3) || !(v.h > 0)) continue;
-    edif = k(edif.add(k(k(M.extrude(cs(v.planta.map(([x, y]) => [x * S, y * S])), v.h * S)).translate([0, 0, Z0]))));
+    // z0 (m): el volumen empieza a esa altura (vuelos, coronaciones, bandas de lamas); por defecto, desde el suelo
+    const z0v = Math.max(0, Math.min(+(v.z0 || 0), v.h - 0.05));
+    edif = k(edif.add(k(k(M.extrude(cs(v.planta.map(([x, y]) => [x * S, y * S])), (v.h - z0v) * S)).translate([0, 0, Z0 + z0v * S]))));
     // Cúpula redondeada encima del volumen: casquete elipsoidal inscrito en su planta, de altura v.cupula.alto (m)
     const altoC = +(v.cupula?.alto || 0);
     if (altoC > 0) {
@@ -347,7 +349,11 @@ export function construir(wasm, P) {
   let piezas = [edif, ...zocalos];
   const b = P.base;
   if (b.tipo !== 'ninguna' && Z0 > 0) {
-    const asiento = k(M.extrude(k(plantaCS.offset(b.margen * S, 'Round')), Z0));
+    // la base asienta la planta y también los volúmenes que arrancan del suelo (cuerpos bajos, porches, alas):
+    // así ningún cuerpo queda volando por encima de la cota 0
+    const huellas = [plantaCS, ...(P.volumenes || []).filter((v) => v.planta?.length >= 3 && v.h > 0 && !(+(v.z0 || 0) > 0))
+      .map((v) => cs(v.planta.map(([x, y]) => [x * S, y * S])))];
+    const asiento = k(M.union(huellas.map((c) => k(M.extrude(k(c.offset(b.margen * S, 'Round')), Z0)))));
     piezas.push(asiento);
     if (b.tipo === 'roca') {
       const r = rng(b.semilla);
