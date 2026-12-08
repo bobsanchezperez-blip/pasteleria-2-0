@@ -6,6 +6,7 @@ import {
   construir, malla, stlBinario, resumen, PRESET_PUNTAGRANDE, alturaTejado, paredes, fachadaDesdeFoto, FACHADA_POR_DEFECTO,
   huecosEnPared, perfilDesdeSilueta, TEXTURA_POR_DEFECTO, MATERIAL_TEXTURA, areaPoligono,
 } from './geometria.js';
+import * as DT from './detalle.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -154,6 +155,7 @@ $$('#pasos button').forEach((b) => b.onclick = () => {
   $$('.be-paso').forEach((s) => s.hidden = s.dataset.paso !== b.dataset.paso);
   if (b.dataset.paso === 'planta') redibujarPlanta();
   if (b.dataset.paso === 'tejado') redibujarPerfil();
+  if (b.dataset.paso === 'detalle') pintarDetalle();
 });
 
 // ---------------------------------------------------------------------
@@ -571,13 +573,14 @@ function pintarTablaTejado() {
 $('#btnPuntoTejado').onclick = () => { const [x0, x1] = rangoX(); P.tejado.push({ x: +((x0 + x1) / 2).toFixed(2), h: P.tejado[0]?.h || 6, curva: 'recta' }); P.tejado.sort((a, b) => a.x - b.x); cambioTejado(); };
 function pintarVolumenes() {
   const box = $('#bloqueVolumenes'); if (!box) return;
-  box.hidden = esFachada() || !(P.volumenes || []).length;
+  box.hidden = esFachada() || !(P.volumenes || []).some((v) => !v.auto);
   if (box.hidden) return;
   const t = document.createElement('table'); t.className = 'be-tabla be-compacta';
   t.innerHTML = '<tr><th>Volumen</th><th>Vértices</th><th>Desde (m)</th><th>Altura (m)</th><th>Cúpula (m)</th><th></th></tr>';
   P.volumenes.forEach((v, i) => {
+    if (v.auto) return;   // los del «7 · Detalle» se gestionan allí
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${esc(v.nombre || 'Cuerpo ' + (i + 1))}</td><td>${v.planta.length}</td><td><input type="number" step="0.1" min="0" value="${v.z0 || 0}" title="Altura a la que empieza (0 = desde el suelo; sirve para vuelos, lamas y coronaciones)"></td><td><input type="number" step="0.5" min="0.5" value="${v.h}"></td><td><input type="number" step="0.1" min="0" value="${v.cupula?.alto || 0}" title="Altura de la cúpula redondeada encima (0 = plano)"></td><td><button class="be-mini">✕</button></td>`;
+    tr.innerHTML = `<td>${esc(v.nombre || 'Cuerpo ' + (i + 1))}${v.oculto ? ' <i>(sustituido por el cabeceo)</i>' : ''}</td><td>${v.planta.length}</td><td><input type="number" step="0.1" min="0" value="${v.z0 || 0}" title="Altura a la que empieza (0 = desde el suelo; sirve para vuelos, lamas y coronaciones)"></td><td><input type="number" step="0.5" min="0.5" value="${v.h}"></td><td><input type="number" step="0.1" min="0" value="${v.cupula?.alto || 0}" title="Altura de la cúpula redondeada encima (0 = plano)"></td><td><button class="be-mini">✕</button></td>`;
     const [inZ, inH, inC] = tr.querySelectorAll('input');
     inZ.onchange = (e) => { const z = Math.max(0, +e.target.value || 0); if (z > 0) v.z0 = z; else delete v.z0; regenerar(); };
     inH.onchange = (e) => { v.h = +e.target.value; regenerar(); };
@@ -1461,6 +1464,66 @@ function todoDeNuevo() {
   plantaEncuadrada = false; perfilEncuadrado = false; primeraVez = true; selV = -1; selP = -1;
   pintarGaleria(); cambioPlanta(); pintarTablaTejado(); pintarMolde(); infoCalibracion(); infoAlzado(); regenerar();
 }
+
+
+// ---------------------------------------------------------------------
+//  7 · Detalle automático (detalle.js): molduras, ventanas, cuerpo bajo, entrada, torreones, lamas, cabeceo, diagnóstico
+// ---------------------------------------------------------------------
+const num = (id) => +$('#' + id).value;
+function pintarDetalle() {
+  const muros = paredes(P.planta).map(([a, b], i) => ({ i, L: Math.hypot(b[0] - a[0], b[1] - a[1]) }));
+  const marcadas = new Set((P.detalleParedes || []).map(Number));
+  $('#dtParedes').innerHTML = muros.map(({ i, L }) => `<label class="be-check"><input type="checkbox" value="${i}" ${marcadas.has(i) ? 'checked' : ''}> P${i} · ${L.toFixed(1)} m</label>`).join('');
+  $('#dtEnP').innerHTML = opcionesPared(P.detalleEntrada ?? muros.reduce((m, w) => (w.L > m.L ? w : m), muros[0] || { i: 0, L: 0 }).i);
+  const vols = (P.volumenes || []).filter((v) => !v.auto);
+  $('#dtCaV').innerHTML = vols.length ? vols.map((v, i) => `<option value="${i}">${esc(v.nombre || 'Cuerpo ' + (i + 1))} · ${v.h} m</option>`).join('') : '<option value="-1">(sin volúmenes)</option>';
+}
+function aplicarDetalle(que) {
+  if (!wasm) return aviso('El motor 3D aún se está cargando.');
+  P.volumenes = P.volumenes || []; P.elementos = P.elementos || [];
+  try {
+    if (que === 'redondear') DT.esquinasRedondeadas(wasm, P, { radio: num('dtRadio'), volumenes: $('#dtRadioVol').checked });
+    else if (que === 'molduras') DT.molduras(wasm, P, { zocalo: num('dtZoc'), vueloZocalo: num('dtZocV'), imposta: num('dtImp'), vueloImposta: num('dtImpV'), cornisa: num('dtCor'), vueloCornisa: num('dtCorV') });
+    else if (que === 'ventanas') DT.ventanas(P, { paso: num('dtVPaso'), ancho: num('dtVAncho'), margen: num('dtVMargen'), pisos: $('#dtVPisos').value, pilastras: $('#dtVPil').checked, pilastraDesde: num('dtVPilDe'), pilastraHasta: num('dtVPilA') });
+    else if (que === 'cuerpoBajo') {
+      P.detalleParedes = $$('#dtParedes input:checked').map((x) => +x.value);
+      if (!P.detalleParedes.length) return aviso('Marca las paredes de la fachada principal.');
+      DT.cuerpoBajo(wasm, P, { paredes: P.detalleParedes, fondo: num('dtCbF'), alto: num('dtCbH') });
+    } else if (que === 'entrada') { P.detalleEntrada = +$('#dtEnP').value; DT.entradaArco(P, { pared: P.detalleEntrada, pos: num('dtEnPos'), ancho: num('dtEnA'), fondo: num('dtEnF'), alto: num('dtEnH'), flecha: num('dtEnFl') }); }
+    else if (que === 'torreon' || que === 'torreonCodos') {
+      const o = { apotema: num('dtToAp'), alto: num('dtToH'), cupula: num('dtToC'), balconada: num('dtToB') };
+      const sitios = que === 'torreon' ? [{ x: num('dtToX'), y: num('dtToY') }] : DT.codosInteriores(P);
+      if (!sitios.length) return aviso('La planta no tiene esquinas interiores.');
+      sitios.forEach((p) => DT.torreon(P, { ...o, x: p.x, y: p.y }));
+    } else if (que === 'lamas') DT.lamas(wasm, P, { paso: num('dtLaP'), desde: num('dtLaD'), vuelo: num('dtLaV'), grosor: num('dtLaG') });
+    else if (que === 'cabeceo') {
+      if (+$('#dtCaV').value < 0) return aviso('Primero hace falta un volumen (torre) en 3 · Alturas.');
+      DT.cabeceo(P, { volumen: +$('#dtCaV').value, lado: $('#dtCaL').value, desde: num('dtCaD'), vuelo: num('dtCaVu'), recoge: num('dtCaR'), tramoRecoge: num('dtCaT') });
+    } else if (que === 'diagnostico') {
+      $('#dtDiag').textContent = 'Comprobando… (puede tardar unos segundos)';
+      setTimeout(() => {
+        const r = DT.diagnosticar(wasm, P, construir, resumen);
+        if (r.ok) { $('#dtDiag').innerHTML = '✔ El sólido está cerrado.'; return; }
+        if (!r.culpables.length) { $('#dtDiag').innerHTML = `El sólido tiene ${r.genus} túnel(es) y no hay una sola pieza responsable. Prueba a quitar el detalle automático por partes.`; return; }
+        $('#dtDiag').innerHTML = 'Lo provoca: ' + r.culpables.map((c, k) => `<button class="be-mini" data-culpa="${k}">Quitar ${esc(c.nombre)}</button>`).join(' ');
+        $$('#dtDiag [data-culpa]').forEach((b) => b.onclick = () => {
+          const c = r.culpables[+b.dataset.culpa];
+          if (c.tipo === 'volumen') P.volumenes.splice(c.i, 1);
+          else P.elementos = P.elementos.filter((e) => !(e.pared === c.pared && e.tipo === c.clase));
+          $('#dtDiag').textContent = 'Quitado.'; pintarVolumenes(); pintarElementos(); regenerar();
+        });
+      }, 30);
+      return;
+    }
+  } catch (e) { console.error(e); return aviso('No se pudo aplicar: ' + (e.message || e)); }
+  pintarVolumenes(); pintarElementos(); cambioPlanta(); regenerar();
+}
+$$('[data-dt]').forEach((b) => b.onclick = () => aplicarDetalle(b.dataset.dt));
+$$('[data-dt-quitar]').forEach((b) => b.onclick = () => {
+  const m = b.dataset.dtQuitar;
+  if (m === 'cabeceo' || !m) for (const v of P.volumenes || []) delete v.oculto;
+  DT.quitarAuto(P, m); pintarVolumenes(); pintarElementos(); cambioPlanta(); regenerar();
+});
 
 // ---------------------------------------------------------------------
 //  Arranque

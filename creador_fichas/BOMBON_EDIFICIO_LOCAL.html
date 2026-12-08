@@ -148,6 +148,7 @@ kbd { background: var(--raised); border: 1px solid var(--be-borde); border-botto
         <button data-paso="fachadas">4 · Fachadas</button>
         <button data-paso="salientes">5 · Salientes</button>
         <button data-paso="molde">6 · Base y molde</button>
+        <button data-paso="detalle">7 · Detalle</button>
       </nav>
 
       <!-- 1 · REFERENCIAS -->
@@ -270,6 +271,46 @@ kbd { background: var(--raised); border: 1px solid var(--be-borde); border-botto
         <div class="be-rejilla" id="camposBase"></div>
         <h3>Comprobaciones de moldeo</h3>
         <ul id="avisos" class="be-avisos"></ul>
+      </section>
+
+      <!-- 7 · DETALLE AUTOMÁTICO -->
+      <section class="be-paso" data-paso="detalle" hidden>
+        <h2>Detalle automático</h2>
+        <p class="be-ayuda">Herramientas que dan realismo en un clic. Cada una se puede volver a aplicar con otros valores o quitar: solo toca lo que ella misma generó. Las medidas van en metros del edificio real.</p>
+        <div class="be-auto"><h3>Esquinas redondeadas</h3>
+          <div class="be-fila"><label>Radio (m) <input id="dtRadio" type="number" value="2.5" step="0.1" min="0.2"></label><label class="be-check"><input type="checkbox" id="dtRadioVol" checked> También los volúmenes</label></div>
+          <div class="be-fila"><button class="btn ghost" data-dt="redondear">Redondear</button></div></div>
+        <div class="be-auto"><h3>Molduras</h3><p class="be-ayuda">Zócalo, imposta sobre la planta baja y cornisa bajo la cubierta, alrededor de todos los cuerpos que bajan al suelo.</p>
+          <div class="be-fila"><label>Zócalo alto <input id="dtZoc" type="number" value="1" step="0.1"></label><label>vuelo <input id="dtZocV" type="number" value="0.35" step="0.05"></label></div>
+          <div class="be-fila"><label>Imposta cota <input id="dtImp" type="number" value="3.6" step="0.1"></label><label>vuelo <input id="dtImpV" type="number" value="0.25" step="0.05"></label></div>
+          <div class="be-fila"><label>Cornisa canto <input id="dtCor" type="number" value="0.9" step="0.1"></label><label>vuelo <input id="dtCorV" type="number" value="0.5" step="0.05"></label></div>
+          <div class="be-fila"><button class="btn ghost" data-dt="molduras">Aplicar</button><button class="btn ghost" data-dt-quitar="molduras">Quitar</button></div></div>
+        <div class="be-auto"><h3>Ventanas y pilastras</h3><p class="be-ayuda">Ventanas con recercado repartidas en todas las fachadas rectas; se saltan las que quedarían tapadas por un cuerpo delante. Pisos: «cota:alto» separados por comas.</p>
+          <div class="be-fila"><label>Paso <input id="dtVPaso" type="number" value="4.2" step="0.1"></label><label>Ancho <input id="dtVAncho" type="number" value="1.5" step="0.1"></label><label>Margen <input id="dtVMargen" type="number" value="2.5" step="0.1"></label></div>
+          <div class="be-fila"><label>Pisos <input id="dtVPisos" type="text" value="1.3:2.3, 5.6:2.1, 9.6:2.1, 13.6:1.5" style="min-width:16em"></label></div>
+          <div class="be-fila"><label class="be-check"><input type="checkbox" id="dtVPil" checked> Pilastras</label><label>desde <input id="dtVPilDe" type="number" value="3.9" step="0.1"></label><label>hasta <input id="dtVPilA" type="number" value="15.25" step="0.1"></label></div>
+          <div class="be-fila"><button class="btn ghost" data-dt="ventanas">Aplicar</button><button class="btn ghost" data-dt-quitar="ventanas">Quitar</button></div></div>
+        <div class="be-auto"><h3>Cuerpo bajo delantero</h3><p class="be-ayuda">La planta baja sale hacia delante a lo largo de las paredes marcadas y baja hasta la cota 0; en los extremos se enrasa con el testero.</p>
+          <div id="dtParedes" class="be-fila" style="flex-wrap:wrap"></div>
+          <div class="be-fila"><label>Fondo <input id="dtCbF" type="number" value="6" step="0.5"></label><label>Alto <input id="dtCbH" type="number" value="3.2" step="0.1"></label></div>
+          <div class="be-fila"><button class="btn ghost" data-dt="cuerpoBajo">Aplicar</button><button class="btn ghost" data-dt-quitar="cuerpoBajo">Quitar</button></div></div>
+        <div class="be-auto"><h3>Entrada en arco</h3>
+          <div class="be-fila"><label>Pared <select id="dtEnP"></select></label><label>Posición <input id="dtEnPos" type="number" value="0.5" step="0.05" min="0" max="1"></label></div>
+          <div class="be-fila"><label>Ancho <input id="dtEnA" type="number" value="13" step="0.5"></label><label>Fondo <input id="dtEnF" type="number" value="8.5" step="0.5"></label><label>Alto <input id="dtEnH" type="number" value="7" step="0.5"></label><label>Flecha <input id="dtEnFl" type="number" value="2.6" step="0.1"></label></div>
+          <div class="be-fila"><button class="btn ghost" data-dt="entrada">Aplicar</button><button class="btn ghost" data-dt-quitar="entrada">Quitar</button></div></div>
+        <div class="be-auto"><h3>Torreones con cúpula</h3><p class="be-ayuda">Octogonales, con cornisa y balconada. «En los codos» los pone en las esquinas interiores de la planta.</p>
+          <div class="be-fila"><label>Apotema <input id="dtToAp" type="number" value="5" step="0.5"></label><label>Alto <input id="dtToH" type="number" value="21" step="0.5"></label><label>Cúpula <input id="dtToC" type="number" value="4.5" step="0.5"></label><label>Balconada a <input id="dtToB" type="number" value="16" step="0.5"></label></div>
+          <div class="be-fila"><label>x <input id="dtToX" type="number" value="0" step="0.5"></label><label>y <input id="dtToY" type="number" value="0" step="0.5"></label><button class="btn ghost" data-dt="torreon">Añadir en x, y</button><button class="btn ghost" data-dt="torreonCodos">En los codos</button><button class="btn ghost" data-dt-quitar="torreon">Quitar todos</button></div></div>
+        <div class="be-auto"><h3>Lamas por planta</h3><p class="be-ayuda">Bandas horizontales que sobresalen en cada forjado (brise-soleil), en los volúmenes (torres).</p>
+          <div class="be-fila"><label>Entre plantas <input id="dtLaP" type="number" value="3.6" step="0.1"></label><label>Desde <input id="dtLaD" type="number" value="7.2" step="0.1"></label><label>Vuelo <input id="dtLaV" type="number" value="0.5" step="0.1"></label><label>Grosor <input id="dtLaG" type="number" value="1" step="0.1"></label></div>
+          <div class="be-fila"><button class="btn ghost" data-dt="lamas">Aplicar</button><button class="btn ghost" data-dt-quitar="lamas">Quitar</button></div></div>
+        <div class="be-auto"><h3>Cabeceo del remate</h3><p class="be-ayuda">La cara elegida de una torre se abre en curva desde una cota; la opuesta puede recogerse en las últimas plantas.</p>
+          <div class="be-fila"><label>Volumen <select id="dtCaV"></select></label><label>Hacia <select id="dtCaL"><option>-y</option><option>+y</option><option>-x</option><option>+x</option></select></label></div>
+          <div class="be-fila"><label>Desde <input id="dtCaD" type="number" value="50" step="0.5"></label><label>Vuelo <input id="dtCaVu" type="number" value="3" step="0.1"></label><label>Recoge <input id="dtCaR" type="number" value="1.6" step="0.1"></label><label>en los últimos <input id="dtCaT" type="number" value="7.2" step="0.1"></label></div>
+          <div class="be-fila"><button class="btn ghost" data-dt="cabeceo">Aplicar</button><button class="btn ghost" data-dt-quitar="cabeceo">Quitar</button></div></div>
+        <div class="be-auto"><h3>Comprobar el sólido</h3><p class="be-ayuda">Si aparece «Revisa la geometría», busca qué volumen o qué grupo de huecos/relieves lo provoca y permite quitarlo.</p>
+          <div class="be-fila"><button class="btn ghost" data-dt="diagnostico">Buscar la causa</button><button class="btn ghost" data-dt-quitar="">Quitar todo el detalle automático</button></div>
+          <div id="dtDiag" class="be-ayuda"></div></div>
       </section>
     </aside>
 

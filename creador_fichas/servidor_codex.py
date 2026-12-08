@@ -45,7 +45,7 @@ DISCO_DIR = ROOT / "disco_relieve"
 # el navegador conecta bien con ellos aunque el Python del servidor no reconozca su certificado.
 EDIFICIO_RED = ("; connect-src 'self' https://api.openstreetmap.org https://commons.wikimedia.org https://upload.wikimedia.org"
                 "; media-src 'self' data: blob: https://upload.wikimedia.org")
-EDIFICIO_ASSETS = {"app.js": "text/javascript; charset=utf-8", "geometria.js": "text/javascript; charset=utf-8",
+EDIFICIO_ASSETS = {"app.js": "text/javascript; charset=utf-8", "geometria.js": "text/javascript; charset=utf-8", "detalle.js": "text/javascript; charset=utf-8",
                    "manifold.js": "text/javascript; charset=utf-8", "OrbitControls.js": "text/javascript; charset=utf-8",
                    "manifold.wasm": "application/wasm"}
 JARVIS_JS = ROOT / "JARVIS.js"
@@ -957,7 +957,7 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
-        edificio = re.fullmatch(r"/edificio/(app\.js|geometria\.js|manifold\.js|OrbitControls\.js|manifold\.wasm)", path)
+        edificio = re.fullmatch(r"/edificio/(app\.js|geometria\.js|detalle\.js|manifold\.js|OrbitControls\.js|manifold\.wasm)", path)
         if edificio:   # Moldes · bombón arquitectónico: módulo y motor geométrico (manifold-3d en WebAssembly)
             asset = EDIFICIO_DIR / edificio.group(1)
             body = asset.read_bytes()
