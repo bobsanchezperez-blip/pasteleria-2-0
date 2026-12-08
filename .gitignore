@@ -44,3 +44,9 @@ creador_fichas/tools/
 
 # Capturas de auditorías antiguas
 auditoria_*/**/*.png
+
+# Enlaces temporales del túnel e invitaciones (caducan y dan acceso)
+creador_fichas/ENLACE_INVITACION.txt
+creador_fichas/ENLACE_PARA_COMPARTIR_ACTUAL.txt
+# Copias puntuales antes de un cambio (ya quedan en el historial)
+*.antes_*

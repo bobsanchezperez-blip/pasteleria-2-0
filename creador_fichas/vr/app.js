@@ -610,9 +610,28 @@ async function showRealSize(recipe) {
   addInteractive(holder, { onSelect: () => { removeInteractives(holder); overlayGroup.remove(holder); } });
 }
 
-// Moldes: estanterías en semicírculo con todas las piezas de MoldBoxer
+// Moldes: estanterías en semicírculo con las piezas de MoldBoxer (Pastelería) o los moldes generados en Bobmoulds
+let moldesFuente = new URLSearchParams(location.search).get('fuente') === 'bobmoulds' ? 'bobmoulds' : 'pasteleria', moldesPagina = 0;
+const MOLDES_POR_PAGINA = 39;
+const fuenteDe = (n) => (DATA.piezas[n] && DATA.piezas[n].fuente) || 'pasteleria';
+const nombreMolde = (n) => (DATA.piezas[n] && DATA.piezas[n].nombre) || n.replace(/_/g, ' ');
 async function buildMoldes() {
-  const names = Object.keys(DATA.piezas).sort((a, b) => a.localeCompare(b, 'es'));
+  const todas = Object.keys(DATA.piezas), cuenta = { pasteleria: 0, bobmoulds: 0 };
+  todas.forEach((n) => { cuenta[fuenteDe(n)] = (cuenta[fuenteDe(n)] || 0) + 1; });
+  const lista = todas.filter((n) => fuenteDe(n) === moldesFuente)
+    .sort(moldesFuente === 'bobmoulds' ? (a, b) => b.localeCompare(a) : (a, b) => a.localeCompare(b, 'es'));
+  const paginas = Math.max(1, Math.ceil(lista.length / MOLDES_POR_PAGINA)); moldesPagina = Math.min(moldesPagina, paginas - 1);
+  const names = lista.slice(moldesPagina * MOLDES_POR_PAGINA, (moldesPagina + 1) * MOLDES_POR_PAGINA);
+  const selector = new Panel(1.1, 0.16, 1100).draw((c, pn) => {
+    const bw = 300;
+    pn.button('f-p', 20, 20, bw, 120, 'Pastelería (' + cuenta.pasteleria + ')', () => { moldesFuente = 'pasteleria'; moldesPagina = 0; switchMode('moldes'); }, { primary: moldesFuente === 'pasteleria', size: 34 });
+    pn.button('f-b', 40 + bw, 20, bw, 120, 'Bobmoulds (' + cuenta.bobmoulds + ')', () => { moldesFuente = 'bobmoulds'; moldesPagina = 0; switchMode('moldes'); }, { primary: moldesFuente === 'bobmoulds', size: 34 });
+    if (paginas > 1) {
+      pn.button('pg-a', 60 + 2 * bw, 20, 200, 120, '← ' + (moldesPagina + 1) + '/' + paginas, () => { moldesPagina = (moldesPagina + paginas - 1) % paginas; switchMode('moldes'); }, { size: 32 });
+      pn.button('pg-s', 280 + 2 * bw, 20, 180, 120, 'Más →', () => { moldesPagina = (moldesPagina + 1) % paginas; switchMode('moldes'); }, { size: 32 });
+    }
+  });
+  selector.mesh.position.set(0, 2.72, -2.0); modeGroup.add(selector.mesh); addInteractive(selector.mesh, {});
   const perRow = 13, R = 1.9, rows = [0.95, 1.4, 1.85];
   carousel = new THREE.Group(); modeGroup.add(carousel); carouselTarget = 0;
   const shelfMat = new THREE.MeshStandardMaterial({ color: 0x3a2e25, roughness: 0.6 });
@@ -630,7 +649,7 @@ async function buildMoldes() {
     const a = ((col - (count - 1) / 2) / perRow) * Math.PI * 1.15;
     const slot = new THREE.Group(); slot.position.set(Math.sin(a) * R, rows[row] ?? 2.3, -Math.cos(a) * R); slot.rotation.y = -a; carousel.add(slot);
     const info = DATA.piezas[name];
-    const label = labelSprite([name.replace(/_/g, ' '), (info.volumen_ml != null ? info.volumen_ml + ' ml' : '') + (linked[name] ? ' · ' + linked[name] : '')], { width: 0.24 });
+    const label = labelSprite([cut(nombreMolde(name), 34), info.fuente === 'bobmoulds' ? (info.tipo === 'molde' ? 'molde' + (info.silicona_g ? ' · ' + info.silicona_g + ' g silicona' : '') : 'piezas') : (info.volumen_ml != null ? info.volumen_ml + ' ml' : '') + (linked[name] ? ' · ' + linked[name] : '')], { width: 0.24 });
     label.position.set(0, 0.03, 0.12); slot.add(label);
     const holder = new THREE.Group(); holder.position.y = 0.06; slot.add(holder); spinning.push(holder);
     const hit = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.22, 0.2), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 0.12; slot.add(hit);
@@ -644,7 +663,7 @@ async function buildMoldes() {
   });
   const title = new Panel(1.4, 0.24, 1200).draw((c, pn) => {
     c.textAlign = 'center'; c.fillStyle = TEXT; c.font = `400 96px ${SERIF}`; c.fillText('Taller de moldes', pn.W / 2, 110);
-    c.fillStyle = MUTED; c.font = `400 32px ${SANS}`; c.fillText(names.length + ' piezas de tu carpeta de MoldBoxer · señala una para ver sus datos', pn.W / 2, 175);
+    c.fillStyle = MUTED; c.font = `400 32px ${SANS}`; c.fillText(moldesFuente === 'bobmoulds' ? lista.length + ' moldes creados en Bobmoulds · señala uno para ver sus datos' : lista.length + ' piezas de tu carpeta de MoldBoxer · señala una para ver sus datos', pn.W / 2, 175);
   });
   title.mesh.position.set(0, 2.45, -R - 0.1); modeGroup.add(title.mesh);
 }
@@ -654,9 +673,11 @@ function openMold(name, recipeId) {
   const panel = new Panel(0.95, 0.6, 1000).draw((c, pn) => {
     pn.background();
     c.fillStyle = GOLD; c.font = `600 26px ${SANS}`; c.fillText('MOLDE', 50, 70);
-    c.fillStyle = TEXT; c.font = `400 58px ${SERIF}`; let y = wrap(c, name.replace(/_/g, ' '), 50, 140, pn.W - 100, 62, 2);
+    c.fillStyle = TEXT; c.font = `400 58px ${SERIF}`; let y = wrap(c, nombreMolde(name), 50, 140, pn.W - 100, 62, 2);
     c.font = `400 30px ${SANS}`; c.fillStyle = TEXT;
-    const rows = [['Volumen de la pieza', info.volumen_ml != null ? info.volumen_ml + ' ml' : '—'], ['Medidas', info.medidas_mm ? info.medidas_mm.join(' × ') + ' mm' : '—'],
+    const rows = info.fuente === 'bobmoulds' ? [['Origen', 'Bobmoulds · pedido ' + String(info.pedido || '').slice(0, 15)], ['Medidas', info.medidas_mm ? info.medidas_mm.join(' × ') + ' mm' : '—'],
+      ['Silicona', info.silicona_g ? info.silicona_g + ' g' : (info.tipo === 'piezas' ? 'sin molde exportado (se ven las piezas)' : '—')],
+      ['Cavidades', info.cavidades != null ? String(info.cavidades) : '—']] : [['Volumen de la pieza', info.volumen_ml != null ? info.volumen_ml + ' ml' : '—'], ['Medidas', info.medidas_mm ? info.medidas_mm.join(' × ') + ' mm' : '—'],
       ['Silicona', mold.silicona_g ? mold.silicona_g + ' g · ' + mold.coste_silicona.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' }) : 'sin dato en el archivo'],
       ['Ficha vinculada', recipeId || 'ninguna']];
     rows.forEach(([k, v]) => { y += 46; c.fillStyle = MUTED; c.fillText(k, 50, y); c.fillStyle = TEXT; c.textAlign = 'right'; c.fillText(v, pn.W - 50, y); c.textAlign = 'left'; });

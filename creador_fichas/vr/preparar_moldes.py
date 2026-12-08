@@ -117,6 +117,63 @@ def write_stl(path: Path, tris: np.ndarray) -> None:
     path.write_bytes(header + np.uint32(len(tris)).tobytes() + data.tobytes())
 
 
+# ---- Bobmoulds: los moldes generados por el configurador (pedidos) también se ven en la sala VR
+import os  # noqa: E402
+BOBMOULDS = Path(os.environ.get("BOBMOULDS_DIR", HERE.parents[2] / "bobmoulds_worker"))
+SILICONA = re.compile(r"^silicone_mold_(\d+(?:[.,]\d+)?)g\.stl$", re.I)
+FORMAS = {"redondo": "redondo", "rect": "cuadrado", "ovalado": "ovalado", "barrita": "barrita", "contorno": "silueta",
+          "semiesfera": "semiesférico", "tableta": "tableta", "stl": "desde STL", "silueta": "silueta", "imagen": "imagen"}
+
+
+def bobmoulds_items() -> list[dict]:
+    items = []
+    for info in sorted((BOBMOULDS / "pedidos").glob("*/pedido.json")):
+        try:
+            data = json.loads(info.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if data.get("estado") != "ok":
+            continue
+        folder = info.parent
+        ref = folder / "stl" / "reference"
+        molds = sorted(p for p in ref.glob("silicone_mold_*.stl")) if ref.is_dir() else []
+        source, kind = (molds[0], "molde") if molds else ((folder / "bombones.stl", "piezas") if (folder / "bombones.stl").exists() else (None, ""))
+        if source is None:
+            continue
+        entry = data.get("entrada", {}); b = entry.get("bombon") or {}
+        line = "vela" if entry.get("pieza") == "vela" else ("jabón" if entry.get("linea") == "jabon" else "bombón")
+        when = str(data["id"])[:8]
+        num = lambda v: "" if v in (None, "") else (f"{float(v):.1f}".rstrip("0").rstrip(".") if isinstance(v, (int, float)) else str(v))
+        name = f"{line} {FORMAS.get(b.get('forma'), b.get('forma') or '')} {num(b.get('ancho_mm', entry.get('ancho_mm')))}×{num(b.get('largo_mm'))} mm · {when[6:8]}/{when[4:6]}"
+        sil = SILICONA.match(source.name)
+        items.append({"key": "bm_" + data["id"], "source": source, "nombre": re.sub(r"\s+", " ", name).replace("×  mm", " mm"),
+                      "tipo": kind, "silicona_g": float(sil.group(1).replace(",", ".")) if sil else None,
+                      "volumen_ml": b.get("ml_por_bombon"), "cavidades": data.get("cavidades"), "pedido": data["id"],
+                      "fecha": when[:4] + "-" + when[4:6] + "-" + when[6:8], "linea": entry.get("linea"), "pieza": entry.get("pieza")})
+    return items
+
+
+def bobmoulds_pass(manifest: dict, redo: bool) -> None:
+    for item in bobmoulds_items():
+        src = item["source"]; stat = src.stat(); stamp = f"{stat.st_size}-{int(stat.st_mtime)}"
+        name = slug(item["key"]) + ".stl"
+        known = manifest.get(item["key"])
+        if not redo and known and known.get("origen") == stamp and (OUT / name).exists():
+            continue
+        try:
+            light = simplify_big(src) if stat.st_size > 150_000_000 else simplify(read_stl(src))
+        except (OSError, ValueError) as error:
+            print(item["key"], "no se pudo leer:", error, flush=True); continue
+        dims = (light.reshape(-1, 3).max(0) - light.reshape(-1, 3).min(0)).round(1).tolist()
+        write_stl(OUT / name, light)
+        manifest[item["key"]] = {"archivo": name, "fuente": "bobmoulds", "nombre": item["nombre"], "tipo": item["tipo"],
+                                 "volumen_ml": item["volumen_ml"], "silicona_g": item["silicona_g"], "cavidades": item["cavidades"],
+                                 "pedido": item["pedido"], "fecha": item["fecha"], "linea": item["linea"], "pieza": item["pieza"],
+                                 "triangulos": int(len(light)), "medidas_mm": dims, "origen": stamp}
+        MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"{item['key']}: {item['nombre']} → {len(light)} triángulos, {dims} mm", flush=True)
+
+
 def main() -> None:
     redo = "--todo" in sys.argv
     only = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -125,6 +182,10 @@ def main() -> None:
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         manifest = {}
+    if (BOBMOULDS / "pedidos").is_dir():
+        bobmoulds_pass(manifest, redo)
+    if "--solo-bobmoulds" in sys.argv:
+        print("Listo:", len(manifest), "piezas en", OUT); return
     folders = sorted(p for p in obrador.MOLD_DIR.iterdir() if p.is_dir())
     for folder in folders:
         if only and folder.name not in only:

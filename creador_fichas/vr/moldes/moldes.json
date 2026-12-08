@@ -416,5 +416,725 @@
       64.9
     ],
     "origen": "99626384-1789596265"
+  },
+  "bm_20261129_182224_6dcb70": {
+    "archivo": "bm_20261129_182224_6dcb70.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón redondo 30×30 mm · 29/11",
+    "tipo": "piezas",
+    "volumen_ml": 5.6,
+    "silicona_g": null,
+    "cavidades": 6,
+    "pedido": "20261129_182224_6dcb70",
+    "fecha": "2026-11-29",
+    "linea": null,
+    "pieza": null,
+    "triangulos": 29106,
+    "medidas_mm": [
+      30.0,
+      30.1,
+      9.5
+    ],
+    "origen": "3585784-1795976544"
+  },
+  "bm_20261129_182756_76939f": {
+    "archivo": "bm_20261129_182756_76939f.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón silueta 27.6×30.2 mm · 29/11",
+    "tipo": "piezas",
+    "volumen_ml": 3.65,
+    "silicona_g": null,
+    "cavidades": 6,
+    "pedido": "20261129_182756_76939f",
+    "fecha": "2026-11-29",
+    "linea": null,
+    "pieza": null,
+    "triangulos": 25338,
+    "medidas_mm": [
+      27.7,
+      30.3,
+      7.0
+    ],
+    "origen": "3143784-1795976876"
+  },
+  "bm_20261129_183104_d6290a": {
+    "archivo": "bm_20261129_183104_d6290a.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón redondo 30×30 mm · 29/11",
+    "tipo": "piezas",
+    "volumen_ml": 5.6,
+    "silicona_g": null,
+    "cavidades": 6,
+    "pedido": "20261129_183104_d6290a",
+    "fecha": "2026-11-29",
+    "linea": null,
+    "pieza": null,
+    "triangulos": 29106,
+    "medidas_mm": [
+      30.0,
+      30.1,
+      9.5
+    ],
+    "origen": "3585784-1795977064"
+  },
+  "bm_20261129_183456_7491f8": {
+    "archivo": "bm_20261129_183456_7491f8.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón silueta 27.6×30.2 mm · 29/11",
+    "tipo": "piezas",
+    "volumen_ml": 5.05,
+    "silicona_g": null,
+    "cavidades": 3,
+    "pedido": "20261129_183456_7491f8",
+    "fecha": "2026-11-29",
+    "linea": null,
+    "pieza": null,
+    "triangulos": 25754,
+    "medidas_mm": [
+      27.7,
+      30.3,
+      9.5
+    ],
+    "origen": "3143784-1795977296"
+  },
+  "bm_20261129_183750_86f38f": {
+    "archivo": "bm_20261129_183750_86f38f.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón redondo 30×30 mm · 29/11",
+    "tipo": "piezas",
+    "volumen_ml": 5.6,
+    "silicona_g": null,
+    "cavidades": 6,
+    "pedido": "20261129_183750_86f38f",
+    "fecha": "2026-11-29",
+    "linea": null,
+    "pieza": null,
+    "triangulos": 29106,
+    "medidas_mm": [
+      30.0,
+      30.1,
+      9.5
+    ],
+    "origen": "3585784-1795977470"
+  },
+  "bm_20261129_184144_3cadff": {
+    "archivo": "bm_20261129_184144_3cadff.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón cuadrado 50×32 mm · 29/11",
+    "tipo": "piezas",
+    "volumen_ml": 12.44,
+    "silicona_g": null,
+    "cavidades": 6,
+    "pedido": "20261129_184144_3cadff",
+    "fecha": "2026-11-29",
+    "linea": null,
+    "pieza": null,
+    "triangulos": 24010,
+    "medidas_mm": [
+      50.0,
+      31.8,
+      9.5
+    ],
+    "origen": "8010984-1795977704"
+  },
+  "bm_20261129_184955_edee11": {
+    "archivo": "bm_20261129_184955_edee11.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón barrita 50×43 mm · 29/11",
+    "tipo": "piezas",
+    "volumen_ml": 14.55,
+    "silicona_g": null,
+    "cavidades": 6,
+    "pedido": "20261129_184955_edee11",
+    "fecha": "2026-11-29",
+    "linea": null,
+    "pieza": null,
+    "triangulos": 28676,
+    "medidas_mm": [
+      50.0,
+      42.8,
+      10.0
+    ],
+    "origen": "8847184-1795978195"
+  },
+  "bm_20261129_193633_aa28f0": {
+    "archivo": "bm_20261129_193633_aa28f0.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón silueta 33.5×33.9 mm · 29/11",
+    "tipo": "piezas",
+    "volumen_ml": 5.94,
+    "silicona_g": null,
+    "cavidades": 4,
+    "pedido": "20261129_193633_aa28f0",
+    "fecha": "2026-11-29",
+    "linea": null,
+    "pieza": null,
+    "triangulos": 29913,
+    "medidas_mm": [
+      33.6,
+      34.1,
+      8.3
+    ],
+    "origen": "4528584-1795980993"
+  },
+  "bm_20261129_200731_29b7a3": {
+    "archivo": "bm_20261129_200731_29b7a3.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón redondo 30×30 mm · 29/11",
+    "tipo": "piezas",
+    "volumen_ml": 5.4,
+    "silicona_g": null,
+    "cavidades": 6,
+    "pedido": "20261129_200731_29b7a3",
+    "fecha": "2026-11-29",
+    "linea": null,
+    "pieza": null,
+    "triangulos": 28425,
+    "medidas_mm": [
+      30.0,
+      30.1,
+      9.5
+    ],
+    "origen": "3585784-1795982851"
+  },
+  "bm_20261129_202207_702db9": {
+    "archivo": "bm_20261129_202207_702db9.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón redondo 30×30 mm · 29/11",
+    "tipo": "piezas",
+    "volumen_ml": 6.82,
+    "silicona_g": null,
+    "cavidades": 6,
+    "pedido": "20261129_202207_702db9",
+    "fecha": "2026-11-29",
+    "linea": null,
+    "pieza": null,
+    "triangulos": 25541,
+    "medidas_mm": [
+      29.8,
+      30.0,
+      11.5
+    ],
+    "origen": "3585784-1795983727"
+  },
+  "bm_20261129_203007_c0fe8a": {
+    "archivo": "bm_20261129_203007_c0fe8a.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón silueta 30×30 mm · 29/11",
+    "tipo": "piezas",
+    "volumen_ml": 5.65,
+    "silicona_g": null,
+    "cavidades": 6,
+    "pedido": "20261129_203007_c0fe8a",
+    "fecha": "2026-11-29",
+    "linea": null,
+    "pieza": null,
+    "triangulos": 25115,
+    "medidas_mm": [
+      29.8,
+      30.0,
+      9.2
+    ],
+    "origen": "3599584-1795984207"
+  },
+  "bm_20261130_115411_3f81954462403f02": {
+    "archivo": "bm_20261130_115411_3f81954462403f02.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón silueta 26.3×30 mm · 30/11",
+    "tipo": "piezas",
+    "volumen_ml": 6.74,
+    "silicona_g": null,
+    "cavidades": 6,
+    "pedido": "20261130_115411_3f81954462403f02",
+    "fecha": "2026-11-30",
+    "linea": null,
+    "pieza": null,
+    "triangulos": 27458,
+    "medidas_mm": [
+      26.4,
+      30.1,
+      13.4
+    ],
+    "origen": "3092784-1796039651"
+  },
+  "bm_20261130_121456_cf44ba76b90e9fde": {
+    "archivo": "bm_20261130_121456_cf44ba76b90e9fde.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón redondo 30×30 mm · 30/11",
+    "tipo": "piezas",
+    "volumen_ml": 9.8,
+    "silicona_g": null,
+    "cavidades": 6,
+    "pedido": "20261130_121456_cf44ba76b90e9fde",
+    "fecha": "2026-11-30",
+    "linea": null,
+    "pieza": null,
+    "triangulos": 24984,
+    "medidas_mm": [
+      29.8,
+      30.0,
+      16.9
+    ],
+    "origen": "3585784-1796040896"
+  },
+  "bm_20261130_125242_401811adbd054c68": {
+    "archivo": "bm_20261130_125242_401811adbd054c68.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón cuadrado 30×30 mm · 30/11",
+    "tipo": "piezas",
+    "volumen_ml": 6.8,
+    "silicona_g": null,
+    "cavidades": 3,
+    "pedido": "20261130_125242_401811adbd054c68",
+    "fecha": "2026-11-30",
+    "linea": null,
+    "pieza": null,
+    "triangulos": 24959,
+    "medidas_mm": [
+      29.8,
+      30.0,
+      9.5
+    ],
+    "origen": "4488984-1796043162"
+  },
+  "bm_20261130_131105_d888280ba596e9a3": {
+    "archivo": "bm_20261130_131105_d888280ba596e9a3.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón redondo 25×25 mm · 30/11",
+    "tipo": "piezas",
+    "volumen_ml": 5.95,
+    "silicona_g": null,
+    "cavidades": 6,
+    "pedido": "20261130_131105_d888280ba596e9a3",
+    "fecha": "2026-11-30",
+    "linea": null,
+    "pieza": null,
+    "triangulos": 29472,
+    "medidas_mm": [
+      25.0,
+      25.1,
+      15.4
+    ],
+    "origen": "2496784-1796044265"
+  },
+  "bm_20261201_093525_96a1426048e1b19b": {
+    "archivo": "bm_20261201_093525_96a1426048e1b19b.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón cuadrado 30×30 mm · 01/12",
+    "tipo": "piezas",
+    "volumen_ml": 7.21,
+    "silicona_g": null,
+    "cavidades": 6,
+    "pedido": "20261201_093525_96a1426048e1b19b",
+    "fecha": "2026-12-01",
+    "linea": "chocolate",
+    "pieza": null,
+    "triangulos": 24850,
+    "medidas_mm": [
+      29.8,
+      30.0,
+      9.5
+    ],
+    "origen": "4488984-1796117725"
+  },
+  "bm_20261201_173059_0007522a142f6a5e": {
+    "archivo": "bm_20261201_173059_0007522a142f6a5e.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón tableta 90×63 mm · 01/12",
+    "tipo": "piezas",
+    "volumen_ml": 41.01,
+    "silicona_g": null,
+    "cavidades": 1,
+    "pedido": "20261201_173059_0007522a142f6a5e",
+    "fecha": "2026-12-01",
+    "linea": "chocolate",
+    "pieza": null,
+    "triangulos": 29105,
+    "medidas_mm": [
+      90.0,
+      62.6,
+      9.4
+    ],
+    "origen": "28431984-1796146259"
+  },
+  "bm_20261201_202727_3466980d7d5af474": {
+    "archivo": "bm_20261201_202727_3466980d7d5af474.stl",
+    "fuente": "bobmoulds",
+    "nombre": "jabón ovalado 37×50 mm · 01/12",
+    "tipo": "piezas",
+    "volumen_ml": 20.27,
+    "silicona_g": null,
+    "cavidades": 4,
+    "pedido": "20261201_202727_3466980d7d5af474",
+    "fecha": "2026-12-01",
+    "linea": "jabon",
+    "pieza": null,
+    "triangulos": 28396,
+    "medidas_mm": [
+      36.9,
+      50.0,
+      16.8
+    ],
+    "origen": "7339584-1796156847"
+  },
+  "bm_20261201_203233_15d53cf0d855cb6a": {
+    "archivo": "bm_20261201_203233_15d53cf0d855cb6a.stl",
+    "fuente": "bobmoulds",
+    "nombre": "jabón cuadrado 70×50 mm · 01/12",
+    "tipo": "piezas",
+    "volumen_ml": 79.01,
+    "silicona_g": null,
+    "cavidades": 6,
+    "pedido": "20261201_203233_15d53cf0d855cb6a",
+    "fecha": "2026-12-01",
+    "linea": "jabon",
+    "pieza": null,
+    "triangulos": 23039,
+    "medidas_mm": [
+      70.0,
+      49.8,
+      26.5
+    ],
+    "origen": "17548984-1796157153"
+  },
+  "bm_20261202_092242_5589906a65773cf4": {
+    "archivo": "bm_20261202_092242_5589906a65773cf4.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón redondo 30×30 mm · 02/12",
+    "tipo": "piezas",
+    "volumen_ml": 5.51,
+    "silicona_g": null,
+    "cavidades": 1,
+    "pedido": "20261202_092242_5589906a65773cf4",
+    "fecha": "2026-12-02",
+    "linea": "chocolate",
+    "pieza": null,
+    "triangulos": 23230,
+    "medidas_mm": [
+      29.8,
+      30.0,
+      9.0
+    ],
+    "origen": "3585784-1796203362"
+  },
+  "bm_20261202_102557_963276230104abd1": {
+    "archivo": "bm_20261202_102557_963276230104abd1.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón silueta 32×29.6 mm · 02/12",
+    "tipo": "piezas",
+    "volumen_ml": 5.35,
+    "silicona_g": null,
+    "cavidades": 6,
+    "pedido": "20261202_102557_963276230104abd1",
+    "fecha": "2026-12-02",
+    "linea": "chocolate",
+    "pieza": null,
+    "triangulos": 26743,
+    "medidas_mm": [
+      32.1,
+      29.7,
+      9.5
+    ],
+    "origen": "3530484-1796207157"
+  },
+  "bm_20261202_115043_415e0bfecdf9df42": {
+    "archivo": "bm_20261202_115043_415e0bfecdf9df42.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón redondo 30×30 mm · 02/12",
+    "tipo": "piezas",
+    "volumen_ml": 5.34,
+    "silicona_g": null,
+    "cavidades": 1,
+    "pedido": "20261202_115043_415e0bfecdf9df42",
+    "fecha": "2026-12-02",
+    "linea": "chocolate",
+    "pieza": null,
+    "triangulos": 27699,
+    "medidas_mm": [
+      30.0,
+      30.1,
+      9.5
+    ],
+    "origen": "3585784-1796212243"
+  },
+  "bm_20261202_115152_0f788a8b15d9abf4": {
+    "archivo": "bm_20261202_115152_0f788a8b15d9abf4.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón cuadrado 30×30 mm · 02/12",
+    "tipo": "piezas",
+    "volumen_ml": 6.93,
+    "silicona_g": null,
+    "cavidades": 6,
+    "pedido": "20261202_115152_0f788a8b15d9abf4",
+    "fecha": "2026-12-02",
+    "linea": "chocolate",
+    "pieza": null,
+    "triangulos": 25245,
+    "medidas_mm": [
+      29.8,
+      30.0,
+      9.5
+    ],
+    "origen": "4488984-1796212312"
+  },
+  "bm_20261202_115450_e62b5ae87d30a60b": {
+    "archivo": "bm_20261202_115450_e62b5ae87d30a60b.stl",
+    "fuente": "bobmoulds",
+    "nombre": "vela cuadrado 70×50 mm · 02/12",
+    "tipo": "piezas",
+    "volumen_ml": 78.21,
+    "silicona_g": null,
+    "cavidades": 2,
+    "pedido": "20261202_115450_e62b5ae87d30a60b",
+    "fecha": "2026-12-02",
+    "linea": "jabon",
+    "pieza": "vela",
+    "triangulos": 22300,
+    "medidas_mm": [
+      70.0,
+      49.8,
+      26.5
+    ],
+    "origen": "17548984-1796212490"
+  },
+  "bm_20261202_115917_4c8ccd46ce0ea9e7": {
+    "archivo": "bm_20261202_115917_4c8ccd46ce0ea9e7.stl",
+    "fuente": "bobmoulds",
+    "nombre": "vela cuadrado 70×50 mm · 02/12",
+    "tipo": "molde",
+    "volumen_ml": 78.21,
+    "silicona_g": 111.0,
+    "cavidades": 2,
+    "pedido": "20261202_115917_4c8ccd46ce0ea9e7",
+    "fecha": "2026-12-02",
+    "linea": "jabon",
+    "pieza": "vela",
+    "triangulos": 22404,
+    "medidas_mm": [
+      166.0,
+      64.4,
+      30.7
+    ],
+    "origen": "18670984-1796212888"
+  },
+  "bm_20261202_120639_ae0eb6c1e2da1f47": {
+    "archivo": "bm_20261202_120639_ae0eb6c1e2da1f47.stl",
+    "fuente": "bobmoulds",
+    "nombre": "vela cuadrado 70×50 mm · 02/12",
+    "tipo": "molde",
+    "volumen_ml": 78.21,
+    "silicona_g": 111.0,
+    "cavidades": 2,
+    "pedido": "20261202_120639_ae0eb6c1e2da1f47",
+    "fecha": "2026-12-02",
+    "linea": "jabon",
+    "pieza": "vela",
+    "triangulos": 22404,
+    "medidas_mm": [
+      166.0,
+      64.4,
+      30.7
+    ],
+    "origen": "18670984-1796213343"
+  },
+  "bm_20261202_123754_bbd7f91d0a2b4eb3": {
+    "archivo": "bm_20261202_123754_bbd7f91d0a2b4eb3.stl",
+    "fuente": "bobmoulds",
+    "nombre": "vela cuadrado 70×50 mm · 02/12",
+    "tipo": "molde",
+    "volumen_ml": 79.37,
+    "silicona_g": 148.0,
+    "cavidades": 2,
+    "pedido": "20261202_123754_bbd7f91d0a2b4eb3",
+    "fecha": "2026-12-02",
+    "linea": "jabon",
+    "pieza": "vela",
+    "triangulos": 23428,
+    "medidas_mm": [
+      163.7,
+      47.5,
+      54.1
+    ],
+    "origen": "36210184-1796215223"
+  },
+  "bm_20261202_125832_4b92521541af6037": {
+    "archivo": "bm_20261202_125832_4b92521541af6037.stl",
+    "fuente": "bobmoulds",
+    "nombre": "vela cuadrado 70×50 mm · 02/12",
+    "tipo": "molde",
+    "volumen_ml": 79.17,
+    "silicona_g": 75.0,
+    "cavidades": 1,
+    "pedido": "20261202_125832_4b92521541af6037",
+    "fecha": "2026-12-02",
+    "linea": "jabon",
+    "pieza": "vela",
+    "triangulos": 28849,
+    "medidas_mm": [
+      87.5,
+      47.5,
+      54.3
+    ],
+    "origen": "19998984-1796216436"
+  },
+  "bm_20261202_133252_2f719839b572257b": {
+    "archivo": "bm_20261202_133252_2f719839b572257b.stl",
+    "fuente": "bobmoulds",
+    "nombre": "vela cuadrado 70×50 mm · 02/12",
+    "tipo": "molde",
+    "volumen_ml": 79.17,
+    "silicona_g": 78.0,
+    "cavidades": 1,
+    "pedido": "20261202_133252_2f719839b572257b",
+    "fecha": "2026-12-02",
+    "linea": "jabon",
+    "pieza": "vela",
+    "triangulos": 25461,
+    "medidas_mm": [
+      87.5,
+      47.5,
+      79.3
+    ],
+    "origen": "20514484-1796218496"
+  },
+  "bm_20261202_133631_048a28597d6883ac": {
+    "archivo": "bm_20261202_133631_048a28597d6883ac.stl",
+    "fuente": "bobmoulds",
+    "nombre": "vela cuadrado 70×50 mm · 02/12",
+    "tipo": "molde",
+    "volumen_ml": 79.17,
+    "silicona_g": 93.0,
+    "cavidades": 1,
+    "pedido": "20261202_133631_048a28597d6883ac",
+    "fecha": "2026-12-02",
+    "linea": "jabon",
+    "pieza": "vela",
+    "triangulos": 23928,
+    "medidas_mm": [
+      87.5,
+      47.5,
+      64.3
+    ],
+    "origen": "20535484-1796218743"
+  },
+  "bm_20261202_163712_4bd09e6d41fa0e30": {
+    "archivo": "bm_20261202_163712_4bd09e6d41fa0e30.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón desde STL 24×24 mm · 02/12",
+    "tipo": "molde",
+    "volumen_ml": 5.74,
+    "silicona_g": 42.0,
+    "cavidades": 2,
+    "pedido": "20261202_163712_4bd09e6d41fa0e30",
+    "fecha": "2026-12-02",
+    "linea": "chocolate",
+    "pieza": "estandar",
+    "triangulos": 25543,
+    "medidas_mm": [
+      74.3,
+      44.4,
+      35.6
+    ],
+    "origen": "2407784-1796229593"
+  },
+  "bm_20261202_210224_0c26fd84043793e6": {
+    "archivo": "bm_20261202_210224_0c26fd84043793e6.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón desde STL 33×120 mm · 02/12",
+    "tipo": "molde",
+    "volumen_ml": 64.15,
+    "silicona_g": 573.0,
+    "cavidades": 4,
+    "pedido": "20261202_210224_0c26fd84043793e6",
+    "fecha": "2026-12-02",
+    "linea": "chocolate",
+    "pieza": "estandar",
+    "triangulos": 25689,
+    "medidas_mm": [
+      178.0,
+      128.6,
+      31.7
+    ],
+    "origen": "73147884-1796245514"
+  },
+  "bm_20261202_210837_41686e3ff7911d9d": {
+    "archivo": "bm_20261202_210837_41686e3ff7911d9d.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón desde STL 33×120 mm · 02/12",
+    "tipo": "molde",
+    "volumen_ml": 64.15,
+    "silicona_g": 400.0,
+    "cavidades": 4,
+    "pedido": "20261202_210837_41686e3ff7911d9d",
+    "fecha": "2026-12-02",
+    "linea": "chocolate",
+    "pieza": "estandar",
+    "triangulos": 23794,
+    "medidas_mm": [
+      162.2,
+      127.8,
+      31.6
+    ],
+    "origen": "27723584-1796246005"
+  },
+  "bm_20261202_211610_98d4a30fb5de5733": {
+    "archivo": "bm_20261202_211610_98d4a30fb5de5733.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón desde STL 33×120 mm · 02/12",
+    "tipo": "molde",
+    "volumen_ml": 64.14,
+    "silicona_g": 567.0,
+    "cavidades": 4,
+    "pedido": "20261202_211610_98d4a30fb5de5733",
+    "fecha": "2026-12-02",
+    "linea": "chocolate",
+    "pieza": "estandar",
+    "triangulos": 24570,
+    "medidas_mm": [
+      178.0,
+      128.6,
+      31.7
+    ],
+    "origen": "14391884-1796246294"
+  },
+  "bm_20261207_210838_544ded47a7c39791": {
+    "archivo": "bm_20261207_210838_544ded47a7c39791.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón tableta 80×60 mm · 07/12",
+    "tipo": "molde",
+    "volumen_ml": 131.68,
+    "silicona_g": 181.0,
+    "cavidades": 2,
+    "pedido": "20261207_210838_544ded47a7c39791",
+    "fecha": "2026-12-07",
+    "linea": "chocolate",
+    "pieza": "estandar",
+    "triangulos": 29548,
+    "medidas_mm": [
+      109.0,
+      135.2,
+      35.2
+    ],
+    "origen": "24759384-1796677805"
+  },
+  "bm_20261207_211736_dc716abcd136a724": {
+    "archivo": "bm_20261207_211736_dc716abcd136a724.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón tableta 60×50 mm · 07/12",
+    "tipo": "molde",
+    "volumen_ml": 57.15,
+    "silicona_g": 98.0,
+    "cavidades": 2,
+    "pedido": "20261207_211736_dc716abcd136a724",
+    "fecha": "2026-12-07",
+    "linea": "chocolate",
+    "pieza": "estandar",
+    "triangulos": 22192,
+    "medidas_mm": [
+      89.1,
+      115.3,
+      25.2
+    ],
+    "origen": "15722284-1796678352"
   }
 }

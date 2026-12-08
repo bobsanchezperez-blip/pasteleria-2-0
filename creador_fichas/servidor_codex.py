@@ -703,12 +703,56 @@ class Handler(BaseHTTPRequestHandler):
         port = str(self.server.server_port)
         return (self.headers.get("Host") or "").lower() in ("127.0.0.1:" + port, "localhost:" + port)
 
+    # ---- Bobmoulds dentro de Pastelería 2.0: /bobmoulds/... se reenvía al servidor de Bobmoulds (127.0.0.1:8787)
+    BOBMOULDS_POST = re.compile(r"^/api/(pedido|consulta|pedido/[A-Za-z0-9_]{6,60}/solicitar)$")
+
+    def bobmoulds_proxy(self, body: bytes | None = None) -> None:
+        import http.client
+        sub = self.path[len("/bobmoulds"):] or "/cerebro"
+        route = urlsplit(sub).path
+        if ".." in route or route.startswith("/i/") or not re.fullmatch(r"/[A-Za-z0-9_./-]{0,160}", route):
+            self.send_error(404); return
+        if self.command == "POST" and not self.BOBMOULDS_POST.match(route):
+            self.send_error(404); return
+        headers = {"Host": "127.0.0.1:8787"}
+        if body is not None:
+            headers["Content-Type"] = self.headers.get("Content-Type", "application/json")
+        connection = http.client.HTTPConnection("127.0.0.1", 8787, timeout=300)
+        try:
+            connection.request(self.command, sub, body=body, headers=headers)
+            response = connection.getresponse()
+            payload = response.read()
+            ctype = response.getheader("Content-Type", "application/octet-stream")
+        except OSError:
+            payload = ("<!doctype html><meta charset=utf-8><title>Bobmoulds</title><body style='font:16px system-ui;padding:40px'>"
+                       "<h1>Bobmoulds no está encendido</h1><p>Abre <b>INICIAR_WEB.cmd</b> en la carpeta bobmoulds_worker y recarga.</p>").encode("utf-8")
+            self.send_response(503); self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(payload))); self.end_headers(); self.wfile.write(payload); return
+        finally:
+            connection.close()
+        if ctype.startswith("text/html"):
+            payload = payload.replace(b"</head>", b'<meta name="bobmoulds-token" content="' + html.escape(self.token, quote=True).encode("ascii") + b'"></head>', 1)
+        self.send_response(response.status)
+        self.send_header("Content-Type", ctype)
+        if any(t in ctype for t in ("javascript", "html", "json", "css")):
+            payload = self.packed(payload, ("bobmoulds", sub, len(payload)) if sub.endswith(".js") else None)
+        self.send_header("Content-Length", str(len(payload)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        for offset in range(0, len(payload), 65_536):   # en trozos, como el resto del servidor
+            self.wfile.write(payload[offset:offset + 65_536])
+
     def do_GET(self) -> None:
         if not self.host_ok():
             self.send_error(403)
             return
         parsed = urlsplit(self.path)
         path = parsed.path
+        if path in ("/bobmoulds", "/bobmoulds/"):
+            self.send_response(302); self.send_header("Location", "/bobmoulds/cerebro"); self.send_header("Content-Length", "0"); self.end_headers(); return
+        if path.startswith("/bobmoulds/"):
+            self.bobmoulds_proxy(); return
         if path == "/api/catalog/item":
             if not secrets.compare_digest(self.headers.get("X-Bobmoulds-Token", ""), self.token):
                 self.send_json(403, {"error": "Token local no válido."})
@@ -1085,6 +1129,17 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(payload)
 
     def do_POST(self) -> None:
+        if self.path.startswith("/bobmoulds/api/"):
+            if not self.host_ok():
+                self.send_error(403); return
+            if self.headers.get("Origin") != "http://" + HOST + ":" + str(PORT):
+                self.send_json(403, {"error": "Origen no permitido."}); return
+            if not secrets.compare_digest(self.headers.get("X-Bobmoulds-Token", ""), self.token):
+                self.send_json(403, {"error": "Token local no válido."}); return
+            length = int(self.headers.get("Content-Length", "0") or 0)
+            if not 0 < length <= 60_000_000:
+                self.send_json(400, {"error": "Solicitud no válida."}); return
+            self.bobmoulds_proxy(self.rfile.read(length)); return
         if self.path not in ("/api/generate", "/api/catalog/add", "/api/catalog/update", "/api/obrador/estado", "/api/flavordb/sincronizar", "/api/escandallo", "/api/lotes", "/api/escuela", "/api/consultoria", "/api/etiquetas", "/api/panaderia", "/api/bandeja", "/api/profesor", "/api/profesor/voz", "/api/profesor/escucha", "/api/taller", "/api/neuro/receta", "/api/mise", "/api/mise/registro", "/api/bombon", "/api/jarvis",
                              "/api/cerebro/preguntar", "/api/cerebro/investigar", "/api/cerebro/avisar", "/api/cerebro/sincronizar", "/api/edificio"):
             self.send_error(404)

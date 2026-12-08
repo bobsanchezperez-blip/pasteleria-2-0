@@ -95,6 +95,8 @@ def hidden_views() -> list[str]:
 
 def launches_program(path: str, body: bytes | None) -> bool:
     """¿Esta petición abriría Blender/MoldBoxer en el PC del organizador? Sólo el administrador puede."""
+    if path == "/bobmoulds/api/pedido":
+        return True  # generar un molde de Bobmoulds abre Blender/MoldBoxer en este PC
     if path not in ("/api/taller", "/api/bandeja"):
         return False
     try:
