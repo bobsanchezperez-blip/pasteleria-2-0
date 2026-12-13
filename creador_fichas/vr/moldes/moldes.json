@@ -1136,5 +1136,25 @@
       25.2
     ],
     "origen": "15722284-1796678352"
+  },
+  "bm_20261213_184219_956dd720d55a854d": {
+    "archivo": "bm_20261213_184219_956dd720d55a854d.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón tableta 60×80 mm · 13/12",
+    "tipo": "molde",
+    "volumen_ml": 32.14,
+    "silicona_g": 44.0,
+    "cavidades": 1,
+    "pedido": "20261213_184219_956dd720d55a854d",
+    "fecha": "2026-12-13",
+    "linea": "chocolate",
+    "pieza": "estandar",
+    "triangulos": 29025,
+    "medidas_mm": [
+      89.1,
+      89.1,
+      11.2
+    ],
+    "origen": "12573984-1797187444"
   }
 }
