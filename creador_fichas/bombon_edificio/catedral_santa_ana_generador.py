@@ -14,12 +14,45 @@ r, g, b, a = [im[..., i] for i in range(4)]
 L = (r * 3 + g * 6 + b) / 10
 alpha = a > 128
 
+# ---------- correcciones de la ilustración
+# (a) quitar las caras laterales oscuras junto a las torres (franjas en perspectiva)
+for xa, xb in ((134, 166), (531, 563)):
+    reg = np.zeros_like(alpha); reg[290:462, xa:xb] = True
+    strip = reg & alpha & (L < 120)
+    strip = nd.binary_dilation(strip, iterations=1) & reg
+    a[strip] = 0
+alpha = a > 128
+# (b) centrar cúpula y cuerpo de campanas sobre la base de cada torre
+#     base izq. 24-143 (centro 83,5) · base der. 555-672 (centro 613,5)
+img = np.dstack([r, g, b, a])
+def shift_rows(y0_, y1_, x0_, x1_, d, taper=None):
+    xs = np.arange(img.shape[1]).astype(float)
+    disp = np.zeros_like(xs)
+    m = (xs >= x0_) & (xs < x1_); disp[m] = d
+    if taper:
+        t0, t1 = taper
+        lo, hi = min(t0, t1), max(t0, t1)
+        mm = (xs >= lo) & (xs < hi)
+        disp[mm] = d * (t1 - xs[mm]) / (t1 - t0)
+    srcx = np.clip(xs - disp, 0, img.shape[1] - 1)
+    for y in range(y0_, y1_):
+        for c in range(4):
+            img[y, :, c] = np.interp(srcx, np.arange(img.shape[1]), img[y, :, c])
+shift_rows(140, 312, 0, 200, -15)                  # cúpula torre izquierda
+shift_rows(312, 470, 0, 120, -4, taper=(120, 165)) # cuerpo alto torre izquierda
+shift_rows(140, 312, 500, 700, +16)                # cúpula torre derecha
+shift_rows(312, 470, 580, 700, +4, taper=(580, 535))
+r, g, b, a = [img[..., i] for i in range(4)]
+L = (r * 3 + g * 6 + b) / 10
+alpha = a > 128
+alpha = nd.binary_fill_holes(nd.binary_closing(alpha, iterations=1))  # el arco abierto queda como panel rehundido
+
 # --- recorte con margen (px de la ilustración)
 x0, x1, y0, y1 = 9 - 26, 687 + 26, 146 - 26, 832 + 26
 MMPX = 46.0 / (687 - 9)            # fachada de 46 mm de ancho
 SUB = 1                            # 1 muestra por píxel -> rejilla de ~0,068 mm
-BASE = 3.0                         # placa de chocolate (mm)
-FACADE = 1.5                       # altura del muro sobre el fondo
+BASE = 3.0                         # grosor del bombón bajo el relieve (mm)
+FACADE = 1.5                       # altura del muro sobre la base
 REC = 0.8                          # profundidad del bajo relieve de puertas y ventanas
 
 def box(m, xa, ya, xb, yb):
@@ -78,48 +111,72 @@ h[edge] = FACADE - REC * 0.45
 h[glass] = FACADE - REC
 h[lat & (L < 181)] = FACADE - REC + 0.35       # celosía (dibujo) sobre el fondo hundido
 
-# arco abierto del campanario central: se ve el cielo -> fondo de la placa
-h[~alpha] = 0.0
-h = np.where(alpha, np.maximum(h, 0.25), 0.0)
+# arco abierto del campanario central: panel rehundido (se ve el cielo)
+sky = alpha & (a <= 128)
+h[sky] = FACADE - REC - 0.2
+h = np.maximum(h, 0.25)
+# fuera del contorno: copiar el valor del borde para que el suavizado no baje los cantos
+_, (iy, ix) = nd.distance_transform_edt(~alpha, return_indices=True)
+h = h[iy, ix]
 
 # recorte con margen (padding si se sale de la imagen)
 pad = 30
-H = np.pad(h, pad)
-H = H[y0 + pad:y1 + pad, x0 + pad:x1 + pad]
-H = nd.zoom(H, SUB, order=1)
+H = np.pad(h, pad, mode='edge'); M = np.pad(alpha, pad)
+H = H[y0 + pad:y1 + pad, x0 + pad:x1 + pad]; M = M[y0 + pad:y1 + pad, x0 + pad:x1 + pad]
 H = nd.gaussian_filter(H, 0.5)
+H = np.flipud(H); M = np.flipud(nd.binary_dilation(M, iterations=1))  # engrosa cruces y remates finos
 ny, nx = H.shape
-R = MMPX / SUB
+R = MMPX
 W, Hh = (nx - 1) * R, (ny - 1) * R
-Z = BASE + np.flipud(H)
-Z[:, 0] = Z[:, -1] = Z[0, :] = Z[-1, :] = BASE
+Z = BASE + H
 X, Y = np.meshgrid(np.arange(nx) * R, np.arange(ny) * R)
-
+# celdas dentro del contorno (las 4 esquinas dentro) y sin contactos solo por vértice
+C = M[:-1, :-1] & M[:-1, 1:] & M[1:, :-1] & M[1:, 1:]
+lab, nlab = nd.label(C); sizes = nd.sum(C, lab, range(1, nlab + 1)); C = lab == (1 + int(np.argmax(sizes)))
+for _ in range(50):
+    a1 = C[:-1, :-1] & C[1:, 1:] & ~C[:-1, 1:] & ~C[1:, :-1]
+    a2 = C[:-1, 1:] & C[1:, :-1] & ~C[:-1, :-1] & ~C[1:, 1:]
+    if not (a1.any() or a2.any()): break
+    yy_, xx_ = np.where(a1); C[yy_, xx_ + 1] = True
+    yy_, xx_ = np.where(a2); C[yy_, xx_] = True
 idx = np.arange(nx * ny).reshape(ny, nx); off = nx * ny
 P = np.vstack([np.stack([X.ravel(), Y.ravel(), Z.ravel()], 1),
                np.stack([X.ravel(), Y.ravel(), np.zeros(nx * ny)], 1)])
-a_ = idx[:-1, :-1].ravel(); b_ = idx[:-1, 1:].ravel(); c_ = idx[1:, 1:].ravel(); d_ = idx[1:, :-1].ravel()
+cy, cx = np.where(C)
+a_ = idx[cy, cx]; b_ = idx[cy, cx + 1]; c_ = idx[cy + 1, cx + 1]; d_ = idx[cy + 1, cx]
 F = [np.stack([a_, b_, c_], 1), np.stack([a_, c_, d_], 1),
      np.stack([a_ + off, c_ + off, b_ + off], 1), np.stack([a_ + off, d_ + off, c_ + off], 1)]
-def side_(e):
-    e0, e1 = e[:-1], e[1:]
-    return [np.stack([e0, e0 + off, e1 + off], 1), np.stack([e0, e1 + off, e1], 1)]
-F += side_(idx[0, :]) + side_(idx[:, -1]) + side_(idx[-1, ::-1]) + side_(idx[::-1, 0])
+Cp = np.pad(C, 1)
+def wall(e0, e1):  # arista e0->e1 con el interior a la izquierda (vista desde arriba)
+    return [np.stack([e1, e1 + off, e0 + off], 1), np.stack([e1, e0 + off, e0], 1)]
+inside = Cp[1:-1, 1:-1]
+m = inside & ~Cp[:-2, 1:-1]; yy_, xx_ = np.where(m); F += wall(idx[yy_, xx_ + 1], idx[yy_, xx_])          # borde inferior
+m = inside & ~Cp[2:, 1:-1];  yy_, xx_ = np.where(m); F += wall(idx[yy_ + 1, xx_], idx[yy_ + 1, xx_ + 1])  # borde superior
+m = inside & ~Cp[1:-1, :-2]; yy_, xx_ = np.where(m); F += wall(idx[yy_, xx_], idx[yy_ + 1, xx_])          # borde izquierdo
+m = inside & ~Cp[1:-1, 2:];  yy_, xx_ = np.where(m); F += wall(idx[yy_ + 1, xx_ + 1], idx[yy_, xx_ + 1])  # borde derecho
 F = np.vstack(F)
+used = np.unique(F); remap = -np.ones(len(P), int); remap[used] = np.arange(len(used))
+P = P[used]; F = remap[F]
+P[:, 0] -= P[:, 0].min(); P[:, 1] -= P[:, 1].min()
 t = P[F].astype(np.float32); n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
 rec = np.zeros(len(F), dtype=[('n', '<f4', 3), ('v', '<f4', (3, 3)), ('a', '<u2')])
 rec['n'] = n; rec['v'] = t
 with open(out_stl, 'wb') as f:
-    f.write(b'Catedral de Santa Ana (Las Palmas) - fachada en relieve'.ljust(80, b' '))
+    f.write(b'Catedral de Santa Ana (Las Palmas) - bombon con contorno'.ljust(80, b' '))
     f.write(struct.pack('<I', len(F))); f.write(rec.tobytes())
+W, Hh = P[:, 0].max(), P[:, 1].max()
+Cv = np.zeros_like(M); Cv[:-1, :-1] |= C; Cv[1:, 1:] |= C; Cv[:-1, 1:] |= C; Cv[1:, :-1] |= C
+Z = np.where(Cv, Z, np.nan)
 
 # ---------- render de comprobación
-gy, gx = np.gradient(Z, R)
+Zf = np.nan_to_num(Z, nan=0.0)
+gy, gx = np.gradient(Zf, R)
 Lg = np.array([-0.5, 0.6, 0.62]); Lg /= np.linalg.norm(Lg)
 nn = np.dstack([-gx, -gy, np.ones_like(Z)]); nn /= np.linalg.norm(nn, axis=2, keepdims=True)
 s = np.clip(nn @ Lg, 0, 1) * 0.7 + 0.3
-ao = np.clip(1 - (nd.gaussian_filter(Z, 6) - Z) * 0.6, 0.55, 1)
+ao = np.clip(1 - (nd.gaussian_filter(Zf, 6) - Zf) * 0.6, 0.55, 1)
 rgb = np.clip(np.array([0x6a, 0x3e, 0x24]) / 255 * (s * ao)[..., None] * 1.6, 0, 1)
+rgb[np.isnan(Z)] = [0.93, 0.91, 0.88]
 Image.fromarray((rgb * 255).astype(np.uint8)).transpose(Image.FLIP_TOP_BOTTOM).save(out_png)
-vol = ((Z.sum() - BASE * 0) * R * R) / 1000.0
-print(f'{W:.1f} x {Hh:.1f} x {Z.max():.2f} mm, {len(F)} triángulos, ~{vol*1.3:.0f} g de chocolate')
+vol = (np.nansum(Z) * R * R) / 1000.0
+print(f"{W:.1f} x {Hh:.1f} x {np.nanmax(Z):.2f} mm, {len(F)} triángulos, ~{vol*1.3:.0f} g de chocolate")
