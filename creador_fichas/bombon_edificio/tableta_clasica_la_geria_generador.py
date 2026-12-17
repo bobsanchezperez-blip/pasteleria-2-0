@@ -124,6 +124,31 @@ H[stones] += np.clip((dd[:, 1] - dd[:, 0]) / 0.14, 0, 1) ** 0.5 * hrand[ii[:, 0]
 # surcos de arrastre del picón ladera abajo en los hoyos y rugosidad fina general
 H += 0.05 * fnoise(0.35, 11)
 H = cv2.GaussianBlur(H.astype(np.float32), (0, 0), 0.45)
+# --- última onza (delante, a la derecha): logo en relieve sobre superficie lisa
+LOGO = sys.argv[5] if len(sys.argv) > 5 else 'logo_el_grifo.jpg'
+import os
+if os.path.exists(LOGO):
+    lg = np.asarray(Image.open(LOGO).convert('L')).astype(np.float32)
+    mk = lg < 128; ys_, xs_ = np.where(mk)
+    mk = mk[ys_.min():ys_.max() + 1, xs_.min():xs_.max() + 1]
+    ox_, oy_ = RIM + (NCX - 1) * CELL, RIM                 # onza delante-derecha
+    inner = CELL - GROOVE_W - 2.4                          # margen liso alrededor del logo
+    sc_ = min(inner / mk.shape[1], inner / mk.shape[0])     # mm por píxel del logo
+    lw, lh = mk.shape[1] * sc_, mk.shape[0] * sc_
+    cxl, cyl = ox_ + CELL / 2, oy_ + CELL / 2
+    # trazos mínimos de ~0,4 mm para que se copien en chocolate y en lámina
+    k = max(1, int(round(0.11 / sc_)))
+    mk = cv2.dilate(mk.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * k + 1, 2 * k + 1)))
+    cell = (X > ox_) & (X < ox_ + CELL) & (Y > oy_) & (Y < oy_ + CELL)
+    u = (X[cell] - (cxl - lw / 2)) / sc_; v = ((cyl + lh / 2) - Y[cell]) / sc_   # fila 0 del logo arriba (hacia el fondo)
+    inside_ = (u >= 0) & (u < mk.shape[1] - 1) & (v >= 0) & (v < mk.shape[0] - 1)
+    val = np.zeros(u.shape, np.float32)
+    from scipy import ndimage as _nd
+    val[inside_] = _nd.map_coordinates(mk.astype(np.float32), [v[inside_], u[inside_]], order=1)
+    LG = np.zeros_like(H); LG[cell] = val
+    LG = cv2.GaussianBlur(LG, (0, 0), 0.06 / RES)         # cantos del relieve en talud (desmoldeo)
+    FLAT, RELIEF = G - 0.7, 0.8
+    H = np.where(cell, FLAT + RELIEF * np.clip(LG * 1.25, 0, 1), H)
 # --- onzas: ranuras en V y marco
 gx = np.min([np.abs(X - (RIM + k * CELL)) for k in range(1, NCX)], axis=0)
 gy = np.min([np.abs(Y - (RIM + k * CELL)) for k in range(1, NCY)], axis=0)

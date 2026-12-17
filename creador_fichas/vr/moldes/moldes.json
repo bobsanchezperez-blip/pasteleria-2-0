@@ -1156,5 +1156,25 @@
       11.2
     ],
     "origen": "12573984-1797187444"
+  },
+  "bm_20261215_171858_17b071255e0d3613": {
+    "archivo": "bm_20261215_171858_17b071255e0d3613.stl",
+    "fuente": "bobmoulds",
+    "nombre": "bombón redondo 30×30 mm · 15/12",
+    "tipo": "molde",
+    "volumen_ml": 4.37,
+    "silicona_g": 12.0,
+    "cavidades": 1,
+    "pedido": "20261215_171858_17b071255e0d3613",
+    "fecha": "2026-12-15",
+    "linea": "chocolate",
+    "pieza": "estandar",
+    "triangulos": 26510,
+    "medidas_mm": [
+      59.2,
+      39.2,
+      11.3
+    ],
+    "origen": "2583784-1797355215"
   }
 }
