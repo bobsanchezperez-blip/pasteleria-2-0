@@ -17,7 +17,7 @@ Estuche plegable de cartulina crema de 350 g.
 
 Carpetas:
 - `troquel/`: plantilla de troquel abierta (SVG y DXF, en mm, escala 1:1). Tiene tres capas: CORTE (rojo), HENDIDO (azul discontinuo) y PET_VENTANA (verde). Es un borrador que tiene que validar la imprenta.
-- `vistas/`: vista previa de la caja con la tableta dentro y del troquel.
+- `vistas/`: vista previa de la caja con la tableta dentro, del troquel y el render isométrico (`render_isometrico_caja_la_geria.png`, generado con `render_caja_blender.py`). El render lleva el logo de La Corona en el precinto, sacado de la captura de Instagram en baja resolución, y la firma «by Bobmoulds» en el marco de la tapa. Para imprenta hace falta el logo original en vector.
 - `modelo_3d/`: archivos fuente del modelo 3D (caja, ventana, funda, tableta y precinto) y la guía de fabricación (`build_it.tab`).
 - Modelo en línea: https://claude.ai/artifact/Li7XDaX5bgGmEWEkJBefXY
 
