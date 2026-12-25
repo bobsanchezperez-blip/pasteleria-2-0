@@ -1,0 +1,25 @@
+partdown 3
+part "Precinto redondo dorado" {
+  material "Papel adhesivo dorado" (density: 1100 kg/m3)
+  color "#c9a24a"
+  bought
+  designation "Etiqueta adhesiva redonda dorada Ø22 mm"
+
+  use box = part("caja.part")
+  param seal_d = 22 mm in 18..30 mm "Diámetro del precinto"
+  param t = 0.1 mm "Grosor"
+
+  let lo = box.length + 2 * box.board
+  let ho = box.depth + 2 * box.board
+  let r = seal_d / 2
+
+  // Mitad sobre la tapa
+  sketch top_plan on xy(ho) { half = circle(r: r, center: [lo / 2, 0]) & rect(r + t, seal_d, center: [lo / 2 - r / 2 + t / 2, 0]) }
+  top_half = extrude(top_plan, t)
+
+  // Mitad doblada sobre el extremo: cierra la lengüeta como precinto de garantía
+  sketch end_plan on yz(lo / 2) { half = circle(r: r, center: [0, ho]) & rect(seal_d, r + t, center: [0, ho - r / 2 + t / 2]) }
+  end_half = extrude(end_plan, t)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

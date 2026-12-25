@@ -1,0 +1,24 @@
+partdown 3
+part "Envoltorio de film alimentario" {
+  // rough: film transparente de OPP o celulosa apto para contacto con alimentos, unos 50 micras
+  material "Film OPP alimentario (clear)" (density: 910 kg/m3)
+  color "#eef6f8"
+  bought
+  designation "Funda de film alimentario transparente {wl:mm} x {ww:mm} mm"
+
+  use box = part("caja.part")
+  use tab = part("tableta.part")
+  param gap = 0.25 mm in 0.1..1 mm "Holgura del film sobre la tableta"
+
+  let t = tab.wrap_t
+  let wl = tab.tab_l + 2 * (gap + t)
+  let ww = tab.tab_w + 2 * (gap + t)
+  let wh = tab.tab_h + gap + 2 * t
+
+  // Funda cerrada: separa el chocolate del cartón impreso y deja ver el relieve por la ventana
+  sketch bag_plan on xy(box.board) { outline = rect(wl, ww, corner: 2.5 mm) }
+  bag = extrude(bag_plan, wh)
+  hollow = shell(wall: t)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

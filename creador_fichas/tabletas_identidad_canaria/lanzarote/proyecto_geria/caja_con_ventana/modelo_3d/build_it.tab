@@ -1,0 +1,31 @@
+{"title": "Build it", "about": "Encargar la caja, moldear la tableta y empaquetarla", "show": "build", "format": "4.156",
+ "tools": ["Molde termoformado de La Geria", "Termómetro de cocina", "Espátula de silicona"],
+ "inputs": ["159 mm <= caja.length <= 175 mm", "84 mm <= caja.width <= 96 mm", "11 mm <= caja.depth <= 16 mm",
+            "caja.length >= tableta.tab_l + 3 mm", "caja.width >= tableta.tab_w + 3 mm", "caja.depth >= tableta.tab_h + 2 mm",
+            "6 mm <= caja.frame_w <= 12 mm"],
+ "before": [
+  {"title": "Pide una muestra en blanco", "note": "Antes de imprimir la tirada, pide a la imprenta una caja de muestra sin imprimir.\nMete una tableta real y comprueba que entra y cierra sin apretar.\nInterior previsto: {caja.length as length} × {caja.width as length} × {caja.depth as length}."},
+  {"title": "Consigue el logo original", "note": "Pide a Chocolates La Corona el logo en vector (AI, PDF o SVG) para el oro de la tapa.\nNo uses una captura de Instagram: sale borroso en la estampación."},
+  {"title": "Pide materiales aptos para alimentos", "note": "La tableta va envuelta en film y no debe tocar el cartón impreso.\nAun así, pide a la imprenta cartulina y tintas de baja migración aptas para envases de alimentos, con su declaración de conformidad.\nPide también la declaración del film del envoltorio."}],
+ "buy": [
+  {"name": "{material}", "parts": ["caja.part"], "note": "Lo pone la imprenta. Cartón de {caja.board as length:2} y tintas de baja migración, aptos para envases de alimentos.", "count": 1},
+  {"name": "Funda de film alimentario", "parts": ["envoltorio.part"], "note": "Film transparente apto para contacto con alimentos (OPP o celulosa), con declaración de conformidad. Uno por tableta.", "count": 1},
+  {"name": "{material}", "parts": ["ventana.part"], "note": "Lámina de {ventana.film as length:2}, apta para contacto con alimentos. La pone la imprenta.", "count": 1},
+  {"name": "Chocolate de cobertura negro", "parts": ["tableta.part"], "note": "Unos {tableta.mass as mass} por tableta, más un 10 % de merma."}],
+ "making": [
+  {"parts": ["caja.part"], "inputs": ["method = Troquelado y plegado"], "mark": false, "steps": [
+   {"title": "Troquelar el estuche", "note": "Lo hace la imprenta con el troquel.\nImprime, estampa el oro y troquela la ventana de una vez.", "do": {"tool": "none", "does": "cut", "on": "through"}},
+   {"title": "Plegar y pegar el lateral", "note": "La imprenta pega la solapa lateral.\nLa caja llega plana, lista para montar.", "do": [{"tool": "none", "does": "bend"}, {"tool": "glue", "on": "all"}]}]},
+  {"parts": ["ventana.part"], "inputs": ["method = Ventana pegada por la imprenta"], "mark": false, "steps": [
+   {"title": "Cortar la lámina de ventana", "note": "La imprenta corta el PET {ventana.margin as length} más grande que el hueco por cada lado.", "do": {"tool": "guillotine", "on": "outline"}}]},
+  {"parts": ["tableta.part"], "inputs": [
+   "method = Moldeado en molde termoformado"], "steps": [
+   {"title": "Atemperar y llenar el molde", "note": "Atempera el chocolate según su fabricante.\nLlena el molde termoformado hasta el borde.\nGolpea suave para sacar el aire.", "do": {"tool": "jug", "does": "mold", "on": "all"}},
+   {"title": "Enfriar y desmoldar", "note": "Deja cristalizar en frío unos 20 minutos.\nDa la vuelta al molde y deja caer la tableta.\nTócala solo con guantes.", "do": [{"tool": "timer"}, {"tool": "unmold", "on": "all"}]}]}],
+ "flexible": ["caja", "envoltorio"],
+ "steps": [
+  {"title": "Pegar la ventana por dentro", "note": "Lo hace la imprenta.\nLa lámina va por dentro de la tapa, pegada solo en el marco.", "moves": [{"on": "caja", "up": "+z"}, {"add": "ventana", "on": "caja", "from": "-z", "glue": true}]},
+  {"title": "Montar el estuche", "note": "Abre la caja plana y cierra el extremo izquierdo.\nMete la lengüeta hasta el fondo.", "show": ["caja"]},
+  {"title": "Envolver la tableta", "note": "Con guantes, mete la tableta en su funda de film alimentario y ciérrala (en la animación la funda entra primero; en la realidad va siempre puesta en la tableta).\nPliega lo que sobre del cierre por debajo, para que no tape el relieve.\nEl chocolate no debe tocar nunca el cartón.", "moves": [{"add": "envoltorio", "on": "caja", "from": "+x"}]},
+  {"title": "Meter la tableta", "note": "Desliza la tableta envuelta por el extremo abierto.\nEl relieve, hacia la ventana.", "moves": [{"add": "tableta", "on": "caja", "from": "+x"}]},
+  {"title": "Cerrar y precintar", "note": "Mete la lengüeta del extremo derecho.\nPega el precinto dorado a caballo entre tapa y extremo.", "moves": [{"add": "sello", "on": "caja", "from": "+x"}]}]}

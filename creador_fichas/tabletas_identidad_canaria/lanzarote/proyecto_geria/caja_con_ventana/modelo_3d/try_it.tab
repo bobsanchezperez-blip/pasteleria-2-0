@@ -1,0 +1,155 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.156",
+ "physics": 8,
+ "result": "simulated",
+ "place": "dining_table",
+ "props": {
+  "taza": {
+   "model": "cup",
+   "at": [
+    "-240 mm",
+    "120 mm",
+    0
+   ],
+   "fixed": true
+  },
+  "plato": {
+   "model": "plate",
+   "at": [
+    "170 mm",
+    "260 mm",
+    0
+   ],
+   "fixed": true
+  }
+ },
+ "grips": {
+  "design": {
+   "kind": "edge",
+   "at": [
+    "caja.xmax - 4 mm",
+    0,
+    "caja.zsize / 2"
+   ],
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "22 deg",
+   "11 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "40 mm"
+  ],
+  "span": "520 mm"
+ },
+ "scenes": [
+  {
+   "title": "Mirar la tableta",
+   "duration": "7 s",
+   "expect": [
+    "design on floor",
+    "design stays upright"
+   ],
+   "inputs": [
+    "caja.length <= 200 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1.6 s",
+     "carry": "design",
+     "to": [
+      0,
+      "-60 mm",
+      "130 mm"
+     ],
+     "turn": [
+      "-40 deg",
+      0,
+      0
+     ],
+     "hold": "1.6 s",
+     "button": "Cogerla y mirar"
+    },
+    {
+     "t": "2.4 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "8 deg",
+       "28 deg"
+      ],
+      "at": [
+       0,
+       "-60 mm",
+       "125 mm"
+      ],
+      "span": "300 mm"
+     }
+    },
+    {
+     "t": "4 s",
+     "for": "1.6 s",
+     "carry": "design",
+     "to": [
+      0,
+      0,
+      "1 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "4.6 s",
+     "for": "1.2 s",
+     "camera": {
+      "from": [
+       "22 deg",
+       "11 deg"
+      ],
+      "at": [
+       0,
+       0,
+       "40 mm"
+      ],
+      "span": "520 mm"
+     }
+    }
+   ]
+  }
+ ],
+ "design": {
+  "finish": {
+   "ventana": "glass"
+  }
+ },
+ "materials": {
+  "Cartulina estucada 350 g/m2": {
+   "like": "paper"
+  },
+  "Chocolate negro": {
+   "like": "soft"
+  },
+  "Papel adhesivo dorado": {
+   "like": "paper"
+  }
+ }
+}

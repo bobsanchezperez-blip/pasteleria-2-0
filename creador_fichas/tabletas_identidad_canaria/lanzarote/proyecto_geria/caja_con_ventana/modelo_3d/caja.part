@@ -1,0 +1,45 @@
+partdown 3
+part "Caja con ventana" {
+  // rough: densidad típica de cartulina estucada de 350 g/m2 y 0,45 mm
+  material "Cartulina estucada 350 g/m2" (density: 780 kg/m3)
+  color "#f5efe2"
+  made by stamp then fold then glue as "Troquelado y plegado"
+  or made by laser then fold then glue
+  or made by papercraft
+
+  param length = 160 mm in 150..200 mm "Largo interior"
+  param width = 84 mm in 80..110 mm "Ancho interior"
+  param depth = 12 mm in 10..25 mm "Alto interior"
+  param board = 0.45 mm in 0.3..0.8 mm "Grosor del cartón"
+  param frame_w = 9 mm in 5..20 mm "Marco de la ventana"
+
+  let lo = length + 2 * board
+  let wo = width + 2 * board
+  let ho = depth + 2 * board
+  let win_l = length - 2 * frame_w
+  let win_w = width - 2 * frame_w
+
+  // Cuerpo plegado de la caja: el cartón forma un tubo cerrado con lengüetas en los extremos
+  sketch body_plan on xy { outline = rect(lo, wo) }
+  body = extrude(body_plan, ho)
+
+  // Hueco interior donde va la tableta
+  sketch inner_plan on xy(board + depth) { inner = rect(length, width) }
+  cavity = cut(inner_plan, depth: depth)
+
+  // Ventana troquelada en la tapa para ver el relieve
+  sketch window_plan on body.end { opening = rect(win_l, win_w, corner: 3 mm) }
+  window = cut(window_plan, depth: board)
+
+  // Filete dorado estampado alrededor de la ventana (estampación en caliente)
+  sketch gold_plan on body.end { line = rect(win_l + 6 mm, win_w + 6 mm, corner: 5 mm) - rect(win_l + 4.4 mm, win_w + 4.4 mm, corner: 4.2 mm) }
+  gold_frame = extrude(gold_plan, 0.05 mm)
+  color gold_frame.end "#c9a24a"
+
+  // Nombre del producto en el canto frontal, en oro
+  sketch name_plan on body.front { name = text("LA GERIA · LANZAROTE", height: 4.5 mm, font: serif, at: [0, ho / 2 - 2.25 mm], align: center) }
+  name = extrude(name_plan, 0.05 mm)
+  color name.end "#c9a24a"
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

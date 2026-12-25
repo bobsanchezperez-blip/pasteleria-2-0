@@ -1,0 +1,20 @@
+partdown 3
+part "Lámina de ventana PET" {
+  material "PET transparente (clear)" (density: 1380 kg/m3)
+  color "#e6f2f6"
+  made by cut then glue as "Ventana pegada por la imprenta"
+  or made by laser
+
+  use box = part("caja.part")
+  param film = 0.2 mm in 0.15..0.35 mm "Grosor de la lámina"
+  param margin = 6 mm in 4..10 mm "Solape de pegado"
+
+  let win_l = box.length - 2 * box.frame_w
+  let win_w = box.width - 2 * box.frame_w
+
+  // Lámina transparente pegada por dentro de la tapa, solapando el hueco de la ventana
+  sketch film_plan on xy(box.board + box.depth - film) { sheet = rect(win_l + 2 * margin, win_w + 2 * margin, corner: 2 mm) }
+  sheet = extrude(film_plan, film)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
