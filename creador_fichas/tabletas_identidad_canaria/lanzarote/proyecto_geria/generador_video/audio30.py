@@ -52,18 +52,39 @@ arp = [62, 65, 69, 74, 69, 65, 58, 62, 65, 70, 65, 62, 60, 65, 69, 72, 69, 65, 6
 for i in range(56):
     t0 = 0.5 * i
     m = arp[i % len(arp)] + 12 * (12 <= t0 < 20)
+    if t0 >= 12: continue
     poner(timple(m, brillo=0.55), t0, 0.35 + 0.3 * (i % 2), 0.11)
     if 12 <= t0 < 24 and i % 2 == 0:                      # punteo en corcheas en la parte central
         poner(timple(arp[(i + 3) % len(arp)] + 12, 0.8, 0.7), t0 + 0.25, 0.6, 0.06)
 # rasgueos con el acorde de cada tramo (afinación del timple: G4 C5 E4 A4 D5, voces cercanas)
 for t0, notas in acordes:
     voz = sorted(set(60 + (m - 60) % 12 for m in notas))[:5]
+    if t0 >= 12: continue
     golpes = [0, 1.0, 1.5, 2.0] if t0 >= 9 else [0, 1.5]
     for g_ in golpes:
         if t0 + g_ > T - 0.5: continue
         abajo = int(g_ * 2) % 2 == 0
         for k, m in enumerate(voz if abajo else voz[::-1]):
             poner(timple(m + 12 * (m < 64), 1.1, 0.75), t0 + g_ + 0.012 * k, 0.5, 0.045 if t0 < 24 else 0.06)
+
+# --- melodía de timple sola (original, aire de isa en 3/4), de 12 s al final
+melodia = [(69,1),(72,.5),(70,.5),(69,1), (67,.5),(69,.5),(65,1),(62,1),
+           (62,.5),(65,.5),(70,1),(69,.5),(67,.5), (65,1),(67,.5),(65,.5),(62,1),
+           (67,1),(70,.5),(69,.5),(67,1), (65,.5),(67,.5),(62,1),(70,1),
+           (69,1.5),(67,.5),(65,.5),(64,.5), (61,1),(64,1),(69,1),
+           (74,1),(72,.5),(70,.5),(69,1), (65,.5),(64,.5),(62,2),
+           (69,1),(65,1),(62,3)]
+tm = 12.0; BEAT = 0.5
+for m, b in melodia:
+    dur = b * BEAT; m2 = m + 12
+    if b >= 1.5:                       # nota larga: trémolo de púa, como se toca el timple
+        k = 0
+        while k * 0.085 < dur - 0.05:
+            poner(timple(m2, 0.4, 0.5 + 0.2 * (k % 2)), tm + k * 0.085, 0.5, 0.075 * (1 - 0.25 * (k % 2)))
+            k += 1
+    else:
+        poner(timple(m2, max(0.6, dur + 0.5), 0.62), tm, 0.5, 0.17)
+    tm += dur
 # --- viento del vuelo
 wind = lp(rng.standard_normal(n), 500) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.35 * t)) * env(0, 4.6, 0.8, 1.2) * 0.35
 L += wind; R += lp(rng.standard_normal(n), 500) * env(0, 4.6, 0.8, 1.2) * 0.3

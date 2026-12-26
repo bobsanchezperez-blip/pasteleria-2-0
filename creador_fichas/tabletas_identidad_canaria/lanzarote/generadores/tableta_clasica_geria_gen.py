@@ -4,13 +4,16 @@ Solo el campo de hoyos con sus zocos, repartidos como en el paisaje real (sin fi
 apiñados en unas zonas y dispersos en otras, todos abiertos a sotavento. Mucha textura volcánica:
 picón granulado, escorias sueltas y muros de piedra seca irregulares. Mapa de alturas sin contrasalidas.
 Uso: python tableta_geria_gen.py salida.stl render.png"""
-import sys, struct, numpy as np, cv2
+import sys, os, struct, numpy as np, cv2
 from scipy.spatial import cKDTree
 from scipy import ndimage as nd
 from PIL import Image
 rng = np.random.default_rng(21)
 NCX, NCY, CELL, RES = 6, 3, 25.5, 0.07
-BASE, GROOVE_W, GROOVE_D, RIM = 3.9, 1.6, 1.4, 2.0
+BASE, RIM = 3.9, 2.0
+GROOVE_W = float(os.environ.get('GERIA_RANURA_ANCHO', '1.6'))     # ancho de la ranura en V entre onzas
+GROOVE_D = float(os.environ.get('GERIA_RANURA_PROF', '1.4'))      # profundidad de la V
+GROOVE_E = float(os.environ.get('GERIA_RANURA_TALUD', '1.0'))     # franja donde el paisaje baja hasta la ranura
 W, D = NCX * CELL + 2 * RIM, NCY * CELL + 2 * RIM
 nx, ny = int(W / RES) + 1, int(D / RES) + 1
 X, Y = np.meshgrid(np.arange(nx) * RES, np.arange(ny) * RES)
@@ -190,7 +193,7 @@ gy = np.min([np.abs(Y - (RIM + k * CELL)) for k in range(1, NCY)], axis=0)
 gd = np.minimum(gx, gy)
 inside = (X > RIM) & (X < W - RIM) & (Y > RIM) & (Y < D - RIM)
 bord = np.minimum.reduce([X - RIM, W - RIM - X, Y - RIM, D - RIM - Y])
-edge = np.clip(np.minimum(gd, bord) / 1.0, 0, 1)
+edge = np.clip(np.minimum(np.maximum(gd - GROOVE_W / 2 + 0.4, 0) / GROOVE_E, bord / 1.0), 0, 1) if GROOVE_W != 1.6 else np.clip(np.minimum(gd, bord) / 1.0, 0, 1)
 top = 0.3 + (np.maximum(H, 0.3) - 0.3) * edge
 g = np.clip(1 - gd / (GROOVE_W / 2), 0, 1)
 top = top - GROOVE_D * g
