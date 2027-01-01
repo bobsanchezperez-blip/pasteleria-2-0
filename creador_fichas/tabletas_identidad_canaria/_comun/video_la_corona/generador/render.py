@@ -2,6 +2,7 @@
 import sys, subprocess, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 from base import *
+from naife import poner_naife, poner_naife_3d, poner_naife_pov, L as L_NAIFE
 
 FPS, N = 30, 720
 def ss(t): t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
@@ -36,6 +37,23 @@ def camara(z, th, k, ox, oy):
     return img
 
 CEN = camara(1.0, 0.0, 0.0, 0, 0)
+CAM_POV = (1.25, 0.0, 1.0, 0.0, -80.0)            # cámara de espectador en la escena del corte
+CAM_CEN = (1.0, 0.0, 0.0, 0.0, 0.0)
+
+def suelo_a_pantalla(cam):
+    z, th, k, ox, oy = cam
+    cs = []
+    for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+        x, y = sx * SCX * z, sy * SCY * z
+        if sy < 0: x *= 1 + 1.1 * k; y *= 1 + 1.3 * k
+        else: x *= 1 - 0.2 * k; y *= 1 - 0.1 * k
+        c, s = np.cos(th), np.sin(th)
+        cs.append((TCX + ox + x * c - y * s, TCY + oy + x * s + y * c))
+    M = cv2.getPerspectiveTransform(np.float32([[0, 0], [FW, 0], [FW, FH], [0, FH]]), np.float32(cs))
+    return np.linalg.inv(M)
+
+def a_pantalla(H, pts):
+    return cv2.perspectiveTransform(np.float32(pts).reshape(1, -1, 2), H)[0]
 
 def grade(img, warm=1.0):
     img = img * VIG
@@ -65,23 +83,154 @@ def cuchillo(img, tip, ang, alpha=1.0):
 
 def linea_corte(img, p0, p1):
     p0 = tuple(int(v) for v in p0); p1 = tuple(int(v) for v in p1)
-    cv2.line(img, p0, p1, (6, 5, 5), 4, cv2.LINE_AA)
+    cv2.line(img, (p0[0] - 1, p0[1] - 2), (p1[0] - 1, p1[1] - 2), (95, 120, 150), 2, cv2.LINE_AA)
+    cv2.line(img, p0, p1, (6, 5, 5), 5, cv2.LINE_AA)
     cv2.line(img, (p0[0] + 1, p0[1] + 2), (p1[0] + 1, p1[1] + 2), (70, 78, 86), 1, cv2.LINE_AA)
 
-CORNERS = [(R0[0], R0[1]), (R0[2], R0[1]), (R0[2], R0[3]), (R0[0], R0[3]), (R0[0], R0[1])]
+# orden del corte: la punta empieza abajo a la izquierda y corta hacia delante
+CORNERS = [(R0[0], R0[3]), (R0[0], R0[1]), (R0[2], R0[1]), (R0[2], R0[3]), (R0[0], R0[3])]
+TRAMOS = [(141, 154), (158, 182), (186, 199), (203, 227)]      # frames de cada lado (pausas en las esquinas)
+
+def avance(f):
+    """por cada lado, fracción cortada en el frame f (con aceleración y frenada suaves)."""
+    out = []
+    for a, b in TRAMOS:
+        t = np.clip((f - a) / (b - a), 0, 1)
+        out.append(0.5 - 0.5 * np.cos(np.pi * t) if 0 < t < 1 else t)
+    return out
+
+def punta(f):
+    """posición de la punta sobre el suelo en el frame f (dentro del corte)."""
+    av = avance(f)
+    for i, t in enumerate(av):
+        if t < 1:
+            a, b = np.array(CORNERS[i], np.float32), np.array(CORNERS[i + 1], np.float32)
+            return a + (b - a) * t
+    return np.array(CORNERS[4], np.float32)
 
 def con_cortes(img, f):
-    """dibuja los cortes hechos hasta el frame f (S2: 120-239)."""
-    prog = (f - 125) / 28.0
-    tip = None
-    for i in range(4):
-        t = np.clip(prog - i, 0, 1)
+    av = avance(f)
+    for i, t in enumerate(av):
         if t <= 0: break
         a, b = np.array(CORNERS[i], np.float32), np.array(CORNERS[i + 1], np.float32)
-        e = a + (b - a) * ss(t)
-        linea_corte(img, a, e)
-        if t < 1: tip = e
-    return img, tip
+        linea_corte(img, a, a + (b - a) * t)
+    return img
+
+def estado_naife(f):
+    """punta, ángulo, inclinación, altura de la punta y opacidad del naife en el frame f (120-239)."""
+    entrada = np.array([380, 640], np.float32)                     # llega desde el espectador
+    if f < 141:
+        t = ss(seg(f, 120, 141))
+        tip = np.array(CORNERS[0], np.float32) + entrada * (1 - t) ** 2
+        lift = 320 * (1 - t) ** 1.6
+    elif f > 227:
+        t = ss(seg(f, 227, 239))
+        tip = np.array(CORNERS[4], np.float32) + np.array([200, 420], np.float32) * t ** 1.5
+        lift = 300 * t ** 1.3
+    else:
+        tip = punta(f); lift = 0.0
+    fx = np.clip((tip[0] - R0[0]) / (R0[2] - R0[0]), 0, 1)
+    fy = np.clip((R0[3] - tip[1]) / (R0[3] - R0[1]), 0, 1)       # 0 cerca, 1 lejos
+    vib = np.sin(f * 0.9) * (0 if lift > 0 else 1)                 # pequeño temblor al cortar
+    ang = np.radians(lerp(66, 94, ss(fx)) + 1.3 * vib)             # muñeca de diestro: el mango hacia abajo
+    pitch = np.radians(lerp(46, 30, fy) + 1.8 * np.sin(f * 0.55 + 1))
+    alpha = ss(seg(f, 120, 127)) * (1 - ss(seg(f, 233, 239)))
+    return tip, ang, pitch, lift, alpha
+
+# migas de picón que levanta la punta
+MIGAS = np.random.default_rng(21).uniform(-1, 1, (400, 4))
+def migas(img, f):
+    for k in range(141, min(f, 227) + 1):
+        if k > f: break
+        age = f - k
+        if age > 14: continue
+        tip0 = punta(k)
+        for j in range(3):
+            r = MIGAS[(k * 3 + j) % 400]
+            p = tip0 + np.array([r[0], r[1]]) * (6 + 3.2 * age) + np.array([0, -1.5 * age * abs(r[2])])
+            a = (1 - age / 14) * 0.9
+            col = img[int(np.clip(p[1], 0, FH - 1)), int(np.clip(p[0], 0, FW - 1))]
+            cv2.circle(img, (int(p[0]), int(p[1])), int(1 + 2 * abs(r[3])), tuple(float(v) for v in col * (1 - a) + np.array([14, 13, 13]) * a), -1, cv2.LINE_AA)
+    return img
+
+# esquinas del corte sobre el suelo (coordenadas de la textura)
+CT = np.float32(CORNERS) - np.float32([SCX, SCY]) + np.float32([TCX, TCY])
+BL_, TL_, TR_, BR_ = CT[0], CT[1], CT[2], CT[3]
+
+# dos cortes firmes: 1) en L (baja por la izquierda, gira y corta abajo hacia la derecha, sale por la derecha)
+#                    2) entra arriba a la izquierda, corta arriba, gira 90° y baja por la derecha
+LADOS = [(TL_, BL_, 128, 150, 90), (BL_, BR_, 155, 177, 14), (TL_, TR_, 194, 212, 14), (TR_, BR_, 217, 228, 90)]
+
+def firme(t):
+    """arranque y frenada cortos, velocidad constante en medio."""
+    t = np.clip(t, 0, 1); e = 0.15
+    if t < e: return 0.5 * t * t / e / (1 - e)
+    if t > 1 - e: return 1 - 0.5 * (1 - t) ** 2 / e / (1 - e)
+    return (t - 0.5 * e) / (1 - e)
+
+def lados_hechos(f):
+    out = []
+    for a_, b_, f0, f1, _ in LADOS:
+        t = firme((f - f0) / (f1 - f0)) if f > f0 else 0.0
+        if t > 0: out.append((a_, a_ + (b_ - a_) * t))
+    return out
+
+def punta_corte(f):
+    """punta sobre el suelo si está cortando (o pivotando) en el frame f; si no, None."""
+    for i, (a_, b_, f0, f1, _) in enumerate(LADOS):
+        if f0 <= f <= f1: return a_ + (b_ - a_) * firme((f - f0) / (f1 - f0))
+    if 150 < f < 155: return BL_
+    if 212 < f < 217: return TR_
+    return None
+
+def estado_pov(f, Hs):
+    """(punta, ángulo, largo, ancho punta, ancho pomo, altura pomo, altura punta, opacidad)"""
+    P = lambda q: a_pantalla(Hs, [q])[0]
+    lift, alpha = 0.0, 1.0
+    if f < 128:                                                    # 1: baja y se clava arriba a la izquierda
+        t = ss(seg(f, 120, 128)); tip = P(TL_) + np.array([90, 300], np.float32) * (1 - t) ** 2
+        lift = 300 * (1 - t) ** 2; ang = 90; alpha = ss(seg(f, 120, 124))
+    elif f <= 150: tip = P(punta_corte(f)); ang = 90
+    elif f < 155:                                                  # giro de 90° sobre la punta
+        tip = P(BL_); ang = lerp(90, 14, ss(seg(f, 150, 155)))
+    elif f <= 177: tip = P(punta_corte(f)); ang = 14
+    elif f < 190:                                                  # sale por la derecha
+        t = ss(seg(f, 177, 189)); tip = P(BR_) + np.array([700, 40], np.float32) * t ** 1.3
+        lift = 160 * t; ang = 14
+    elif f < 194:
+        alpha = 0.0; tip = P(TL_); ang = 14
+    elif f < 194.01:
+        tip = P(TL_); ang = 14
+    if 186 <= f < 194:                                             # 2: entra en plano por arriba a la izquierda
+        t = ss(seg(f, 186, 194)); tip = P(TL_) + np.array([-520, -180], np.float32) * (1 - t)
+        lift = 220 * (1 - t) ** 1.5; ang = 14; alpha = 1.0
+    elif 194 <= f <= 212: tip = P(punta_corte(f)); ang = 14
+    elif 212 < f < 217:
+        tip = P(TR_); ang = lerp(14, 90, ss(seg(f, 212, 217)))
+    elif 217 <= f <= 228: tip = P(punta_corte(f)); ang = 90
+    elif f > 228:                                                  # se levanta y sale hacia el espectador
+        t = ss(seg(f, 228, 238)); tip = P(BR_) + np.array([120, 420], np.float32) * t ** 1.4
+        lift = 260 * t ** 1.2; ang = 90; alpha = 1 - ss(seg(f, 233, 239))
+    cerca = np.clip((tip[1] - 750) / 450, 0, 1.3)
+    sc = 1.15 * lerp(0.85, 1.12, cerca)
+    vert = abs(np.sin(np.radians(ang)))
+    lc = L_NAIFE * sc * lerp(0.95, 0.8, vert)
+    w0 = sc * lerp(0.92, 0.85, vert); w1 = sc * lerp(1.15, 1.4, vert)
+    alt = 380 * lerp(0.6, 1.0, vert)
+    return tip, np.radians(ang), lc, w0, w1, alt, lift, alpha
+
+def migas_pov(img, f, Hs):
+    for k in range(max(120, f - 14), f + 1):
+        q = punta_corte(k)
+        if q is None or (150 < k < 155) or (212 < k < 217): continue
+        age = f - k; t0 = a_pantalla(Hs, [q])[0]
+        for j in range(3):
+            r = MIGAS[(k * 3 + j) % 400]
+            p = t0 + np.array([r[0], r[1] * 0.6]) * (6 + 3.0 * age) + np.array([0, -1.2 * age * abs(r[2])])
+            a = (1 - age / 14) * 0.9
+            col = img[int(np.clip(p[1], 0, FH - 1)), int(np.clip(p[0], 0, FW - 1))]
+            cv2.circle(img, (int(p[0]), int(p[1])), int(1 + 2 * abs(r[3])), tuple(float(v) for v in col * (1 - a) + np.array([14, 13, 13]) * a), -1, cv2.LINE_AA)
+    return img
 
 # ---------- hueco ----------
 def hueco(img, depth=1.0):
@@ -167,17 +316,19 @@ def frame(f):
     global P1
     if f < 120:                                                    # S1 vuelo de dron
         t = ss(f / 119)
-        img = camara(lerp(1.55, 1.0, t), lerp(np.radians(32), 0, t), lerp(0.9, 0, ss(f / 105)), lerp(-180, 0, t), lerp(420, 0, t))
+        img = camara(lerp(1.55, CAM_POV[0], t), lerp(np.radians(32), 0, t), lerp(0.9, CAM_POV[2], ss(f / 105)), lerp(-180, 0, t), lerp(420, CAM_POV[4], t))
         return grade(img, 1.0)
-    if f < 240:                                                    # S2 el corte
-        img = CEN.copy()
-        img, tip = con_cortes(img, f)
-        k = (f - 120)
-        alpha = ss(seg(f, 120, 132)) * (1 - ss(seg(f, 232, 239)))
-        if tip is None:
-            tip = CORNERS[0] if f < 130 else CORNERS[4]
-            tip = (tip[0] + (1 - ss(seg(f, 120, 130))) * 600, tip[1] - (1 - ss(seg(f, 120, 130))) * 300) if f < 130 else (tip[0] - 400 * ss(seg(f, 232, 239)), tip[1] - 200 * ss(seg(f, 232, 239)))
-        img = cuchillo(img, tip, np.radians(-35), alpha)
+    if f < 240:                                                    # S2 el corte, desde el espectador
+        tv = ss(seg(f, 230, 239))                                  # al final la cámara vuelve a cenital
+        cam = tuple(lerp(np.float32(CAM_POV), np.float32(CAM_CEN), tv))
+        img = camara(*cam)
+        Hs = suelo_a_pantalla(cam)
+        for a_, e_ in lados_hechos(f):
+            p = a_pantalla(Hs, [a_, e_]); linea_corte(img, p[0], p[1])
+        img = migas_pov(img, f, Hs)
+        st = estado_pov(f, Hs)
+        if st[-1] > 0.001:
+            img = poner_naife_pov(img, *st)
         return grade(img)
     if f < 360:                                                    # S3 un pedazo de Lanzarote
         t = ss(seg(f, 240, 340))

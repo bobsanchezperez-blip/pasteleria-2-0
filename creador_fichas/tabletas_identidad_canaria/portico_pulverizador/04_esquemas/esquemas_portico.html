@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Pórtico pulverizador — esquemas eléctrico y neumático</title>
+<style>
+body{font-family:Inter,system-ui,sans-serif;margin:24px;color:#1d2329;background:#fff}
+h1{font-size:22px;margin:0 0 4px} h2{font-size:17px;margin:28px 0 8px}
+p,li{font-size:13px;line-height:1.5;max-width:78ch}
+svg{width:100%;max-width:1100px;border:1px solid #d5d9dd;background:#fbfbfa}
+text{font-family:Inter,system-ui,sans-serif;font-size:12px;fill:#1d2329}
+.b{fill:#fff;stroke:#1d2329;stroke-width:1.4}
+.s{fill:#fff1ef;stroke:#b3261e;stroke-width:1.6}
+.m{stroke:#1d2329;stroke-width:1.6;fill:none}
+.r{stroke:#b3261e;stroke-width:1.8;fill:none}
+.pe{stroke:#3f9a2f;stroke-width:2;fill:none;stroke-dasharray:6 3}
+.a{stroke:#2a6fb0;stroke-width:3;fill:none}
+.a4{stroke:#6aa9dc;stroke-width:2;fill:none}
+.t{font-size:11px;fill:#55606b}
+.warn{background:#fff4e5;border-left:4px solid #e08a00;padding:8px 12px;font-size:13px;max-width:78ch}
+</style></head><body>
+<h1>Pórtico pulverizador de manteca de cacao · esquemas</h1>
+<p>Esquema de principio para montaje y para la documentación técnica. Lo preparó Roberto Sánchez Pérez. Lo tiene que revisar un electricista cualificado antes de conectar la máquina a la red.</p>
+<div class="warn">La parte de red (230 V) debe cablearla o revisarla un profesional. La seta de emergencia y la puerta cortan la alimentación por hardware a través del relé de seguridad. Nunca deben ir solo a una entrada de la placa.</div>
+
+<h2>1 · Eléctrico</h2>
+<svg viewBox="0 0 1100 720">
+ <!-- mains -->
+ <rect class="b" x="20" y="40" width="150" height="70" rx="4"/><text x="32" y="62">Base IEC C14</text><text class="t" x="32" y="80">interruptor + fusible</text><text class="t" x="32" y="96">3,15 A lento</text>
+ <rect class="b" x="230" y="40" width="170" height="70" rx="4"/><text x="242" y="62">Fuente Mean Well</text><text class="t" x="242" y="80">LRS-350-24 · 230 V → 24 V</text><text class="t" x="242" y="96">14,6 A</text>
+ <path class="m" d="M170 62 H230"/><path class="m" d="M170 78 H230"/><text class="t" x="180" y="56">L</text><text class="t" x="180" y="94">N</text>
+ <!-- 24V bus -->
+ <path class="m" d="M400 62 H1070"/><text x="1000" y="55">+24 V</text>
+ <path class="m" d="M400 90 H1070"/><text x="1000" y="106">0 V</text>
+ <!-- safety relay -->
+ <rect class="s" x="60" y="170" width="240" height="150" rx="4"/><text x="72" y="192" style="font-weight:600">Relé de seguridad 24 V</text><text class="t" x="72" y="210">2 canales · rearme manual · 3 NA</text>
+ <rect class="b" x="80" y="230" width="90" height="34" rx="3"/><text x="88" y="252">Seta 2 NC</text>
+ <rect class="b" x="190" y="230" width="100" height="34" rx="3"/><text x="196" y="252">Puerta 2 NC</text>
+ <rect class="b" x="80" y="276" width="90" height="30" rx="3"/><text x="88" y="296">Rearme azul</text>
+ <path class="m" d="M180 170 V62"/><text class="t" x="186" y="150">alim. relé</text>
+ <!-- safety outputs -->
+ <path class="r" d="M300 200 H460"/><path class="r" d="M300 240 H460"/><path class="r" d="M300 280 H460"/>
+ <text class="t" x="310" y="194">S1 · drivers</text><text class="t" x="310" y="234">S2 · calentadores</text><text class="t" x="310" y="274">S3 · válvula de descarga</text>
+ <!-- drivers -->
+ <rect class="b" x="460" y="170" width="200" height="60" rx="4"/><text x="472" y="192">Placa Creality 4.2.2</text><text class="t" x="472" y="210">drivers X · Y (2 motores en paralelo) · Z</text>
+ <rect class="b" x="460" y="240" width="200" height="40" rx="4"/><text x="472" y="265">Driver TMC2209 · motor de la cinta</text>
+ <path class="r" d="M460 200 H440 V260 H460"/>
+ <rect class="b" x="700" y="160" width="110" height="30" rx="3"/><text x="710" y="180">Motor X</text>
+ <rect class="b" x="700" y="196" width="110" height="30" rx="3"/><text x="710" y="216">Motores Y izq./der.</text>
+ <rect class="b" x="820" y="160" width="110" height="30" rx="3"/><text x="830" y="180">Motor Z T8×2</text>
+ <rect class="b" x="700" y="246" width="110" height="30" rx="3"/><text x="710" y="266">Motor cinta</text>
+ <path class="m" d="M660 186 H700"/><path class="m" d="M660 212 H700"/><path class="m" d="M660 178 H690 V150 H875 V160"/><path class="m" d="M660 262 H700"/>
+ <!-- inputs -->
+ <rect class="b" x="860" y="210" width="210" height="80" rx="4"/><text x="872" y="230">Entradas de la placa</text><text class="t" x="872" y="248">sensor entrada M18 · sensor salida M18</text><text class="t" x="872" y="264">pulsador de arranque verde</text><text class="t" x="872" y="280">finales de carrera X, Y, Z</text>
+ <path class="m" d="M660 220 H680 V300 H965 V290"/>
+ <!-- heaters -->
+ <rect class="b" x="460" y="330" width="210" height="60" rx="4"/><text x="472" y="352">Controlador de temperatura</text><text class="t" x="472" y="370">4 canales · sondas NTC · salidas SSR</text>
+ <path class="r" d="M460 240 H450 V360 H460"/>
+ <g>
+  <text x="700" y="330" style="font-weight:600">Cada canal de calentador (×4)</text>
+  <rect class="b" x="700" y="345" width="90" height="34" rx="3"/><text x="708" y="366">Fusible 1,5 A</text>
+  <rect class="s" x="810" y="345" width="90" height="34" rx="3"/><text x="818" y="366">KSD301 65 °C</text>
+  <rect class="b" x="920" y="345" width="130" height="34" rx="3"/><text x="928" y="366">Banda ≤ 20 W vaso</text>
+  <path class="m" d="M670 362 H700"/><path class="m" d="M790 362 H810"/><path class="m" d="M900 362 H920"/><path class="m" d="M1050 362 H1070 V90"/>
+  <text class="t" x="700" y="400">NTC de cada vaso → su canal del controlador · KSD301 en silleta curva con pasta térmica</text>
+ </g>
+ <!-- valves etc -->
+ <rect class="b" x="460" y="430" width="210" height="60" rx="4"/><text x="472" y="452">Módulo de 8 salidas MOSFET</text><text class="t" x="472" y="470">mandado por la placa</text>
+ <rect class="b" x="700" y="420" width="170" height="30" rx="3"/><text x="710" y="440">4 bobinas de color 24 V</text>
+ <rect class="b" x="700" y="456" width="170" height="30" rx="3"/><text x="710" y="476">Extractor 24 V</text>
+ <rect class="b" x="700" y="492" width="170" height="30" rx="3"/><text x="710" y="512">Sensores M18 (alim.)</text>
+ <rect class="b" x="400" y="520" width="110" height="30" rx="3"/><text x="410" y="540">Fusible 3 A</text>
+ <path class="m" d="M455 62 V520"/><path class="m" d="M510 535 H690 V507 H700"/><path class="m" d="M670 460 H690 V435 H700"/><path class="m" d="M690 470 H700"/>
+ <rect class="s" x="900" y="440" width="170" height="40" rx="3"/><text x="910" y="464">Válvula de descarga 3/2</text>
+ <path class="r" d="M460 280 V300 H890 V460 H900"/>
+ <!-- PE -->
+ <text x="20" y="600" style="font-weight:600">Tierra de protección (verde-amarillo 1,5 mm²)</text>
+ <rect class="b" x="20" y="615" width="150" height="34" rx="3"/><text x="30" y="636">Espárrago M6 caja</text>
+ <path class="pe" d="M95 110 V615"/><text class="t" x="102" y="590">desde la base IEC</text>
+ <path class="pe" d="M170 632 H1070"/>
+ <text class="t" x="220" y="626">fuente</text><text class="t" x="340" y="626">tapa de la caja</text><text class="t" x="490" y="626">bandeja inox</text><text class="t" x="640" y="626">bastidor de la cinta</text><text class="t" x="820" y="626">bastidor de perfiles</text>
+ <text class="t" x="20" y="680">Rasca la pintura en cada contacto y pon arandela dentada. Comprueba menos de 0,5 Ω entre la clavija de tierra y cada chapa.</text>
+ <text class="t" x="20" y="698">Cables al cabezal móvil: silicona flexible, con prensacables en los dos extremos, por las cadenas portacables.</text>
+</svg>
+
+<h2>2 · Neumático</h2>
+<svg viewBox="0 0 1100 300">
+ <rect class="b" x="20" y="110" width="120" height="60" rx="4"/><text x="32" y="136">Compresor</text><text class="t" x="32" y="154">aire seco, sin aceite</text>
+ <rect class="b" x="190" y="110" width="160" height="60" rx="4"/><text x="202" y="136">Filtro-regulador 1/4"</text><text class="t" x="202" y="154">5 µm · 2 bar (máx. 6)</text>
+ <rect class="s" x="400" y="110" width="170" height="60" rx="4"/><text x="412" y="136">Descarga 3/2 NC 24 V</text><text class="t" x="412" y="154">cortada por el relé de seguridad</text>
+ <rect class="b" x="620" y="90" width="170" height="100" rx="4"/><text x="632" y="114">Bloque 4 válvulas 3/2</text><text class="t" x="632" y="132">24 V · salidas de 4 mm</text><text class="t" x="632" y="150">una por color</text>
+ <path class="a" d="M140 140 H190"/><path class="a" d="M350 140 H400"/><path class="a" d="M570 140 H620"/>
+ <text class="t" x="150" y="130">6 mm</text><text class="t" x="360" y="130">6 mm</text><text class="t" x="580" y="130">6 mm</text>
+ <g>
+  <rect class="b" x="900" y="30" width="180" height="40" rx="3"/><text x="910" y="54">Válvula verde</text>
+  <rect class="b" x="900" y="90" width="180" height="40" rx="3"/><text x="910" y="114">Válvula marrón</text>
+  <rect class="b" x="900" y="150" width="180" height="40" rx="3"/><text x="910" y="174">Válvula blanca</text>
+  <rect class="b" x="900" y="210" width="180" height="40" rx="3"/><text x="910" y="234">Válvula ocre</text>
+  <path class="a4" d="M790 110 H840 V50 H900"/><path class="a4" d="M790 120 H900 V110"/><path class="a4" d="M790 150 H850 V170 H900"/><path class="a4" d="M790 170 H830 V230 H900"/>
+  <text class="t" x="800" y="270">tubos de PU alimentario de 4 mm por prensaestopas trasero y cadenas portacables</text>
+ </g>
+ <text class="t" x="20" y="230">Al abrir la puerta o pulsar la seta, la válvula de descarga se cierra y vacía el aire aguas abajo.</text>
+ <text class="t" x="20" y="248">Los vasos van por gravedad con tapa ventilada: nunca están a presión.</text>
+</svg>
+
+<h2>3 · Mantenimiento</h2>
+<ul>
+ <li>Limpia cada semana de uso la grasa de manteca del extractor y de su filtro: la grasa acumulada puede arder.</li>
+ <li>Purga a diario el agua del filtro-regulador.</li>
+ <li>Antes de cada jornada, comprueba que la seta y la puerta paran todo y sueltan el aire.</li>
+</ul>
+</body></html>

@@ -1,0 +1,59 @@
+﻿Cantidad;Pieza a comprar;Nota
+1;Acoplamiento flexible de aluminio D20 L25, 8 x 5 mm;
+1;Banda transportadora PU blanca alimentaria, 120 mm x 2 mm, cerrada, desarrollo 2661 mm;
+1;Base IEC C14 con interruptor y portafusibles, fusible 5 x 20 mm de 3,15 A lento, con clip de retención del cable;
+2;Bisagra inoxidable 40 x 40 mm;
+1;Bloque de 4 electroválvulas 3/2 NC, 24 V DC, salidas de 4 mm;
+4;Borna portafusible para carril DIN, 8 mm, fusible 5 x 20 mm de 1.5 A;
+1;Borna portafusible para carril DIN, 8 mm, fusible 5 x 20 mm de 3 A;
+1;Bornas de paso para carril DIN de 2,5 mm², 10 unidades con tapa final y borna de tierra;
+1;Cadena portacables 15 x 20 mm, radio 28 mm, 0,6 m, con terminales;
+1;Cadena portacables 15 x 20 mm, radio 28 mm, 1 m, con terminales;
+1;Controlador de temperatura de 4 canales para carril DIN, 24 V, entradas NTC/PT100, salidas SSR;
+1;Correa GT2 6 mm con alma de fibra de vidrio, abierta, unos 790 mm;posible donante: Ender 3 V2, si llega la longitud
+2;Correa GT2 6 mm con alma de fibra de vidrio, abierta, unos 830 mm por lado;"mejor un rollo de 5 m; las de la Ultimaker son MXL y no sirven"
+1;"Electroválvula 3/2 NC de descarga y arranque progresivo, 1/4"", bobina 24 V DC";
+15;Escuadra de aluminio para perfil 20 mm, 20 mm de ancho, con tornillo M5 y tuerca en T;
+4;Escuadra de aluminio para perfil 20 mm, 40 mm de ancho, con tornillo M5 y tuerca en T;
+1;Espárrago de tierra M6 de latón con tuercas, arandelas y etiqueta de toma de tierra;
+1;"Filtro regulador 1/4"" con manómetro y purga, 0,5–8 bar, 5 µm";
+1;Fuente conmutada Mean Well LRS-350-24, 24 V 14,6 A;posible donante: Ender 3 V2
+3;Guía lineal miniatura MGN, 12 mm de ancho, 360 mm de largo;posible donante: FLUX Delta, si es de esta medida
+1;Guía lineal miniatura MGN, 9 mm de ancho, 100 mm de largo;posible donante: FLUX Delta, si es de esta medida
+1;Interruptor de seguridad de lengüeta, 2 contactos NC;
+1;Lengüeta recta para interruptor de seguridad;
+1;Motor NEMA 17 con husillo integrado T8 x 2 mm de una entrada, 150 mm, y tuerca de latón;comprar nuevo: el T8 x 8 de la Ender no sujeta el cabezal sin corriente
+4;Motor NEMA 17, cuerpo 40 mm, eje 5 mm x 24 mm;posible donante: Ender 3 V2, FLUX Delta o Ultimaker
+1;Módulo de 8 salidas MOSFET 24 V para carril DIN (válvulas de color y cinta);
+6;Pata de goma 40 x 15 mm, espárrago M6;
+3;Patín MGN-H para guía de 12 mm;
+1;Patín MGN-H para guía de 9 mm;
+4;Perfil de aluminio 2020 ranura en T, cortado a 420 mm;posible donante: Ender 3 V2, solo si da la medida
+4;Perfil de aluminio 2020 ranura en T, cortado a 480 mm;posible donante: Ender 3 V2, solo si da la medida
+4;Perfil de aluminio 2020 ranura en T, cortado a 520 mm;posible donante: Ender 3 V2, solo si da la medida
+1;Perfil de aluminio 2040 ranura en T, cortado a 410 mm;
+2;Perfil de aluminio 2040 ranura en T, cortado a 420 mm;
+1;Placa Creality 4.2.2 de 32 bits con 4 drivers;posible donante: Ender 3 V2
+3;Polea GT2 20 dientes, eje 5 mm, correa 6 mm;posible donante: Ender 3 V2, 2 uds.
+3;Polea loca lisa GT2, eje 5 mm, correa 6 mm;posible donante: Ender 3 V2, 2 uds.
+2;Prensaestopas M20 x 1,5 de poliamida con contratuerca, IP68;
+2;Pulsador rasante 22 mm, 1 NA, IP65;
+1;Relé de seguridad de parada de emergencia y puerta, 24 V, 2 canales, 3 NA de salida, rearme manual, ancho 22,5 mm;
+4;Rodamiento F688ZZ 8 x 16 x 5 mm, inoxidable;
+2;Sensor fotoeléctrico difuso M18, supresión de fondo, 24 V PNP, IP67;
+1;Seta de emergencia roja 40 mm, placa amarilla, 22 mm;
+4;Termostato bimetálico KSD301 normalmente cerrado, 65 °C, 250 V 10 A, rearme automático;
+1;Tirador inoxidable, 128 mm entre centros;
+4;Vaso inoxidable 30 mL con tapa ventilada y banda calefactora de silicona 24 V de 20 W como máximo;
+4;Válvula de pulverización por aire, inoxidable, boquilla 0,8 mm, rosca M16;
+1;Driver paso a paso TMC2209 (para el motor de la cinta);la placa 4.2.2 solo tiene 4 drivers
+1;Surtido de tuercas en T M5 y tornillos M5/M3 inoxidables;
+1;Arandelas dentadas M4/M6 para contactos de tierra;
+1;Cable flexible con aislamiento de silicona (24 V y tierra verde-amarillo);con alivio de tensión hacia el cabezal
+1;Tubo de aire alimentario 4 y 6 mm con racores rápidos;
+4;Sondas NTC para los vasos;
+1;Pasta térmica;para los asientos de los termostatos
+1;Grasa alimentaria H1;
+1;Silicona alimentaria para sellados;
+1;Fusibles 5 x 20 de repuesto (1,5 A, 3 A, 3,15 A lento);
+2;Bobinas de PETG 1 kg;para las piezas impresas en la Ender 3 V2
